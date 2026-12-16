@@ -16,7 +16,10 @@ const viewer = "variants" in item
 ---
 <Layout title={item.name} description={item.description} active="library">
   <Collection slug={item.slug}>
-    <h1 id="library-title" tabindex="-1">{item.name}</h1>
+    <header class="component-intro">
+      <h1 id="library-title" tabindex="-1">{item.name}</h1>
+      <p>{item.description}</p>
+    </header>
     <Playground {...viewer} client:load />
     <noscript>{"variants" in item
       ? <a href={base + "/lab/" + item.slug + "/index.html"}>Open the standalone component</a>

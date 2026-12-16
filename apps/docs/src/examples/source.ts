@@ -11,7 +11,7 @@ const source = import.meta.glob<string>("../../../../packages/react/src/componen
 const artwork = "https://raw.githubusercontent.com/kaushal07wick/freeui/v0.2.0/apps/docs/public/";
 
 export async function highlight(name: string, text: string, lang: "tsx" | "css" | "html" | "js"): Promise<SourceFile> {
-  return { name, text, highlighted: await codeToHtml(text, { lang, theme: "github-dark" }) };
+  return { name, text, highlighted: await codeToHtml(text, { lang, theme: "github-light-default", tabindex: false }) };
 }
 
 export async function componentFiles({ slug, symbol }: ReactEntry) {

@@ -93,7 +93,8 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   display: flex; flex-direction: column; gap: 14px; height: calc(100dvh - var(--mast-height) - 1px);
   min-height: 18rem; padding: clamp(12px, 1.4vw, 22px) var(--page-gutter);
 }
-.component-detail > h1 { margin: 0; font-size: clamp(23px, 2vw, 32px); line-height: 1.12; font-weight: 650; letter-spacing: -.045em; }
+.component-intro h1 { margin: 0; font-size: clamp(23px, 2vw, 32px); line-height: 1.12; font-weight: 650; letter-spacing: -.045em; }
+.component-intro p { margin: 6px 0 0; font-size: 15px; color: #575a60; }
 .playground {
   display: flex; flex: 1; flex-direction: column; min-height: 0;
   overflow: hidden; border: 1px solid #d5d8dc; border-radius: 12px; background: white;
@@ -129,16 +130,24 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .stage-native iframe { display: block; width: 100%; height: 100%; border: 0; }
 .stage-rocker-switch .fu-rocker { font-size: clamp(24px, 2.4vw, 38px); }
 .stage-level-meter .fu-meter { width: min(100%, 22em); font-size: clamp(.82rem, 1.3vw, 1.1rem); }
-.source-tools { padding: 6px 12px; color-scheme: dark; background: #1e2226; }
-.source-tools select, .source-tools :is(.fu-copy, .source-download) {
-  min-height: 32px; background: transparent; color: #e2e5e9; font-size: 13px;
-}
+.playground:has(.source-panel:not([hidden])) { border-color: transparent; }
+.playground:has(.source-panel:not([hidden])) .viewer-toolbar { border-color: transparent; }
+.playground .source-panel { flex: 0 1 auto; border: 1px solid var(--browser-line); border-radius: 12px; background: #fff; }
+.source-tools { flex: none; flex-wrap: nowrap; padding: 3px 8px 3px 14px; border-bottom: 1px solid var(--browser-line); color: #62656a; }
+.source-file { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.source-file > svg { flex: none; }
+.source-file select { min-width: 0; min-height: 32px; color: inherit; }
+.source-actions { flex: none; flex-wrap: nowrap; gap: 2px; }
 .source-tools :is(.fu-copy, .source-download) {
-  display: inline-flex; align-items: center; gap: 6px; padding-inline: 9px; border: 0; border-radius: 6px; box-shadow: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; min-height: 32px;
+  padding: 0 6px; border: 0; border-radius: 5px; background: transparent; color: inherit; box-shadow: none; font-size: 13px;
 }
-.source-tools :is(select, .fu-copy, .source-download):hover { background: #363b41; color: #fff; }
-.source-view { flex: 1; min-height: 0; overflow: auto; color-scheme: dark; background: #24292e; }
-.browser-document .source-view pre { width: max-content; min-width: 100%; max-width: none; overflow: visible; padding: 16px 18px; font-size: 13px; line-height: 1.65; }
+.source-tools :is(select, .fu-copy, .source-download):hover { color: #202124; background: #f3f4f5; }
+.source-view { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #fff; }
+.browser-document .source-view pre {
+  width: max-content; min-width: 100%; max-width: none; overflow: visible; padding: 18px clamp(12px, 2vw, 28px);
+  font-size: 13px; line-height: 1.6; tab-size: 2;
+}
 .source-view:focus-visible { outline-offset: -3px; }
 
 @media (max-width: 840px) {

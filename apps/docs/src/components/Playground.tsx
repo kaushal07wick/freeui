@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { DownloadIcon, FileCodeIcon } from "@primer/octicons-react";
 import { CopyButton } from "./CopyButton";
 import { references } from "../examples";
 import { base, type ReactSlug } from "../site";
@@ -89,18 +90,21 @@ export function Playground({ slug, native, shared, examples }: Props) {
           : <Demo key={choice + ":" + replay} slug={slug} choice={choice} />}
       </div>
     </div>
-    <div id={id + "Code-panel"} role="tabpanel" aria-labelledby={id + "Code"} hidden={view !== "Code"}>
+    <div className="source-panel" id={id + "Code-panel"} role="tabpanel" aria-labelledby={id + "Code"} hidden={view !== "Code"}>
       {view === "Code" && <>
         <div className="source-tools">
-          <select aria-label="Source file" value={file} onChange={event => setFile(event.target.value)}>
-            {Object.entries(files).map(([key, data]) => <option key={key} value={key}>{data.name}</option>)}
-          </select>
+          <label className="source-file">
+            <FileCodeIcon size={16} aria-hidden="true" />
+            <select aria-label="Source file" value={file} onChange={event => setFile(event.target.value)}>
+              {Object.entries(files).map(([key, data]) => <option key={key} value={key}>{data.name}</option>)}
+            </select>
+          </label>
           <div className="source-actions">
-            {native && <a className="source-download" href={base + "/downloads/" + slug + ".zip"} download>Download ZIP</a>}
-            <CopyButton key={file + choice} text={source.text} label="Copy code" />
+            {native && <a className="source-download" href={base + "/downloads/" + slug + ".zip"} download aria-label="Download ZIP" title="Download ZIP"><DownloadIcon size={16} aria-hidden="true" /></a>}
+            <CopyButton key={file + choice} text={source.text} label="Copy code" iconOnly />
           </div>
         </div>
-        <div className="source-view" key={file + choice} tabIndex={0} aria-label={source.name} dangerouslySetInnerHTML={{ __html: source.highlighted }} />
+        <div className="source-view" key={file + choice} role="region" tabIndex={0} aria-label={source.name} dangerouslySetInnerHTML={{ __html: source.highlighted }} />
       </>}
     </div>
   </section>;

@@ -409,6 +409,10 @@ test("the clipboard action writes the requested text and reports failure", async
   await copy.click();
   await expect(copy).toHaveText("Copied");
   expect(await page.evaluate(() => sessionStorage.getItem("copied"))).toBe(readFileSync("packages/react/src/components/LevelMeter.tsx", "utf8"));
+  await page.evaluate(() => sessionStorage.setItem("blocked", "1"));
+  await copy.click();
+  await expect(copy.getByText("Copy unavailable")).toBeVisible();
+  await page.evaluate(() => sessionStorage.removeItem("blocked"));
 
   await page.goto("components/tea-timer/");
   await page.getByRole("tab", { name: "Code" }).click();
@@ -445,6 +449,23 @@ test("mobile navigation and source keep the viewport width", async ({ page }) =>
       await expect(page.locator(".source-view")).toContainText("ShopShutter");
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
+
+test("long source files scroll inside the light code card with the file controls in reach", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const slug of ["shop-shutter", "glass-folder"]) {
+    await page.goto("components/" + slug + "/");
+    await page.getByRole("tab", { name: "Code" }).click();
+    await page.getByLabel("Source file").selectOption("css");
+    const code = page.getByRole("region", { name: /\.css$/ });
+    await expect(code.locator("pre")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await code.focus();
+    await page.keyboard.press("End");
+    await expect.poll(() => code.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await expect(page.getByLabel("Source file")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Copy code" })).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
 });
 
