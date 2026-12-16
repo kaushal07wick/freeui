@@ -1,22 +1,33 @@
+<p align="center">
+  <a href="https://freeui.frommybalcony.com/"><img src=".github/media/freeui-shutter.webp" width="100%" alt="FreeUI — open the blue shop shutter"></a>
+</p>
+
+<p align="center">
+  <a href="https://freeui.frommybalcony.com/"><img alt="Live storefront" src="https://img.shields.io/badge/Storefront-Open-244eb8?style=flat-square"></a>
+  <a href="https://www.npmjs.com/package/@kaushal1234/freeui"><img alt="FreeUI on npm" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui?style=flat-square&amp;label=npm&amp;logo=npm&amp;color=cb3837"></a>
+  <a href="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml"><img alt="Build and browser checks" src="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-455462?style=flat-square"></a>
+</p>
+
 # FreeUI
 
-FreeUI is an open-source library of tactile, interactive components for the web. Lift a rolling shop shutter, flip through an album of stamps, or put a record on a turntable. Every demo opens alongside the source you can copy into your own project.
+A component library for interfaces you can play with. Lift a steel shutter, assemble a cassette player, or tear a receipt from a printer. Each component comes with a live preview and the source that runs it.
 
-[Open the storefront](https://freeui.frommybalcony.com/) · [Browse components](https://freeui.frommybalcony.com/components/) · [Installation guide](https://freeui.frommybalcony.com/guides/installation/)
+**[Browse the catalog](https://freeui.frommybalcony.com/components/)** · [Open the shutter](https://freeui.frommybalcony.com/) · [Installation guide](https://freeui.frommybalcony.com/guides/installation/)
 
-| [Liquid glass sidebar](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/) | [Project stamps](https://freeui.frommybalcony.com/components/project-stamps/) | [Turntable](https://freeui.frommybalcony.com/components/turntable/) |
-| --- | --- | --- |
-| [![A translucent sidebar over a river print](apps/docs/public/previews/liquid-glass-sidebar.webp)](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/) | [![An album of seven illustrated stamps](apps/docs/public/previews/project-stamps.webp)](https://freeui.frommybalcony.com/components/project-stamps/) | [![A record player with a speed selector and volume dial](apps/docs/public/previews/turntable.webp)](https://freeui.frommybalcony.com/components/turntable/) |
+## Try a component
 
-## Use a component
-
-Find a component in the catalog, try it in **Preview**, then open **Code**.
-
-| Action | What you get |
+| [Cursor robot](https://freeui.frommybalcony.com/components/cursor-robot/) | [Device blueprint](https://freeui.frommybalcony.com/components/device-blueprint/) |
 | --- | --- |
-| **Copy component** | A standalone HTML document including its CSS, JavaScript, and assets, or a React `App.tsx` with the selected example and styles. |
-| **Copy file** | The source file currently on screen. |
-| **Download ZIP** | Every variant of a standalone component, its assets, and license notices. Open `index.html` locally to try it offline. |
+| [![Chrome robot facing the pointer](apps/docs/public/previews/cursor-robot.webp)](https://freeui.frommybalcony.com/components/cursor-robot/) | [![Exploded drawing of a portable cassette player](apps/docs/public/previews/device-blueprint.webp)](https://freeui.frommybalcony.com/components/device-blueprint/) |
+| Move the pointer or use the arrow keys to turn its head. The download includes the Spline scene. | Select a label to inspect a part, then assemble the layers into a cassette player. |
+
+| [Activity skyline](https://freeui.frommybalcony.com/components/activity-skyline/) | [Receipt printer](https://freeui.frommybalcony.com/components/receipt-printer/) |
+| --- | --- |
+| [![A year of activity plotted as isometric towers](apps/docs/public/previews/activity-skyline.webp)](https://freeui.frommybalcony.com/components/activity-skyline/) | [![Printed cinema receipt emerging from a desktop printer](apps/docs/public/previews/receipt-printer.webp)](https://freeui.frommybalcony.com/components/receipt-printer/) |
+| Explore a year of activity in 3D. Focus a tower to inspect the day behind it. | Print an itemized receipt, tear off the paper, and start another print. |
+
+The catalog also includes a [liquid-glass sidebar](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/), [interactive folders](https://freeui.frommybalcony.com/components/folders/), and [cinema footer layouts](https://freeui.frommybalcony.com/components/cinema-footers/). Open **Code** to copy a complete example or download the standalone variants and their assets in a ZIP.
 
 ## Find and add components with npx
 
