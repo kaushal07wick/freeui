@@ -93,6 +93,28 @@ export function Playground({ slug, native, shared, examples }: Props) {
     control.click();
   }, [trigger, replay]);
 
+  useEffect(() => {
+    if (slug !== "stamps" || view !== "Preview") return;
+    const frame = stage.current?.querySelector("iframe");
+    if (!frame) return;
+    const listeners = new AbortController();
+    function openSource(event: MouseEvent) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-source-file]");
+      const filename = link?.dataset.sourceFile;
+      if (!filename || !Object.hasOwn(shared, filename)) return;
+      event.preventDefault();
+      setFile(filename);
+      setHtmlFilename(filename);
+      setView("Code");
+      document.getElementById(id + "Code")?.focus();
+    }
+    const bind = () => frame.contentDocument?.addEventListener("click", openSource, { signal: listeners.signal });
+    frame.addEventListener("load", bind, { signal: listeners.signal });
+    bind();
+    return () => listeners.abort();
+  }, [slug, view, shared, id]);
+
   function switchTab(event: KeyboardEvent<HTMLButtonElement>) {
     let next: typeof view;
     switch (event.key) {

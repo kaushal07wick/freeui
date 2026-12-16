@@ -1,4 +1,3 @@
-import { pickOption } from "./pick-option";
 import { expect, test } from "@playwright/test";
 import { strFromU8, unzipSync } from "fflate";
 
@@ -22,6 +21,9 @@ test("six paper finishes are available individually and in the source archive", 
 });
 
 test("both former stamp pages open the same album, with the original tiger in its own source file", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", {value: {
+    writeText: (html: string) => { (window as Window & { copiedStamp?: string }).copiedStamp = html; }
+  }}));
   await page.setViewportSize({ width: 360, height: 650 });
   for (const slug of ["aviation-stamps", "project-stamps"]) {
     await page.goto("components/" + slug + "/");
@@ -33,9 +35,23 @@ test("both former stamp pages open the same album, with the original tiger in it
   await expect(tiger).toBeInViewport();
   await expect.poll(() => tiger.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(900);
   expect(await tiger.evaluate(img => img.ownerDocument.documentElement.scrollWidth <= img.ownerDocument.documentElement.clientWidth)).toBe(true);
-  await page.getByRole("tab", { name: "Code" }).click();
-  await pickOption(page, "Source file", "tiger.html");
-  await expect(page.locator(".source-view")).toContainText("images/tiger-peonies.webp");
+  for (const [name, file, image] of [
+    ["Full bleed", "full-bleed.html", "tiger-peonies.webp"],
+    ["Classic", "classic.html", "f22-flight-dither.webp"],
+    ["Experimental", "experimental.html", "sr71-flight-dither.webp"]
+  ]) {
+    await album.getByRole("link", { name, exact: true }).press("Enter");
+    await expect(page.getByRole("tab", { name: "Code" })).toBeFocused();
+    await expect(page.getByRole("combobox", { name: "Source file" })).toHaveText(file);
+    await expect(page.locator(".source-view")).toContainText("images/" + image);
+    await page.getByRole("button", {name:"Copy component"}).click();
+    await expect(page.getByRole("button", {name:"Copied", exact:true})).toBeVisible();
+    expect(await page.evaluate(() => {
+      const html = (window as Window & { copiedStamp: string }).copiedStamp;
+      return new DOMParser().parseFromString(html, "text/html").querySelectorAll('figure.stamp img[src^="data:image/webp"]').length;
+    })).toBe(1);
+    await page.getByRole("tab", { name: "Preview" }).click();
+  }
 });
 
 test("sand throws grains on pointer movement and respects reduced motion", async ({ page }) => {

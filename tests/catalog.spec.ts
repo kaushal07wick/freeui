@@ -408,9 +408,7 @@ test("Glass opens from the keyboard and Replay inside the Folders collection", a
 
 const artFamilies = [
   { slug: "stamps", art: "figure.stamp", files: [
-    "f22-classic.html", "sr71-classic.html", "b2-classic.html",
-    "f22-experimental.html", "sr71-experimental.html", "b2-experimental.html",
-    "f22-full.html", "sr71-full.html", "b2-full.html", "tiger.html",
+    "full-bleed.html", "classic.html", "experimental.html",
   ] },
   { slug: "folders", art: "article, button.glass-folder", files: [
     "glass.html", "tech-mono-straight.html", "tech-mono-folder.html", "material-texture.html",
@@ -424,7 +422,7 @@ for (const { slug, files, art } of artFamilies) {
     const frame = page.frameLocator(".detail-stage iframe");
     await expect(frame.locator(art)).toHaveCount(files.length);
     if (slug === "stamps") {
-      await expect(frame.locator("section h1")).toHaveText(["Full bleed", "Classic", "Experimental"]);
+      await expect(frame.locator(".stamp-name")).toHaveText(["Full bleed", "Classic", "Experimental"]);
       for (const stamp of await frame.locator(art).all()) await expect(stamp).toBeInViewport({ ratio: 1 });
     } else {
       await page.getByRole("button", { name: "Replay" }).click();
@@ -487,9 +485,9 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
   await options.press("Escape");
   await expect(page.getByRole("link", { name: "Download source ZIP" })).toBeHidden();
   await page.getByRole("tab", { name: "Code" }).click();
-  await pickOption(page, "Source file", "sr71-full.html");
+  await pickOption(page, "Source file", "experimental.html");
   await page.getByRole("button", { name: "Copy prompt" }).click();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toContain("sr71-full.html");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toContain("experimental.html");
   const expand = page.getByRole("button", { name: "Open full screen" });
   await expand.click();
   await expect.poll(() => page.evaluate(() => document.fullscreenElement?.className)).toBe("playground");
@@ -657,7 +655,7 @@ test("Copy component produces runnable HTML with scripts and embedded artwork", 
       await paste.getByRole("button", { name: "Files" }).press("Space");
       await expect(paste.getByRole("button", { name: "Files" })).toHaveAttribute("aria-pressed", "true");
     } else if (slug === "stamps") {
-      await expect(paste.locator(".stamp img")).toHaveCount(10);
+      await expect(paste.locator(".stamp img")).toHaveCount(3);
       expect(await paste.locator("img").evaluateAll(images => images.every(i => i.complete && i.naturalWidth > 0))).toBe(true);
       expect(html).toContain("data:font/ttf;base64,");
     } else {

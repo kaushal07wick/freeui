@@ -77,10 +77,8 @@ export const nativeCatalog = [
     description: "Rake the dune with your pointer. Sand gathers along the furrow and settles into a day or night landscape.", scripted: true, variants: single },
   { slug: "pixel-story-card", name: "Pixel story card", category: "Cards", keywords: ["mosaic", "flip tiles", "pixel art", "cinema"], description: "Five illustrated film scenes flip into view tile by tile. Hover to hold a frame or use the arrow keys to explore.", scripted: true, variants: single },
   { slug: "stamps", name: "Stamps", category: "Cards", keywords: ["aviation", "aircraft", "tiger", "peonies", "postage", "Wasseypur"],
-    description: "An illustrated tiger and nine aircraft stamps in classic, experimental, and full-bleed editions.", scripted: false, variants: {
-    "All stamps": "index.html", "F-22 · Classic": "f22-classic.html", "SR-71 · Classic": "sr71-classic.html", "B-2 · Classic": "b2-classic.html",
-    "F-22 · Experimental": "f22-experimental.html", "SR-71 · Experimental": "sr71-experimental.html", "B-2 · Experimental": "b2-experimental.html",
-    "F-22 · Full bleed": "f22-full.html", "SR-71 · Full bleed": "sr71-full.html", "B-2 · Full bleed": "b2-full.html", "Tiger": "tiger.html",
+    description: "Choose a stamp to open its source file.", scripted: false, variants: {
+    "All stamps": "index.html", "Full bleed": "full-bleed.html", Classic: "classic.html", Experimental: "experimental.html",
   } },
 ] as const;
 

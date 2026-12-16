@@ -8,9 +8,8 @@
   </head>
   <body>
     <main class="stamp-album" aria-label="Stamps">
-      <section aria-labelledby="full">
-        <h1 id="full">Full bleed</h1>
-        <div class="stamp-row stamp-row-full">
+      <article class="stamp-sample" id="full-bleed">
+        <a href="#full-bleed" data-source-file="full-bleed.html" aria-labelledby="full-bleed-label">
           <figure class="stamp stamp-tiger">
             <img
               alt="Amber tiger among peonies and midnight clouds"
@@ -20,38 +19,11 @@
               width="900"
             />
           </figure>
-          <figure class="stamp">
-            <img
-              alt="Dithered F-22 Raptor climbing through clouds"
-              decoding="async"
-              height="900"
-              src="images/f22-flight-dither.webp"
-              width="1200"
-            />
-          </figure>
-          <figure class="stamp">
-            <img
-              alt="Dithered SR-71 Blackbird soaring above desert terrain"
-              decoding="async"
-              height="900"
-              src="images/sr71-flight-dither.webp"
-              width="1200"
-            />
-          </figure>
-          <figure class="stamp">
-            <img
-              alt="Dithered B-2 Spirit banking above clouds"
-              decoding="async"
-              height="900"
-              src="images/b2-flight-dither.webp"
-              width="1200"
-            />
-          </figure>
-        </div>
-      </section>
-      <section aria-labelledby="classic">
-        <h1 id="classic">Classic</h1>
-        <div class="stamp-row">
+          <span class="stamp-name" id="full-bleed-label">Full bleed</span>
+        </a>
+      </article>
+      <article class="stamp-sample" id="classic">
+        <a href="#classic" data-source-file="classic.html" aria-labelledby="classic-label">
           <figure
             aria-labelledby="f22-classic"
             class="stamp edition edition-classic"
@@ -73,74 +45,11 @@
               <p class="classic-subtitle">TRANSFORMERS · FLIGHT ARCHIVE</p>
             </div>
           </figure>
-          <figure
-            aria-labelledby="sr71-classic"
-            class="stamp edition edition-classic"
-          >
-            <div class="edition-image">
-              <img
-                alt="Dithered SR-71 Blackbird above desert terrain"
-                decoding="async"
-                height="900"
-                src="images/sr71-flight-dither.webp"
-                width="1200"
-              />
-            </div>
-            <div class="classic-copy">
-              <div class="classic-title">
-                <h2 id="sr71-classic">SR-71 Blackbird</h2>
-                <span class="classic-number">02</span>
-              </div>
-              <p class="classic-subtitle">TRANSFORMERS · FLIGHT ARCHIVE</p>
-            </div>
-          </figure>
-          <figure
-            aria-labelledby="b2-classic"
-            class="stamp edition edition-classic"
-          >
-            <div class="edition-image">
-              <img
-                alt="Dithered B-2 Spirit banking above clouds"
-                decoding="async"
-                height="900"
-                src="images/b2-flight-dither.webp"
-                width="1200"
-              />
-            </div>
-            <div class="classic-copy">
-              <div class="classic-title">
-                <h2 id="b2-classic">B-2 Spirit</h2>
-                <span class="classic-number">03</span>
-              </div>
-              <p class="classic-subtitle">TRANSFORMERS · FLIGHT ARCHIVE</p>
-            </div>
-          </figure>
-        </div>
-      </section>
-      <section aria-labelledby="experimental">
-        <h1 id="experimental">Experimental</h1>
-        <div class="stamp-row">
-          <figure
-            aria-labelledby="raptor-edition"
-            class="stamp edition edition-raptor"
-          >
-            <div class="edition-title">
-              <h2 id="raptor-edition">RAPTOR</h2>
-              <span class="model">F-22</span>
-            </div>
-            <div class="edition-image">
-              <img
-                alt="Dithered F-22 Raptor climbing through clouds"
-                decoding="async"
-                height="900"
-                src="images/f22-flight-dither.webp"
-                width="1200"
-              />
-            </div>
-            <div class="edition-meta">
-              <span>CYBERTRON / NO. 01</span><span class="issue">26</span>
-            </div>
-          </figure>
+          <span class="stamp-name" id="classic-label">Classic</span>
+        </a>
+      </article>
+      <article class="stamp-sample" id="experimental">
+        <a href="#experimental" data-source-file="experimental.html" aria-labelledby="experimental-label">
           <figure
             aria-labelledby="blackbird-edition"
             class="stamp edition edition-blackbird"
@@ -163,32 +72,9 @@
               <span>JETFIRE / FLIGHT STUDY</span><span>02 / 26</span>
             </div>
           </figure>
-          <figure
-            aria-labelledby="spirit-edition"
-            class="stamp edition edition-spirit"
-          >
-            <div class="edition-meta">
-              <span>B-2 / FLYING WING</span><span class="issue">03</span>
-            </div>
-            <div class="edition-image">
-              <img
-                alt="Dithered B-2 Spirit banking above clouds"
-                decoding="async"
-                height="900"
-                src="images/b2-flight-dither.webp"
-                width="1200"
-              />
-            </div>
-            <div class="edition-title">
-              <h2 id="spirit-edition">SPIRIT</h2>
-              <span aria-hidden="true" class="postmark">26</span>
-              <div class="subtitle">
-                <span>DECEPTICON FLIGHT ARCHIVE</span><span>CYBERTRON ARCHIVE</span>
-              </div>
-            </div>
-          </figure>
-        </div>
-      </section>
+          <span class="stamp-name" id="experimental-label">Experimental</span>
+        </a>
+      </article>
     </main>
   </body>
 </html>

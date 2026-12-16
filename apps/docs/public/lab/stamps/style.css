@@ -12,26 +12,26 @@ body {
   width: min(100%, 27rem, 90svh);
 }
 .stamp-album {
-  width: min(100%, clamp(30rem, 102svh, 68rem));
-  display: grid;
-  gap: clamp(12px, 2svh, 24px);
-}
-.stamp-album section {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
-}
-.stamp-album h1 {
-  margin: 0;
-  color: #41413c;
-  font: 550 14px/1.5 system-ui, sans-serif;
-}
-.stamp-row {
+  width: min(100%, 64rem, 174svh);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(10px, 1.5vw, 24px);
+  gap: clamp(12px, 2.5vw, 36px);
+}
+.stamp-sample { min-width: 0; }
+.stamp-sample a {
+  height: 100%; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: end;
+  gap: 14px; color: #363a40; text-decoration: none; border-radius: 4px;
+}
+.stamp-sample .stamp { width: 100%; align-self: end; }
+.stamp-album .stamp-tiger { width: 82%; }
+.stamp-name { font: 600 clamp(13px, 1.5vw, 16px)/1.4 system-ui, sans-serif; }
+.stamp-sample a:is(:hover, :focus-visible) .stamp-name, .stamp-sample:target .stamp-name {
+  color: #244eb8; text-decoration: underline; text-underline-offset: 3px;
+}
+.stamp-sample a:focus-visible { outline: 2px solid #244eb8; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .stamp { transition: transform 160ms ease-out; }
+  .stamp:hover, .stamp-sample a:is(:hover, :focus-visible) .stamp { transform: translateY(-3px) rotate(-1deg); }
 }
 .stamp {
   margin: 0;
@@ -59,9 +59,6 @@ body {
   object-fit: cover;
 }
 .stamp-tiger { aspect-ratio: 4/5; }
-@media (min-width: 501px) {
-  .stamp-row-full { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 @font-face {
   font-family: StampMono;
   src: url("fonts/GeistMono.ttf") format("truetype");
@@ -101,29 +98,6 @@ body {
   font-weight: 650;
   line-height: 1;
   letter-spacing: -0.075em;
-}
-.edition-raptor .edition-title {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 2px 2px 14px;
-}
-.edition-raptor h2 {
-  font-size: clamp(27px, 3vw, 42px);
-}
-.edition-raptor .model {
-  font-size: 13px;
-  letter-spacing: -0.04em;
-  padding-bottom: 3px;
-}
-.edition-raptor .edition-meta {
-  padding: 14px 2px 2px;
-}
-.edition-raptor .issue {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.06em;
 }
 .edition-blackbird {
   --stamp-ink: #283452;
@@ -165,57 +139,6 @@ body {
   padding-top: 8px;
   font-size: 7px;
 }
-.edition-spirit {
-  --stamp-ink: #174f43;
-  background-color: #eee9d5;
-}
-.edition-spirit .edition-meta {
-  padding: 0 2px 13px;
-}
-.edition-spirit .issue {
-  font-size: 16px;
-  letter-spacing: -0.06em;
-}
-.edition-spirit .edition-title {
-  position: relative;
-  padding: 16px 1px 0;
-}
-.edition-spirit h2 {
-  font-size: clamp(37px, 4.6vw, 62px);
-  letter-spacing: -0.085em;
-}
-.edition-spirit .subtitle {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 8px;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-}
-.edition-spirit .postmark {
-  position: absolute;
-  right: 2px;
-  top: 12px;
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border: 3px double currentColor;
-  border-radius: 50%;
-  font-size: 11px;
-  transform: rotate(-14deg);
-  opacity: 0.65;
-}
-@media (max-width: 650px) {
-  .edition h2 {
-    font-size: 36px;
-  }
-  .edition-spirit h2 {
-    font-size: 58px;
-  }
-}
-
 .edition-classic {
   --stamp-ink: #242923;
   padding: 16px;
@@ -276,14 +199,13 @@ body {
 .stamp-album .edition-title .model { font-size: 5cqw; }
 .stamp-album .edition-meta { margin: 0; padding: 2cqw 0; }
 .stamp-album .edition-meta, .stamp-album .subtitle, .stamp-album .classic-subtitle { font-size: max(6px, 2.7cqw); }
-.stamp-album .postmark { width: 15cqw; height: 15cqw; top: 2cqw; font-size: 5cqw; }
 .stamp-album .vertical { top: 5cqw; left: 2.5cqw; font-size: 3cqw; }
 .stamp-album .edition-blackbird .edition-image { margin-left: 6cqw; width: calc(100% - 6cqw); }
-.stamp-album .edition-meta .issue { font-size: 8cqw; }
-@media (max-width: 650px) {
-  .stamp-album section { grid-template-columns: 1fr; gap: 8px; }
-}
-@media (max-width: 500px) {
-  .stamp-album { max-width: 24rem; gap: 28px; }
-  .stamp-row { grid-template-columns: 1fr; gap: 14px; }
+@media (max-width: 540px) {
+  .stamp-album {
+    width: 100%; min-width: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
+    gap: 16px; overflow-x: auto; padding: 6px; scroll-padding: 6px;
+    scroll-snap-type: x proximity; scrollbar-width: thin;
+  }
+  .stamp-sample { scroll-snap-align: center; }
 }
