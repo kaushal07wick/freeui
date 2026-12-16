@@ -36,7 +36,9 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Astro at `/freeui/`. Activate **Show components** or drag the handle upward to lift the shutter. Visit `/freeui/components/` to enter the catalog directly. Find a component by name with fuzzy search in the sidebar. In **Preview**, try an example or replay its animation. In **Code**, copy the component’s TSX, CSS, or usage example. The documentation site builds to `apps/docs/dist/`. Set `SITE_URL` and `BASE_PATH` when building for a different hostname or path.
+Open the local address printed by Astro at `/freeui/`. Activate **Show components** or drag the handle upward to lift the shutter. Visit `/freeui/components/` to enter the catalog directly. Find a component by name with fuzzy search in the sidebar. In **Preview**, try an example or replay its animation. In **Code**, copy the React source, stylesheet, or selected usage example. Rocker switch and Level meter also include standalone HTML examples. The documentation site builds to `apps/docs/dist/`. Set `SITE_URL` and `BASE_PATH` when building for a different hostname or path.
+
+Set `PUBLIC_BUY_ME_A_COFFEE_URL` to your creator profile URL when you’re ready to enable the coffee button.
 
 ## Repository
 

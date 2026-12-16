@@ -118,6 +118,58 @@ test("every component shows its package files and the selected usage example", a
   }
 });
 
+test("the shutter fills its preview and the header has both support actions", async ({ page }) => {
+  await page.goto("components/shop-shutter/");
+  const mast = page.getByRole("navigation", { name: "Main navigation" });
+  const actions = mast.locator(".mast-actions");
+  const repo = "https://github.com/kaushal07wick/freeui";
+  const star = actions.getByRole("link", { name: "Star on GitHub" });
+  await expect(actions.locator("a, button")).toHaveCount(2);
+  await expect(star).toHaveAttribute("href", repo);
+  if (process.env.PUBLIC_BUY_ME_A_COFFEE_URL) {
+    await expect(actions.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL);
+  } else {
+    await expect(actions.getByRole("button", { name: "Buy me a coffee" })).toBeDisabled();
+  }
+  for (const [width, height] of [[320, 720], [844, 390], [1920, 995]]) {
+    await page.setViewportSize({ width, height });
+    const stage = page.locator(".detail-stage");
+    expect(await stage.locator(".fu-shop").boundingBox()).toEqual(await stage.boundingBox());
+    await expect(stage).toBeInViewport({ ratio: 1 });
+    await expect(star).toBeInViewport({ ratio: 1 });
+    await expect(actions.getByLabel("Buy me a coffee")).toBeInViewport({ ratio: 1 });
+  }
+  await page.route(repo, route => route.fulfill({ body: "FreeUI on GitHub" }));
+  await star.click();
+  await expect(page).toHaveURL(repo);
+});
+
+test("HTML examples work with their stylesheet outside React", async ({ page, context }) => {
+  const plain = await context.newPage();
+  for (const [slug, symbol, choice] of [["rocker-switch", "RockerSwitch", "Off"], ["level-meter", "LevelMeter", "Low"]]) {
+    await page.goto("components/" + slug + "/");
+    await page.getByRole("tab", { name: "Code" }).click();
+    await page.getByLabel("Source file").selectOption("html");
+    await page.getByLabel("Example").selectOption(choice);
+    const html = await page.locator(".source-view code").textContent();
+    const css = readFileSync("packages/react/src/components/" + symbol + ".css", "utf8");
+    await plain.route("https://example.test/" + symbol + ".css", route => route.fulfill({ contentType: "text/css", body: css }));
+    await plain.setContent('<base href="https://example.test/">' + html);
+    if (slug === "rocker-switch") {
+      const control = plain.getByRole("switch", { name: "Power" });
+      await expect(plain.locator(".fu-rocker")).toHaveCSS("display", "inline-grid");
+      await expect(control).not.toBeChecked();
+      await control.press("Space");
+      await expect(control).toBeChecked();
+    } else {
+      await expect(plain.getByRole("meter", { name: "Output" })).toHaveAttribute("aria-valuenow", "20");
+      await expect(plain.locator(".fu-meter-bars")).toHaveCSS("display", "grid");
+      await expect(plain.locator('[data-lit="true"]')).toHaveCount(4);
+    }
+  }
+  await plain.close();
+});
+
 test("Replay restarts animated examples and respects the selected variant", async ({ page }) => {
   await page.goto("components/shop-shutter/");
   const replay = page.getByRole("button", { name: "Replay" });
@@ -260,7 +312,8 @@ test("a moving shutter reverses from its current position and lands with the han
   const frame = (await shop.boundingBox())!;
   const dock = (await handle.boundingBox())!;
   const hem = (await shop.locator(".fu-shop-slat").last().boundingBox())!;
-  expect(dock.y).toBeCloseTo(frame.y, 0);
+  // offsetHeight rounds the shutter travel to the nearest CSS pixel.
+  expect(Math.abs(dock.y - frame.y)).toBeLessThanOrEqual(0.5);
   expect(dock.y + dock.height).toBeLessThanOrEqual(hem.y + hem.height);
   await page.keyboard.press("Enter");
   await page.clock.runFor(800);
@@ -284,7 +337,7 @@ test("Oracle preserves the original enamel in the playground and full-screen ent
   await expect(slat).toHaveCSS("background-image", /shutter-halftone\.svg/);
   await example.selectOption("Oracle");
   await expect(slat).toHaveCSS("background-image", /shutter-enamel\.svg/);
-  await page.getByRole("link", { name: "Oracle", exact: true }).click();
+  await page.getByRole("link", { name: "Open Oracle full screen" }).click();
   const entrance = page.getByRole("dialog", { name: "FreeUI shop entrance" });
   await expect(entrance.locator(".fu-shop-slat").first()).toHaveCSS("background-image", /shutter-enamel\.svg/);
   await entrance.getByRole("button", { name: "Lift to enter" }).click();

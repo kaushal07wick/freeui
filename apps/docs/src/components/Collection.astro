@@ -17,7 +17,7 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
       <SiteFooter />
     </div>
   </aside>
-  <article class="browser-document doc-body">
+  <article class:list={["browser-document doc-body", { "component-detail": slug }]}>
     <slot>
       <header class="component-heading">
         <h1 id="library-title" tabindex="-1">Component library</h1>

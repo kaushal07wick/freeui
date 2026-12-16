@@ -7,6 +7,8 @@ import "@kaushal07wick/freeui/styles.css";
 import { base, repo, tabIcon, wordmark } from "../site";
 interface Props { title: string; description: string; active?: string; }
 const { title, description, active } = Astro.props;
+const coffeeUrl = import.meta.env.PUBLIC_BUY_ME_A_COFFEE_URL;
+const CoffeeAction = coffeeUrl ? "a" : "button";
 // Development pages contain inline CSS that can change after a link was prefetched.
 if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache");
 ---
@@ -29,8 +31,20 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
         <a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="94" height="26" /></a>
         {active === "library" && <SidebarToggle />}
       </div>
-      <div class="navlinks"><a href={base + "/components/"} aria-current={active === "library" ? "page" : undefined}>Components</a><a href={base + "/guides/installation/"} aria-current={active === "guides" ? "page" : undefined}>Docs</a></div>
-      <a class="github" href={repo}>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="mast-components" href={base + "/components/"} aria-current={active === "library" ? "page" : undefined}>Components</a>
+      <div class="mast-actions">
+        <a class="mast-action star-action" href={repo} aria-label="Star on GitHub">
+          <span class="star-wave" aria-hidden="true">👋</span>
+          <span>Star<span class="action-long"> on GitHub</span></span>
+        </a>
+        <CoffeeAction class="mast-action coffee-action" href={coffeeUrl || undefined} disabled={!coffeeUrl}
+          aria-label="Buy me a coffee" title={coffeeUrl ? undefined : "Coffee support is coming soon"}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h2a2.5 2.5 0 0 1 0 5h-2M7 3v2m4-3v3m4-2v2"/>
+          </svg>
+          <span class="action-long">Buy me a coffee</span><span class="action-short">Coffee</span>
+        </CoffeeAction>
+      </div>
     </nav></header>
     <main id="main"><slot /></main>
     {active !== "library" && <SiteFooter />}

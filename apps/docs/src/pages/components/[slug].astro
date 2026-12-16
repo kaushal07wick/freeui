@@ -2,39 +2,19 @@
 import Layout from "../../components/Layout.astro";
 import Collection from "../../components/Collection.astro";
 import { Playground } from "../../components/Playground";
-import { Code } from "astro:components";
-import { base, catalog, repo, shutterFinishes, wordmark } from "../../site";
-import { references } from "../../examples";
+import { componentFiles } from "../../examples/source";
+import { catalog, repo } from "../../site";
 
 export function getStaticPaths() {
   return catalog.map(item => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
-const reference = references[item.slug];
-const source = import.meta.glob<string>("../../../../../packages/react/src/components/*", { query: "?raw", import: "default", eager: true });
-const file = (extension: string) => source[`../../../../../packages/react/src/components/${item.symbol}.${extension}`];
+const files = await componentFiles(item);
 ---
 <Layout title={item.name} description={item.description} active="library">
   <Collection slug={item.slug}>
-    <header class="component-heading">
-      <div class="component-path"><a href={base + "/components/"}>Components</a><span aria-hidden="true">/</span>{item.category}</div>
-      <h1 id="library-title" tabindex="-1">{item.name}</h1>
-      <p class="lede">{item.description}</p>
-    </header>
-    <Playground slug={item.slug} tsx={file("tsx")} css={file("css")} client:load>
-      <Code slot="implementation" code={file("tsx")} lang="tsx" theme="github-dark" />
-      <Code slot="stylesheet" code={file("css")} lang="css" theme="github-dark" />
-    </Playground>
-    <noscript><p>View <a href={repo + "/blob/main/packages/react/src/components/" + item.symbol + ".tsx"}>{item.symbol}.tsx</a> and <a href={repo + "/blob/main/packages/react/src/components/" + item.symbol + ".css"}>{item.symbol}.css</a> on GitHub.</p></noscript>
-    {item.slug === "shop-shutter" && <p>Open the <a href={base + "/"}>storefront</a> or <a href={base + "/oracle/"}>Oracle</a> shutter full screen.</p>}
-    <h2>Props</h2>
-    <div class="table-scroll"><table><thead><tr><th>Prop</th><th>Type</th><th>Behavior</th></tr></thead>
-      <tbody>{reference.props.map(([name, type, desc]) => <tr><th scope="row"><code>{name}</code></th><td><code>{type}</code></td><td>{desc}</td></tr>)}</tbody>
-    </table></div>
-    <h2>Keyboard and accessibility</h2><p>{reference.keyboard}</p>
-    <h2>Using the source</h2>
-    <p>Save the TSX and CSS files from the Code tab together and import <code>./{item.symbol}.css</code> alongside the component. Keep the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> with your copy.</p>
-    {item.slug === "shop-shutter" && <p>Download the <a href={wordmark} download="freeui-wordmark.svg">FreeUI wordmark</a> for <code>sign</code> and the <a href={shutterFinishes.Halftone} download>white halftone</a> or <a href={shutterFinishes.Oracle} download>Oracle enamel</a> for <code>texture</code>.</p>}
-    <a class="text-link" href={base + "/guides/installation/"}>Install the library →</a>
+    <h1 id="library-title" tabindex="-1">{item.name}</h1>
+    <Playground slug={item.slug} {...files} client:load />
+    <noscript><a href={repo + "/tree/main/packages/react/src/components"}>View component source on GitHub</a></noscript>
   </Collection>
 </Layout>

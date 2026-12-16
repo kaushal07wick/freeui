@@ -10,14 +10,27 @@ button, select { cursor: pointer; }
 [hidden] { display: none !important; }
 :root { --page-gutter: clamp(16px, 1.5vw, 32px); --rail-width: clamp(208px, 17vw, 240px); --mast-height: 48px; }
 .bar { position: sticky; z-index: 3; top: 0; background: #fff; border-bottom: 1px solid #e2e5e9; }
-.mast, .mast-brand, .navlinks, .brand, .github, .foot { display: flex; align-items: center; }
+.mast, .mast-brand, .mast-actions, .mast-action, .brand, .foot { display: flex; align-items: center; }
 .mast { min-height: var(--mast-height); gap: 30px; padding-inline: var(--page-gutter); }
 .brand { gap: 10px; font-size: 25px; font-weight: 760; letter-spacing: -.075em; }
-.navlinks { flex: 1; justify-content: space-between; gap: 28px; }
-.navlinks a, .github { font-size: 14px; font-weight: 600; }
-.navlinks a, .github { padding-block: 11px; }
-.navlinks a:hover, .foot a:hover, .github:hover { text-decoration: underline; text-underline-offset: 4px; }
-.github { margin-left: auto; gap: 8px; }
+.mast-components { padding-block: 11px; font-size: 14px; font-weight: 600; }
+.mast-components:hover, .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.mast-actions { gap: 8px; margin-inline-start: auto; }
+.mast-action {
+  justify-content: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid transparent;
+  border-radius: 7px; white-space: nowrap; font-size: 13px; font-weight: 650; line-height: 1;
+}
+.star-action { background: #202b42; color: #fff; }
+.star-action:is(:hover, :focus-visible) { background: #293f69; }
+.star-wave { display: inline-block; font-size: 15px; transform-origin: 75% 85%; }
+@keyframes star-wave { 25%, 65% { transform: rotate(18deg); } 45%, 85% { transform: rotate(-7deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .star-action:is(:hover, :focus-visible) .star-wave { animation: star-wave .8s ease-in-out; }
+}
+.coffee-action { background: #fff1ba; border-color: #edd58e; color: #523e1c; }
+a.coffee-action:hover { background: #ffe69d; }
+.coffee-action:disabled { background: #f8f2df; border-color: #e8dfc9; color: #71654b; cursor: default; }
+.action-short { display: none; }
 .micro { font: 550 10px/1.35 var(--mono); letter-spacing: .09em; }
 .search-icon { position: relative; width: 13px; height: 13px; border: 1.7px solid currentColor; border-radius: 50%; }
 .search-icon::after { content: ""; position: absolute; top: 100%; left: 85%; width: 5px; height: 1.5px; background: currentColor; transform: rotate(45deg); }
@@ -28,7 +41,14 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
 .skip:focus { width: auto; height: auto; clip-path: none; background: white; z-index: 5; padding: 12px; }
 @media (max-width: 650px) {
   :root { --mast-height: 52px; } .mast { gap: 18px; } .brand { font-size: 22px; gap: 6px; } .brand img { width: 70px; height: auto; }
-  .navlinks { justify-content: flex-start; gap: 15px; } .navlinks a, .github { font-size: 13px; } .github { gap: 3px; }
+  .mast-components { display: none; }
+  .mast-action { min-height: 40px; }
+}
+@media (max-width: 520px) {
+  .action-long { display: none; }
+  .action-short { display: inline; }
+  .mast-actions { gap: 5px; }
+  .mast-action { gap: 5px; padding-inline: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
 
@@ -63,15 +83,10 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
 .doc-body h2 { margin: 36px 0 10px; font-size: 26px; font-weight: 620; letter-spacing: -.045em; }
 .doc-body p { margin: 8px 0 16px; color: var(--muted); line-height: 1.55; }
 .doc-body .lede { font-size: 18px; margin: 14px 0 28px; }
-.doc-body p a, .text-link { text-decoration: underline; text-underline-offset: 3px; }
-.doc-body .text-link { display: inline-flex; margin-top: 14px; }
+.doc-body p a { text-decoration: underline; text-underline-offset: 3px; }
 .code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f3f4ec; padding: 11px 15px; font-size: 13px; border-block: 1px solid var(--line); }
 .code-head .fu-copy { font-size: 12px; min-height: 30px; padding: 4px 9px; }
 .doc-body pre { margin: 0; padding: 17px; max-width: 100%; overflow-x: auto; background: #242820; color: #eef2e7; font: 13px/1.65 var(--mono); }
-.table-scroll { overflow-x: auto; }
-.doc-body table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-.doc-body th, .doc-body td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.doc-body td { color: var(--muted); }
 @media (max-width: 840px) {
   .docs-grid { display: block; }
   .doc-nav { display: block; margin: 0; padding: 2px var(--page-gutter); border: 0; border-bottom: 1px solid var(--rail-rule); border-radius: 0; }
