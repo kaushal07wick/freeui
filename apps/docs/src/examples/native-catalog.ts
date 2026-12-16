@@ -65,6 +65,8 @@ export const nativeCatalog = [
       "Bumblebee feature": "bumblebee.html",
       "Site navigation": "navigation.html",
     } },
+  { slug: "device-blueprint", name: "Device blueprint", category: "Widgets", keywords: ["exploded view", "assembly", "schematic", "cassette", "isometric"],
+    description: "Explore a cassette player in an exploded drawing. Follow the labels to each part or assemble the layers.", scripted: false, variants: single },
   { slug: "glyph-scramble-footer", name: "Glyph scramble links", category: "Layout", keywords: ["footer", "link", "scramble", "text", "shimmer"],
     description: "A highlight sweeps across the text. Hover or focus a link to resolve its letters between an orange pixel and a sliding arrow.", scripted: true, variants: single },
   { slug: "paper-textures", name: "Paper textures", category: "Layout", keywords: ["backgrounds", "cinema", "grain", "dither"],

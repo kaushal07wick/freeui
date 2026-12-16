@@ -6,7 +6,7 @@ import {
   CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
   InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon, PaperAirplaneIcon,
   PowerIcon, PresentationChartBarIcon, PrinterIcon, QrCodeIcon, SignalIcon, Squares2X2Icon,
-  CommandLineIcon, SunIcon, SwatchIcon, TicketIcon, UserCircleIcon,
+  Square3Stack3DIcon, CommandLineIcon, SunIcon, SwatchIcon, TicketIcon, UserCircleIcon,
 } from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
@@ -25,6 +25,7 @@ const componentIcons = {
   "customer-dot-matrix": Squares2X2Icon,
   "departures-board": CalendarDaysIcon,
   folders: FolderIcon,
+  "device-blueprint": Square3Stack3DIcon,
   "glyph-scramble-footer": CommandLineIcon,
   "level-meter": SignalIcon,
   "paper-textures": SwatchIcon,

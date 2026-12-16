@@ -12,7 +12,7 @@ const componentNames = [
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
   "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Glyph scramble links", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
-  "Cursor robot", "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
+  "Cursor robot", "Departures board", "Device blueprint", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
 const sidebarChartNames: Record<string, string> = {

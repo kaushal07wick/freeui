@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device blueprint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="blueprint-demo">
+  <figure class="device-blueprint">
+    <figcaption>
+      <strong>Portable cassette player</strong>
+      <label><input type="checkbox" checked> Exploded view</label>
+    </figcaption>
+    <svg viewBox="0 0 620 426" role="group" aria-label="Portable cassette player assembly drawing">
+      <defs>
+        <!-- The three sections share a case outline and an isometric projection. -->
+        <path id="tape-outline" d="M6 0H151L160 9V166L153 174H7L0 167V6Z"/>
+        <g id="tape-case">
+          <use href="#tape-outline" transform="translate(6 12)" class="cut"/>
+          <path d="M0 167l6 12m1-5 6 12m140-12 6 12m1-20 6 12"/>
+          <use href="#tape-outline"/>
+        </g>
+        <g id="tape-screw">
+          <circle r="3.4"/><path d="M-1.7 0h3.4M0-1.7v3.4" class="fine"/>
+        </g>
+        <path id="tape-chassis" d="M5 5H17l4 7h103l7-6h18l4 5v19l-5 6v93l5 5v24l-3 7h-13l-6-6H24l-6 7H9l-4-4v-12l5-5V30l-5-6Z"/>
+        <g id="tape-fasteners">
+          <use href="#tape-screw" x="10" y="10"/><use href="#tape-screw" x="149" y="13"/>
+          <use href="#tape-screw" x="10" y="160"/><use href="#tape-screw" x="149" y="160"/>
+        </g>
+        <g id="tape-spindle">
+          <circle r="18"/><circle r="14.5" class="fine"/>
+          <path d="m-3-9 3-2 3 2v3l4 2 3-1 2 3-2 3-3 1-2 4v3l-4 1-2-3-4-1-3 1-2-4 2-2 1-4-1-3 3-2 2 1Z"/>
+          <circle r="2.2"/>
+        </g>
+        <g id="tape-key">
+          <rect x="0" y="0" width="12" height="9" rx="1"/>
+          <path d="M2 7h8" class="fine"/>
+        </g>
+      </defs>
+      <g class="register" fill="none" aria-hidden="true">
+        <path d="M270 32v250M189 113v250"/>
+        <path d="M340 149v250M419 70v250"/>
+      </g>
+
+      <g class="part base" aria-hidden="true">
+        <g transform="matrix(1.08 .26 -.54 .54 265 24)">
+          <use href="#tape-case"/>
+          <path d="M11 16h134l5 7v126l-9 9H14l-6-7V22Z"/>
+          <rect x="18" y="28" width="119" height="68" rx="5"/>
+          <path d="M24 33h107v57H24zM25 61h105M28 46h6m-3-3v6m91 25h6" class="fine"/>
+          <path d="m24 39 6 3-6 3 6 3-6 3m106 17-6 3 6 3-6 3 6 3" fill="none"/>
+          <path d="M18 113h115m-115 8h86m-86 8h86m-86 8h86m-86 8h115" class="fine"/>
+          <use href="#tape-fasteners"/>
+        </g>
+      </g>
+
+      <g class="part transport" aria-hidden="true">
+        <g transform="matrix(1.08 .26 -.54 .54 265 24)">
+          <use href="#tape-chassis" class="cut" transform="translate(3 6)"/>
+          <use href="#tape-chassis"/>
+          <g class="fine" fill="none">
+            <path d="M22 31h29l11 11h27m-65-6h24l13 13h20m-58-7h18l7 7m32 78h31l11-12h14m-57 17h35l10-10h11"/>
+            <path d="M23 117h20v20H23zm5 4h10v12H28zm75-95h22v9h-22z"/>
+          </g>
+          <circle cx="116" cy="52" r="19"/><circle cx="116" cy="52" r="14" class="fine"/>
+          <path d="M116 33v7m19 12h-7m-12 12v7m-12-19h-7" class="fine"/>
+          <use href="#tape-spindle" transform="translate(48 79)"/>
+          <use href="#tape-spindle" transform="translate(106 79)"/>
+          <path d="M15 107h24l13 7h49l12-7h24m-82 10v11h40v-11z" fill="none"/>
+          <rect x="64" y="109" width="23" height="13" rx="2"/>
+          <path d="M68 112h15v6H68z" class="fine"/>
+          <circle cx="46" cy="117" r="5"/><circle cx="106" cy="117" r="5"/>
+          <use href="#tape-fasteners"/>
+        </g>
+      </g>
+
+      <g class="part shell" aria-hidden="true">
+        <g transform="matrix(1.08 .26 -.54 .54 265 24)">
+          <use href="#tape-case"/>
+          <path d="M11 34h128l7 7v95l-7 8H12l-5-6V40Z"/>
+          <rect x="23" y="54" width="105" height="62" rx="5"/>
+          <rect x="27" y="58" width="97" height="54" rx="3" class="fine"/>
+          <path d="M34 87V75l5-5h72l6 5v12l-5 6H40Z"/>
+          <circle cx="50" cy="81" r="6.5"/><circle cx="101" cy="81" r="6.5"/>
+          <path d="M61 81h29m-53 18h78" class="fine"/>
+          <use href="#tape-key" x="62" y="14"/><use href="#tape-key" x="79" y="14"/>
+          <use href="#tape-key" x="96" y="14"/><use href="#tape-key" x="113" y="14"/>
+          <path d="M18 153h35m-35 4h35m-35 4h35m70-7h14" class="fine"/>
+          <text x="19" y="25" class="case-print">STEREO</text>
+          <path d="m100 127 5 3-5 3z" class="solid"/>
+        </g>
+      </g>
+
+      <g class="notes">
+        <g tabindex="0" role="group" aria-label="Cassette door">
+          <path d="M245 95 181 66h-27"/><circle cx="245" cy="95" r="2.6"/>
+          <text x="147" y="66" text-anchor="end">Cassette door</text>
+        </g>
+        <g tabindex="0" role="group" aria-label="Playback keys">
+          <path d="m378 63 49-25h28"/><circle cx="378" cy="63" r="2.6"/>
+          <text x="461" y="38">Playback keys</text>
+        </g>
+        <g tabindex="0" role="group" aria-label="Tape transport">
+          <path d="m274 194-83 38h-41"/><circle cx="274" cy="194" r="2.6"/>
+          <text x="143" y="232" text-anchor="end">Tape transport</text>
+        </g>
+        <g tabindex="0" role="group" aria-label="Capstan motor">
+          <path d="m362 197 62-27h30"/><circle cx="362" cy="197" r="2.6"/>
+          <text x="460" y="170">Capstan motor</text>
+        </g>
+        <g tabindex="0" role="group" aria-label="Battery bay">
+          <path d="m309 315 109 30h36"/><circle cx="309" cy="315" r="2.6"/>
+          <text x="460" y="345">Battery bay</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+</body>
+</html>
