@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { Button, Checkbox, CopyButton, Disclosure, LevelMeter, RockerSwitch, ShopShutter, StatusBadge, StepSlider, TextField } from "@kaushal07wick/freeui";
-import { shutterFinishes, wordmark, type Slug } from "../site";
+import { shutterFinishes, shutterLogo, type Slug } from "../site";
 
 type Example = ReactElement<Record<string, string | number | boolean>>;
 type Reference = {
@@ -13,7 +13,7 @@ export const references: Record<Slug, Reference> = {
   "shop-shutter": {
     variants: {
       ...Object.fromEntries(Object.entries(shutterFinishes).map(([name, texture]) => [
-        name, <ShopShutter label="Lift shutter" sign={wordmark} texture={texture}>The shop is open.</ShopShutter>,
+        name, <ShopShutter label="Lift shutter" sign={shutterLogo} texture={texture}>The shop is open.</ShopShutter>,
       ])),
       Gallery: <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>,
     },

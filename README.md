@@ -1,4 +1,4 @@
-# <img src="apps/docs/public/mark.svg" width="32" height="32" alt=""> FreeUI
+# <img src="apps/docs/public/mark.svg" width="32" height="32" alt="FreeUI">
 
 FreeUI is an MIT-licensed collection of React 19 components. Try a component in the interactive catalog, choose a variant, and copy the matching usage example. Each component also ships as an independent TSX file and stylesheet.
 
