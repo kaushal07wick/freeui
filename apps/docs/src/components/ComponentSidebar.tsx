@@ -31,6 +31,7 @@ const componentIcons = {
   "portfolio-range": AdjustmentsHorizontalIcon,
   "product-segmented-bars": Bars3BottomLeftIcon,
   "cobalt-glass-sign-in": ArrowRightEndOnRectangleIcon,
+  "edge-toggle-sidebar": RectangleGroupIcon,
   "liquid-glass-sidebar": ViewColumnsIcon,
   "cinema-footers": RectangleGroupIcon,
   "pixel-story-card": SquaresPlusIcon,

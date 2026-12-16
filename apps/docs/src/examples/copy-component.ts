@@ -1,3 +1,4 @@
+import snapshotUrl from "./controls/dashboard-snapshot.webp?url";
 import { strFromU8, unzipSync } from "fflate";
 import license from "../../../../LICENSE?raw";
 import { base, releaseArtwork } from "../site";
@@ -62,7 +63,12 @@ export async function reactCopy(shared: FileSet, example: FileSet) {
     const bytes = await fetchBytes(base + "/" + url.slice(releaseArtwork.length));
     usage = usage.replaceAll(url, dataUrl(bytes, "image/svg+xml"));
   }
-  const cssLiteral = shared.css.text.replaceAll("\\", "\\\\").replaceAll("`", "\\`").replaceAll("${", "\\${");
+  if (example.usage.text.includes('import snapshot from "./dashboard-snapshot.webp?url"')) {
+    const image = await fetchBytes(snapshotUrl);
+    usage = "const snapshot = " + JSON.stringify(dataUrl(image, "image/webp")) + ";\n\n" + usage;
+  }
+  const css = [shared.css.text, example.styles?.text].filter(Boolean).join("\n");
+  const cssLiteral = css.replaceAll("\\", "\\\\").replaceAll("`", "\\`").replaceAll("${", "\\${");
   return [
     "/*\n" + [license.trim(), shared.notice?.text].filter(Boolean).join("\n\n") + "\n*/",
     ...(example.usage.text.match(/^import .* from "react";$/gm) ?? []),

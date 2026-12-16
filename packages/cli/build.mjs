@@ -1,4 +1,4 @@
-import { copyFile, cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { nativeCatalog } from "../../apps/docs/src/examples/native-catalog.ts";
@@ -20,6 +20,12 @@ for (const item of reactCatalog) {
   await copyFile(join(source, name + ".tsx"), join(target, name + ".tsx"));
   await writeFile(join(target, "index.ts"), `import "./${name}.css";\nexport * from "./${name}";\n`);
   await copyFile(join(source, name + ".css"), join(target, name + ".css"));
+  if (item.slug === "recessed-inset") {
+    const demo = join(root, "apps/docs/src/examples/controls");
+    const usage = await readFile(join(demo, "recessed-inset.tsx"), "utf8");
+    await writeFile(join(target, "Usage.tsx"), usage.replace("../../../../../" + item.sourceDir + "/", "./"));
+    for (const file of ["snapshot-viewer.css", "dashboard-snapshot.webp"]) await copyFile(join(demo, file), join(target, file));
+  }
   if (item.slug === "connection-badge") await copyFile(join(source, "Phosphor-LICENSE"), join(target, "Phosphor-LICENSE"));
   if (item.slug === "shop-shutter") {
     for (const file of ["wordmark.svg", "shutter-halftone.svg", "shutter-enamel.svg"])

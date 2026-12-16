@@ -12,7 +12,7 @@ const componentNames = [
   "Folders", "Pixel story card", "Stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "User activity column chart",
-  "Recessed inset", "User chip", "Connection badge", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Glyph scramble links", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
+  "Recessed inset", "User chip", "Connection badge", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Edge toggle sidebar", "Glyph scramble links", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
   "Cursor robot", "Departures board", "Device blueprint", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
@@ -206,10 +206,16 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
       await expect(preview.locator("[data-compact]")).toHaveCount(6);
       await expect(badges.first()).toHaveAttribute("title", "Online");
     } else {
-      const pin = preview.getByRole("button", { name: "Save Fight Club" });
+      const reset = preview.getByRole("button", { name: "Reset" });
+      await expect(reset).toBeDisabled();
+      await preview.getByRole("button", { name: "Sidebar detail" }).click();
+      await expect(preview.locator(".snapshot-image")).toHaveAttribute("data-detail", "true");
+      const pin = preview.getByRole("button", { name: "Save snapshot" });
       await pin.press("Space");
-      await expect(preview.getByRole("button", { name: "Added to watchlist" })).toHaveAttribute("aria-pressed", "true");
-      await expect(preview.getByRole("button", { name: "Disabled" })).toBeDisabled();
+      await expect(preview.getByRole("button", { name: "Saved" })).toHaveAttribute("aria-pressed", "true");
+      await reset.click();
+      await expect(preview.getByRole("button", { name: "Full view" })).toHaveAttribute("aria-pressed", "true");
+      await expect(reset).toBeDisabled();
     }
     await page.getByRole("tab", { name: "Code" }).click();
     await page.getByRole("button", { name: "Copy component" }).click();
@@ -220,7 +226,7 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
     const compiled = ts.transpileModule(app, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
     const standalone = {} as { default: ComponentType };
     new Function("exports", "require", compiled.outputText)(standalone, createRequire(import.meta.url));
-    expect(renderToStaticMarkup(createElement(standalone.default))).toContain(slug === "connection-badge" ? "Unverified" : "Save Fight Club");
+    expect(renderToStaticMarkup(createElement(standalone.default))).toContain(slug === "connection-badge" ? "Unverified" : "data:image/webp;base64,");
     if (slug === "connection-badge") expect(app).toContain("Copyright (c) 2020 Phosphor Icons");
     await page.getByRole("button", { name: "Copy prompt" }).click();
     await expect.poll(copied).toContain("collections/network-overview/controls");
@@ -831,4 +837,40 @@ test("shutter slats keep their narrow pitch when the entrance is resized", async
   expect((await caption.boundingBox())!.y).toBeCloseTo(before.y - 80, 0);
   await page.mouse.up();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the sidebar edge responds to keyboard and drag and keeps its place on a narrow screen", async ({ page }) => {
+  await page.goto("components/edge-toggle-sidebar/");
+  const frame = page.frameLocator('iframe[title="Edge toggle sidebar"]');
+  const handle = frame.getByRole("button", { name: /sidebar/i });
+  const rail = frame.getByRole("complementary");
+  await expect(handle).toHaveAttribute("aria-expanded", "true");
+  const bounds = await rail.boundingBox();
+  const edge = await handle.boundingBox();
+  if (!bounds || !edge) throw new Error("Sidebar missing from preview");
+  expect(Math.abs(edge.y + edge.height / 2 - bounds.y - bounds.height / 2)).toBeLessThan(1);
+  expect(Math.abs(edge.x + edge.width / 2 - bounds.x - bounds.width)).toBeLessThan(2);
+  await handle.press("Space");
+  await expect(handle).toHaveAccessibleName("Expand sidebar");
+  await expect(handle).toBeFocused();
+  await handle.press("Enter");
+  await expect(handle).toHaveAccessibleName("Collapse sidebar");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await handle.hover();
+  const start = await handle.boundingBox();
+  if (!start) throw new Error("Edge handle missing");
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(start.x - 50, start.y + start.height / 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(handle).toHaveAttribute("aria-expanded", "false");
+  await frame.getByRole("link", { name: "Upcoming" }).click();
+  await expect(frame.getByRole("heading", { name: "Upcoming" })).toBeVisible();
+  await expect(frame.getByRole("listitem")).toHaveCount(2);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("lab/edge-toggle-sidebar/index.html");
+  const narrowHandle = page.getByRole("button", { name: "Expand sidebar" });
+  await narrowHandle.click();
+  await expect(page.getByRole("button", { name: "Collapse sidebar" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

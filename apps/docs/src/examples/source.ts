@@ -1,3 +1,4 @@
+import snapshotStyles from "./controls/snapshot-viewer.css?raw";
 import glyphLicense from "../../../../collections/network-overview/controls/Phosphor-LICENSE?raw";
 import { format } from "prettier";
 import { codeToHtml } from "shiki";
@@ -26,7 +27,9 @@ export async function componentFiles(item: ReactEntry) {
     };
     if (slug === "connection-badge") shared.notice = await highlight("Phosphor-LICENSE", glyphLicense, "text");
     const usage = controlDemos["./controls/" + slug + ".tsx"].replace("../../../../../" + collectionControls + "/", "./");
-    return { shared, examples: { Default: { usage: await highlight("Usage.tsx", usage, "tsx") } } };
+    const example: FileSet = { usage: await highlight("Usage.tsx", usage, "tsx") };
+    if (slug === "recessed-inset") example.styles = await highlight("snapshot-viewer.css", snapshotStyles, "css");
+    return { shared, examples: { Default: example } };
   }
   const reference = references[slug];
   const examples: Record<string, FileSet> = {};

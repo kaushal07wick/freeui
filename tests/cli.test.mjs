@@ -32,6 +32,9 @@ test("published CLI lists and installs every catalog entry from its tarball", as
       assert.match(await readFile(join(folder, "index.ts"), "utf8"), /import ".+\.css"/);
     }
   }
+  const inset = join(project, "recessed-inset");
+  assert.match(await readFile(join(inset, "Usage.tsx"), "utf8"), /from "\.\/recessed-inset"/);
+  for (const file of ["snapshot-viewer.css", "dashboard-snapshot.webp"]) assert.ok((await stat(join(inset, file))).size > 0);
   const robot = join(project, "cursor-robot", "assets");
   for (const name of ["robot.splinecode", "spline.mjs", "process.wasm"]) assert.ok((await stat(join(robot, name))).size > 0);
   await writeFile(join(project, "turntable/index.html"), "user edit");
