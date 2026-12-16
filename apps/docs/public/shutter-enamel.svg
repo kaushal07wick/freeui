@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="enamel" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#193d72"/>
+      <stop offset=".035" stop-color="#224d87"/>
+      <stop offset=".095" stop-color="#3e6eb0"/>
+      <stop offset=".13" stop-color="#4979b8"/>
+      <stop offset=".20" stop-color="#3c6cad"/>
+      <stop offset=".39" stop-color="#3665a7"/>
+      <stop offset=".76" stop-color="#305d9e"/>
+      <stop offset=".86" stop-color="#28558f"/>
+      <stop offset=".91" stop-color="#21477b"/>
+      <stop offset=".946" stop-color="#345f9b"/>
+      <stop offset=".964" stop-color="#426ea7"/>
+      <stop offset="1" stop-color="#193b6b"/>
+    </linearGradient>
+    <pattern id="slat" width="960" height="40" patternUnits="userSpaceOnUse">
+      <path fill="url(#enamel)" d="M0 0h960v40H0z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#slat)" d="M0 0h960v200H0z"/>
+</svg>

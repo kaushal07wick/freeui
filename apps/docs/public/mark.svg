@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#254f9b"/><path fill="#f5f8ff" d="M15 53V13c6-3 12-4 19-2 7 2 13 2 19-1v10c-6 3-13 3-20 1-4-1-7-2-10-1v9h20v8H23v16Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FreeUI">
+  <rect width="64" height="64" rx="12" fill="#244e91"/>
+  <g fill="#f5f8ff" transform="translate(6 6) scale(.39)">
+    <path fill-opacity=".82" d="M94 26c16 1 31-7 44-18l-10 21 11 7c-18 14-39 22-63 23l18-15Z"/>
+    <path fill-opacity=".62" d="M75 29 94 14v30L75 59Z"/>
+    <path d="M8 124V31C30 31 43 8 69 8c9 0 17 2 25 6v31c-8-5-16-7-24-7-17 0-28 13-43 18v68Z"/>
+    <path d="M27 73c18-3 33-23 55-22 7 0 13 2 18 4L85 77c-6-2-11-3-17-2-16 2-26 16-41 19Z"/>
+  </g>
+</svg>

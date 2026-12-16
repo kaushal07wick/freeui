@@ -112,3 +112,20 @@ body:has(.shop-entrance[open]) { overflow: hidden; }
 .stage-shop-shutter .fu-shop { width: 100%; max-width: 440px; height: 210px; }
 .tile-stage.stage-shop-shutter { padding: 0; }
 .tile-stage.stage-shop-shutter .fu-shop { height: 158px; max-width: none; }
+.shop-entrance .fu-shop-grip {
+  display: grid;
+  width: clamp(76px, 8cqw, 118px);
+  height: clamp(11px, 1.4cqh, 15px);
+  padding: 1px 5px 4px;
+  border-radius: 4px;
+  background: linear-gradient(#1b3861, #102b50 72%, #284d7e);
+  box-shadow: inset 0 1px 2px #0f2547, 0 1px #bfd6f566;
+}
+.shop-entrance .fu-shop-grip::before {
+  content: "";
+  border-radius: 2px;
+  background: linear-gradient(#e0ebfa, #a8bfdc 44%, #7997bb 86%, #58789f);
+}
+@media (max-width: 600px) {
+  .shop-entrance .fu-shop-slat::before { background-size: min(73cqw, 77cqh) auto, cover; }
+}

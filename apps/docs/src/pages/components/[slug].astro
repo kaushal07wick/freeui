@@ -19,7 +19,7 @@ const file = (extension: string) => source[`../../../../../packages/react/src/co
     <article class="doc-body"><span class="micro">{item.category.toUpperCase()}</span><h1>{item.name}</h1><p class="lede">{item.description}</p>
       <Playground slug={item.slug} client:load />
       <h2>Source files</h2><p>Save both files together and import <code>./{item.symbol}.css</code> alongside the component. Keep the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> with your copy.</p>
-      {item.slug === "shop-shutter" && <p>To recreate the storefront finish, download the <a href={base + "/wordmark.svg"} download>flag wordmark</a> and pass its public path as <code>sign</code>. The blue finish is built into the component.</p>}
+      {item.slug === "shop-shutter" && <p>To recreate the storefront finish, use the <a href={base + "/wordmark.svg"} download>folded flag wordmark</a> for <code>sign</code> and the <a href={base + "/shutter-enamel.svg"} download>blue enamel finish</a> for <code>texture</code>.</p>}
       <CodeFile name={item.symbol + ".tsx"} content={file("tsx")} /><CodeFile name={item.symbol + ".css"} content={file("css")} />
       <h2>Props</h2><div class="table-scroll"><table><thead><tr><th>Prop</th><th>Type</th><th>Behavior</th></tr></thead><tbody>{reference.props.map(([name, type, desc]) => <tr><th scope="row"><code>{name}</code></th><td><code>{type}</code></td><td>{desc}</td></tr>)}</tbody></table></div>
       <h2>Keyboard and accessibility</h2><p>{reference.keyboard}</p>

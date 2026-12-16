@@ -12,7 +12,7 @@ type Reference = {
 export const references: Record<Slug, Reference> = {
   "shop-shutter": {
     variants: {
-      Shopfront: <ShopShutter label="Lift shutter" sign={base + "/wordmark.svg"}>The shop is open.</ShopShutter>,
+      Shopfront: <ShopShutter label="Lift shutter" sign={base + "/wordmark.svg"} texture={base + "/shutter-enamel.svg"}>The shop is open.</ShopShutter>,
       Gallery: <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>,
     },
     props: [["children", "ReactNode", "Content behind the shutter."], ["label", "string", "Text on the handle while closed."], ["sign", "string", "Optional artwork URL painted across the moving slats."], ["texture", "string", "Optional material image containing five stacked slats."], ["onOpen", "() => void", "Called when the shutter has finished rolling up."], ["className", "string", "Set the frame size or apply local styles."]],
