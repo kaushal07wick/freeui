@@ -1,13 +1,8 @@
-"use client";
+import "../styles/copy-button.css";
 
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export type CopyButtonProps = Omit<ComponentProps<"button">, "children" | "onClick" | "type"> & {
-  text: string;
-  label?: string;
-};
-
-export function CopyButton({ text, label = "Copy", className = "", ...props }: CopyButtonProps) {
+export function CopyButton({ text, label }: { text: string; label: string }) {
   const [message, setMessage] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const request = useRef(0);
@@ -27,7 +22,7 @@ export function CopyButton({ text, label = "Copy", className = "", ...props }: C
     timer.current = setTimeout(() => setMessage(""), 2000);
   }
   return (
-    <button {...props} className={`fu-copy ${className}`} type="button" onClick={copy}>
+    <button className="fu-copy" type="button" onClick={copy}>
       <span aria-hidden="true" className="fu-copy-icon" />
       <span aria-live="polite">{message || label}</span>
     </button>

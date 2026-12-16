@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { CopyButton } from "@kaushal07wick/freeui";
+import { CopyButton } from "./CopyButton";
 import { references } from "../examples";
 import { catalog, type Slug } from "../site";
 import { Demo } from "./Demo";

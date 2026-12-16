@@ -75,7 +75,6 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   border: 1px solid var(--browser-line); border-radius: 9px; background: #f2f5fa;
 }
 .overview-sample[data-category="Feedback"] { background: #edf4f1; }
-.overview-sample[data-category="Actions"] { background: #f4f4f7; }
 .overview-sample > * { max-width: 100%; }
 .overview-sample:has(.shutter-swatch) { padding: 0; }
 .shutter-swatch { display: grid; place-items: center; width: 100%; height: 100%; background-color: #2754b5; background-size: 100% 75px; }

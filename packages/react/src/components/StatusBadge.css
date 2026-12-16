@@ -1,4 +1,0 @@
-.fu-badge { display: inline-flex; align-items: center; gap: .5em; border-radius: 1.5em; padding: .4em .85em; background: #e6e7e2; color: #383d36; font: 600 .8rem/1.2 system-ui, sans-serif; }
-.fu-badge::before { content: ""; height: .52em; width: .52em; border-radius: 50%; background: currentColor; }
-.fu-badge[data-tone="success"] { background: #d9ebd9; color: #295b38; }
-.fu-badge[data-tone="warning"] { background: #f9e5b8; color: #765015; }

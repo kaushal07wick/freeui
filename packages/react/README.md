@@ -1,6 +1,6 @@
 # @kaushal07wick/freeui
 
-Ten React 19 components with TypeScript types, standalone styles, and native controls. Import `@kaushal07wick/freeui/styles.css` once.
+FreeUI includes RockerSwitch, LevelMeter, and ShopShutter for React 19. Each ships with TypeScript types and standalone styles. Import `@kaushal07wick/freeui/styles.css` once.
 
 ```tsx
 import { LevelMeter } from "@kaushal07wick/freeui";

@@ -12,9 +12,9 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
 
   const index = page.getByRole("navigation", { name: "Component navigation" });
   const links = index.getByRole("list").getByRole("link");
-  await expect(links).toHaveCount(10);
+  await expect(links).toHaveText(["Rocker switch", "Level meter", "Shop shutter"]);
   const sections = index.getByRole("list");
-  await expect(sections).toHaveCount(4);
+  await expect(sections).toHaveCount(3);
   for (const section of await sections.all()) {
     const names = await section.getByRole("link").allTextContents();
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
@@ -29,7 +29,7 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   await search.fill("unknown");
   await expect(index.getByText("No matching components.")).toBeVisible();
   await index.getByRole("button", { name: "Clear search" }).click();
-  await expect(links).toHaveCount(10);
+  await expect(links).toHaveText(["Rocker switch", "Level meter", "Shop shutter"]);
   await search.fill("rokr swtch");
   await expect(links).toHaveText(["Rocker switch"]);
   await links.click();
@@ -45,20 +45,20 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
 test("the sidebar marks the current component on navigation and Back", async ({ page }) => {
   await page.goto("components/");
   const index = page.getByRole("navigation", { name: "Component navigation" });
-  const badge = index.getByRole("link", { name: "Status badge" });
-  const slider = index.getByRole("link", { name: "Step slider" });
-  await badge.click();
-  await expect(badge).toHaveCSS("color", "rgb(36, 88, 172)");
-  await slider.hover();
-  await expect(slider).toHaveCSS("background-color", "rgb(237, 245, 255)");
-  await slider.click();
-  await expect(slider).toHaveAttribute("aria-current", "page");
+  const meter = index.getByRole("link", { name: "Level meter" });
+  const rocker = index.getByRole("link", { name: "Rocker switch" });
+  await meter.click();
+  await expect(meter).toHaveCSS("color", "rgb(36, 88, 172)");
+  await rocker.hover();
+  await expect(rocker).toHaveCSS("background-color", "rgb(237, 245, 255)");
+  await rocker.click();
+  await expect(rocker).toHaveAttribute("aria-current", "page");
   await page.goBack();
-  await expect(badge).toHaveAttribute("aria-current", "page");
-  await expect(badge).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(badge).toHaveCSS("background-image", "none");
-  await expect(badge).toHaveCSS("box-shadow", "none");
-  await expect(index.locator("a svg")).toHaveCount(10);
+  await expect(meter).toHaveAttribute("aria-current", "page");
+  await expect(meter).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(meter).toHaveCSS("background-image", "none");
+  await expect(meter).toHaveCSS("box-shadow", "none");
+  await expect(index.locator("a svg")).toHaveCount(3);
 });
 
 test("the directory uses the viewport and expands when the sidebar closes", async ({ page }) => {
@@ -87,8 +87,8 @@ test("the directory uses the viewport and expands when the sidebar closes", asyn
   await page.keyboard.press("Escape");
   await expect(rail).toBeHidden();
   await expect(page.getByRole("button", { name: "Open sidebar" })).toBeFocused();
-  await gallery.getByRole("link", { name: "Copy button", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Copy button");
+  await gallery.getByRole("link", { name: "Level meter", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Level meter");
   await expect(rail).toBeHidden();
 });
 
@@ -96,7 +96,7 @@ test("every component shows its package files and the selected usage example", a
   await page.goto("components/");
   const directory = page.getByRole("navigation", { name: "Component navigation" });
   const links = await directory.getByRole("list").getByRole("link").evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).href));
-  expect(links).toHaveLength(10);
+  expect(links).toHaveLength(3);
   for (const href of links) {
     await page.goto(href);
     await page.getByRole("tab", { name: "Preview" }).press("ArrowRight");
@@ -137,7 +137,7 @@ test("Replay restarts animated examples and respects the selected variant", asyn
   await expect(page.getByRole("switch")).toBeChecked();
   await page.getByLabel("Example").selectOption("Disabled");
   await expect(replay).toHaveCount(0);
-  await index.getByRole("link", { name: "Button", exact: true }).click();
+  await index.getByRole("link", { name: "Level meter", exact: true }).click();
   await expect(replay).toHaveCount(0);
 });
 
@@ -155,7 +155,7 @@ test("clicking the header logo opens the overview without either shutter", async
     await expect(page.getByRole("searchbox")).toHaveValue("");
   }
   const overview = page.getByRole("article");
-  await expect(overview.getByRole("link")).toHaveCount(10);
+  await expect(overview.getByRole("link")).toHaveText(["Level meter", "Rocker switch", "Shop shutter"]);
   await overview.getByRole("link", { name: /Shop shutter/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop shutter");
   await expect(page.getByRole("button", { name: "Lift shutter" })).toBeVisible();
@@ -170,18 +170,20 @@ test("the clipboard action writes the requested text and reports failure", async
       sessionStorage.setItem("copied", text);
     }}});
   });
-  await page.goto("components/copy-button/");
-  const stage = page.locator(".detail-stage");
-  await stage.getByRole("button").click();
-  await expect(stage.getByRole("button")).toHaveText("Copied");
-  expect(await page.evaluate(() => sessionStorage.getItem("copied"))).toBe("Hello from FreeUI");
+  await page.goto("components/level-meter/");
   await page.getByRole("tab", { name: "Code" }).click();
-  await page.getByRole("button", { name: "Copy code" }).click();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(readFileSync("packages/react/src/components/CopyButton.tsx", "utf8"));
-  await page.getByRole("tab", { name: "Preview" }).click();
+  const copy = page.locator(".source-tools").getByRole("button");
+  await copy.click();
+  await expect(copy).toHaveText("Copied");
+  expect(await page.evaluate(() => sessionStorage.getItem("copied"))).toBe(readFileSync("packages/react/src/components/LevelMeter.tsx", "utf8"));
+
+  await page.goto("guides/installation/");
+  const command = await page.locator("pre code").first().innerText();
+  await page.getByRole("button", { name: "Copy command" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(command);
   await page.evaluate(() => sessionStorage.setItem("blocked", "1"));
-  await stage.getByRole("button").click();
-  await expect(stage.getByRole("button")).toHaveText("Copy unavailable");
+  await page.getByRole("button", { name: "Copy example" }).click();
+  await expect(page.getByRole("button", { name: "Copy unavailable" })).toBeVisible();
 });
 
 test("mobile navigation and source keep the viewport width", async ({ page }) => {

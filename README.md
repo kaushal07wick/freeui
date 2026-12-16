@@ -7,7 +7,7 @@ FreeUI is an MIT-licensed collection of React 19 components. Try a component in 
 In a React 19 project with CSS imports, install the versioned GitHub release.
 
 ```sh
-npm install https://github.com/kaushal07wick/freeui/releases/download/v0.1.4/freeui-0.1.4.tgz
+npm install https://github.com/kaushal07wick/freeui/releases/download/v0.2.0/freeui-0.2.0.tgz
 ```
 
 ```tsx
@@ -23,12 +23,9 @@ For individual components, copy the matching TSX and CSS files from [the source 
 
 ## Components
 
-| Controls | Feedback | Actions | Layout |
-| --- | --- | --- | --- |
-| RockerSwitch | LevelMeter | Button | Disclosure |
-| StepSlider | StatusBadge | CopyButton | ShopShutter |
-| TextField | | | |
-| Checkbox | | | |
+| Controls | Feedback | Layout |
+| --- | --- | --- |
+| RockerSwitch | LevelMeter | ShopShutter |
 
 ## Run the catalog
 

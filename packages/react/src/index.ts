@@ -1,10 +1,3 @@
 export { ShopShutter, type ShopShutterProps } from "./components/ShopShutter.js";
 export { RockerSwitch, type RockerSwitchProps } from "./components/RockerSwitch.js";
 export { LevelMeter, type LevelMeterProps } from "./components/LevelMeter.js";
-export { CopyButton, type CopyButtonProps } from "./components/CopyButton.js";
-export { StepSlider, type StepSliderProps } from "./components/StepSlider.js";
-export { StatusBadge, type StatusBadgeProps } from "./components/StatusBadge.js";
-export { TextField, type TextFieldProps } from "./components/TextField.js";
-export { Checkbox, type CheckboxProps } from "./components/Checkbox.js";
-export { Disclosure, type DisclosureProps } from "./components/Disclosure.js";
-export { Button, type ButtonProps } from "./components/Button.js";

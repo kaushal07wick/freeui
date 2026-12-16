@@ -7,6 +7,5 @@
 }
 .fu-copy:active { transform: translateY(1px); box-shadow: 0 1px 0 #c6c8bb; }
 .fu-copy:focus-visible { outline: 3px solid var(--fu-focus, #346cc2); outline-offset: 3px; }
-.fu-copy:disabled { opacity: .5; cursor: not-allowed; }
 .fu-copy-icon { height: .8em; width: .7em; border-radius: 2px; border: 1.5px solid currentColor; position: relative; margin-right: 2px; }
 .fu-copy-icon::after { content: ""; position: absolute; inset: -4px 2px 2px -4px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; border-radius: 2px; }

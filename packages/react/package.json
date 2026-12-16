@@ -1,6 +1,6 @@
 {
   "name": "@kaushal07wick/freeui",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Tactile, copy-friendly React components for the web.",
   "license": "MIT",
   "type": "module",
@@ -12,6 +12,6 @@
   "files": ["dist", "src", "LICENSE"],
   "sideEffects": ["**/*.css"],
   "repository": { "type": "git", "url": "git+https://github.com/kaushal07wick/freeui.git", "directory": "packages/react" },
-  "scripts": { "build": "tsc -p tsconfig.json", "prepack": "npm run build" },
+  "scripts": { "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json", "prepack": "npm run build" },
   "peerDependencies": { "react": "^19.0.0" }
 }
