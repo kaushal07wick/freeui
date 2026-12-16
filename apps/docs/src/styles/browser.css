@@ -51,7 +51,10 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   display: flex; flex: none; align-items: center; gap: 6px; min-height: 38px; margin: 14px 1px 16px; padding: 0 8px;
   background: #fafafa; border: 1px solid #e4e4e4; border-radius: 8px; color: #6b6d71;
 }
-.index-search:focus-within { outline: 2px solid #34363a; outline-offset: 1px; }
+.index-search:focus-within { border-color: #6983ac; background: #fff; }
+@media (forced-colors: active) {
+  .index-search:focus-within { outline: 1px solid Highlight; }
+}
 .index-search input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; font-size: 13px; color: #202124; }
 .index-search input::placeholder { color: #6b6d71; opacity: 1; }
 .index-search kbd { padding: 1px 3px; border: 1px solid #dedede; border-radius: 4px; background: #fff; color: #686a6e; }

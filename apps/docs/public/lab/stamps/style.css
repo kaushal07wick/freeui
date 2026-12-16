@@ -29,10 +29,6 @@ body {
   color: #244eb8; text-decoration: underline; text-underline-offset: 3px;
 }
 .stamp-sample a:focus-visible { outline: 2px solid #244eb8; outline-offset: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .stamp { transition: transform 160ms ease-out; }
-  .stamp:hover, .stamp-sample a:is(:hover, :focus-visible) .stamp { transform: translateY(-3px) rotate(-1deg); }
-}
 .stamp {
   margin: 0;
   min-width: 0;
@@ -58,7 +54,30 @@ body {
   height: 100%;
   object-fit: cover;
 }
-.stamp-tiger { aspect-ratio: 4/5; }
+.stamp-tiger { position: relative; aspect-ratio: 4/5; }
+.stamp-tiger figcaption {
+  position: absolute; inset: auto 0 0; padding: 24% 8% 8%;
+  color: white; background: linear-gradient(transparent, #24120aca 80%);
+  font-family: StampMono, monospace;
+}
+.stamp-tiger strong { font-size: clamp(17px, 2.2vw, 29px); line-height: 1.15; letter-spacing: -.05em; }
+.stamp-tiger p {
+  max-height: var(--note-height, 0); overflow: hidden; margin: var(--note-gap, 0) 0 0;
+  opacity: var(--note-opacity, 0); transform: translateY(var(--note-offset, 8px));
+  font-size: clamp(11px, 1.1vw, 14px); line-height: 1.5;
+}
+.stamp-tiger:is(:hover, :focus-visible), .stamp-sample a:is(:hover, :focus-visible) .stamp-tiger {
+  --note-height: 12em; --note-gap: .6em; --note-opacity: 1; --note-offset: 0px;
+}
+@media (hover: none) {
+  .stamp-tiger { --note-height: 12em; --note-gap: .6em; --note-opacity: 1; --note-offset: 0px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-tiger p {
+    transition: max-height .65s cubic-bezier(.16,1,.3,1), margin-top .65s cubic-bezier(.16,1,.3,1),
+      opacity .3s ease-out, transform .65s cubic-bezier(.16,1,.3,1);
+  }
+}
 @font-face {
   font-family: StampMono;
   src: url("fonts/GeistMono.ttf") format("truetype");

@@ -54,6 +54,25 @@ test("both former stamp pages open the same album, with the original tiger in it
   }
 });
 
+test("stamp artwork stays still while the full-bleed scene note rises on hover or focus", async ({ page }) => {
+  await page.goto("lab/stamps/index.html");
+  const tiger = page.locator(".stamp-tiger");
+  await expect(tiger.locator("strong")).toHaveText("Wasseypur II");
+  await expect(tiger.locator("p")).toHaveCSS("opacity", "0");
+  for (const stamp of await page.locator("figure.stamp").all()) {
+    await stamp.hover();
+    await expect(stamp).toHaveCSS("transform", "none");
+    if (await stamp.locator("figcaption p").count()) await expect(stamp.locator("p")).toHaveCSS("opacity", "1");
+  }
+  await page.goto("lab/stamps/full-bleed.html");
+  await page.mouse.move(0, 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.press("Tab");
+  await expect(tiger).toBeFocused();
+  await expect(tiger.locator("p")).toHaveCSS("opacity", "1");
+  await expect(tiger.locator("p")).toHaveCSS("transition-duration", "0s");
+});
+
 test("sand throws grains on pointer movement and respects reduced motion", async ({ page }) => {
   await page.addInitScript(() => {
     if (typeof WebGLRenderingContext === "undefined") return;
