@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Upload HUD</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="upload-demo">
+    <main>
+      <freeui-upload-hud></freeui-upload-hud>
+      <footer><span>Simulated transfer</span><button type="button">Replay transfer</button></footer>
+    </main>
+    <script>
+      customElements.whenDefined('freeui-upload-hud').then(() => {
+        const hud = document.querySelector('freeui-upload-hud');
+        const name = 'terrain-encoder.safetensors',
+          total = 8400000000;
+        let timer;
+        function replay() {
+          clearTimeout(timer);
+          const start = performance.now();
+          function update() {
+            const elapsed = performance.now() - start;
+            const loaded = Math.floor(total * Math.min(1, elapsed / 15000));
+            hud.setProgress({
+              name,
+              total,
+              loaded,
+              rate: loaded < total ? total / 15 : 0,
+              phase: loaded === total ? 'Verifying file' : 'Sending file',
+              approved: elapsed >= 16300,
+              receipt: 'Transfer complete and verified.',
+            });
+            if (elapsed < 16300) timer = setTimeout(update, 120);
+          }
+          update();
+        }
+        document.querySelector('button').addEventListener('click', replay);
+        replay();
+      });
+    </script>
+  </body>
+</html>

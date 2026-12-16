@@ -1,0 +1,134 @@
+@font-face {
+  font-family: FreeUI Jura;
+  src: url(assets/jura-bold.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+body.skyline-demo {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  background: #0f0e10;
+  padding: clamp(10px, 4vw, 48px);
+  box-sizing: border-box;
+}
+.skyline-demo > main { min-width: 0; }
+.skyline-demo button {
+  display: block; margin: 14px 0 0 auto; padding: 8px 14px; border: 0; color: #ffad77; background: #30251f;
+  font: 700 13px "FreeUI Jura", system-ui; cursor: pointer;
+}
+.skyline-demo button:is(:hover, :focus-visible) { color: #1d1816; background: #fa9756; }
+freeui-activity-skyline {
+  display: block;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 30px) 0 16px;
+  background: #1b191b;
+  color: #f2ece7;
+  font:
+    700 14px/1.4 'FreeUI Jura',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  & header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-inline: 4%;
+  }
+  & h2 {
+    margin: 0;
+    font: inherit;
+    font-size: 17px;
+  }
+  & header p {
+    margin: 0;
+    color: #bfada2;
+  }
+  & header b {
+    color: #ff9e68;
+    font-size: 1.45em;
+  }
+  & header span {
+    border-left: 1px solid #554944;
+    padding-left: 0.85em;
+    margin-left: 0.85em;
+    color: #efe7de;
+  }
+  & .sky-stage {
+    position: relative;
+    height: clamp(154px, 25vw, 300px);
+  }
+  & .sky-stage:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 -2px #ff9e68;
+  }
+  & canvas,
+  & .sky-months {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  & .sky-months {
+    pointer-events: none;
+    overflow: hidden;
+  }
+  & .sky-months span {
+    position: absolute;
+    transform: translateX(-50%);
+    color: #c8bab2;
+    font-size: 11px;
+  }
+  & .sky-tip {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    display: grid;
+    gap: 3px;
+    padding: 8px 12px;
+    max-width: 90%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    border-left: 2px solid #fa9659;
+    background: #282325;
+    color: #d9cbc1;
+    box-shadow: 0 4px 16px #0005;
+    font-size: 12px;
+  }
+  & .sky-tip strong {
+    color: #fff7ef;
+  }
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    margin: 6px 0 0;
+    list-style: none;
+    padding: 0 4%;
+  }
+  & li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #dfd5ce;
+  }
+  & li::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--segment);
+  }
+  & .sky-empty {
+    text-align: center;
+    color: #c8bab2;
+  }
+  & [hidden] {
+    display: none;
+  }
+}

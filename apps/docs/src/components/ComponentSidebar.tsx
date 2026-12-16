@@ -9,6 +9,7 @@ const index = new Fuse(alphabetical, { keys: ["name", "symbol", "keywords", "cat
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
+  "upload-hud": PulseIcon,
   "user-chip": PersonIcon,
   "aviation-stamps": ImageIcon,
   "departures-board": TableIcon,

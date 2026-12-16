@@ -6,9 +6,9 @@ import { test, expect, type Page } from "@playwright/test";
 
 const sidebarNames = [
   "Aviation stamps", "Folders",
-  "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
+  "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
-  "Rocker switch", "User chip", "Level meter", "Shop shutter",
+  "Rocker switch", "User chip", "Level meter", "Upload HUD", "Shop shutter",
   "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 

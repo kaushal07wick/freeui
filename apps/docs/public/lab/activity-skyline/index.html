@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Activity skyline</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="skyline-demo">
+    <main>
+      <freeui-activity-skyline></freeui-activity-skyline>
+      <button type="button">Replay skyline</button>
+    </main>
+    <script>
+      // Replace the sample with {date, format, size (bytes), count} records.
+      customElements.whenDefined('freeui-activity-skyline').then(() => {
+        const chart = document.querySelector('freeui-activity-skyline');
+        const records = [];
+        const formats = ['pt', 'onnx', 'pth', 'safetensors', 'weights'];
+        for (let i = 0; i < 76; i++) {
+          const day = (i * 101 + i * i * 7) % 365;
+          const date = new Date(Date.UTC(2026, 0, 1 + day)).toISOString().slice(0, 10);
+          const size = 2 ** (16 + ((i * 5) % 14));
+          records.push({ date, format: formats[i % formats.length], size, count: 1 + (i % 8) });
+          if (i % 3 === 0) records.push({ date, format: 'onnx', size: size / 2, count: 2 });
+        }
+        chart.setData(records, 2026);
+        document.querySelector('button').addEventListener('click', () => chart.replay());
+        chart.replay();
+      });
+    </script>
+  </body>
+</html>
