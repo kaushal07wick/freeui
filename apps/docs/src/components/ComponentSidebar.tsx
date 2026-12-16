@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, GraphIcon, HourglassIcon, HubotIcon, ImageIcon, NoteIcon, PersonIcon, PulseIcon, RowsIcon, SearchIcon, SingleSelectIcon, TableIcon, VerifiedIcon } from "@primer/octicons-react";
-import type { chartCatalog } from "../examples/native-catalog";
+import {
+  AdjustmentsHorizontalIcon, ArrowTrendingDownIcon, Bars3BottomLeftIcon, Battery50Icon,
+  BuildingOffice2Icon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
+  CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
+  InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon, PaperAirplaneIcon,
+  PowerIcon, PresentationChartBarIcon, PrinterIcon, QrCodeIcon, SignalIcon, Squares2X2Icon,
+  SunIcon, SwatchIcon, TicketIcon, UserCircleIcon,
+} from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
 import { base, catalog, type Slug } from "../site";
@@ -10,26 +16,37 @@ const index = new Fuse(alphabetical, { keys: ["name", "navName", "symbol", "keyw
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
-  "connection-badge": VerifiedIcon,
-  "recessed-inset": SingleSelectIcon,
-  "upload-hud": PulseIcon,
-  "user-chip": PersonIcon,
-  "aviation-stamps": ImageIcon,
-  "project-stamps": ImageIcon,
-  "paper-textures": RowsIcon,
-  "sand-footer": ImageIcon,
-  "cursor-robot": HubotIcon,
-  "departures-board": TableIcon,
-  folders: FileDirectoryIcon,
+  "activity-skyline": BuildingOffice2Icon,
+  "aviation-stamps": PaperAirplaneIcon,
+  "connection-badge": CheckBadgeIcon,
+  "conversion-columns": ChartBarIcon,
+  "cursor-robot": CpuChipIcon,
+  "customer-dot-matrix": Squares2X2Icon,
+  "departures-board": CalendarDaysIcon,
+  folders: FolderIcon,
+  "level-meter": SignalIcon,
+  "paper-textures": SwatchIcon,
+  "payments-funnel": FunnelIcon,
+  "portfolio-range": AdjustmentsHorizontalIcon,
+  "product-segmented-bars": Bars3BottomLeftIcon,
+  "project-stamps": TicketIcon,
   "rain-window": CloudIcon,
-  "receipt-printer": NoteIcon,
-  "tea-timer": HourglassIcon,
-  "turntable": BroadcastIcon,
-  "vu-recorder": PulseIcon,
-  "level-meter": GraphBarVerticalIcon,
-  "rocker-switch": BooleanOnIcon,
-  "shop-shutter": RowsIcon,
-} satisfies Record<Exclude<Slug, typeof chartCatalog[number]["slug"]>, typeof RowsIcon>;
+  "receipt-printer": PrinterIcon,
+  "recessed-inset": InboxArrowDownIcon,
+  "retention-step": ArrowTrendingDownIcon,
+  "rocker-switch": PowerIcon,
+  "sand-footer": SunIcon,
+  "shop-shutter": BuildingStorefrontIcon,
+  "support-ticket-bubbles": ChatBubbleLeftRightIcon,
+  "task-progress-fill": Battery50Icon,
+  "tea-timer": ClockIcon,
+  "transaction-dot-matrix": QrCodeIcon,
+  turntable: MusicalNoteIcon,
+  "upload-hud": CloudArrowUpIcon,
+  "user-activity-columns": PresentationChartBarIcon,
+  "user-chip": UserCircleIcon,
+  "vu-recorder": MicrophoneIcon,
+} satisfies Record<Slug, typeof FolderIcon>;
 
 export function ComponentSidebar({ current }: { current?: Slug }) {
   const [query, setQuery] = useState("");
@@ -55,7 +72,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
 
   return <nav className="component-index" aria-label="Component navigation">
     <label className="index-search">
-      <SearchIcon size={14} />
+      <MagnifyingGlassIcon width={14} height={14} />
       <input ref={search} type="search" aria-label="Find a component" placeholder="Search components" value={query} onChange={event => setQuery(event.target.value)} />
       <kbd aria-hidden="true">/</kbd>
     </label>
@@ -64,11 +81,11 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
         <div key={title} className="index-group">
           <h2>{title}<span aria-hidden="true">{items.length}</span></h2>
           <ul className="index-links" aria-label={title}>{items.map(item => {
-            const Icon = item.category === "Charts" ? GraphIcon : componentIcons[item.slug];
+            const Icon = componentIcons[item.slug];
             const label = "navName" in item ? item.navName : item.name;
             return <li key={item.slug}>
               <a href={base + "/components/" + item.slug + "/"} title={label !== item.name ? item.name : undefined} aria-current={item.slug === current ? "page" : undefined}>
-                <Icon size={12} /> {label}
+                <Icon width={14} height={14} /> {label}
               </a>
             </li>;
           })}</ul>

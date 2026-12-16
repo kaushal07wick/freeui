@@ -93,13 +93,15 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   await expect(meter).toHaveAttribute("aria-current", "page");
   await expect(meter).toHaveCSS("background-color", "rgb(237, 237, 238)");
   expect(await meter.evaluate(el => getComputedStyle(el, "::after").content)).toBe("none");
-  await expect(index.locator("a .octicon")).toHaveCount(sidebarNames.length);
+  await expect(index.locator('a svg[fill="currentColor"][aria-hidden="true"]')).toHaveCount(sidebarNames.length);
+  const chartGlyphs = await index.getByRole("list", { name: "Charts" }).locator("svg").evaluateAll(icons => icons.map(icon => icon.innerHTML));
+  expect(new Set(chartGlyphs).size).toBe(chartGlyphs.length);
   const footer = page.locator("#component-rail footer");
   for (const name of ["Documentation", "Contribute", "MIT license"]) {
     const link = footer.getByRole("link", { name, exact: true });
     await expect(link).toHaveAttribute("title", name);
     await expect(link).toHaveText("");
-    await expect(link.locator("svg")).toHaveCount(1);
+    await expect(link.locator('svg[fill="currentColor"][aria-hidden="true"]')).toHaveCount(1);
   }
   expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(44);
 });
@@ -114,6 +116,9 @@ test("the component list scrolls without extending the page below the preview", 
     expect(await directory.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(viewport.height);
     expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.getByRole("searchbox").fill("robot");
+    const footer = page.locator("#component-rail footer");
+    expect(await footer.evaluate(el => el.getBoundingClientRect().bottom)).toBeCloseTo(viewport.height, 0);
   }
 });
 
