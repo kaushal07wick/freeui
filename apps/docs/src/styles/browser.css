@@ -39,6 +39,7 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 }
 .component-index { display: flex; flex-direction: column; min-height: 0; }
 #component-directory {
+  position: relative;
   min-height: 0; overflow-y: auto; overscroll-behavior: none; border-top: 1px solid var(--rail-rule);
   padding: 14px 4px 16px 1px; scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: #babec4 transparent;
 }

@@ -104,6 +104,19 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(44);
 });
 
+test("the component list scrolls without extending the page below the preview", async ({ page }) => {
+  for (const viewport of [{ width: 1920, height: 1000 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("components/paper-textures/");
+    if (viewport.width === 390) await page.locator("#sidebar-toggle").click();
+    const directory = page.locator("#component-directory");
+    await directory.getByRole("link").last().scrollIntoViewIfNeeded();
+    expect(await directory.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(viewport.height);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  }
+});
+
 test("the sidebar toggle appears on header hover and keyboard focus", async ({ page }) => {
   await page.goto("components/");
   const header = page.locator(".mast-brand");
