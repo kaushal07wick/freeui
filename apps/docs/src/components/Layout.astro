@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRightIcon, MarkGithubIcon } from "@primer/octicons-react";
 import SiteFooter from "./SiteFooter.astro";
 import SidebarToggle from "./SidebarToggle.astro";
 import { ClientRouter } from "astro:transitions";
@@ -34,8 +35,9 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
       <a class="mast-components" href={base + "/components/"} aria-current={active === "library" ? "page" : undefined}>Components</a>
       <div class="mast-actions">
         <a class="mast-action star-action" href={repo} aria-label="Star on GitHub">
-          <span class="star-wave" aria-hidden="true">👋</span>
+          <MarkGithubIcon size={16} />
           <span>Star<span class="action-long"> on GitHub</span></span>
+          <span class="star-arrow" aria-hidden="true"><ArrowUpRightIcon size={14} /></span>
         </a>
         <CoffeeAction class="mast-action coffee-action" href={coffeeUrl || undefined} disabled={!coffeeUrl}
           aria-label="Buy me a coffee" title={coffeeUrl ? undefined : "Coffee support is coming soon"}>

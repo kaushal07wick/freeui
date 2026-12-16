@@ -48,17 +48,20 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   const meter = index.getByRole("link", { name: "Level meter" });
   const rocker = index.getByRole("link", { name: "Rocker switch" });
   await meter.click();
-  await expect(meter).toHaveCSS("color", "rgb(36, 88, 172)");
+  await expect(page.locator("#component-rail")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(meter).toHaveCSS("background-color", "rgb(237, 237, 238)");
   await rocker.hover();
-  await expect(rocker).toHaveCSS("background-color", "rgb(237, 245, 255)");
+  await expect(rocker).toHaveCSS("background-color", "rgb(247, 247, 247)");
   await rocker.click();
   await expect(rocker).toHaveAttribute("aria-current", "page");
   await page.goBack();
   await expect(meter).toHaveAttribute("aria-current", "page");
-  await expect(meter).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(meter).toHaveCSS("background-image", "none");
-  await expect(meter).toHaveCSS("box-shadow", "none");
-  await expect(index.locator("a svg")).toHaveCount(3);
+  await expect(meter).toHaveCSS("background-color", "rgb(237, 237, 238)");
+  expect(await meter.evaluate(el => getComputedStyle(el, "::after").content)).toBe("none");
+  await expect(index.locator("a .octicon")).toHaveCount(3);
+  const footer = page.locator("#component-rail footer");
+  await expect(footer.getByRole("link")).toHaveText(["Documentation", "Contribute", "MIT license"]);
+  await expect(footer.locator("a > .octicon:first-child")).toHaveCount(3);
 });
 
 test("the directory uses the viewport and expands when the sidebar closes", async ({ page }) => {
@@ -126,6 +129,13 @@ test("the shutter fills its preview and the header has both support actions", as
   const star = actions.getByRole("link", { name: "Star on GitHub" });
   await expect(actions.locator("a, button")).toHaveCount(2);
   await expect(star).toHaveAttribute("href", repo);
+  await expect(star.locator(".octicon-mark-github")).toHaveCSS("fill", "rgb(255, 255, 255)");
+  const arrow = star.locator(".star-arrow svg");
+  await star.hover();
+  await expect(arrow).toHaveCSS("transform", "matrix(1, 0, 0, 1, 2, -2)");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(arrow).toHaveCSS("transform", "none");
+  await expect(arrow).toHaveCSS("animation-name", "none");
   if (process.env.PUBLIC_BUY_ME_A_COFFEE_URL) {
     await expect(actions.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL);
   } else {

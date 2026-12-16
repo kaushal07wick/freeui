@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BooleanOnIcon, GraphBarVerticalIcon, RowsIcon, SearchIcon } from "@primer/octicons-react";
 import Fuse from "fuse.js/basic";
 import { base, catalog, type Slug } from "../site";
 
@@ -6,11 +7,11 @@ const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "e
 const index = new Fuse(alphabetical, { keys: ["name", "symbol"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
-const iconPaths: Record<Slug, string> = {
-  "level-meter": "M4 19v-4h3v4z M10 19v-9h3v9z M16 19V5h3v14z",
-  "rocker-switch": "M8 7h8a5 5 0 010 10H8A5 5 0 018 7z M17 12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z",
-  "shop-shutter": "M3 4h18v16H3z M4 8h16 M4 12h16 M9 16h6",
-};
+const componentIcons = {
+  "level-meter": GraphBarVerticalIcon,
+  "rocker-switch": BooleanOnIcon,
+  "shop-shutter": RowsIcon,
+} satisfies Record<Slug, typeof RowsIcon>;
 
 export function ComponentSidebar({ current }: { current?: Slug }) {
   const [query, setQuery] = useState("");
@@ -36,7 +37,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
 
   return <nav className="component-index" aria-label="Component navigation">
     <label className="index-search">
-      <span className="search-icon" aria-hidden="true" />
+      <SearchIcon size={16} />
       <input ref={search} type="search" aria-label="Find a component" placeholder="Search components" value={query} onChange={event => setQuery(event.target.value)} />
       <kbd aria-hidden="true">/</kbd>
     </label>
@@ -44,14 +45,14 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
       <div className="index-groups">{groups.filter(group => group.items.length > 0).map(({ title, items }) =>
         <div key={title} className="index-group">
           <h2>{title}<span aria-hidden="true">{items.length}</span></h2>
-          <ul className="index-links" aria-label={title}>{items.map(item => <li key={item.slug}>
-            <a href={base + "/components/" + item.slug + "/"} aria-current={item.slug === current ? "page" : undefined}>
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d={iconPaths[item.slug]} />
-              </svg>
-              {item.name}
-            </a>
-          </li>)}</ul>
+          <ul className="index-links" aria-label={title}>{items.map(item => {
+            const Icon = componentIcons[item.slug];
+            return <li key={item.slug}>
+              <a href={base + "/components/" + item.slug + "/"} aria-current={item.slug === current ? "page" : undefined}>
+                <Icon size={16} /> {item.name}
+              </a>
+            </li>;
+          })}</ul>
         </div>
       )}</div>
       {!matches.length && <div className="index-empty"><p>No matching components.</p><button type="button" onClick={() => { setQuery(""); search.current?.focus(); }}>Clear search</button></div>}
