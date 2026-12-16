@@ -16,6 +16,8 @@ export default function Gallery() {
     </ShopShutter>
   );
 }`;
+const registryPattern = new URL(base + "/r/", Astro.site).href + "{name}.json";
+const registryExample = `npx shadcn@latest add ${new URL(base + "/r/koi-pond.json", Astro.site).href}`;
 const commands = `npx ${cli}@latest list charts
 npx ${cli}@latest add cobalt-glass-sign-in`;
 const theme = `.gallery-shutter {
@@ -52,7 +54,7 @@ const sections = [
       <div class="guide">
         <section id="install" aria-labelledby="quickstart">
           <h2 id="quickstart">React quickstart</h2>
-          <p>The FreeUI npm package exports <code>ShopShutter</code> and <code>AssistantOrb</code> for React 19. Install the package in an app with CSS imports enabled.</p>
+          <p>In React 19, import <code>KoiPond</code>, <code>Folders</code>, <code>SandFooter</code>, <code>ShopShutter</code>, or <code>AssistantOrb</code> from <code>@kaushal1234/freeui</code>. The pond, folders, and sand are available from version 0.5.0.</p>
           <div class="snippet">
             <div class="snippet-bar"><span><TerminalIcon size={15} /> Terminal</span><CopyButton client:load text={install} label="Copy command" iconOnly /></div>
             <Code code={install} lang="sh" theme="github-light" />
@@ -71,6 +73,13 @@ const sections = [
             <div class="snippet-bar"><span><TerminalIcon size={15} /> Terminal</span><CopyButton client:load text={commands} label="Copy CLI commands" iconOnly /></div>
             <Code code={commands} lang="sh" theme="github-light" />
           </div>
+          <h3>Install with shadcn</h3>
+          <p>Choose <strong>Install → shadcn</strong> on a component page. Run the command in your shadcn project. For example, this adds Koi pond under <code>public/freeui/koi-pond/</code>, including its scripts, artwork, and license notices.</p>
+          <div class="snippet">
+            <div class="snippet-bar"><span><TerminalIcon size={15} /> Terminal</span><CopyButton client:load text={registryExample} label="Copy shadcn command" iconOnly /></div>
+            <Code code={registryExample} lang="sh" theme="github-light" />
+          </div>
+          <p>For named installs, add <code>"@freeui": "{registryPattern}"</code> under <code>registries</code> in your <code>components.json</code>. Then run <code>npx shadcn@latest add @freeui/koi-pond</code>.</p>
           <h3>Can I use FreeUI without React?</h3>
           <p>Yes. Choose a standalone HTML component in the <a href={base + "/components/"}>component library</a>. Select <strong>Code → Copy component</strong> for a single HTML file, or <strong>Download ZIP</strong> for separate source files and assets. Keep the <a href={repo + "/blob/main/LICENSE"}>license notices</a> with the source.</p>
           <a class="text-link" href={base + "/guides/cli-mcp/"}>Set up the CLI and MCP server <ArrowRightIcon size={15} /></a>

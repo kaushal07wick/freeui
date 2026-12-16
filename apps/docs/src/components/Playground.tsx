@@ -175,7 +175,7 @@ export function Playground({ slug, native, shared, examples, children }: Props) 
     </div>
     {fullscreenError && <span role="status">{fullscreenError}</span>}
     <div id={id + "Preview-panel"} role="tabpanel" aria-labelledby={id + "Preview"} hidden={view !== "Preview"}>
-      {slug === "folders" ? children : <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
+      {slug === "folders" ? children : <div ref={stage} className={`detail-stage stage-${slug}${native ? " stage-native" : ""}`}>
         {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name} />
           : <Demo key={choice + ":" + replay} slug={slug} choice={choice} />}
       </div>}

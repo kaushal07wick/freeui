@@ -35,3 +35,25 @@ test("new React exports render useful markup without a browser", () => {
   assert.match(sand, /data-theme="dark"/);
   assert.match(sand, /href="\/cast"/);
 });
+
+test("published styles resolve their local artwork, fonts and notices", async () => {
+  const styles = new URL(import.meta.resolve("@kaushal1234/freeui/styles.css"));
+  const visited = new Set();
+  async function checkStyles(file) {
+    if (visited.has(file.href)) return;
+    visited.add(file.href);
+    const css = await readFile(file, "utf8");
+    for (const [, path] of css.matchAll(/@import\s+"([^"]+)"/g)) {
+      await checkStyles(new URL(path, file));
+    }
+    for (const [, path] of css.matchAll(/url\("([^"]+)"\)/g)) {
+      const bytes = await readFile(new URL(path, file));
+      assert.ok(bytes.length > 0, path);
+    }
+  }
+  await checkStyles(styles);
+  const runtime = new URL("../dist/runtime/", styles);
+  for (const license of ["FONT-LICENSES.txt", "Portfolio-LICENSE.txt", "KOIPOND-LICENSE.txt", "THREE-LICENSE.txt"]) {
+    assert.ok((await readFile(new URL(license, runtime), "utf8")).includes("Copyright"));
+  }
+});

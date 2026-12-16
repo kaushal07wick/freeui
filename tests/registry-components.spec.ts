@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 for (const [slug, search] of [['activity-skyline', '3D chart'], ['upload-hud', 'upload animation']]) {
   test(slug + ' can be copied offline and driven independently by the host', async ({ page, context, baseURL }) => {
+    await page.emulateMedia({colorScheme: 'dark'});
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', { value: {
         writeText: (html: string) => { document.documentElement.dataset.copy = html; },
@@ -19,9 +20,15 @@ for (const [slug, search] of [['activity-skyline', '3D chart'], ['upload-hud', '
     await example.evaluate(el => el.setAttribute('data-instance', 'original'));
     await expect(example).toHaveAttribute('data-theme', 'dark');
     const dark = await example.evaluate(el => getComputedStyle(el).backgroundColor);
+    await page.emulateMedia({colorScheme: 'light'});
+    await expect(preview.getByRole('radio', {name: 'Light'})).toBeChecked();
+    await page.emulateMedia({colorScheme: 'dark'});
+    await expect(preview.getByRole('radio', {name: 'Dark'})).toBeChecked();
     await preview.getByRole('radio', { name: 'Light' }).check();
     await expect(example).toHaveAttribute('data-theme', 'light');
     expect(await example.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(dark);
+    await page.emulateMedia({colorScheme: 'light'});
+    await page.emulateMedia({colorScheme: 'dark'});
     await page.getByRole('button', { name: 'Replay', exact: true }).click();
     await expect(example).toHaveAttribute('data-theme', 'light');
     await preview.getByRole('radio', { name: 'Dark' }).check();
@@ -58,6 +65,7 @@ for (const [slug, search] of [['activity-skyline', '3D chart'], ['upload-hud', '
       await chart.evaluate(el => (el as HTMLElement & {setData(v:object[]):void}).setData([]));
       await expect(chart.getByText('No activity for this year.')).toBeVisible();
     } else {
+      await expect(offline.getByRole('progressbar')).toHaveAttribute('value','100');
       await offline.evaluate(() => document.body.append(document.createElement('freeui-upload-hud')));
       const hud = offline.locator('freeui-upload-hud').last();
       const progress = hud.getByRole('progressbar');

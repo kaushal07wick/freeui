@@ -1,8 +1,9 @@
 import { cinemaFooters } from "./cinema-footers";
 import { existsSync, readdirSync } from "node:fs";
-import { readdir, readFile } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { bundleFiles } from "./bundle-files";
 import { zipSync } from "fflate";
 import type { NativeEntry } from "./native-catalog";
 import { highlight, type FileSet } from "./source";
@@ -38,13 +39,5 @@ export async function nativeFiles(item: NativeEntry) {
 }
 
 export async function nativeArchive(item: NativeEntry) {
-  const directory = join(lab, item.slug);
-  const files: Record<string, Uint8Array> = {};
-  for (const entry of await readdir(directory, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile()) continue;
-    const path = join(entry.parentPath, entry.name);
-    files[relative(directory, path).split("\\").join("/")] = await readFile(path);
-  }
-  files["FreeUI-LICENSE.txt"] = await readFile(join(lab, "../../../../LICENSE"));
-  return zipSync(files);
+  return zipSync(await bundleFiles(item));
 }

@@ -17,8 +17,19 @@
       <button type="button" data-replay-control>Replay skyline</button>
     </main>
     <script>
-      document.querySelector('.theme-switch').addEventListener('change', event => {
-        document.querySelector('freeui-activity-skyline').dataset.theme = event.target.value;
+      const themes = document.querySelector('.theme-switch');
+      const component = document.querySelector('freeui-activity-skyline');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      function followSystemTheme() {
+        const theme = systemTheme.matches ? 'dark' : 'light';
+        themes.querySelector('input[value="' + theme + '"]').checked = true;
+        component.dataset.theme = theme;
+      }
+      followSystemTheme();
+      systemTheme.addEventListener('change', followSystemTheme);
+      themes.addEventListener('change', event => {
+        systemTheme.removeEventListener('change', followSystemTheme);
+        component.dataset.theme = event.target.value;
       });
       // Replace the sample with {date, format, size (bytes), count} records.
       customElements.whenDefined('freeui-activity-skyline').then(() => {

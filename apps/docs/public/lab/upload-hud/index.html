@@ -17,19 +17,31 @@
       <footer><span>Transformers · Film transfer</span><button type="button" data-replay-control>Replay transfer</button></footer>
     </main>
     <script>
-      document.querySelector('.theme-switch').addEventListener('change', event => {
-        document.querySelector('freeui-upload-hud').dataset.theme = event.target.value;
+      const themes = document.querySelector('.theme-switch');
+      const component = document.querySelector('freeui-upload-hud');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      function followSystemTheme() {
+        const theme = systemTheme.matches ? 'dark' : 'light';
+        themes.querySelector('input[value="' + theme + '"]').checked = true;
+        component.dataset.theme = theme;
+      }
+      followSystemTheme();
+      systemTheme.addEventListener('change', followSystemTheme);
+      themes.addEventListener('change', event => {
+        systemTheme.removeEventListener('change', followSystemTheme);
+        component.dataset.theme = event.target.value;
       });
       customElements.whenDefined('freeui-upload-hud').then(() => {
         const hud = document.querySelector('freeui-upload-hud');
         const name = 'cybertron-night-reel.mov',
           total = 8400000000;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
         let timer;
         function replay() {
           clearTimeout(timer);
           const start = performance.now();
           function update() {
-            const elapsed = performance.now() - start;
+            const elapsed = motion.matches ? 16300 : performance.now() - start;
             const loaded = Math.floor(total * Math.min(1, elapsed / 15000));
             hud.setProgress({
               name,

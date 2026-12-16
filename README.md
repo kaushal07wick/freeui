@@ -51,6 +51,8 @@ codex mcp add freeui -- npx -y @kaushal1234/freeui-mcp@latest
 
 Try “Find an animated background in FreeUI and give me the command to install it.” For a local client that uses Streamable HTTP, run `npx -y @kaushal1234/freeui-mcp@latest --http` and connect to `http://127.0.0.1:4340/mcp` on the same computer. [All client setup instructions](https://freeui.frommybalcony.com/guides/cli-mcp/) · [MCP tools and configuration](packages/mcp/README.md)
 
+For a plain-text catalog, use the [agent index](https://freeui.frommybalcony.com/llms.txt) or the [full component reference](https://freeui.frommybalcony.com/llms-full.txt).
+
 ## Find and add components with npx
 
 The [FreeUI CLI](https://www.npmjs.com/package/@kaushal1234/freeui-cli) includes the catalog's React and standalone source files. Use Node.js 22 or later.
@@ -62,6 +64,12 @@ npx @kaushal1234/freeui-cli@latest add cobalt-glass-sign-in
 ```
 
 The last command creates `./cobalt-glass-sign-in/` with the demo, styles, scripts, assets, and license notices. Each component's **Install** menu copies its own command. Installing `@kaushal1234/freeui` also includes this CLI and the full offline catalog. In that project, run `npm exec -- freeui list` or `npm exec -- freeui add <slug>`.
+
+For a shadcn project, copy the command from any component’s **Install → shadcn** menu. For example, this installs the standalone Koi pond, including its artwork and licenses, into `public/freeui/koi-pond/`.
+
+```sh
+npx shadcn@latest add https://freeui.frommybalcony.com/r/koi-pond.json
+```
 
 ## Use the React package
 
@@ -79,6 +87,8 @@ export default function Gallery() {
   return <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>;
 }
 ```
+
+Version 0.5.0 adds `KoiPond`, `Folders`, and `SandFooter` alongside `ShopShutter` and `AssistantOrb`. [React APIs and examples](packages/react/README.md)
 
 Individual components are also available as [TSX and CSS](packages/react/src/components). The [connection badge and recessed inset](collections/network-overview/controls) ship as copyable source.
 

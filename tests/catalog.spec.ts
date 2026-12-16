@@ -594,7 +594,7 @@ test("install commands copy when the asynchronous clipboard is unavailable", asy
   await page.getByLabel("Installation options").click();
   await page.getByRole("button", { name: "Copy npx command" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeFocused();
-  await expect(page.locator(".install-menu code").last()).toHaveText("npx @kaushal1234/freeui-cli@latest add stamps");
+  await expect(page.locator(".install-menu code")).toContainText(["npx @kaushal1234/freeui-cli@latest add stamps", "npx shadcn@latest add https://freeui.frommybalcony.com/r/stamps.json"]);
 });
 
 test("the toolbar exposes available installs, copies a component prompt, and enters fullscreen", async ({ page, baseURL }) => {
@@ -609,6 +609,8 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npm install @kaushal1234/freeui && npm exec -- freeui add stamps");
   await page.getByRole("button", { name: "Copy npx command" }).click();
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx @kaushal1234/freeui-cli@latest add stamps");
+  await page.getByRole("button", { name: "Copy shadcn command" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx shadcn@latest add https://freeui.frommybalcony.com/r/stamps.json");
   await options.press("Escape");
   await expect(page.getByRole("link", { name: "Download source ZIP" })).toBeHidden();
   await page.getByRole("tab", { name: "Code" }).click();

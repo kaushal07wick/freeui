@@ -3,13 +3,19 @@ import { ChevronDownIcon, DownloadIcon, TerminalIcon } from "@primer/octicons-re
 import { base, cli, install } from "../site";
 import { CopyButton } from "./CopyButton";
 
+const nativeReactExports: Readonly<Partial<Record<string, string>>> = {
+  "koi-pond": "KoiPond", folders: "Folders", "sand-footer": "SandFooter",
+};
+
 export function InstallOptions({ slug, standalone, sourceUrl }: { slug: string; standalone: boolean; sourceUrl?: string }) {
   const id = useId();
-  const npm = standalone || sourceUrl
+  const namedExport = nativeReactExports[slug];
+  const npm = (standalone || sourceUrl) && !namedExport
     ? `${install} && npm exec -- freeui add ${slug}`
     : install;
   const npx = `npx ${cli}@latest add ${slug}`;
-  const commands = [["npm", npm, "Copy npm install"], ["npx", npx, "Copy npx command"]];
+  const shadcn = `npx shadcn@latest add https://freeui.frommybalcony.com/r/${slug}.json`;
+  const commands = [["npm", npm, "Copy npm install"], ["npx", npx, "Copy npx command"], ["shadcn", shadcn, "Copy shadcn command"]];
   return <div className="install-options">
     <button type="button" popoverTarget={id} aria-label="Installation options"><b aria-hidden="true">npm</b> Install <ChevronDownIcon size={12} /></button>
     <freeui-popup id={id} popover="auto" class="install-menu" align-end="">
@@ -17,6 +23,7 @@ export function InstallOptions({ slug, standalone, sourceUrl }: { slug: string; 
         <div key={name} className="install-command">
           <strong>{name}</strong><CopyButton text={command} label={label} iconOnly />
           <code>{command}</code>
+          {name === "npm" && namedExport && <code>{`import { ${namedExport} } from "@kaushal1234/freeui";`}</code>}
         </div>
       )}
       <a href={base + "/guides/cli-mcp/"}><TerminalIcon size={16} /> CLI &amp; MCP setup</a>
