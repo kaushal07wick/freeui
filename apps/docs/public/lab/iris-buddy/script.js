@@ -11,17 +11,18 @@
   const stateKey = 'freeui.iris-buddy.v1';
   let preferences = {};
   try { preferences = JSON.parse(localStorage.getItem(stateKey)) || {}; } catch { /* Storage is optional. */ }
-  if (Array.from(skin.options).some(option => option.value === preferences.skin)) skin.value = preferences.skin;
+  if (Array.from(skin.options).some(option => option.value === preferences.skin)) {
+    skin.value = preferences.skin;
+    skin.dispatchEvent(new Event('change', { bubbles: true }));
+  }
   document.documentElement.dataset.skin = skin.value;
 
-  const width = buddy.offsetWidth;
-  const height = buddy.offsetHeight;
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-  const limitX = () => Math.max(0, field.clientWidth - width);
-  const limitY = () => Math.max(0, field.clientHeight - height);
+  const limitX = () => Math.max(0, field.clientWidth - buddy.offsetWidth);
+  const limitY = () => Math.max(0, field.clientHeight - buddy.offsetHeight);
   const startAt = (fraction, fallback, limit) => (Number.isFinite(fraction) ? clamp(fraction, 0, 1) : fallback) * limit;
   let x = startAt(preferences.x, 0.5, limitX());
-  let y = startAt(preferences.y, 0.56, limitY());
+  let y = startAt(preferences.y, 0.5, limitY());
   let mode = ['pinned', 'wander'].includes(preferences.mode) ? preferences.mode : 'rest';
   let facing = 1;
   let timer = 0;
@@ -166,8 +167,8 @@
     cancelAnimationFrame(gazeFrame);
     gazeFrame = requestAnimationFrame(() => {
       const bounds = buddy.getBoundingClientRect();
-      const dx = event.clientX - bounds.x - width / 2, dy = event.clientY - bounds.y - 38;
-      const angle = Math.atan2(dy, dx), radius = Math.min(2.8, Math.hypot(dx,dy) / 60);
+      const dx = event.clientX - bounds.x - bounds.width / 2, dy = event.clientY - bounds.y - bounds.height * .46;
+      const angle = Math.atan2(dy, dx), radius = Math.min(4, Math.hypot(dx,dy) / 48);
       pupils.setAttribute('transform', 'translate(' + (facing * radius * Math.cos(angle)).toFixed(1) + ' ' + (radius * Math.sin(angle)).toFixed(1) + ')');
     });
   });
@@ -182,7 +183,7 @@
     if (left + w > window.innerWidth - edge) left = rect.left - gap - w;
     if (left < edge) left = clamp(rect.left, edge, window.innerWidth - edge - w);
     chat.style.left = left + 'px';
-    chat.style.top = clamp(rect.top + (height - h) / 2, edge, window.innerHeight - edge - h) + 'px';
+    chat.style.top = clamp(rect.top + (rect.height - h) / 2, edge, window.innerHeight - edge - h) + 'px';
   }
   function openChat() {
     stopMovement(); chat.show(); alignChat(); buddy.setAttribute('aria-expanded', 'true'); query.focus({ preventScroll: true });

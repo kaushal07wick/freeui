@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bi-search modal with detail</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="library">
+    <header class="bar">
+      <strong>Field recordings</strong>
+      <div class="tools">
+        <button type="button" data-theme-toggle></button>
+        <button type="button" data-search-open aria-haspopup="dialog">Search takes <kbd data-shortcut>Ctrl K</kbd></button>
+      </div>
+    </header>
+    <article class="sheet" aria-labelledby="sheet-title">
+      <p id="sheet-id" class="eyebrow"></p>
+      <h1 id="sheet-title"></h1>
+      <p id="sheet-notes" class="sheet-notes"></p>
+      <dl class="specs" id="sheet-specs"></dl>
+      <section class="cue-sheet" aria-labelledby="cues-title">
+        <h2 id="cues-title">Cue sheet</h2>
+        <ol id="sheet-cues"></ol>
+      </section>
+      <div class="sheet-actions">
+        <button type="button" id="save" aria-pressed="false">Save take</button>
+        <a id="export" download>Download cues <span>CSV ↓</span></a>
+      </div>
+    </article>
+  </main>
+
+  <dialog aria-label="Search field recordings" data-search-dialog>
+    <header class="query">
+      <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <input type="search" data-search-input aria-label="Search field recordings" aria-controls="recordings" spellcheck="false" autocomplete="off" placeholder="Search field recordings…">
+      <button type="button" data-search-clear hidden>Clear</button>
+      <button type="button" data-theme-toggle></button>
+    </header>
+    <div class="split">
+      <div class="results">
+        <div id="recordings" data-search-results role="listbox" aria-label="Recording takes"></div>
+        <p class="no-results" data-search-empty hidden>No recordings match your search.</p>
+      </div>
+      <aside class="details" aria-label="Recording details">
+        <div data-search-preview-empty hidden>Recording details appear here.</div>
+      </aside>
+    </div>
+    <footer class="bottom">
+      <span class="count" id="total"></span>
+      <button type="button" data-search-close><kbd>Esc</kbd> Close</button>
+      <button type="button" data-search-submit><kbd>↵</kbd> Open sheet</button>
+    </footer>
+  </dialog>
+</body>
+</html>

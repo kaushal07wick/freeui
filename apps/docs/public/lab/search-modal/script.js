@@ -122,5 +122,5 @@
     const offset = event.key === "ArrowDown" ? 1 : -1;
     highlight(visible[(visible.indexOf(active) + offset + visible.length) % visible.length], true);
   });
-  open();
+  if (!document.body.hasAttribute("data-search-has-destination")) open();
 })();

@@ -10,14 +10,14 @@ import {
 } from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
-import { base, catalog, type Slug } from "../site";
+import { base, browseCatalog, browseHref, markGallery, marks, type BrowseSlug } from "../site";
 
-const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
-const index = new Fuse(alphabetical, { keys: ["name", "navName", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
+const alphabetical = [...browseCatalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
+const index = new Fuse([...alphabetical, ...marks], { keys: ["name", "navName", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 const sections = ["Components", "Backgrounds", "Footers"] as const;
 type Section = typeof sections[number];
-type Category = typeof catalog[number]["category"];
+type Category = typeof browseCatalog[number]["category"];
 
 function sectionFor(category: Category): Section {
   return category === "Backgrounds" || category === "Footers" ? category : "Components";
@@ -26,7 +26,7 @@ function sectionFor(category: Category): Section {
 const groups = categories.flatMap<{ title: string; section: Section; items: typeof alphabetical }>(title => {
   const items = alphabetical.filter(item => item.category === title);
   if (title === "Backgrounds") {
-    const animated = (item: typeof catalog[number]) => item.slug === "koi-pond" || item.slug === "sand-footer";
+    const animated = (item: typeof browseCatalog[number]) => item.slug === "koi-pond" || item.slug === "sand-footer";
     return [
       { title: "Animated", section: title, items: items.filter(animated) },
       { title: "Still", section: title, items: items.filter(item => !animated(item)) },
@@ -36,7 +36,7 @@ const groups = categories.flatMap<{ title: string; section: Section; items: type
     ? alphabetical.filter(item => item.category === "Footers" || item.slug === "sand-footer") : items }];
 });
 
-const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
+const componentIcons: Partial<Record<BrowseSlug, typeof FolderIcon>> = {
   "mac-mini-hand": CpuChipIcon,
   "activity-skyline": CubeIcon,
   "koi-pond": SwatchIcon,
@@ -56,7 +56,8 @@ const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
   "grain-gradient-sign-in": ArrowRightEndOnRectangleIcon,
   "cobalt-glass-sign-in": ArrowRightEndOnRectangleIcon,
   "split-flap-board": Squares2X2Icon,
-  "command-search": MagnifyingGlassIcon,
+  "search-modal": MagnifyingGlassIcon,
+  "bi-search-modal-with-detail": ViewColumnsIcon,
   "iris-buddy": ChatBubbleLeftRightIcon,
   "control-sidebar": ViewColumnsIcon,
   "edge-toggle-sidebar": RectangleGroupIcon,
@@ -88,8 +89,8 @@ const categoryIcons = {
 } satisfies Record<Category, typeof FolderIcon>;
 const sectionIcons = { Components: Square3Stack3DIcon, Backgrounds: categoryIcons.Backgrounds, Footers: categoryIcons.Footers };
 
-export function ComponentSidebar({ current }: { current?: Slug }) {
-  const item = catalog.find(entry => entry.slug === current);
+export function ComponentSidebar({ current }: { current?: BrowseSlug }) {
+  const item = browseCatalog.find(entry => entry.slug === current) ?? marks.find(entry => entry.slug === current);
   const currentSection = item && sectionFor(item.category);
   const [section, setSection] = useState<Section | undefined>(currentSection);
   const [query, setQuery] = useState("");
@@ -159,7 +160,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
             const Icon = componentIcons[item.slug] ?? categoryIcons[item.category];
             const label = "navName" in item ? item.navName : item.name;
             return <li key={item.slug}>
-              <a href={base + "/components/" + item.slug + "/"} title={label !== item.name ? item.name : undefined} aria-current={item.slug === current ? "page" : undefined}>
+              <a href={browseHref(item)} title={label !== item.name ? item.name : undefined} aria-current={item.slug === current || (item.slug === markGallery.slug && marks.some(mark => mark.slug === current)) ? "page" : undefined}>
                 <Icon width={14} height={14} /> {label}
               </a>
             </li>;

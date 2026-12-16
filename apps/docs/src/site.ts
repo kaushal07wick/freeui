@@ -17,3 +17,17 @@ export const cli = "@kaushal1234/freeui-cli";
 export const coffeeUrl = import.meta.env.PUBLIC_BUY_ME_A_COFFEE_URL || "https://buymeacoffee.com/kaushalc64h";
 export const catalog = [...reactCatalog, ...nativeCatalog] as const;
 export type Slug = typeof catalog[number]["slug"];
+
+export const marks = nativeCatalog.filter(item => item.category === "Marks");
+export const markGallery = {
+  slug: "marks", name: "Marks", category: "Marks",
+  description: `Explore ${marks.length} animated Ghostboard marks in ASCII, block, and Braille.`,
+  keywords: ["Ghostboard", "ASCII", "glyphs", "Braille"],
+} as const;
+export const browseCatalog = [...catalog.filter(item => item.category !== "Marks"), markGallery];
+export type BrowseSlug = Slug | typeof markGallery.slug;
+
+export function browseHref(item: { category: string; slug: string }) {
+  if (item.category === "Marks" && item.slug !== markGallery.slug) return base + "/components/marks/#" + item.slug;
+  return base + "/components/" + item.slug + "/";
+}

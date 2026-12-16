@@ -15,8 +15,7 @@ const views = ["Preview", "Code"] as const;
 
 export function Playground({ slug, native, shared, examples }: Props) {
   const reference = native ? undefined : references[slug];
-  const variants: Partial<Record<string, string>> | undefined = native && "switchable" in native && native.switchable ? native.variants : undefined;
-  const names = Object.keys(variants ?? examples);
+  const names = Object.keys(examples);
   const [choice, setChoice] = useState(names[0]);
   const [view, setView] = useState<typeof views[number]>("Preview");
   const [file, setFile] = useState(native ? "html" : "tsx");
@@ -35,7 +34,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const trigger = reference?.replayControl;
   const canReplay = trigger || native?.scripted;
   const fullScreen = slug === "shop-shutter" && (choice === "Halftone" || choice === "Oracle");
-  const previewFile = variants?.[choice] ?? "index.html";
+  const previewFile = "index.html";
   const preview = native && base + "/lab/" + slug + "/" + previewFile;
   const reactItem = reactCatalog.find(item => item.slug === slug);
   const componentName = native?.name ?? reactItem!.name;
@@ -52,6 +51,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
   }
 
   useEffect(() => {
+    if (location.hash === "#code") setView("Code");
     setFullscreenAvailable(document.fullscreenEnabled);
     const sync = () => setExpanded(document.fullscreenElement === viewer.current);
     document.addEventListener("fullscreenchange", sync);
@@ -129,15 +129,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
       <div className="viewer-actions">
         {names.length > 1 && <div className="example-options" role="group" aria-label="Example">
           {names.map(name => <button key={name} type="button" aria-pressed={choice === name}
-            onClick={() => {
-              setChoice(name);
-              setReplay(0);
-              const filename = variants?.[name];
-              if (filename) {
-                setFile(filename === "index.html" ? "html" : filename);
-                setHtmlFilename(filename);
-              }
-            }}>{name}</button>)}
+            onClick={() => { setChoice(name); setReplay(0); }}>{name}</button>)}
         </div>}
         {view === "Preview" && canReplay && <button type="button" className="replay" aria-label="Replay" title="Replay" onClick={replayPreview}>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v5l4-3-4-3M12 5a8 8 0 1 0 7.6 5.5" /></svg>

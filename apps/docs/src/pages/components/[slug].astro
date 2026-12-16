@@ -4,7 +4,7 @@ import Collection from "../../components/Collection.astro";
 import { Playground } from "../../components/Playground";
 import { componentFiles } from "../../examples/source";
 import { nativeFiles } from "../../examples/native-source";
-import { base, catalog, repo } from "../../site";
+import { base, browseHref, catalog, repo } from "../../site";
 
 export function getStaticPaths() {
   return catalog.map(item => ({ params: { slug: item.slug }, props: { item } }));
@@ -17,6 +17,7 @@ const viewer = "variants" in item
 <Layout title={item.name} description={item.description} active="library">
   <Collection slug={item.slug}>
     <header class="component-intro">
+      {item.category === "Marks" && <a href={browseHref(item)} class="mark-return">← All marks</a>}
       <h1 id="library-title" tabindex="-1">{item.name}</h1>
       <p>{item.description}</p>
     </header>
@@ -26,3 +27,8 @@ const viewer = "variants" in item
       : <a href={repo + "/tree/main/" + ("sourceDir" in item ? item.sourceDir : "packages/react/src/components")}>View component source on GitHub</a>}</noscript>
   </Collection>
 </Layout>
+
+<style>
+  .mark-return { display: inline-block; margin-bottom: 8px; color: var(--browser-accent); font-size: 13px; }
+  .mark-return:hover { text-decoration: underline; }
+</style>

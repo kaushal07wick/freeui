@@ -15,7 +15,7 @@ export function nativeSourceNames(item: NativeEntry) {
   }
   const files: string[] = [...Object.values(item.variants), "style.css"];
   if (item.scripted) files.push("script.js");
-  if (item.slug === "command-search") files.push("control.css", "skynet.css");
+  if (existsSync(join(lab, item.slug, "demo.js"))) files.push("demo.js");
   if (item.slug === "koi-pond") files.push("pond.js");
   if (item.category === "Marks") files.push("mark-renderer.js");
   if (item.slug === "mac-mini-hand") files.push("assets/mac-mini.svg");

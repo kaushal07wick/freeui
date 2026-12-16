@@ -1,13 +1,13 @@
 ---
 import "../styles/browser.css";
-import { base, catalog, shutterFinishes, wordmark, type Slug } from "../site";
+import { base, browseCatalog, browseHref, markGallery, marks, shutterFinishes, wordmark, type BrowseSlug } from "../site";
 import { references } from "../examples";
 import { Demo } from "./Demo";
 import { ComponentSidebar } from "./ComponentSidebar";
 
-interface Props { slug?: Slug }
+interface Props { slug?: BrowseSlug }
 const { slug } = Astro.props;
-const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
+const items = [...browseCatalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 ---
 <div class="component-browser" id="library">
   <aside class="browser-rail" id="component-rail">
@@ -15,7 +15,7 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
       <ComponentSidebar current={slug} client:load transition:persist="component-index" />
     </div>
   </aside>
-  <article class:list={["browser-document doc-body", { "component-detail": slug }]}>
+  <article class:list={["browser-document doc-body", { "component-detail": slug && slug !== markGallery.slug }]}>
     <slot>
       <header class="component-heading">
         <h1 id="library-title" tabindex="-1">Component library</h1>
@@ -24,13 +24,13 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
       <ul class="overview-links">
         {items.map(item => <li>
           <div class="overview-sample" data-category={item.category} inert aria-hidden="true">
-            {"variants" in item
-              ? <img class="lab-thumbnail" src={base + "/previews/" + item.slug + ".webp"} alt="" loading="lazy" decoding="async" />
+            {item.slug === markGallery.slug || "variants" in item
+              ? <img class="lab-thumbnail" src={base + "/previews/" + (item.slug === markGallery.slug ? marks[0].slug : item.slug) + ".webp"} alt="" loading="lazy" decoding="async" />
               : item.slug === "shop-shutter"
               ? <div class="shutter-swatch" style={{ backgroundImage: `url(${shutterFinishes.Halftone})` }}><img src={wordmark} alt="" width="144" height="40" /></div>
               : <Demo slug={item.slug} choice={Object.keys(references[item.slug].variants)[0]} />}
           </div>
-          <div class="overview-caption"><a href={base + "/components/" + item.slug + "/"}>{item.name}</a><small>{item.category}</small></div>
+          <div class="overview-caption"><a href={browseHref(item)}>{item.name}</a><small>{item.category}</small></div>
           <p>{item.description}</p>
         </li>)}
       </ul>

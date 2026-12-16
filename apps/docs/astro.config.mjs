@@ -9,6 +9,7 @@ export default defineConfig({
   site: process.env.SITE_URL || "https://kaushal07wick.github.io",
   base,
   redirects: {
+    "/components/command-search": components + "search-modal/",
     "/components/glass-folder": components + "folders/",
     "/components/aviation-stamps": components + "stamps/",
     "/components/project-stamps": components + "stamps/",

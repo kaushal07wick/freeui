@@ -53,3 +53,32 @@ test('a copied mark switches glyphs and theme offline and respects the motion pr
   await expect.poll(() => drawing.textContent()).not.toBe(stillFrame);
   expect(external).toEqual([]);
 });
+
+test('the Marks gallery links search results, its contents and individual source pages', async ({ page }) => {
+  await page.goto('components/');
+  const rail = page.getByRole('navigation', { name: 'Component navigation' });
+  await rail.getByRole('searchbox').fill('Tide mark');
+  await rail.getByRole('link', { name: 'Tide mark', exact: true }).click();
+  const contents = page.getByRole('navigation', { name: 'Mark contents' });
+  await expect(page).toHaveURL(/components\/marks\/#mark-tide$/);
+  await expect(contents.getByRole('link')).toHaveCount(marks.length);
+  await expect(contents.getByRole('link', { name: 'Tide', exact: true })).toHaveAttribute('aria-current', 'location');
+  await contents.getByRole('link', { name: 'Owl', exact: true }).click();
+  await expect(page.locator('#mark-owl iframe')).toBeInViewport();
+  await expect(contents.locator('[aria-current]')).toHaveText('Owl');
+  await page.locator('#mark-owl').getByRole('link', { name: 'View code for Owl mark' }).click();
+  await expect(page.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('link', { name: /All marks/ }).click();
+  await expect(page).toHaveURL(/#mark-owl$/);
+});
+
+test('Marks contents collapses after choosing a section on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('components/marks/');
+  const contents = page.getByRole('navigation', { name: 'Mark contents' });
+  await contents.getByText('Contents', { exact: true }).click();
+  await contents.getByRole('link', { name: 'Radar', exact: true }).click();
+  await expect(contents.locator('details')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#mark-radar h2')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
