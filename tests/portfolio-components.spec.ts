@@ -91,8 +91,18 @@ test("sand throws grains on pointer movement and respects reduced motion", async
   });
   await page.goto("lab/sand-footer/");
   const footer = page.locator("footer");
-  await expect(footer).toHaveText("");
-  await expect(footer.locator("a")).toHaveCount(0);
+  const navigation = footer.getByRole("navigation", { name: "Film collections" });
+  await expect(navigation.getByRole("link")).toHaveText(["Marvel", "Transformers", "Jujutsu Kaisen", "One Piece"]);
+  const firstLink = navigation.getByRole("link").first();
+  await page.keyboard.press("Tab");
+  await expect(firstLink).toBeFocused();
+  for (const link of await navigation.getByRole("link").all()) {
+    await expect(link).toHaveAttribute("href", /^https:\/\//);
+    await expect(link).toBeInViewport();
+  }
+  const viewport = page.viewportSize()!;
+  expect(await footer.boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
+  expect(await footer.locator(".footer-art").boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
   const canvas = footer.locator("canvas");
   await expect(footer).toHaveAttribute("data-sand-effect", /ready|static/);
   if (await footer.getAttribute("data-sand-effect") === "ready") {

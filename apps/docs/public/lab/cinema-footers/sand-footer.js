@@ -189,7 +189,9 @@
       return mix(ink(band+1.0),ink(band),dots);
     }
     vec3 backdrop(vec2 uv){
-      vec2 p=(uv-.5)*u_cover+.5;
+      // Match the image fallback and keep the sun in frame on narrow panels.
+      vec2 focal=vec2(.89,.5);
+      vec2 p=(uv-focal)*u_cover+focal;
       return mix(texture2D(u_day,p).rgb,texture2D(u_night,p).rgb,u_nightMix);
     }
     void main(){

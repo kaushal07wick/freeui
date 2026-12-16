@@ -32,6 +32,8 @@ test('Cobalt glass has an offline still and a working local sign-in demo', async
 
 const footerNames = ['Silver screen', 'Charged bars', 'Animated directory', 'Folder index', 'Marquee reveal', 'Illuminated wordmark', 'Blue timeline', 'Orange grid', 'Night horizon', 'Line study', 'Sand footer'];
 
+const fullPanelFooters = new Set(['Blue timeline', 'Charged bars', 'Line study', 'Night horizon', 'Orange grid', 'Sand footer', 'Silver screen']);
+
 test('each footer has its own preview and copyable source', async ({ page, context }) => {
   await page.setViewportSize({ width: 1440, height: 850 });
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {value: {
@@ -80,6 +82,19 @@ test('each mobile footer preview, thumbnail and archive loads independently', as
     const footer = page.frameLocator('.detail-stage iframe').locator('footer');
     await expect(footer).toBeVisible();
     expect(await footer.evaluate(el => el.ownerDocument.documentElement.scrollWidth <= el.ownerDocument.defaultView!.innerWidth), name).toBe(true);
+    if (fullPanelFooters.has(name)) {
+      await expect(footer.getByText('Full site directory')).toHaveCount(0);
+      const edges = await footer.evaluate(el => {
+        const links = el.querySelector('nav a');
+        return {
+          bottom: el.getBoundingClientRect().bottom,
+          frameHeight: el.ownerDocument.defaultView!.innerHeight,
+          linkTop: links?.getBoundingClientRect().top,
+        };
+      });
+      expect(edges.bottom, name).toBeGreaterThanOrEqual(edges.frameHeight - 1);
+      expect(edges.linkTop, name).toBeLessThan(edges.frameHeight / 2);
+    }
     const archive = await request.get("downloads/" + slug + ".zip");
     const files = Object.keys(unzipSync(await archive.body()));
     expect(files.filter(file => file.endsWith(".html"))).toEqual(["index.html"]);

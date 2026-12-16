@@ -5,15 +5,53 @@
   font: 400 14px/1.5 var(--review-mono);
 }
 
-.ref-footer a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-  color: inherit;
-}
-
 .ref-composition {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The standalone demo fills its frame. An embedded footer can size to its page. */
+body[data-design] > .ref-footer > .ref-composition {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.screen-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: clamp(18px, 3vw, 42px) var(--review-pad);
+}
+
+.screen-heading h2 {
+  margin: 0;
+  font: 600 clamp(19px, 2.4vw, 36px)/1.15 var(--reel-display);
+  letter-spacing: -0.03em;
+}
+
+.screen-heading nav {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px clamp(14px, 2vw, 28px);
+}
+
+.ref-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.screen-heading a {
+  padding-block: 4px;
+}
+
+.ref-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 
 .ref-footer button {
@@ -22,48 +60,14 @@
   cursor: pointer;
 }
 
+.ref-footer :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .ref-footer .reel-signature-band {
   z-index: 1;
   width: 100%;
-}
-
-.ref-footer .reference-meta,
-.ref-footer .horizon-caption {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 18px;
-  padding: 16px var(--review-pad);
-}
-
-.ref-footer .reference-meta a,
-.ref-footer .horizon-caption a {
-  padding-block: 5px;
-}
-
-.ref-directory {
-  position: relative;
-  z-index: 1;
-}
-
-.ref-directory > summary {
-  width: fit-content;
-  padding: 10px 0;
-  margin-inline: var(--review-pad);
-  cursor: pointer;
-  font: 500 12px/1.5 var(--review-mono);
-}
-
-.ref-directory > .reel-footer-wrap {
-  padding-block: 28px 20px;
-  background: #030507;
-  color: #b0becd;
-  max-width: none;
-}
-
-.ref-footer .ref-directory .reel-footer-social a {
-  color: #06090d;
 }
 
 .ref-metal {
@@ -74,8 +78,7 @@
 .metal-beam {
   position: absolute;
   z-index: -1;
-  inset: 0 0 auto;
-  height: clamp(410px, 38vw, 680px);
+  inset: 0;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   mask-image: linear-gradient(
@@ -111,32 +114,14 @@
   background: radial-gradient(#0009 0.8px, transparent 1.2px) 0 0 / 3px 3px;
 }
 
-.metal-intro {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px;
-  padding: clamp(160px, 18vw, 330px) var(--review-pad) 10px;
+.ref-metal .ref-composition {
+  min-height: clamp(320px, 38vw, 680px);
 }
 
-.metal-intro p {
-  max-width: 34ch;
-  margin: 0;
-  text-shadow: 0 1px 6px #000;
-  font:
-    500 clamp(17px, 1.5vw, 24px)/1.35 "DM Sans",
-    sans-serif;
-}
-
-.metal-intro nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  text-transform: uppercase;
-}
-
-.ref-metal .reel-signature-band {
+.ref-metal .reel-signature-band,
+.ref-grid .reel-signature-band {
   max-width: none;
+  margin-block: auto clamp(8px, 1.5vw, 24px);
 }
 
 .ref-metal .reel-signature {
@@ -144,52 +129,17 @@
   color: #fff;
 }
 
-.ref-metal .reference-meta {
-  color: #b5c0c4;
-}
-
 .ref-lines {
   background: #020305;
   color: #e3e8f1;
 }
 
-.lines-heading,
 .lines-art {
-  width: min(92%, 1460px);
-  margin-inline: auto;
-}
-
-.lines-heading {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 10px;
-  min-height: 62px;
-  padding-inline: 16px;
-  border-inline: 1px solid #313b47;
-}
-
-.lines-heading span {
-  color: #a4acb8;
-  font-size: 12px;
-}
-
-.lines-heading a:first-of-type {
-  font: 500 23px/1 var(--reel-display);
-}
-
-.lines-heading a:last-child {
-  justify-self: end;
-  padding: 4px 8px;
-  background: #292d35;
-  font-size: 12px;
-}
-
-.lines-art {
+  flex: 1;
   position: relative;
   display: grid;
   place-items: end center;
-  min-height: clamp(320px, 40vw, 580px);
+  min-height: min(45vh, 420px);
   overflow: hidden;
   background:
     radial-gradient(
@@ -228,7 +178,8 @@
 }
 
 .horizon-light {
-  height: clamp(175px, 21vw, 370px);
+  flex: 1;
+  min-height: clamp(175px, 21vw, 370px);
   background: radial-gradient(
     ellipse 88% 145% at 35% 145%,
     #030305 32%,
@@ -241,34 +192,19 @@
   mask-image: linear-gradient(black 60%, transparent);
 }
 
-.horizon-caption {
-  color: #aab2c1;
-  font:
-    400 clamp(15px, 1.55vw, 23px)/1.4 "DM Sans",
-    sans-serif;
+.ref-horizon .screen-heading {
+  background: #fbede4;
+  color: #282225;
 }
 
 .horizon-base {
-  display: grid;
-  align-items: end;
-  grid-template-columns: 2.5fr 1fr;
-  gap: 3vw;
-  padding: clamp(24px, 5vw, 72px) var(--review-pad) 14px;
+  padding: clamp(14px, 3vw, 44px) var(--review-pad);
 }
 
 .horizon-base .reel-signature {
   font-family: Georgia, serif;
   fill: #f2eeea;
   color: #f2eeea;
-}
-
-.horizon-base nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 14px;
-  padding-block: 18px;
-  border-top: 1px solid #4a4a50;
 }
 
 .ref-grid {
@@ -311,35 +247,20 @@
   mix-blend-mode: soft-light;
 }
 
-.grid-header {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 26px var(--review-pad) clamp(105px, 15vw, 230px);
+.ref-grid .ref-composition {
+  min-height: clamp(320px, 42vw, 680px);
 }
 
-.grid-header nav {
-  display: grid;
-  gap: 2px;
-}
-
-.grid-header a,
-.grid-header button,
-.ref-grid .ref-directory > summary {
-  width: fit-content;
+.ref-grid .screen-heading h2,
+.ref-grid .screen-heading a,
+.ref-grid .screen-heading button {
   background: #101010;
   color: #fff;
-  padding: 3px 8px;
+  padding: 4px 9px;
 }
 
-.grid-header button {
-  margin-top: 8px;
+.ref-grid .screen-heading button {
   border: 1px solid #ff743d;
-}
-
-.grid-header button,
-.ref-grid .grid-header a:hover {
   color: #ffb48b;
 }
 
@@ -351,7 +272,10 @@
 .ref-timeline {
   background: #1727f7;
   color: #fff;
-  padding-top: 20px;
+}
+
+.ref-timeline .screen-heading {
+  border-bottom: 1px solid #ffffff52;
 }
 
 .ref-timeline .reel-signature {
@@ -395,7 +319,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 5px var(--review-pad) 15px;
+  padding: 5px var(--review-pad) clamp(16px, 3vw, 44px);
 }
 
 .timeline-track i {
@@ -419,10 +343,6 @@
   cursor: default;
 }
 
-.ref-timeline .reference-meta a {
-  border-bottom: 1px solid #a5b9ff;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .lines-art > svg {
     animation: ref-lines-sway 6s ease-in-out infinite alternate;
@@ -441,44 +361,10 @@
   .ref-footer {
     font-size: 12px;
   }
-  .metal-intro {
-    flex-direction: column;
-    align-items: start;
-    padding-top: 130px;
-  }
-  .metal-beam {
-    height: 300px;
-  }
-  .metal-intro nav {
-    gap: 14px;
-  }
-  .lines-heading,
   .lines-art {
-    width: 100%;
-  }
-  .lines-heading {
-    padding: 8px 12px;
-  }
-  .lines-heading span {
-    font-size: 10px;
-  }
-  .lines-heading a:first-of-type {
-    font-size: 18px;
-  }
-  .lines-art {
-    min-height: 280px;
+    min-height: 240px;
   }
   .lines-art .reel-signature-band {
     width: 96%;
-  }
-  .horizon-base {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .horizon-base nav {
-    justify-content: start;
-  }
-  .grid-header {
-    flex-wrap: wrap;
   }
 }

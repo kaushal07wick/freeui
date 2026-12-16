@@ -221,7 +221,7 @@
       const x = event.clientX - bounds.left,
         y = bounds.bottom - event.clientY;
       const index = Math.floor((x / bounds.width) * cells.length);
-      if (!cells[index] || y < 0 || y > bars[index].offsetHeight) {
+      if (!cells[index] || y < 0 || y > bars[index].getBoundingClientRect().height) {
         leave();
         return;
       }
