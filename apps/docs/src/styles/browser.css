@@ -35,7 +35,10 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 }
 .component-index { display: flex; flex-direction: column; min-height: 0; }
 .rail-panel .foot a:hover { color: var(--rail-accent); background: #eaf2fc; }
-#component-directory { min-height: 0; overflow-y: auto; overscroll-behavior: none; padding: 0 1px 16px; }
+#component-directory {
+  min-height: 0; overflow-y: auto; overscroll-behavior: none;
+  border-top: 1px solid var(--rail-rule); padding: 14px 1px 16px;
+}
 .rail-panel .foot { gap: 8px; padding: 5px 0; margin-top: auto; border-color: #dce3eb; }
 .rail-panel .foot a { padding: 8px; border-radius: 5px; font-size: 13px; }
 .index-search {
