@@ -1,13 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-for (const slug of ['activity-skyline', 'upload-hud']) {
+for (const [slug, search] of [['activity-skyline', '3D chart'], ['upload-hud', 'upload animation']]) {
   test(slug + ' can be copied offline and driven independently by the host', async ({ page, context }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', { value: {
         writeText: (html: string) => { document.documentElement.dataset.copy = html; },
       } });
     });
-    await page.goto('components/' + slug + '/');
+    await page.goto('components/');
+    const directory = page.getByRole('navigation', { name: 'Component navigation' });
+    await directory.getByRole('searchbox').fill(search);
+    const match = directory.getByRole('link').first();
+    await expect(match).toHaveAttribute('href', '/freeui/components/' + slug + '/');
+    await match.click();
     const preview = page.locator('.detail-stage iframe').contentFrame();
     await expect(preview.locator('freeui-' + slug)).toBeVisible();
     await page.getByRole('tab', { name: 'Code' }).click();

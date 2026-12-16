@@ -1,7 +1,7 @@
 const single = { Default: "index.html" };
 
 export const chartCatalog = [
-  { slug: "activity-skyline", name: "Activity skyline", description: "Inspect a year of file activity as rising isometric towers, stacked by format and scaled by bytes." },
+  { slug: "activity-skyline", name: "Activity skyline", keywords: ["3D", "3D chart", "isometric chart"], description: "Inspect a year of file activity as rising isometric towers, stacked by format and scaled by bytes." },
   { slug: "payments-funnel", name: "Payments funnel chart", navName: "Payments funnel", description: "Follow five payment stages, pin a stage, and switch between counts and conversion percentages." },
   { slug: "retention-step", name: "Retention step chart", navName: "Retention step line", description: "Trace weekly retention on a stepped line and move the marker to read each percentage." },
   { slug: "transaction-dot-matrix", name: "Transaction dot matrix", description: "Explore transaction volumes as columns of green dots with a daily readout." },
@@ -16,7 +16,7 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...chartCatalog.map(chart => ({ ...chart, category: "Charts", scripted: true, variants: single } as const)),
-  { slug: "upload-hud", name: "Upload HUD", category: "Feedback", keywords: ["file", "progress", "gauge", "transfer"],
+  { slug: "upload-hud", name: "Upload HUD", category: "Feedback", keywords: ["upload animation", "file", "progress", "gauge", "transfer"],
     description: "Follow a transfer with an orbiting indicator, segmented gauge, live throughput, and an approval state.", scripted: true, variants: single },
   { slug: "user-chip", name: "User chip", category: "Controls", keywords: ["account", "profile", "notifications"],
     description: "A recessed account chip with a notification bell, account details, and light and dark themes.", scripted: true, variants: single },
