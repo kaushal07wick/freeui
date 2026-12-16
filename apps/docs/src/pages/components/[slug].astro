@@ -23,6 +23,6 @@ const viewer = "variants" in item
     <Playground {...viewer} client:load />
     <noscript>{"variants" in item
       ? <a href={base + "/lab/" + item.slug + "/index.html"}>Open the standalone component</a>
-      : <a href={repo + "/tree/main/packages/react/src/components"}>View component source on GitHub</a>}</noscript>
+      : <a href={repo + "/tree/main/" + ("sourceDir" in item ? item.sourceDir : "packages/react/src/components")}>View component source on GitHub</a>}</noscript>
   </Collection>
 </Layout>

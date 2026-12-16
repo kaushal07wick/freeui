@@ -35,9 +35,12 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const canReplay = trigger || native?.scripted;
   const fullScreen = slug === "shop-shutter" && (choice === "Halftone" || choice === "Oracle");
   const preview = native && base + "/lab/" + slug + "/index.html";
-  const componentName = native?.name ?? reactCatalog.find(item => item.slug === slug)!.name;
+  const reactItem = reactCatalog.find(item => item.slug === slug);
+  const componentName = native?.name ?? reactItem!.name;
+  const sourceUrl = reactItem && "sourceDir" in reactItem ? repo + "/tree/main/" + reactItem.sourceDir : undefined;
   const prompt = native
     ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${view === "Code" && source.name.endsWith(".html") ? source.name : "index.html"} and its linked stylesheet and scripts.`
+    : sourceUrl ? `Integrate FreeUI’s ${componentName} in my React project. Use ${slug}.tsx and ${slug}.css from ${sourceUrl} and retain their license notices.\n\n${example.usage.text}`
     : `Integrate FreeUI’s ${componentName} into my React project using the ${choice} example. Install the GitHub release with:\n${install}\n\n${example.usage.text}`;
 
   async function copyComponent() {
@@ -101,7 +104,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v5l4-3-4-3M12 5a8 8 0 1 0 7.6 5.5" /></svg>
           <span>Replay</span>
         </button>}
-        <InstallOptions slug={slug} standalone={!!native} />
+        <InstallOptions slug={slug} standalone={!!native} sourceUrl={sourceUrl} />
         <CopyButton text={prompt} label="Copy prompt" />
         {view === "Preview" && fullScreen && !expanded ? <a className="full-screen" href={base + (choice === "Oracle" ? "/oracle/" : "/")}
           aria-label={`Open ${choice} full screen`} title={`Open ${choice} full screen`}>

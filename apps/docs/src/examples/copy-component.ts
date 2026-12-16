@@ -58,7 +58,7 @@ export async function reactCopy(shared: FileSet, example: FileSet, asHtml: boole
     return completeHtml(html, shared.css.text, license);
   }
 
-  let usage = example.usage.text.slice(example.usage.text.indexOf("export default function Example"));
+  let usage = example.usage.text.replace(/^import .*;\n/gm, "");
   usage = usage.replace("export default function Example", "function Example");
   const artUrls = new Set(usage.match(/https:\/\/[^"\s]+/g));
   for (const url of artUrls) {
@@ -68,7 +68,9 @@ export async function reactCopy(shared: FileSet, example: FileSet, asHtml: boole
   }
   const cssLiteral = shared.css.text.replaceAll("\\", "\\\\").replaceAll("`", "\\`").replaceAll("${", "\\${");
   return [
-    "/*\n" + license.trim() + "\n*/", shared.tsx.text.trimEnd(),
+    "/*\n" + [license.trim(), shared.notice?.text].filter(Boolean).join("\n\n") + "\n*/",
+    ...(example.usage.text.match(/^import .* from "react";$/gm) ?? []),
+    shared.tsx.text.replace(/^import ["']\.\/[^"']+\.css["'];?$/gm, "").trimEnd(),
     "const styles = `\n" + cssLiteral + "`;", usage.trimEnd(),
     "export default function App() {\n  return (\n    <>\n      <style>{styles}</style>\n      <Example />\n    </>\n  );\n}\n",
   ].join("\n\n");

@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, GraphIcon, HourglassIcon, ImageIcon, NoteIcon, PersonIcon, PulseIcon, RowsIcon, SearchIcon, TableIcon } from "@primer/octicons-react";
+import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, GraphIcon, HourglassIcon, ImageIcon, NoteIcon, PersonIcon, PulseIcon, RowsIcon, SearchIcon, SingleSelectIcon, TableIcon, VerifiedIcon } from "@primer/octicons-react";
 import type { chartCatalog } from "../examples/native-catalog";
+import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
 import { base, catalog, type Slug } from "../site";
 
 const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
-const index = new Fuse(alphabetical, { keys: ["name", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
+const index = new Fuse(alphabetical, { keys: ["name", "navName", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
+  "connection-badge": VerifiedIcon,
+  "recessed-inset": SingleSelectIcon,
   "upload-hud": PulseIcon,
   "user-chip": PersonIcon,
   "aviation-stamps": ImageIcon,
@@ -48,7 +51,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
 
   return <nav className="component-index" aria-label="Component navigation">
     <label className="index-search">
-      <SearchIcon size={16} />
+      <SearchIcon size={14} />
       <input ref={search} type="search" aria-label="Find a component" placeholder="Search components" value={query} onChange={event => setQuery(event.target.value)} />
       <kbd aria-hidden="true">/</kbd>
     </label>
@@ -58,15 +61,16 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
           <h2>{title}<span aria-hidden="true">{items.length}</span></h2>
           <ul className="index-links" aria-label={title}>{items.map(item => {
             const Icon = item.category === "Charts" ? GraphIcon : componentIcons[item.slug];
+            const label = "navName" in item ? item.navName : item.name;
             return <li key={item.slug}>
-              <a href={base + "/components/" + item.slug + "/"} aria-current={item.slug === current ? "page" : undefined}>
-                <Icon size={16} /> {item.name}
+              <a href={base + "/components/" + item.slug + "/"} title={label !== item.name ? item.name : undefined} aria-current={item.slug === current ? "page" : undefined}>
+                <Icon size={12} /> {label}
               </a>
             </li>;
           })}</ul>
         </div>
       )}</div>
-      {!matches.length && <div className="index-empty"><p>No matching components.</p><button type="button" onClick={() => { setQuery(""); search.current?.focus(); }}>Clear search</button></div>}
+      {!matches.length && <div className="index-empty"><p>No matching components.</p><RecessedInset onClick={() => { setQuery(""); search.current?.focus(); }}>Clear search</RecessedInset></div>}
       <span className="sr-only" role="status">{matches.length} components found</span>
     </div>
   </nav>;

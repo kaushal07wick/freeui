@@ -1,16 +1,31 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
+import { createRequire } from "node:module";
+import { createElement, type ComponentType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { unzipSync } from "fflate";
 import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
-const sidebarNames = [
+const componentNames = [
   "Aviation stamps", "Folders",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
-  "Rocker switch", "User chip", "Level meter", "Upload HUD", "Shop shutter",
+  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Shop shutter",
   "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
+
+const sidebarChartNames: Record<string, string> = {
+  "Conversion column chart": "Conversion columns",
+  "Payments funnel chart": "Payments funnel",
+  "Portfolio range chart": "Portfolio range",
+  "Product segmented bar chart": "Product bar segments",
+  "Retention step chart": "Retention step line",
+  "Support ticket bubble chart": "Support bubbles",
+  "Task progress fill chart": "Task progress fills",
+  "User activity column chart": "User activity columns",
+};
+const sidebarNames = componentNames.map(name => sidebarChartNames[name] ?? name);
 
 test("visitors can fuzzy-search and browse the component directory", async ({ page }) => {
   await page.goto("./");
@@ -41,6 +56,11 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   await expect(index.getByText("No matching components.")).toBeVisible();
   await index.getByRole("button", { name: "Clear search" }).click();
   await expect(links).toHaveText(sidebarNames);
+  for (const query of ["Product bar segments", "Product segmented bar chart"]) {
+    await search.fill(query);
+    await expect(links.first()).toHaveText("Product bar segments");
+    await expect(links.first()).toHaveAttribute("title", "Product segmented bar chart");
+  }
   await search.fill("charts");
   for (const name of ["Customer dot matrix", "Transaction dot matrix"]) {
     await expect(index.getByRole("link", { name, exact: true })).toBeVisible();
@@ -157,6 +177,43 @@ test("each React component shows its package files and the selected usage exampl
     await expect(source).not.toHaveText(initial);
   }
 });
+
+for (const slug of ["connection-badge", "recessed-inset"]) {
+  test(slug + " previews its states and copies a self-contained React example", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => {
+        Object.assign(window, { copied: text });
+      } } });
+    });
+    await page.goto("components/" + slug + "/");
+    const preview = page.getByRole("tabpanel", { name: "Preview" });
+    if (slug === "connection-badge") {
+      const badges = preview.locator("[data-connection]");
+      await expect(badges).toHaveText(["Online", "Live", "Offline", "Interrupted", "Connecting", "Unverified"]);
+      await preview.getByRole("checkbox", { name: "Compact badges" }).check();
+      await expect(preview.locator("[data-compact]")).toHaveCount(6);
+      await expect(badges.first()).toHaveAttribute("title", "Online");
+    } else {
+      const pin = preview.getByRole("button", { name: "Pin to toolbar" });
+      await pin.press("Space");
+      await expect(preview.getByRole("button", { name: "Pinned to toolbar" })).toHaveAttribute("aria-pressed", "true");
+      await expect(preview.getByRole("button", { name: "Disabled" })).toBeDisabled();
+    }
+    await page.getByRole("tab", { name: "Code" }).click();
+    await page.getByRole("button", { name: "Copy component" }).click();
+    const copied = () => page.evaluate(() => (window as Window & { copied?: string }).copied ?? "");
+    await expect.poll(copied).toContain("export default function App()");
+    const app = await copied();
+    expect(app).not.toMatch(/^import .*["']\./m);
+    const compiled = ts.transpileModule(app, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
+    const standalone = {} as { default: ComponentType };
+    new Function("exports", "require", compiled.outputText)(standalone, createRequire(import.meta.url));
+    expect(renderToStaticMarkup(createElement(standalone.default))).toContain(slug === "connection-badge" ? "Unverified" : "Pin to toolbar");
+    if (slug === "connection-badge") expect(app).toContain("Copyright (c) 2020 Phosphor Icons");
+    await page.getByRole("button", { name: "Copy prompt" }).click();
+    await expect.poll(copied).toContain("collections/network-overview/controls");
+  });
+}
 
 async function checkNativeSource(page: Page, slug: string, kind: string, filename: string) {
   await page.getByLabel("Source file").selectOption(kind);
@@ -520,7 +577,7 @@ test("clicking the header logo opens the overview without either shutter", async
     await expect(page.getByRole("searchbox")).toHaveValue("");
   }
   const overview = page.getByRole("article");
-  await expect(overview.getByRole("link")).toHaveText([...sidebarNames].sort((a, b) => a.localeCompare(b, "en")));
+  await expect(overview.getByRole("link")).toHaveText([...componentNames].sort((a, b) => a.localeCompare(b, "en")));
   await overview.getByRole("link", { name: /Shop shutter/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop shutter");
   await expect(page.getByRole("button", { name: "Lift shutter" })).toBeVisible();

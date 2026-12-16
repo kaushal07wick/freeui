@@ -27,6 +27,8 @@ For individual components, copy the matching TSX and CSS files from [the source 
 | --- | --- | --- |
 | RockerSwitch | LevelMeter | ShopShutter |
 
+The [Connection badge and Recessed inset controls](collections/network-overview/controls) are available as copyable React source in the catalog.
+
 ## Standalone components
 
 The [standalone collection](apps/docs/public/lab) includes Folders, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). The [Folders gallery](apps/docs/public/lab/folders) shows Glass, Original, Folded pocket, and Clean together. The [stamp album](apps/docs/public/lab/aviation-stamps) opens with all nine prints. The Code tab includes each design’s standalone file.

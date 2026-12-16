@@ -2,7 +2,7 @@ import { ChevronDownIcon, DownloadIcon } from "@primer/octicons-react";
 import { base, install } from "../site";
 import { CopyButton } from "./CopyButton";
 
-export function InstallOptions({ slug, standalone }: { slug: string; standalone: boolean }) {
+export function InstallOptions({ slug, standalone, sourceUrl }: { slug: string; standalone: boolean; sourceUrl?: string }) {
   return <details className="install-options"
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false; }}
     onKeyDown={event => {
@@ -16,6 +16,7 @@ export function InstallOptions({ slug, standalone }: { slug: string; standalone:
     <div className="install-menu">
       {standalone
         ? <a href={base + "/downloads/" + slug + ".zip"} download><DownloadIcon size={16} /> Download source ZIP</a>
+        : sourceUrl ? <a href={sourceUrl}><DownloadIcon size={16} /> Get React source</a>
         : <CopyButton text={install} label="Copy GitHub release install" />}
       <ul aria-label="Upcoming package options">
         <li>npm registry <small>Coming soon</small></li>

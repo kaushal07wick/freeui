@@ -13,7 +13,7 @@ const links = [
 <footer class="foot" aria-label="FreeUI resources">
   {links.map(({ label, href, Icon }) => (
     <a href={href} aria-label={compact ? label : undefined} title={compact ? label : undefined}>
-      <Icon size={16} />
+      <Icon size={compact ? 13 : 16} />
       {!compact && label}
       {!compact && href.startsWith(repo) && <ArrowUpRightIcon size={12} />}
     </a>

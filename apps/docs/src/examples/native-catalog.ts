@@ -2,16 +2,16 @@ const single = { Default: "index.html" };
 
 export const chartCatalog = [
   { slug: "activity-skyline", name: "Activity skyline", description: "Inspect a year of file activity as rising isometric towers, stacked by format and scaled by bytes." },
-  { slug: "payments-funnel", name: "Payments funnel chart", description: "Follow five payment stages, pin a stage, and switch between counts and conversion percentages." },
-  { slug: "retention-step", name: "Retention step chart", description: "Trace weekly retention on a stepped line and move the marker to read each percentage." },
+  { slug: "payments-funnel", name: "Payments funnel chart", navName: "Payments funnel", description: "Follow five payment stages, pin a stage, and switch between counts and conversion percentages." },
+  { slug: "retention-step", name: "Retention step chart", navName: "Retention step line", description: "Trace weekly retention on a stepped line and move the marker to read each percentage." },
   { slug: "transaction-dot-matrix", name: "Transaction dot matrix", description: "Explore transaction volumes as columns of green dots with a daily readout." },
   { slug: "customer-dot-matrix", name: "Customer dot matrix", description: "Compare customer counts across days with a blue dot matrix and a peak-day marker." },
-  { slug: "conversion-columns", name: "Conversion column chart", description: "Compare conversion stages with striped columns and switch reporting periods." },
-  { slug: "product-segmented-bars", name: "Product segmented bar chart", description: "Read five product metrics on horizontal segmented bars and switch months." },
-  { slug: "support-ticket-bubbles", name: "Support ticket bubble chart", description: "Explore ticket counts by status with linked bubbles and summary tiles." },
-  { slug: "user-activity-columns", name: "User activity column chart", description: "Inspect monthly activity by hovering a column or highlighting a user segment." },
-  { slug: "task-progress-fill", name: "Task progress fill chart", description: "Explore task counts and completion percentages in three overlapping fill gauges." },
-  { slug: "portfolio-range", name: "Portfolio range chart", description: "Compare actual and potential portfolio value by dragging a date range or choosing a time period." },
+  { slug: "conversion-columns", name: "Conversion column chart", navName: "Conversion columns", description: "Compare conversion stages with striped columns and switch reporting periods." },
+  { slug: "product-segmented-bars", name: "Product segmented bar chart", navName: "Product bar segments", description: "Read five product metrics on horizontal segmented bars and switch months." },
+  { slug: "support-ticket-bubbles", name: "Support ticket bubble chart", navName: "Support bubbles", description: "Explore ticket counts by status with linked bubbles and summary tiles." },
+  { slug: "user-activity-columns", name: "User activity column chart", navName: "User activity columns", description: "Inspect monthly activity by hovering a column or highlighting a user segment." },
+  { slug: "task-progress-fill", name: "Task progress fill chart", navName: "Task progress fills", description: "Explore task counts and completion percentages in three overlapping fill gauges." },
+  { slug: "portfolio-range", name: "Portfolio range chart", navName: "Portfolio range", description: "Compare actual and potential portfolio value by dragging a date range or choosing a time period." },
 ] as const;
 
 export const nativeCatalog = [

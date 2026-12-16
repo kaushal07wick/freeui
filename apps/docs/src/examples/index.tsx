@@ -1,3 +1,5 @@
+import BadgeExample from "./controls/connection-badge";
+import InsetExample from "./controls/recessed-inset";
 import type { ReactElement } from "react";
 import { LevelMeter, RockerSwitch, ShopShutter } from "@kaushal07wick/freeui";
 import { shutterFinishes, wordmark, type ReactSlug } from "../site";
@@ -10,6 +12,8 @@ type Reference = {
 };
 
 export const references: Record<ReactSlug, Reference> = {
+  "connection-badge": { variants: { Default: <BadgeExample /> } },
+  "recessed-inset": { variants: { Default: <InsetExample /> } },
   "shop-shutter": {
     replayControl: ".fu-shop-pull",
     variants: {
