@@ -11,7 +11,7 @@ const componentNames = [
   "Aviation stamps", "Folders", "Pixel story card", "Project stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
-  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Glyph scramble links", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
+  "Recessed inset", "User chip", "Connection badge", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Glyph scramble links", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
   "Cursor robot", "Departures board", "Device blueprint", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
@@ -65,34 +65,30 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   for (const name of ["Customer dot matrix", "Transaction dot matrix"]) {
     await expect(index.getByRole("link", { name, exact: true })).toBeVisible();
   }
-  await search.fill("rokr swtch");
-  await expect(links).toHaveText(["Rocker switch"]);
-  await links.click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rocker switch");
-  await expect(links).toHaveAttribute("aria-current", "page");
-  await expect(search).toHaveValue("rokr swtch");
-  const rocker = page.getByRole("switch", { name: "Power" });
-  await rocker.focus();
-  await page.keyboard.press("Space");
-  await expect(rocker).not.toBeChecked();
+  await search.fill("cnnection bdge");
+  await expect(links.first()).toHaveText("Connection badge");
+  await links.first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Connection badge");
+  await expect(links.first()).toHaveAttribute("aria-current", "page");
+  await expect(search).toHaveValue("cnnection bdge");
 });
 
 test("the sidebar marks the current component on navigation and Back", async ({ page }) => {
   await page.goto("components/");
   const index = page.getByRole("navigation", { name: "Component navigation" });
-  const meter = index.getByRole("link", { name: "Level meter" });
-  const rocker = index.getByRole("link", { name: "Rocker switch" });
-  await meter.click();
+  const badge = index.getByRole("link", { name: "Connection badge" });
+  const inset = index.getByRole("link", { name: "Recessed inset" });
+  await badge.click();
   await expect(page.locator("#component-rail")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(meter).toHaveCSS("background-color", "rgb(237, 237, 238)");
-  await rocker.hover();
-  await expect(rocker).toHaveCSS("background-color", "rgb(247, 247, 247)");
-  await rocker.click();
-  await expect(rocker).toHaveAttribute("aria-current", "page");
+  await expect(badge).toHaveCSS("background-color", "rgb(237, 237, 238)");
+  await inset.hover();
+  await expect(inset).toHaveCSS("background-color", "rgb(247, 247, 247)");
+  await inset.click();
+  await expect(inset).toHaveAttribute("aria-current", "page");
   await page.goBack();
-  await expect(meter).toHaveAttribute("aria-current", "page");
-  await expect(meter).toHaveCSS("background-color", "rgb(237, 237, 238)");
-  expect(await meter.evaluate(el => getComputedStyle(el, "::after").content)).toBe("none");
+  await expect(badge).toHaveAttribute("aria-current", "page");
+  await expect(badge).toHaveCSS("background-color", "rgb(237, 237, 238)");
+  expect(await badge.evaluate(el => getComputedStyle(el, "::after").content)).toBe("none");
   await expect(index.locator('a svg[fill="currentColor"][aria-hidden="true"]')).toHaveCount(sidebarNames.length);
   const chartGlyphs = await index.getByRole("list", { name: "Charts" }).locator("svg").evaluateAll(icons => icons.map(icon => icon.innerHTML));
   expect(new Set(chartGlyphs).size).toBe(chartGlyphs.length);
@@ -169,31 +165,29 @@ test("the directory uses the viewport and expands when the sidebar closes", asyn
   await page.keyboard.press("Escape");
   await expect(rail).toBeHidden();
   await expect(page.getByRole("button", { name: "Open sidebar" })).toBeFocused();
-  await gallery.getByRole("link", { name: "Level meter", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Level meter");
+  await gallery.getByRole("link", { name: "Connection badge", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Connection badge");
   await expect(rail).toBeHidden();
 });
 
-test("each React component shows its package files and the selected usage example", async ({ page }) => {
-  for (const slug of ["rocker-switch", "level-meter", "shop-shutter"]) {
-    await page.goto("components/" + slug + "/");
-    await page.getByRole("tab", { name: "Preview" }).press("ArrowRight");
-    await expect(page.getByRole("tab", { name: "Code" })).toBeFocused();
-    const file = page.getByRole("combobox", { name: "Source file" });
-    const source = page.locator(".source-view");
-    for (const extension of ["tsx", "css"]) {
-      await file.selectOption(extension);
-      const filename = await file.locator("option:checked").innerText();
-      const original = readFileSync("packages/react/src/components/" + filename, "utf8");
-      await expect(source).toHaveText(original);
-    }
-    await file.selectOption("usage");
-    const example = page.getByRole("group", { name: "Example" });
-    const initial = await source.innerText();
-    await example.getByRole("button").nth(1).click();
-    await expect(source).toContainText("export default function Example()");
-    await expect(source).not.toHaveText(initial);
+test("the shutter shows its package files and the selected usage example", async ({ page }) => {
+  await page.goto("components/shop-shutter/");
+  await page.getByRole("tab", { name: "Preview" }).press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Code" })).toBeFocused();
+  const file = page.getByRole("combobox", { name: "Source file" });
+  const source = page.locator(".source-view");
+  for (const extension of ["tsx", "css"]) {
+    await file.selectOption(extension);
+    const filename = await file.locator("option:checked").innerText();
+    const original = readFileSync("packages/react/src/components/" + filename, "utf8");
+    await expect(source).toHaveText(original);
   }
+  await file.selectOption("usage");
+  const example = page.getByRole("group", { name: "Example" });
+  const initial = await source.innerText();
+  await example.getByRole("button").nth(1).click();
+  await expect(source).toContainText("export default function Example()");
+  await expect(source).not.toHaveText(initial);
 });
 
 for (const slug of ["connection-badge", "recessed-inset"]) {
@@ -467,7 +461,7 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
   await expect.poll(() => page.evaluate(() => document.fullscreenElement?.className)).toBe("playground");
   await page.getByRole("button", { name: "Exit full screen" }).click();
   await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
-  await page.goto("components/rocker-switch/");
+  await page.goto("components/shop-shutter/");
   await options.click();
   await page.getByRole("button", { name: "Copy GitHub release install" }).click();
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toContain("npm install https://github.com/kaushal07wick/freeui/releases/");
@@ -530,32 +524,6 @@ test("the shutter fills its preview and the header has both support actions", as
   await expect(page).toHaveURL(repo);
 });
 
-test("HTML examples work with their stylesheet outside React", async ({ page, context }) => {
-  const plain = await context.newPage();
-  for (const [slug, symbol, choice] of [["rocker-switch", "RockerSwitch", "Off"], ["level-meter", "LevelMeter", "Low"]]) {
-    await page.goto("components/" + slug + "/");
-    await page.getByRole("tab", { name: "Code" }).click();
-    await page.getByLabel("Source file").selectOption("html");
-    await page.getByRole("group", { name: "Example" }).getByRole("button", { name: choice, exact: true }).click();
-    const html = await page.locator(".source-view code").textContent();
-    const css = readFileSync("packages/react/src/components/" + symbol + ".css", "utf8");
-    await plain.route("https://example.test/" + symbol + ".css", route => route.fulfill({ contentType: "text/css", body: css }));
-    await plain.setContent('<base href="https://example.test/">' + html);
-    if (slug === "rocker-switch") {
-      const control = plain.getByRole("switch", { name: "Power" });
-      await expect(plain.locator(".fu-rocker")).toHaveCSS("display", "inline-grid");
-      await expect(control).not.toBeChecked();
-      await control.press("Space");
-      await expect(control).toBeChecked();
-    } else {
-      await expect(plain.getByRole("meter", { name: "Output" })).toHaveAttribute("aria-valuenow", "20");
-      await expect(plain.locator(".fu-meter-bars")).toHaveCSS("display", "grid");
-      await expect(plain.locator('[data-lit="true"]')).toHaveCount(4);
-    }
-  }
-  await plain.close();
-});
-
 test("Replay restarts animated examples and respects the selected variant", async ({ page }) => {
   await page.goto("components/shop-shutter/");
   const replay = page.getByRole("button", { name: "Replay" });
@@ -567,15 +535,10 @@ test("Replay restarts animated examples and respects the selected variant", asyn
   await expect.poll(() => first!.evaluate(el => el.isConnected)).toBe(false);
   await expect(handle).toHaveAccessibleName("Close shutter");
   const index = page.getByRole("navigation", { name: "Component navigation" });
-  await index.getByRole("link", { name: "Rocker switch" }).click();
+  await page.getByRole("group", { name: "Example" }).getByRole("button", { name: "Gallery" }).click();
   await replay.click();
-  await expect(page.getByRole("switch")).not.toBeChecked();
-  await page.getByRole("group", { name: "Example" }).getByRole("button", { name: "Off", exact: true }).click();
-  await replay.click();
-  await expect(page.getByRole("switch")).toBeChecked();
-  await page.getByRole("group", { name: "Example" }).getByRole("button", { name: "Disabled", exact: true }).click();
-  await expect(replay).toHaveCount(0);
-  await index.getByRole("link", { name: "Level meter", exact: true }).click();
+  await expect(handle).toHaveAccessibleName("Close shutter");
+  await index.getByRole("link", { name: "Connection badge", exact: true }).click();
   await expect(replay).toHaveCount(0);
 });
 
@@ -608,12 +571,12 @@ test("the clipboard action writes the requested text and reports failure", async
       sessionStorage.setItem("copied", text);
     }}});
   });
-  await page.goto("components/level-meter/");
+  await page.goto("components/shop-shutter/");
   await page.getByRole("tab", { name: "Code" }).click();
   const copy = page.locator(".source-actions").getByRole("button").first();
   await copy.click();
   await expect(copy).toHaveText("Copied");
-  expect(await page.evaluate(() => sessionStorage.getItem("copied"))).toBe(readFileSync("packages/react/src/components/LevelMeter.tsx", "utf8"));
+  expect(await page.evaluate(() => sessionStorage.getItem("copied"))).toBe(readFileSync("packages/react/src/components/ShopShutter.tsx", "utf8"));
   await page.evaluate(() => sessionStorage.setItem("blocked", "1"));
   await copy.click();
   await expect(copy.getByText("Copy unavailable")).toBeVisible();
@@ -645,14 +608,13 @@ test("Copy component produces runnable HTML with scripts and embedded artwork", 
   const paste = await context.newPage();
   await paste.emulateMedia({ reducedMotion: "reduce" });
   await paste.route(/^https?:/, route => route.abort());
-  for (const slug of ["folders", "aviation-stamps", "tea-timer", "rocker-switch"]) {
+  for (const slug of ["folders", "aviation-stamps", "tea-timer"]) {
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
     if (slug === "folders") {
       await page.getByLabel("Source file").selectOption("glass.html");
       await page.getByLabel("Source file").selectOption("css");
     }
-    if (slug === "rocker-switch") await page.getByLabel("Source file").selectOption("html");
     await page.getByRole("button", { name: "Copy component" }).click();
     await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
     const html = await page.evaluate(() => (window as Window & { copied: string }).copied);
@@ -668,13 +630,9 @@ test("Copy component produces runnable HTML with scripts and embedded artwork", 
       await expect(paste.locator(".stamp img")).toHaveCount(9);
       expect(await paste.locator("img").evaluateAll(images => images.every(i => i.complete && i.naturalWidth > 0))).toBe(true);
       expect(html).toContain("data:font/ttf;base64,");
-    } else if (slug === "tea-timer") {
+    } else {
       await paste.locator("#tea-start").click();
       await expect(paste.locator("#tea-start")).toHaveText("Pause timer");
-    } else {
-      await expect(paste.getByRole("switch")).toBeChecked();
-      await paste.getByRole("switch").press("Space");
-      await expect(paste.getByRole("switch")).not.toBeChecked();
     }
   }
   await paste.close();
@@ -684,30 +642,28 @@ test("Copy component includes React implementation, selected example, styles and
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => sessionStorage.setItem("copied", text) } });
   });
-  for (const [slug, symbol, choice] of [["rocker-switch", "RockerSwitch", "Off"], ["level-meter", "LevelMeter", "Low"], ["shop-shutter", "ShopShutter", "Oracle"]]) {
-    await page.goto("components/" + slug + "/");
-    await page.getByRole("group", { name: "Example" }).getByRole("button", { name: choice }).click();
-    await page.getByRole("tab", { name: "Code" }).click();
-    await page.getByRole("button", { name: "Copy component" }).click();
-    await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
-    const app = await page.evaluate(() => sessionStorage.getItem("copied")!);
-    expect(app).toContain(readFileSync("packages/react/src/components/" + symbol + ".tsx", "utf8").trim());
-    expect(app).toContain("<style>{styles}</style>");
-    expect(app).toContain("export default function App()");
-    expect(app).not.toContain('from "@kaushal07wick/freeui"');
-    if (slug === "shop-shutter") expect(app).toContain("data:image/svg+xml;base64,");
-    const result = ts.transpileModule(app, { fileName: "App.tsx", reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.ReactJSX } });
-    expect(result.diagnostics).toEqual([]);
-  }
+  await page.goto("components/shop-shutter/");
+  await page.getByRole("group", { name: "Example" }).getByRole("button", { name: "Oracle" }).click();
+  await page.getByRole("tab", { name: "Code" }).click();
+  await page.getByRole("button", { name: "Copy component" }).click();
+  await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
+  const app = await page.evaluate(() => sessionStorage.getItem("copied")!);
+  expect(app).toContain(readFileSync("packages/react/src/components/ShopShutter.tsx", "utf8").trim());
+  expect(app).toContain("<style>{styles}</style>");
+  expect(app).toContain("export default function App()");
+  expect(app).not.toContain('from "@kaushal07wick/freeui"');
+  expect(app).toContain("data:image/svg+xml;base64,");
+  const result = ts.transpileModule(app, { fileName: "App.tsx", reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.ReactJSX } });
+  expect(result.diagnostics).toEqual([]);
 });
 
 test("mobile navigation and source keep the viewport width", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  for (const path of ["./", "components/rocker-switch/", "guides/installation/"]) {
+  for (const path of ["./", "components/connection-badge/", "guides/installation/"]) {
     await page.goto(path);
     if (path === "./") await page.getByRole("button", { name: "Show components" }).click();
     await expect(page.locator("main h1")).toBeVisible();
-    if (path === "components/rocker-switch/") {
+    if (path === "components/connection-badge/") {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       const before = await page.evaluate(() => window.scrollY);
       await page.getByRole("button", { name: "Open sidebar" }).click();

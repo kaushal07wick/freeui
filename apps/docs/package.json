@@ -14,7 +14,7 @@
     "@astrojs/react": "^7.1.10",
     "@fontsource-variable/dm-sans": "^5.2.0",
     "@heroicons/react": "2.2.0",
-    "@kaushal07wick/freeui": "0.2.0",
+    "@kaushal07wick/freeui": "0.3.0",
     "@primer/octicons-react": "19.43.1",
     "astro": "^7.5.2",
     "fuse.js": "^7.5.0",

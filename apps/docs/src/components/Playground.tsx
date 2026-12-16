@@ -35,7 +35,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const [sourceError, setSourceError] = useState("");
   const [retry, setRetry] = useState(0);
   const source = loaded[selectedFile] ?? fileInfo;
-  const trigger = reference?.variants[choice].props.disabled ? undefined : reference?.replayControl;
+  const trigger = reference?.replayControl;
   const canReplay = trigger || native?.scripted;
   const fullScreen = slug === "shop-shutter" && (choice === "Halftone" || choice === "Oracle");
   const picker = native && "variantPicker" in native && native.variantPicker;
@@ -64,7 +64,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
 
   async function copyComponent() {
     const { nativeCopy, reactCopy } = await import("../examples/copy-component");
-    return native ? nativeCopy(slug, htmlFilename) : reactCopy(shared, example, selectedFile === "html");
+    return native ? nativeCopy(slug, htmlFilename) : reactCopy(shared, example);
   }
 
   useEffect(() => {
@@ -180,7 +180,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
             {native && <a className="source-download" href={base + "/downloads/" + slug + ".zip"} download aria-label="Download ZIP" title="Download ZIP"><DownloadIcon size={16} aria-hidden="true" /></a>}
             {source.highlighted && <CopyButton key={"file-" + file + choice} text={source.text} label="Copy file" iconOnly />}
             <CopyButton key={"component-" + htmlFilename + choice + selectedFile} text={copyComponent} label="Copy component"
-              title={native ? `Copy self-contained ${htmlFilename}` : selectedFile === "html" ? "Copy standalone HTML" : "Copy a complete App.tsx"} />
+              title={native ? `Copy self-contained ${htmlFilename}` : "Copy a complete App.tsx"} />
           </div>
         </div>
         {!source.highlighted && (sourceError === fileInfo.name

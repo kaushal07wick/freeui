@@ -1,13 +1,13 @@
 # @kaushal07wick/freeui
 
-FreeUI includes RockerSwitch, LevelMeter, and ShopShutter for React 19. Each ships with TypeScript types and standalone styles. Import `@kaushal07wick/freeui/styles.css` once.
+ShopShutter is a rolling shutter component for React 19 with TypeScript types and standalone styles. Import `@kaushal07wick/freeui/styles.css` once.
 
 ```tsx
-import { LevelMeter } from "@kaushal07wick/freeui";
+import { ShopShutter } from "@kaushal07wick/freeui";
 import "@kaushal07wick/freeui/styles.css";
 
-export default function Output() {
-  return <LevelMeter label="Output" value={75} />;
+export default function Gallery() {
+  return <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>;
 }
 ```
 

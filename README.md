@@ -20,18 +20,18 @@ Find a component in the catalog, try it in **Preview**, then open **Code**.
 
 ## Use the React package
 
-The [v0.2.0 release](https://github.com/kaushal07wick/freeui/releases/tag/v0.2.0) includes `RockerSwitch`, `LevelMeter`, and `ShopShutter` for React 19. Install the release tarball with npm and import the stylesheet once.
+The [v0.3.0 release](https://github.com/kaushal07wick/freeui/releases/tag/v0.3.0) includes `ShopShutter` for React 19. Install the release tarball with npm and import the stylesheet once.
 
 ```sh
-npm install https://github.com/kaushal07wick/freeui/releases/download/v0.2.0/freeui-0.2.0.tgz
+npm install https://github.com/kaushal07wick/freeui/releases/download/v0.3.0/freeui-0.3.0.tgz
 ```
 
 ```tsx
-import { RockerSwitch } from "@kaushal07wick/freeui";
+import { ShopShutter } from "@kaushal07wick/freeui";
 import "@kaushal07wick/freeui/styles.css";
 
-export default function Notifications() {
-  return <RockerSwitch label="Notifications" defaultChecked />;
+export default function Gallery() {
+  return <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>;
 }
 ```
 

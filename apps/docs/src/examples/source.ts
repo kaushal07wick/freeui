@@ -1,5 +1,4 @@
 import glyphLicense from "../../../../collections/network-overview/controls/Phosphor-LICENSE?raw";
-import { renderToStaticMarkup } from "react-dom/server";
 import { format } from "prettier";
 import { codeToHtml } from "shiki";
 import { references } from "./index";
@@ -47,10 +46,6 @@ export default function Example() {
   return ${children == null ? `<${tag} />` : `<${tag}>${children}</${symbol}>`};
 }`;
     examples[name] = { usage: await highlight("Usage.tsx", await format(usage, { parser: "typescript" }), "tsx") };
-    if (reference.html) {
-      const html = `<link rel="stylesheet" href="./${symbol}.css">\n${renderToStaticMarkup(element)}`;
-      examples[name].html = await highlight(symbol + ".html", await format(html, { parser: "html" }), "html");
-    }
   }
   const path = "../../../../packages/react/src/components/" + symbol;
   return {

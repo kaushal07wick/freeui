@@ -5,7 +5,7 @@ import {
   CubeIcon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
   CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
   InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon, PaperAirplaneIcon,
-  PowerIcon, PresentationChartBarIcon, PrinterIcon, QrCodeIcon, SignalIcon, Squares2X2Icon,
+  PresentationChartBarIcon, PrinterIcon, QrCodeIcon, Squares2X2Icon,
   Square3Stack3DIcon, CommandLineIcon, SunIcon, SwatchIcon, TicketIcon, UserCircleIcon,
 } from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
@@ -27,7 +27,6 @@ const componentIcons = {
   folders: FolderIcon,
   "device-blueprint": Square3Stack3DIcon,
   "glyph-scramble-footer": CommandLineIcon,
-  "level-meter": SignalIcon,
   "paper-textures": SwatchIcon,
   "payments-funnel": FunnelIcon,
   "portfolio-range": AdjustmentsHorizontalIcon,
@@ -41,7 +40,6 @@ const componentIcons = {
   "receipt-printer": PrinterIcon,
   "recessed-inset": InboxArrowDownIcon,
   "retention-step": ArrowTrendingDownIcon,
-  "rocker-switch": PowerIcon,
   "sand-footer": SunIcon,
   "shop-shutter": BuildingStorefrontIcon,
   "support-ticket-bubbles": ChatBubbleLeftRightIcon,

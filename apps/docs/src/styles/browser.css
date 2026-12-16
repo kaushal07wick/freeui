@@ -161,8 +161,6 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .native-variant { display: flex; align-items: center; gap: .65rem; padding: .5rem .8rem; font-size: .85rem; }
 .native-variant select { max-width: 75%; color: inherit; }
 .stage-native iframe { display: block; width: 100%; height: 100%; border: 0; }
-.stage-rocker-switch .fu-rocker { font-size: clamp(24px, 2.4vw, 38px); }
-.stage-level-meter .fu-meter { width: min(100%, 22em); font-size: clamp(.82rem, 1.3vw, 1.1rem); }
 .playground .source-panel { flex: 0 1 auto; border: 1px solid var(--browser-line); border-radius: 12px; background: #fff; }
 .source-tools { flex: none; flex-wrap: nowrap; padding: 3px 8px 3px 14px; border-bottom: 1px solid var(--browser-line); color: #62656a; }
 .source-file { display: flex; align-items: center; gap: 3px; min-width: 0; }

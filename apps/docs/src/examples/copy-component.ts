@@ -52,13 +52,7 @@ export async function nativeCopy(slug: string, filename: string) {
   return completeHtml(html, css, notices.join("\n\n"), files["script.js"] && strFromU8(files["script.js"]));
 }
 
-export async function reactCopy(shared: FileSet, example: FileSet, asHtml: boolean) {
-  if (asHtml) {
-    const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
-      example.html.name + "</title></head><body>\n" + example.html.text + "\n</body></html>";
-    return completeHtml(html, shared.css.text, license);
-  }
-
+export async function reactCopy(shared: FileSet, example: FileSet) {
   let usage = example.usage.text.replace(/^import .*;\n/gm, "");
   usage = usage.replace("export default function Example", "function Example");
   const artUrls = new Set(usage.match(/https:\/\/[^"\s]+/g));
