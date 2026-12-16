@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halftone type specimen</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Halftone type specimen</h1>
+      <div class="controls" hidden>
+        <label>Sample text <input id="sample-text" value="Signal" maxlength="80" autocomplete="off" spellcheck="false"></label>
+        <label>Type size
+          <select id="type-size">
+            <option value="auto">Responsive</option>
+            <option value="32px">32 px</option>
+            <option value="64px">64 px</option>
+            <option value="96px">96 px</option>
+            <option value="144px">144 px</option>
+            <option value="176px">176 px</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <div class="proof"><p class="halftone" id="sample">Signal</p></div>
+    <dl class="stats" aria-label="Metric samples">
+      <div class="stat">
+        <dt>Peak throughput</dt>
+        <dd><span class="halftone">2.0</span><span class="unit">Gbps</span></dd>
+      </div>
+      <div class="stat">
+        <dt>Uptime</dt>
+        <dd><span class="halftone">99.99</span><span class="unit">%</span></dd>
+      </div>
+      <div class="stat">
+        <dt>Cellular failover</dt>
+        <dd><span class="halftone">5G</span><span class="unit">Ready</span></dd>
+      </div>
+      <div class="stat">
+        <dt>Zero-touch</dt>
+        <dd><span class="halftone">100</span><span class="unit">%</span></dd>
+      </div>
+    </dl>
+    <div class="characters" aria-label="Character samples">
+      <p class="halftone">Aa Bb Cc</p>
+      <p class="halftone">0123456789</p>
+      <p class="halftone">+ − × / %</p>
+    </div>
+  </main>
+</body>
+</html>

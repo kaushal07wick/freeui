@@ -1,0 +1,101 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("assets/jetbrains-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  background: white;
+  color: black;
+}
+
+.case-grid {
+  --accent: #011efe;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 64px);
+}
+
+.case { min-width: 0; }
+.case-card {
+  display: block;
+  height: 100%;
+  background: white;
+  border: 1px solid #dedfe9;
+  color: inherit;
+  text-decoration: none;
+}
+
+.case-media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--accent);
+}
+
+.case-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-body { padding: clamp(14px, 1.6vw, 24px); }
+.case-body p {
+  margin: 0;
+  color: #595959;
+  font: 400 10px/1.6 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.case-body p span { color: var(--accent); }
+.case-body h2 {
+  margin: 11px 0 0;
+  font: 400 clamp(1.3rem, 2.35vw, 2.15rem)/1.12 Georgia, "Times New Roman", serif;
+  text-wrap: balance;
+}
+
+.case-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.case-card:focus-visible h2 { color: var(--accent); }
+
+@media (any-hover: hover) {
+  .case:hover h2 { color: var(--accent); }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-card, .case-media img {
+    transition: transform .38s cubic-bezier(.16, 1, .3, 1), box-shadow .38s ease;
+  }
+  .case[data-tilt] .case-card {
+    transform: perspective(900px) translateY(-3px)
+      rotateX(calc(var(--y) * -4deg)) rotateY(calc(var(--x) * 5deg));
+    box-shadow: 0 10px 24px -12px #03126b44;
+    transition-duration: .14s;
+  }
+  .case[data-tilt] img {
+    transform: translate(calc(var(--x) * -1.4%), calc(var(--y) * -1.4%)) scale(1.045);
+    transition-duration: .14s;
+  }
+}
+
+@media (max-width: 680px) {
+  .case-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+  .case-body h2 { font-size: clamp(1.4rem, 5.6vw, 1.8rem); }
+}

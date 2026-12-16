@@ -1,0 +1,226 @@
+@font-face {
+  font-family: "Footer Manrope";
+  src: url("./assets/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Footer JetBrains Mono";
+  src: url("./assets/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+.hwf-demo {
+  margin: 0;
+  background: #011efe;
+}
+
+.hwf-demo > .hwf-root {
+  min-height: 100svh;
+}
+
+.hwf-root {
+  --hwf-bg: #011efe;
+  --hwf-ink: #fff;
+  --hwf-accent: #7399f9;
+  --hwf-mono: "Footer JetBrains Mono", ui-monospace, monospace;
+  --hwf-face: "Footer Manrope", Arial, sans-serif;
+  font: 400 17px / 1.6 var(--hwf-face);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  color: var(--hwf-ink);
+  background: var(--hwf-bg);
+}
+
+.hwf-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--hwf-grain-image, none);
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+.hwf-inner {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 72px);
+  padding-block-start: clamp(38px, 6vw, 92px);
+}
+
+.hwf-top,
+.hwf-columns {
+  display: grid;
+}
+
+.hwf-top {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.hwf-columns {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 26px clamp(14px, 2vw, 28px);
+}
+
+.hwf-root h3,
+.hwf-brand strong,
+.hwf-rule {
+  font: 400 0.6875rem / 1.55 var(--hwf-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hwf-root h3 {
+  margin: 0 0 12px;
+  color: color-mix(in srgb, var(--hwf-ink) 78%, var(--hwf-bg));
+}
+
+.hwf-brand strong {
+  color: var(--hwf-ink);
+  font-size: 0.875rem;
+}
+
+.hwf-brand p {
+  max-width: 27ch;
+  margin: 9px 0 15px;
+  color: inherit;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.hwf-top ul {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.hwf-top a {
+  display: inline-block;
+  padding-block: 3px;
+}
+
+.hwf-root a,
+.hwf-up {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hwf-root a:is(:hover, :focus-visible),
+.hwf-up:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.hwf-root :is(a, button):focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.hwf-rule,
+.hwf-rule nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.hwf-rule {
+  margin-top: clamp(32px, 5vw, 66px);
+  padding-block: 15px;
+  border-top: 1px solid color-mix(in srgb, var(--hwf-ink) 32%, transparent);
+}
+
+.hwf-up {
+  margin-inline-start: auto;
+  padding-block: 5px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+}
+
+.hwf-art {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+  height: max(72px, 17vw);
+  margin-top: auto;
+  overflow: clip;
+}
+
+.hwf-outline {
+  display: none;
+}
+
+.hwf-art canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hwf-fallback {
+  position: absolute;
+  left: 0;
+  bottom: -0.24em;
+  width: 100%;
+  font: 700 21vw / 1 var(--hwf-face);
+  text-align: center;
+}
+
+.hwf-root .hwf-art:focus-visible {
+  outline-offset: -4px;
+}
+
+.hwf-art:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.hwf-art[data-ready] .hwf-fallback {
+  visibility: hidden;
+}
+
+@media (max-width: 1180px) {
+  .hwf-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hwf-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .hwf-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hwf-up {
+    margin-inline-start: 0;
+  }
+}
