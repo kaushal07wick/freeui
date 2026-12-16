@@ -3,11 +3,32 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Skynet folder cards · All styles</title>
+    <title>Folders · All styles</title>
     <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
   </head>
   <body>
-    <main class="folder-gallery" aria-label="Skynet folder card styles">
+    <main class="folder-gallery" aria-label="Folder styles">
+      <figure>
+        <div class="glass-tile">
+          <button
+            class="glass-folder"
+            type="button"
+            aria-label="Files"
+            aria-pressed="false"
+          >
+            <span class="folder-icon" aria-hidden="true">
+              <span class="folder-back"></span>
+              <span class="folder-tab"></span>
+              <span class="sheet sheet-back"><i></i><i></i></span>
+              <span class="sheet sheet-front"><i></i></span>
+              <span class="folder-cover"></span>
+            </span>
+            <span class="folder-label" aria-hidden="true">Files</span>
+          </button>
+        </div>
+        <figcaption>Glass</figcaption>
+      </figure>
       <figure>
         <article aria-label="ATCC" class="project-folder-card" tabindex="0">
           <span
@@ -360,99 +381,6 @@
           </span>
         </article>
         <figcaption>Clean white</figcaption>
-      </figure>
-      <figure class="hybrid-folder">
-        <article aria-label="ATCC" class="project-folder-card" tabindex="0">
-          <span
-            aria-hidden="true"
-            class="project-folder-card__back"
-            data-format="engine"
-          >
-            <span class="project-folder-card__cover-mark">
-              <img alt="" src="assets/engine.svg" />
-            </span>
-          </span>
-          <span
-            aria-label="ATCC file preview"
-            class="project-folder-card__files"
-            role="list"
-          >
-            <span
-              class="project-folder-card__file"
-              data-format="engine"
-              role="listitem"
-            >
-              <span class="project-folder-card__file-heading">
-                <img
-                  alt=""
-                  class="project-folder-card__file-logo"
-                  src="assets/engine.svg"
-                />
-                <span
-                  class="project-folder-card__file-name"
-                  data-tip="best.engine"
-                  >best.engine</span
-                >
-              </span>
-            </span>
-            <span
-              class="project-folder-card__file"
-              data-format="engine"
-              role="listitem"
-            >
-              <span class="project-folder-card__file-heading">
-                <img
-                  alt=""
-                  class="project-folder-card__file-logo"
-                  src="assets/engine.svg"
-                />
-                <span
-                  class="project-folder-card__file-name"
-                  data-tip="thermal.engine"
-                  >thermal.engine</span
-                >
-              </span>
-            </span>
-            <span
-              class="project-folder-card__file"
-              data-format="pt"
-              role="listitem"
-            >
-              <span class="project-folder-card__file-heading">
-                <img
-                  alt=""
-                  class="project-folder-card__file-logo"
-                  src="assets/pytorch.png"
-                />
-                <span
-                  class="project-folder-card__file-name"
-                  data-tip="yolov8n.pt"
-                  >yolov8n.pt</span
-                >
-              </span>
-            </span>
-          </span>
-          <span class="project-folder-card__face">
-            <span class="project-folder-card__tab">
-              <strong class="project-folder-card__name" data-tip="ATCC"
-                >ATCC</strong
-              >
-              <span
-                class="project-folder-card__description"
-                data-tip="Traffic count &amp; classification"
-                >Traffic count &amp; classification</span
-              >
-            </span>
-            <span class="project-folder-card__footer">
-              <span class="project-folder-card__volume">
-                <strong>13</strong>
-                <span>models</span>
-              </span>
-              <span>250.51 MiB</span>
-            </span>
-          </span>
-        </article>
-        <figcaption>Clean hybrid</figcaption>
       </figure>
     </main>
   </body>

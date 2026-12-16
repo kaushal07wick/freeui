@@ -4,7 +4,7 @@ import { unzipSync } from "fflate";
 import { test, expect, type Page } from "@playwright/test";
 
 const sidebarNames = [
-  "Aviation stamps", "Glass folder", "Skynet folder cards", "Rocker switch", "Level meter", "Shop shutter",
+  "Aviation stamps", "Folders", "Rocker switch", "Level meter", "Shop shutter",
   "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
@@ -208,11 +208,12 @@ for (const { slug, control, output, before, after } of widgetInteractions) {
   });
 }
 
-test("Glass folder opens from the keyboard and Replay, and ships its source", async ({ page }) => {
-  const slug = "glass-folder";
+test("Glass opens from the keyboard and Replay inside the Folders collection", async ({ page }) => {
+  const slug = "folders";
   await page.goto("components/" + slug + "/");
+  await page.getByLabel("Example").selectOption("Glass");
   const iframe = page.locator(".detail-stage iframe");
-  await expect(iframe).toHaveAttribute("src", "/freeui/lab/glass-folder/index.html");
+  await expect(iframe).toHaveAttribute("src", "/freeui/lab/folders/glass.html");
   const folder = iframe.contentFrame().getByRole("button", { name: "Files", exact: true });
   await expect(folder).toHaveAttribute("aria-pressed", "false");
   await folder.press("Space");
@@ -223,10 +224,12 @@ test("Glass folder opens from the keyboard and Replay, and ships its source", as
   await expect(folder).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("tab", { name: "Code" }).click();
-  await checkNativeSource(page, slug, "html", "index.html");
+  await checkNativeSource(page, slug, "html", "glass.html");
   await checkNativeSource(page, slug, "css", "style.css");
   await checkNativeSource(page, slug, "js", "script.js");
-  await checkDownload(page, slug);
+  await page.getByLabel("Example").selectOption("Clean");
+  await expect(page.getByLabel("Source file")).toHaveValue("html");
+  await expect(page.getByLabel("Source file").locator("option")).toHaveText(["clean.html", "style.css"]);
 });
 
 const artFamilies = [
@@ -235,9 +238,9 @@ const artFamilies = [
     "F-22 · Experimental": "f22-experimental.html", "SR-71 · Experimental": "sr71-experimental.html", "B-2 · Experimental": "b2-experimental.html",
     "F-22 · Full bleed": "f22-full.html", "SR-71 · Full bleed": "sr71-full.html", "B-2 · Full bleed": "b2-full.html",
   } },
-  { slug: "skynet-folders", art: "article", variants: {
-    "All folders": "index.html", Original: "original.html", "Folded pocket": "folded-pocket.html",
-    Clean: "clean.html", "Clean white": "clean-white.html", "Clean hybrid": "clean-hybrid.html",
+  { slug: "folders", art: "article, button.glass-folder", variants: {
+    "All folders": "index.html", Glass: "glass.html", Original: "original.html", "Folded pocket": "folded-pocket.html",
+    Clean: "clean.html", "Clean white": "clean-white.html",
   } },
 ] as const;
 
@@ -258,14 +261,14 @@ for (const { slug, variants, art } of artFamilies) {
       await expect(frame.locator(art)).toHaveCount(count);
       for (const card of await frame.locator(art).all()) await expect(card).toBeVisible();
       const replay = page.getByRole("button", { name: "Replay" });
-      if (slug === "skynet-folders") {
+      if (slug === "folders") {
         await replay.click();
-        await expect(frame.locator("article[data-replay]")).toHaveCount(count);
+        await expect(frame.locator("article[data-replay], .glass-folder[aria-pressed=true]")).toHaveCount(count);
       } else {
         await expect(replay).toHaveCount(0);
       }
       const pictures = frame.locator("img");
-      expect(await pictures.count()).toBeGreaterThan(0);
+      if (choice !== "Glass") expect(await pictures.count()).toBeGreaterThan(0);
       await expect.poll(() => pictures.evaluateAll(images =>
         images.every(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
       )).toBe(true);
@@ -281,15 +284,28 @@ for (const { slug, variants, art } of artFamilies) {
 
 test("the default folder gallery keeps all five styles reachable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
-  await page.goto("components/skynet-folders/");
+  await page.goto("components/folders/");
   const frame = page.frameLocator(".detail-stage iframe");
-  await expect(frame.locator("figcaption")).toHaveText(["Original", "Folded pocket", "Clean", "Clean white", "Clean hybrid"]);
+  await expect(frame.locator("figcaption")).toHaveText(["Glass", "Original", "Folded pocket", "Clean", "Clean white"]);
   const html = frame.locator("html");
   expect(await html.evaluate(el => el.scrollWidth)).toBe(await html.evaluate(el => el.clientWidth));
   const last = frame.locator("article").last();
   await last.focus();
   await expect(last).toBeFocused();
   await expect(last).toBeInViewport();
+});
+
+test("previous folder bookmarks lead to the combined collection", async ({ page }) => {
+  for (const slug of ["glass-folder", "skynet-folders"]) {
+    await page.goto("components/" + slug + "/");
+    await expect(page).toHaveURL(/\/freeui\/components\/folders\/$/);
+    await expect(page.getByRole("heading", { name: "Folders", exact: true })).toBeVisible();
+  }
+  const nav = page.getByRole("navigation", { name: "Component navigation" });
+  for (const name of ["Glass folder", "Skynet folder cards", "Folded pocket"]) {
+    await nav.getByRole("searchbox").fill(name);
+    await expect(nav.getByRole("link", { name: "Folders", exact: true })).toBeVisible();
+  }
 });
 
 test("the shutter fills its preview and the header has both support actions", async ({ page }) => {
@@ -454,7 +470,7 @@ test("mobile navigation and source keep the viewport width", async ({ page }) =>
 
 test("long source files scroll inside the light code card with the file controls in reach", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  for (const slug of ["shop-shutter", "glass-folder"]) {
+  for (const slug of ["shop-shutter", "folders"]) {
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
     await page.getByLabel("Source file").selectOption("css");

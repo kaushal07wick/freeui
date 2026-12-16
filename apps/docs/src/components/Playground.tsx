@@ -21,10 +21,12 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const [replay, setReplay] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
   const id = useId();
-  const files = native ? { ...examples[choice], ...shared } : { ...shared, ...examples[choice] };
-  const source = files[file];
+  const example = examples[choice];
+  const files: FileSet = native ? { html: example.html, ...shared, ...example } : { ...shared, ...example };
+  const selectedFile = file in files ? file : "html";
+  const source = files[selectedFile];
   const trigger = reference?.variants[choice].props.disabled ? undefined : reference?.replayControl;
-  const canReplay = trigger || native?.scripted || slug === "skynet-folders";
+  const canReplay = trigger || native?.scripted;
   const fullScreen = slug === "shop-shutter" && (choice === "Halftone" || choice === "Oracle");
   const preview = native && base + "/lab/" + slug + "/" + examples[choice].html.name;
 
@@ -75,13 +77,10 @@ export function Playground({ slug, native, shared, examples }: Props) {
     <div id={id + "Preview-panel"} role="tabpanel" aria-labelledby={id + "Preview"} hidden={view !== "Preview"}>
       <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
         {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name}
-          onLoad={replay > 0 && (slug === "glass-folder" || slug === "skynet-folders") ? event => {
+          onLoad={replay > 0 && slug === "folders" ? event => {
             const frame = event.currentTarget.contentWindow;
             if (!frame) return;
-            if (slug === "glass-folder") {
-              frame.document.querySelector<HTMLButtonElement>(".glass-folder")?.click();
-              return;
-            }
+            frame.document.querySelector<HTMLButtonElement>(".glass-folder")?.click();
             const cards = frame.document.querySelectorAll("article");
             frame.document.body.getBoundingClientRect();
             cards.forEach(card => card.setAttribute("data-replay", ""));
@@ -95,7 +94,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
         <div className="source-tools">
           <label className="source-file">
             <FileCodeIcon size={16} aria-hidden="true" />
-            <select aria-label="Source file" value={file} onChange={event => setFile(event.target.value)}>
+            <select aria-label="Source file" value={selectedFile} onChange={event => setFile(event.target.value)}>
               {Object.entries(files).map(([key, data]) => <option key={key} value={key}>{data.name}</option>)}
             </select>
           </label>

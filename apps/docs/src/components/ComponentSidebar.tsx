@@ -4,16 +4,15 @@ import Fuse from "fuse.js/basic";
 import { base, catalog, type Slug } from "../site";
 
 const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
-const index = new Fuse(alphabetical, { keys: ["name", "symbol"], threshold: 0.5, ignoreLocation: true });
+const index = new Fuse(alphabetical, { keys: ["name", "symbol", "keywords"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
   "aviation-stamps": ImageIcon,
   "departures-board": TableIcon,
-  "glass-folder": FileDirectoryIcon,
+  folders: FileDirectoryIcon,
   "rain-window": CloudIcon,
   "receipt-printer": NoteIcon,
-  "skynet-folders": FileDirectoryIcon,
   "tea-timer": HourglassIcon,
   "turntable": BroadcastIcon,
   "vu-recorder": PulseIcon,

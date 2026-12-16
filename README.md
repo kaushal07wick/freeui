@@ -29,7 +29,7 @@ For individual components, copy the matching TSX and CSS files from [the source 
 
 ## Design Labs components
 
-The [standalone collection](apps/docs/public/lab) includes the blue Glass folder, all five Skynet folder cards, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). Open the Skynet preview to see the five styles together or select a style to inspect it individually.
+The [standalone collection](apps/docs/public/lab) includes Folders, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). The [Folders gallery](apps/docs/public/lab/folders) shows Glass, Original, Folded pocket, Clean, and Clean white together. Choose a style to inspect its preview and source individually.
 
 In the Code tab, choose **Download ZIP**, extract it, and open `index.html`. Each archive includes the component's variants and assets. Keep the included license notices when redistributing the files.
 

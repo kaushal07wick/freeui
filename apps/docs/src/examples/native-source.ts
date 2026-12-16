@@ -13,11 +13,13 @@ export async function nativeFiles(item: NativeEntry) {
     return highlight(file, await readFile(join(directory, file), "utf8"), language);
   }
   const examples: Record<string, FileSet> = {};
+  const js = item.scripted && await load("script.js", "js");
   for (const [choice, file] of Object.entries(item.variants)) {
-    examples[choice] = { html: await load(file, "html") };
+    const html = await load(file, "html");
+    examples[choice] = { html };
+    if (js && html.text.includes('src="script.js"')) examples[choice].js = js;
   }
   const shared: FileSet = { css: await load("style.css", "css") };
-  if (item.scripted) shared.js = await load("script.js", "js");
   return { shared, examples };
 }
 

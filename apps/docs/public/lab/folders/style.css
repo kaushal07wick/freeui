@@ -606,38 +606,6 @@ button.clean-folder-card {
   background-size: 100% 100%;
 }
 
-.hybrid-folder .project-folder-card__back {
-  --tab-height: clamp(19px, 10cqw, 36px);
-  inset: calc(21% - var(--tab-height)) 1% 3%;
-  clip-path: polygon(
-    0 0,
-    39% 0,
-    39% var(--tab-height),
-    100% var(--tab-height),
-    100% 100%,
-    0 100%
-  );
-  background: #e85002;
-}
-.hybrid-folder .project-folder-card__back::after {
-  content: none;
-}
-.hybrid-folder .project-folder-card__cover-mark {
-  display: none;
-}
-.hybrid-folder .project-folder-card__file,
-.hybrid-folder .project-folder-card__file-format {
-  border-radius: 0;
-}
-.hybrid-folder
-  .project-folder-card:not(:hover, :focus-within, [data-replay])
-  .project-folder-card__file {
-  transform: translateY(calc(-6cqw + var(--file-step) * 2px));
-}
-.hybrid-folder .project-folder-card__face {
-  background: #f9f9f9;
-}
-
 .folded-folder .project-folder-card__back {
   inset: 3% 1% 2%;
   clip-path: polygon(0 0, 32% 0, 39% 8%, 95% 8%, 100% 13%, 100% 100%, 0 100%);
@@ -659,4 +627,177 @@ button.clean-folder-card {
     inset 0 1px #f5f2e9,
     inset 0 -2px #bdb8ac,
     0 -3px 6px #281f1940;
+}
+
+.glass-preview {
+  background: #f5f5f5;
+  font-family: system-ui, sans-serif;
+}
+.glass-folder,
+.glass-folder * {
+  box-sizing: border-box;
+}
+.glass-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 0.97;
+  container-type: inline-size;
+}
+.glass-tile .glass-folder {
+  font-size: min(0.85cqw, 2.4px);
+}
+
+/* The Glass Dock artwork is drawn on a 104-unit square. */
+.glass-folder {
+  --open: 0;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  width: 104em;
+  height: 104em;
+  padding: 0;
+  border: 0;
+  border-radius: 17em;
+  background: transparent;
+  font-size: clamp(1px, min(0.6vw, 0.45vh), 2.4px);
+  appearance: none;
+  perspective: 500em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-folder:focus-visible {
+  outline: 2px solid #246cd4;
+  outline-offset: 6px;
+}
+
+.folder-icon {
+  position: absolute;
+  inset: 0;
+  perspective: 400em;
+  pointer-events: none;
+  transform: rotateY(var(--tilt-y)) rotateX(var(--tilt-x));
+  transition: transform 140ms ease-out;
+}
+
+.folder-icon > span,
+.sheet i {
+  position: absolute;
+}
+
+.folder-back {
+  inset: 18em auto auto 10em;
+  width: 84em;
+  height: 66em;
+  border-radius: 14em;
+  background: linear-gradient(#5aa2ff, #2f7bff);
+}
+
+.folder-tab {
+  inset: 12em auto auto 10em;
+  width: 40em;
+  height: 20em;
+  border-radius: 10em 12em 0 0;
+  background: #4a95ff;
+}
+
+.sheet {
+  border-radius: 8em;
+  box-shadow: 0 2em 6em rgb(30 60 140 / 20%);
+}
+
+.sheet-back {
+  inset: 22em auto auto 22em;
+  width: 56em;
+  height: 52em;
+  background: white;
+  transform: translate(calc(-6em * var(--open)), calc(-22em * var(--open)))
+    rotate(calc(-10deg * var(--open)));
+}
+
+.sheet-front {
+  inset: 24em auto auto 30em;
+  width: 52em;
+  height: 50em;
+  background: #fff8ef;
+  transform: translate(calc(6em * var(--open)), calc(-30em * var(--open)))
+    rotate(calc(9deg * var(--open)));
+}
+
+.sheet i {
+  inset: 12em auto auto 10em;
+  width: 30em;
+  height: 4em;
+  border-radius: 2em;
+  background: #cdd8ee;
+}
+
+.sheet-back i + i {
+  top: 22em;
+  width: 22em;
+}
+
+.sheet-front i {
+  width: 26em;
+  background: #f1d7bf;
+}
+
+.folder-cover {
+  inset: 36em auto auto 6em;
+  width: 92em;
+  height: 58em;
+  border: 1em solid rgb(255 255 255 / 75%);
+  border-radius: 14em;
+  background: linear-gradient(
+    rgb(150 180 255 / 55%),
+    rgb(120 150 255 / 38%) 55%,
+    rgb(255 255 255 / 70%)
+  );
+  box-shadow: inset 0 1em 1em rgb(255 255 255 / 90%);
+  -webkit-backdrop-filter: blur(9em) saturate(1.5);
+  backdrop-filter: blur(9em) saturate(1.5);
+  transform-origin: 50% 100%;
+  transform: rotateX(calc(34deg * var(--open)))
+    translateY(calc(2em * var(--open)));
+}
+
+.folder-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2rem);
+  padding: 0.4rem 0.85rem;
+  border: 1px solid white;
+  border-radius: 2rem;
+  background: rgb(255 255 255 / 75%);
+  box-shadow: 0 4px 16px -6px rgb(40 60 100 / 25%);
+  color: #22262e;
+  font:
+    500 0.9rem/1.2 system-ui,
+    sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 140ms,
+    transform 140ms;
+}
+
+.glass-folder:focus-visible .folder-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .glass-folder:hover .folder-label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder-icon,
+  .folder-label {
+    transition: none;
+  }
 }

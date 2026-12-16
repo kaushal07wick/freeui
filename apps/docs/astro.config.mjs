@@ -2,9 +2,16 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import { fileURLToPath } from "node:url";
 
+const base = process.env.BASE_PATH || "/freeui";
+const folders = base.replace(/\/$/, "") + "/components/folders/";
+
 export default defineConfig({
   site: process.env.SITE_URL || "https://kaushal07wick.github.io",
-  base: process.env.BASE_PATH || "/freeui",
+  base,
+  redirects: {
+    "/components/glass-folder": folders,
+    "/components/skynet-folders": folders,
+  },
   integrations: [react()],
   devToolbar: { enabled: false },
   vite: {
