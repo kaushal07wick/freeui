@@ -14,7 +14,7 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
   <aside class="browser-rail" id="component-rail">
     <div class="rail-panel">
       <ComponentSidebar current={slug} client:load transition:persist="component-index" />
-      <SiteFooter />
+      <SiteFooter compact />
     </div>
   </aside>
   <article class:list={["browser-document doc-body", { "component-detail": slug }]}>

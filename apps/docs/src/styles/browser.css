@@ -36,8 +36,8 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 }
 .component-index { display: flex; flex-direction: column; min-height: 0; }
 #component-directory { min-height: 0; overflow-y: auto; overscroll-behavior: none; border-top: 1px solid var(--rail-rule); padding: 16px 1px; }
-.rail-panel .foot { flex: none; flex-direction: column; align-items: stretch; gap: 0; margin-top: auto; padding: 8px 0; }
-.rail-panel .foot a { padding-inline: 10px; }
+.rail-panel .foot { flex: none; flex-wrap: nowrap; gap: 4px; margin-top: auto; padding: 4px 0; }
+.rail-panel .foot a { justify-content: center; width: 32px; min-height: 32px; padding: 0; }
 .index-search {
   display: flex; flex: none; align-items: center; gap: 6px; min-height: 38px; margin: 14px 1px 16px; padding: 0 8px;
   background: #fafafa; border: 1px solid #e4e4e4; border-radius: 8px; color: #6b6d71;
@@ -140,7 +140,8 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   .sidebar-toggle { width: 40px; height: 44px; }
   .browser-rail { border: 0; border-bottom: 1px solid var(--rail-rule); }
   .rail-panel { position: static; height: auto; max-height: calc(100dvh - var(--mast-height) - 1px); }
-  .rail-panel .foot { margin-top: 0; padding-block: 4px; }
+  .rail-panel .foot { margin-top: 0; }
+  .rail-panel .foot a { width: 44px; }
   .index-links a, .rail-panel .foot a { min-height: 44px; }
   .browser-document { padding: 24px 16px 48px; }
   .browser-document.component-detail { gap: 10px; padding: 12px 10px 10px; }

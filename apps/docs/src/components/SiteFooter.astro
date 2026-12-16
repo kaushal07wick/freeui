@@ -1,9 +1,21 @@
 ---
 import { ArrowUpRightIcon, BookIcon, GitPullRequestIcon, LawIcon } from "@primer/octicons-react";
 import { base, repo } from "../site";
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const links = [
+  { label: "Documentation", href: base + "/guides/installation/", Icon: BookIcon },
+  { label: "Contribute", href: repo + "/blob/main/CONTRIBUTING.md", Icon: GitPullRequestIcon },
+  { label: "MIT license", href: repo + "/blob/main/LICENSE", Icon: LawIcon },
+];
 ---
 <footer class="foot" aria-label="FreeUI resources">
-  <a href={base + "/guides/installation/"}><BookIcon size={16} /> Documentation</a>
-  <a href={repo + "/blob/main/CONTRIBUTING.md"}><GitPullRequestIcon size={16} /> Contribute <ArrowUpRightIcon size={12} /></a>
-  <a href={repo + "/blob/main/LICENSE"}><LawIcon size={16} /> MIT license <ArrowUpRightIcon size={12} /></a>
+  {links.map(({ label, href, Icon }) => (
+    <a href={href} aria-label={compact ? label : undefined} title={compact ? label : undefined}>
+      <Icon size={16} />
+      {!compact && label}
+      {!compact && href.startsWith(repo) && <ArrowUpRightIcon size={12} />}
+    </a>
+  ))}
 </footer>

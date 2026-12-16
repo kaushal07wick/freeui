@@ -60,8 +60,13 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   expect(await meter.evaluate(el => getComputedStyle(el, "::after").content)).toBe("none");
   await expect(index.locator("a .octicon")).toHaveCount(3);
   const footer = page.locator("#component-rail footer");
-  await expect(footer.getByRole("link")).toHaveText(["Documentation", "Contribute", "MIT license"]);
-  await expect(footer.locator("a > .octicon:first-child")).toHaveCount(3);
+  for (const name of ["Documentation", "Contribute", "MIT license"]) {
+    const link = footer.getByRole("link", { name, exact: true });
+    await expect(link).toHaveAttribute("title", name);
+    await expect(link).toHaveText("");
+    await expect(link.locator("svg")).toHaveCount(1);
+  }
+  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(44);
 });
 
 test("the sidebar toggle appears on header hover and keyboard focus", async ({ page }) => {
