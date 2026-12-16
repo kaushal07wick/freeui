@@ -33,6 +33,7 @@ const componentIcons = {
   "product-segmented-bars": Bars3BottomLeftIcon,
   "grain-gradient-sign-in": ArrowRightEndOnRectangleIcon,
   "cobalt-glass-sign-in": ArrowRightEndOnRectangleIcon,
+  "control-sidebar": ViewColumnsIcon,
   "edge-toggle-sidebar": RectangleGroupIcon,
   "liquid-glass-sidebar": ViewColumnsIcon,
   "cinema-footers": RectangleGroupIcon,

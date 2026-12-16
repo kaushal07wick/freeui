@@ -32,6 +32,8 @@ export const nativeCatalog = [
   { slug: "tea-timer", name: "Tea timer", category: "Widgets", description: "Turn the dial to set a steeping time, then start or pause the countdown.", scripted: true, variants: single },
   { slug: "receipt-printer", name: "Receipt printer", category: "Widgets", description: "Print and tear off an itemized paper receipt.", scripted: true, variants: single },
   { slug: "vu-recorder", name: "VU recorder", category: "Widgets", description: "A simulated playback deck with a moving VU needle, pause, and rewind.", scripted: true, variants: single },
+  { slug: "control-sidebar", name: "Control sidebar", category: "Layout", keywords: ["navigation", "rail", "dashboard", "monochrome", "light", "dark"],
+    description: "A monochrome navigation rail with a sliding selection and a draggable edge. Switch themes in the account menu.", scripted: true, variants: single },
   { slug: "edge-toggle-sidebar", name: "Edge toggle sidebar", category: "Layout", keywords: ["dashboard", "navigation rail", "centered handle", "drag", "collapse"],
     description: "A dashboard sidebar that folds down to an icon rail. Click or drag the handle halfway down its edge.", scripted: true, variants: single },
   { slug: "liquid-glass-sidebar", name: "Liquid glass sidebar", category: "Layout", keywords: ["film reels", "sidebar", "clear glass", "navigation"],

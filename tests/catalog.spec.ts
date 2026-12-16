@@ -13,7 +13,7 @@ const componentNames = [
   "Folders", "Pixel story card", "Stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "User activity column chart",
-  "Recessed inset", "User chip", "Connection badge", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Edge toggle sidebar", "Glyph scramble links", "Grain gradient sign-in", "Liquid glass sidebar", "Paper textures", "Shop shutter",
+  "Recessed inset", "User chip", "Connection badge", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Control sidebar", "Edge toggle sidebar", "Glyph scramble links", "Grain gradient sign-in", "Liquid glass sidebar", "Paper textures", "Shop shutter",
   "Cursor robot", "Departures board", "Device blueprint", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
