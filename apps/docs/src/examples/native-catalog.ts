@@ -19,6 +19,10 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...designCollections,
+  { slug: "editorial-directory-footer", name: "Editorial directory footer", category: "Footers", keywords: ["sitemap", "directory", "film links"],
+    description: "A four-column film directory with franchise links and a return-to-top control.", scripted: false, variants: single },
+  { slug: "glass-ticket-cta", name: "Glass ticket CTA", category: "Layout", keywords: ["call to action", "ticket", "screening pass"],
+    description: "A glass ticket floats over cobalt arcs. Open the pass to view the screening details.", scripted: false, variants: single },
   { slug: "screening-marquee", name: "Screening marquee", category: "Layout", keywords: ["ticker", "scrolling", "film lineup"],
     description: "A continuous screening lineup with slash dividers and a pause control.", scripted: false, variants: single },
   { slug: "glass-feature-grid", name: "Glass feature grid", category: "Cards", keywords: ["frosted", "waves", "features"],
