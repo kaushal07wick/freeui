@@ -92,6 +92,7 @@ export function AgentSetup() {
         <h2>Connect {clients[tab]}</h2>
         <p>Run this from your FreeUI checkout. {clients[tab]} will start the local MCP server when you open a session.</p>
         <Snippet text={register[tab] + ' node "$PWD/packages/mcp/bin/freeui-mcp.mjs"'} label={"connect " + tab.toLowerCase()} />
+        {tab === "Gemini" && <p>Open Gemini in a trusted project and run <code>gemini mcp list</code> in your terminal to check the connection.</p>}
         <h3>Try it in a conversation</h3>
         <p>Open a new session and ask {clients[tab]} to find something in the library.</p>
         <Snippet text={ask} label="example prompt" prompt />
