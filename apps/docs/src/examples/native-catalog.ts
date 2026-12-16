@@ -1,6 +1,22 @@
 const single = { Default: "index.html" };
 
+export const chartCatalog = [
+  { slug: "payments-funnel", name: "Payments funnel chart", description: "Follow five payment stages, pin a stage, and switch between counts and conversion percentages." },
+  { slug: "retention-step", name: "Retention step chart", description: "Trace weekly retention on a stepped line and move the marker to read each percentage." },
+  { slug: "transaction-dot-matrix", name: "Transaction dot matrix", description: "Explore transaction volumes as columns of green dots with a daily readout." },
+  { slug: "customer-dot-matrix", name: "Customer dot matrix", description: "Compare customer counts across days with a blue dot matrix and a peak-day marker." },
+  { slug: "conversion-columns", name: "Conversion column chart", description: "Compare conversion stages with striped columns and switch reporting periods." },
+  { slug: "product-segmented-bars", name: "Product segmented bar chart", description: "Read five product metrics on horizontal segmented bars and switch months." },
+  { slug: "support-ticket-bubbles", name: "Support ticket bubble chart", description: "Explore ticket counts by status with linked bubbles and summary tiles." },
+  { slug: "user-activity-columns", name: "User activity column chart", description: "Inspect monthly activity by hovering a column or highlighting a user segment." },
+  { slug: "task-progress-fill", name: "Task progress fill chart", description: "Explore task counts and completion percentages in three overlapping fill gauges." },
+  { slug: "portfolio-range", name: "Portfolio range chart", description: "Compare actual and potential portfolio value by dragging a date range or choosing a time period." },
+] as const;
+
 export const nativeCatalog = [
+  ...chartCatalog.map(chart => ({ ...chart, category: "Charts", scripted: true, variants: single } as const)),
+  { slug: "user-chip", name: "User chip", category: "Controls", keywords: ["account", "profile", "notifications"],
+    description: "A recessed account chip with a notification bell, account details, and light and dark themes.", scripted: true, variants: single },
   { slug: "folders", name: "Folders", category: "Cards", keywords: ["Glass folder", "Skynet folder cards", "Original", "Folded pocket", "Clean"], description: "Four interactive folders with layered covers and file previews.", scripted: true, variants: {
     "All folders": "index.html", Glass: "glass.html", Original: "original.html", "Folded pocket": "folded-pocket.html", Clean: "clean.html",
   } },

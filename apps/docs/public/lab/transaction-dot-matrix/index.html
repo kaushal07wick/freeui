@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Transaction dot matrix</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="card kpi tx" data-k="tx">
+        <h2>Transactions</h2>
+        <button class="more" aria-label="Transactions options">
+          <svg width="16" height="4" fill="currentColor">
+            <circle cx="2" cy="2" r="1.6" />
+            <circle cx="8" cy="2" r="1.6" />
+            <circle cx="14" cy="2" r="1.6" />
+          </svg>
+        </button>
+        <div class="menu">
+          <button data-a="replay">Replay animation</button
+          ><button data-a="shuffle">Load next period</button>
+        </div>
+        <div class="row">
+          <div class="big">0</div>
+          <div
+            class="dots"
+            tabindex="0"
+            aria-label="Daily counts. Use the arrow keys to explore."
+          >
+            <div class="pill"></div>
+          </div>
+          <div class="vs">vs last period<b>+0</b></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

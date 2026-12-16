@@ -5,7 +5,10 @@ import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const sidebarNames = [
-  "Aviation stamps", "Folders", "Rocker switch", "Level meter", "Shop shutter",
+  "Aviation stamps", "Folders",
+  "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
+  "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
+  "Rocker switch", "User chip", "Level meter", "Shop shutter",
   "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
@@ -22,7 +25,7 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   const links = index.getByRole("list").getByRole("link");
   await expect(links).toHaveText(sidebarNames);
   const sections = index.getByRole("list");
-  await expect(sections).toHaveCount(5);
+  await expect(sections).toHaveCount(6);
   for (const section of await sections.all()) {
     const names = await section.getByRole("link").allTextContents();
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
@@ -38,6 +41,10 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   await expect(index.getByText("No matching components.")).toBeVisible();
   await index.getByRole("button", { name: "Clear search" }).click();
   await expect(links).toHaveText(sidebarNames);
+  await search.fill("charts");
+  for (const name of ["Customer dot matrix", "Transaction dot matrix"]) {
+    await expect(index.getByRole("link", { name, exact: true })).toBeVisible();
+  }
   await search.fill("rokr swtch");
   await expect(links).toHaveText(["Rocker switch"]);
   await links.click();
@@ -176,6 +183,104 @@ async function checkDownload(page: Page, slug: string) {
     expect(Buffer.from(archive[file]).equals(readFileSync(join(directory, file))), file).toBe(true);
   }
   expect(Buffer.from(archive["FreeUI-LICENSE.txt"]).toString()).toBe(readFileSync("LICENSE", "utf8"));
+}
+
+const standaloneImports = [
+  ["payments-funnel", "Payments", "#heads > *", 5],
+  ["retention-step", "Retention", "#rsvg path", 1],
+  ["transaction-dot-matrix", "Transactions", ".dots .col", 15],
+  ["customer-dot-matrix", "Customers", ".dots .col", 15],
+  ["conversion-columns", "Conversion", ".cbars .cb", 4],
+  ["product-segmented-bars", "Product Performance", ".pp .pr", 5],
+  ["support-ticket-bubbles", "Support Tickets", ".bub .bb", 5],
+  ["user-activity-columns", "User activity", ".cols .uc", 5],
+  ["task-progress-fill", "Task Progress", "#tp .blk", 3],
+  ["portfolio-range", "Portfolio Performance", "#tabs button", 6],
+  ["user-chip", "User chip", ".user-chip", 1],
+] as const;
+
+for (const [slug, heading, marks, count] of standaloneImports) {
+  test(slug + " has an individual preview, prompt, and runnable offline source", async ({ page, context }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", { value: {
+        writeText: async (text: string) => { Object.assign(window, { copied: text }); },
+      } });
+    });
+    const clipboard = () => page.evaluate(() => (window as Window & { copied?: string }).copied ?? "");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("components/" + slug + "/");
+    const frame = page.locator(".detail-stage iframe").contentFrame();
+    await expect(frame.locator(marks)).toHaveCount(count);
+    if (slug !== "user-chip") await expect(frame.getByRole("heading")).toHaveText([heading]);
+    await page.getByRole("button", { name: "Copy prompt" }).click();
+    await expect.poll(clipboard).toContain("/lab/" + slug);
+    await page.getByRole("tab", { name: "Code" }).click();
+    for (const [kind, file] of [["html", "index.html"], ["css", "style.css"], ["js", "script.js"]]) {
+      await checkNativeSource(page, slug, kind, file);
+    }
+    await checkDownload(page, slug);
+    await page.getByRole("button", { name: "Copy component" }).click();
+    await expect.poll(clipboard).toContain("<!doctype html>");
+    const html = await clipboard();
+    const offline = await context.newPage();
+    const errors: string[] = [];
+    offline.on("pageerror", error => errors.push(error.message));
+    await offline.route(/^https?:/, route => { errors.push(route.request().url()); return route.abort(); });
+    await offline.emulateMedia({ reducedMotion: "reduce" });
+    await offline.setContent(html);
+    await expect(offline.locator(marks)).toHaveCount(count);
+    if (slug === "user-chip") {
+      await offline.getByRole("button", { name: "Account details" }).press("Enter");
+      await expect(offline.locator("#account")).toBeVisible();
+      await offline.keyboard.press("Escape");
+      await expect(offline.locator("#account")).toBeHidden();
+      await offline.getByRole("button", { name: "Notifications" }).click();
+      await expect(offline.locator("#notifications")).toBeVisible();
+      await offline.getByRole("button", { name: "Toggle theme" }).click();
+      await expect(offline.locator("html")).toHaveAttribute("data-theme", "dark");
+    } else {
+      expect(html).toContain("data:font/woff2;base64,");
+      await expect(offline.locator(".card, .tp")).toHaveCSS("opacity", "1");
+      if (slug === "payments-funnel") {
+        await offline.locator("#plot").press("ArrowRight");
+        await expect(offline.locator("#inp")).toContainText("payouts");
+        await offline.getByLabel("Chart options").click();
+        await offline.getByRole("menuitem", { name: /Show as %/ }).click();
+        await expect(offline.locator("#heads b").first()).toHaveText("100%");
+      } else if (slug === "retention-step") {
+        await offline.locator("#rfig").press("ArrowRight");
+        await expect(offline.locator("#rpill")).toHaveText("48%");
+      } else if (slug.endsWith("dot-matrix")) {
+        const pill = offline.locator(".pill");
+        const before = await pill.textContent();
+        await offline.locator(".dots").press("ArrowRight");
+        await expect(pill).not.toHaveText(before!);
+      } else if (slug === "task-progress-fill") {
+        await offline.locator(".li").first().focus();
+        await expect(offline.locator("#avgL")).toHaveText("Development progress");
+      } else if (slug === "portfolio-range") {
+        await offline.getByRole("button", { name: "1M" }).click();
+        await expect(offline.locator("#chg")).toHaveText("3.8%");
+        const start = offline.getByRole("slider", { name: "Range start" });
+        const value = Number(await start.getAttribute("aria-valuenow"));
+        await start.press("ArrowRight");
+        await expect(start).toHaveAttribute("aria-valuenow", String(value + 1));
+      } else {
+        const select = offline.getByRole("combobox", { name: "Reporting period" });
+        await select.selectOption({ index: 1 });
+        await expect(select).toHaveValue((await select.locator("option").nth(1).textContent())!);
+        if (slug === "support-ticket-bubbles") {
+          const tile = offline.locator('.tl[data-status="In Progress"]');
+          await tile.focus();
+          const bubble = offline.locator(".bb.hot");
+          await expect(bubble).toHaveAttribute("data-status", "In Progress");
+          await expect(bubble).toHaveText((await tile.locator("span").first().textContent())!);
+        }
+      }
+    }
+    expect(errors).toEqual([]);
+    await offline.close();
+  });
 }
 
 const widgetInteractions = [

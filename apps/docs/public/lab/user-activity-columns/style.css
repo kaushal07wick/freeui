@@ -1,0 +1,328 @@
+@font-face {
+  font-family: Urbanist;
+  src: url("assets/urbanist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#efeff1, #0d0e12);
+  --card: light-dark(#fff, #17191f);
+  --ink: light-dark(#16171b, #f1f2f5);
+  --mute: light-dark(#7f828b, #8a909c);
+  --line: light-dark(#ececef, #2a2e37);
+  --soft: light-dark(#f3f3f5, #20232b);
+  --G: #18c58f;
+  --P: #7a4be6;
+  --R: #f2461e;
+  --Y: #fdc531;
+  --B: #57b3f6;
+  --stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0) 0 6px,
+    rgba(255, 255, 255, 0.42) 6px 8px
+  );
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    16px/1.4 Urbanist,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: 26px;
+  padding: 24px 26px;
+  min-height: 310px;
+  box-shadow:
+    0 18px 40px -28px rgba(20, 24, 40, 0.25),
+    0 1px 3px rgba(20, 24, 40, 0.05);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.gloss {
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.32),
+    inset 0 10px 14px -10px rgba(255, 255, 255, 0.5),
+    0 8px 16px -10px var(--c);
+}
+.str {
+  background: var(--stripe), var(--c) !important;
+  background-size:
+    11.3px 11.3px,
+    auto !important;
+}
+.str:hover,
+.on .str {
+  animation: mv 1s linear infinite;
+}
+@keyframes mv {
+  to {
+    background-position:
+      11.3px 0,
+      0 0;
+  }
+}
+.tipx {
+  position: absolute;
+  z-index: 8;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: light-dark(#16171b, #f1f2f5);
+  color: light-dark(#fff, #16171b);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    left 0.25s cubic-bezier(0.2, 0.9, 0.25, 1),
+    top 0.25s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.tipx.show {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .card {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ua {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  height: 236px;
+  margin-top: 20px;
+}
+.ax {
+  position: relative;
+  font-size: 12px;
+  color: var(--mute);
+}
+.ax::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 22px;
+  bottom: 22px;
+  width: 1.5px;
+  background: var(--line);
+}
+.ax b {
+  position: absolute;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--P);
+}
+.ax span {
+  position: absolute;
+  left: 0;
+}
+.cols {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  height: 100%;
+}
+.dash-l {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 142px;
+  border-top: 1.5px dashed light-dark(#a7a9b0, #4a4f5c);
+}
+.uc {
+  position: relative;
+  width: 52px;
+  height: 100%;
+  cursor: pointer;
+}
+.up,
+.gh {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 15px;
+}
+.up {
+  bottom: calc(100% - 138px);
+  height: 0;
+  background: var(--c);
+  transition:
+    height 0.9s cubic-bezier(0.3, 1.25, 0.5, 1),
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.cap {
+  position: absolute;
+  font-style: normal;
+  left: 50%;
+  width: 26px;
+  height: 3px;
+  margin-left: -13px;
+  border-radius: 3px;
+  background: var(--c);
+  opacity: 0;
+  transition:
+    bottom 0.9s cubic-bezier(0.3, 1.25, 0.5, 1),
+    opacity 0.4s 0.5s,
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.gh {
+  top: 148px;
+  height: 62px;
+  background: light-dark(#f1f1f3, #22252e);
+  box-shadow:
+    inset 0 0 0 2px light-dark(#fff, #2a2e38),
+    0 4px 10px -6px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s;
+}
+.gh.str {
+  --c: light-dark(#e9e9ee, #2a2d37);
+}
+.uc:hover .up,
+.uc:hover .cap {
+  transform: translateY(-6px);
+}
+.uc:hover .gh {
+  background: light-dark(#e7e8ee, #2a2d37);
+}
+.cols:hover .uc:not(:hover) .up {
+  opacity: 0.55;
+}
+.up {
+  transition:
+    height 0.9s cubic-bezier(0.3, 1.25, 0.5, 1),
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.3s;
+}
+.uc em {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 14px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.lg {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.lg span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lg span:hover {
+  color: var(--ink);
+}
+.lg i {
+  font-style: normal;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--c);
+}
+.ua.f .uc:not(.hot) .up {
+  opacity: 0.3;
+}
+@media (max-width: 480px) {
+  .uc {
+    width: 40px;
+  }
+}
+body {
+  display: grid;
+  place-items: center;
+}
+.stage {
+  width: min(100%, 680px);
+  padding: clamp(12px, 3vw, 24px);
+}
+.period {
+  display: inline-flex;
+  align-items: center;
+  background: var(--soft);
+  color: var(--ink);
+  padding: 0 8px 0 12px;
+  gap: 4px;
+  border-radius: 12px;
+}
+.period select {
+  font:
+    500 14px Urbanist,
+    sans-serif;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  height: 38px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.period:focus-within {
+  outline: 2px solid var(--P);
+}
+@media (max-width: 420px) {
+  .card {
+    padding: 18px 14px;
+  }
+  .hd {
+    flex-wrap: wrap;
+  }
+}

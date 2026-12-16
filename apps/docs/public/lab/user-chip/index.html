@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User chip</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <button type="button" class="theme-switch raised" aria-pressed="false">
+      Toggle theme
+    </button>
+
+    <div class="header-actions">
+      <!-- Bell: recessed well + raised button -->
+      <div class="well">
+        <button
+          type="button"
+          class="bell-btn raised"
+          aria-label="Notifications"
+          aria-expanded="false"
+          aria-controls="notifications"
+        >
+          <svg
+            aria-hidden="true"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span class="dot"></span>
+        </button>
+        <section
+          class="chip-panel"
+          id="notifications"
+          aria-label="Notifications"
+          hidden
+        >
+          <strong>Notifications</strong>
+          <p>Welcome to your workspace.</p>
+        </section>
+      </div>
+
+      <!-- User: recessed well + raised avatar and chevron -->
+      <div class="well user-chip">
+        <div class="user-avatar raised">
+          <!-- swap for <img src="..." alt=""> if you have a photo -->
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path
+              d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v1.5h16V19c0-2.8-3.6-5-8-5Z"
+            />
+          </svg>
+        </div>
+        <div class="user-meta">
+          <span class="user-name">Orion Admin</span>
+          <span class="user-role">admin</span>
+        </div>
+        <button
+          type="button"
+          class="user-toggle raised"
+          aria-label="Account details"
+          aria-expanded="false"
+          aria-controls="account"
+        >
+          <svg
+            aria-hidden="true"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <section
+          class="chip-panel"
+          id="account"
+          aria-label="Account details"
+          hidden
+        >
+          <strong>Signed in as Orion Admin</strong>
+          <p>Workspace administrator</p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

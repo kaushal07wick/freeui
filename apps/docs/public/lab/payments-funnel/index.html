@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Payments funnel chart</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="card" id="card">
+        <div class="top">
+          <h1>Payments</h1>
+          <button
+            class="more"
+            id="more"
+            aria-label="Chart options"
+            aria-haspopup="true"
+          >
+            <svg width="18" height="4" viewBox="0 0 18 4" fill="currentColor">
+              <circle cx="2" cy="2" r="1.7" />
+              <circle cx="9" cy="2" r="1.7" />
+              <circle cx="16" cy="2" r="1.7" />
+            </svg>
+          </button>
+        </div>
+        <div class="menu" id="menu" role="menu">
+          <button data-a="replay" role="menuitem">Replay animation</button>
+          <button data-a="pct" role="menuitem">
+            Show as % of initiated <small id="pctS">Off</small>
+          </button>
+          <button data-a="reset" role="menuitem">Reset selection</button>
+        </div>
+        <div
+          class="plot"
+          id="plot"
+          tabindex="0"
+          aria-label="Payments funnel. Use arrow keys to move between stages."
+        >
+          <div class="hl" id="hl"></div>
+          <svg id="svg"></svg>
+          <div class="heads" id="heads"></div>
+          <div class="tip" id="tip"></div>
+        </div>
+
+        <div class="panel" id="panel">
+          <div class="glow" id="glow"></div>
+          <div class="ph">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M10 2.5c.5 4.3 2.7 6.5 7 7-4.3.5-6.5 2.7-7 7-.5-4.3-2.7-6.5-7-7 4.3-.5 6.5-2.7 7-7Z"
+              />
+              <path
+                d="M18.5 13.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z"
+                opacity=".7"
+              />
+            </svg>
+            <span class="q" id="q">What would you like to explore next?</span>
+            <button
+              class="chev"
+              id="chev"
+              aria-label="Collapse prompt"
+              aria-expanded="true"
+            >
+              <svg
+                width="16"
+                height="10"
+                viewBox="0 0 16 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 8l6-6 6 6" />
+              </svg>
+            </button>
+          </div>
+          <div class="iw">
+            <div>
+              <div
+                class="inp"
+                id="inp"
+                contenteditable="true"
+                spellcheck="false"
+                role="textbox"
+                aria-label="Ask about the selected stage"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

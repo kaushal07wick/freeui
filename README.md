@@ -27,9 +27,11 @@ For individual components, copy the matching TSX and CSS files from [the source 
 | --- | --- | --- |
 | RockerSwitch | LevelMeter | ShopShutter |
 
-## Design Labs components
+## Standalone components
 
 The [standalone collection](apps/docs/public/lab) includes Folders, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). The [Folders gallery](apps/docs/public/lab/folders) shows Glass, Original, Folded pocket, and Clean together. The [stamp album](apps/docs/public/lab/aviation-stamps) opens with all nine prints. The Code tab includes each design’s standalone file.
+
+The Charts section has ten standalone charts, from the [payments funnel](apps/docs/public/lab/payments-funnel) to the [portfolio range chart](apps/docs/public/lab/portfolio-range). Each has its own preview, source, and integration prompt. [User chip](apps/docs/public/lab/user-chip) includes account details, notifications, and a light/dark switch. All standalone downloads run offline.
 
 In the Code tab, **Copy component** copies the selected standalone design as a single HTML document with its styles, scripts, images, fonts, and license notices. For React it copies a complete `App.tsx` with the selected example and its styles. Choosing a React component's HTML example copies standalone HTML instead. **Copy file** copies just the file on screen. **Download ZIP** includes every standalone variant and its original assets.
 

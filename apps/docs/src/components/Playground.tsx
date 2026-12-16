@@ -37,7 +37,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const preview = native && base + "/lab/" + slug + "/index.html";
   const componentName = native?.name ?? reactCatalog.find(item => item.slug === slug)!.name;
   const prompt = native
-    ? `Integrate the FreeUI ${componentName} component into my project. Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${view === "Code" && source.name.endsWith(".html") ? source.name : "index.html"} and its linked stylesheet and scripts.`
+    ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${view === "Code" && source.name.endsWith(".html") ? source.name : "index.html"} and its linked stylesheet and scripts.`
     : `Integrate FreeUI’s ${componentName} into my React project using the ${choice} example. Install the GitHub release with:\n${install}\n\n${example.usage.text}`;
 
   async function copyComponent() {

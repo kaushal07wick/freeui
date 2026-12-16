@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, HourglassIcon, ImageIcon, NoteIcon, PulseIcon, RowsIcon, SearchIcon, TableIcon } from "@primer/octicons-react";
+import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, GraphIcon, HourglassIcon, ImageIcon, NoteIcon, PersonIcon, PulseIcon, RowsIcon, SearchIcon, TableIcon } from "@primer/octicons-react";
+import type { chartCatalog } from "../examples/native-catalog";
 import Fuse from "fuse.js/basic";
 import { base, catalog, type Slug } from "../site";
 
 const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
-const index = new Fuse(alphabetical, { keys: ["name", "symbol", "keywords"], threshold: 0.5, ignoreLocation: true });
+const index = new Fuse(alphabetical, { keys: ["name", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
+  "user-chip": PersonIcon,
   "aviation-stamps": ImageIcon,
   "departures-board": TableIcon,
   folders: FileDirectoryIcon,
@@ -19,7 +21,7 @@ const componentIcons = {
   "level-meter": GraphBarVerticalIcon,
   "rocker-switch": BooleanOnIcon,
   "shop-shutter": RowsIcon,
-} satisfies Record<Slug, typeof RowsIcon>;
+} satisfies Record<Exclude<Slug, typeof chartCatalog[number]["slug"]>, typeof RowsIcon>;
 
 export function ComponentSidebar({ current }: { current?: Slug }) {
   const [query, setQuery] = useState("");
@@ -54,7 +56,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
         <div key={title} className="index-group">
           <h2>{title}<span aria-hidden="true">{items.length}</span></h2>
           <ul className="index-links" aria-label={title}>{items.map(item => {
-            const Icon = componentIcons[item.slug];
+            const Icon = item.category === "Charts" ? GraphIcon : componentIcons[item.slug];
             return <li key={item.slug}>
               <a href={base + "/components/" + item.slug + "/"} aria-current={item.slug === current ? "page" : undefined}>
                 <Icon size={16} /> {item.name}

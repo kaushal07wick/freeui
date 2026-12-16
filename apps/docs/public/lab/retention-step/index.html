@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Retention step chart</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="card ret" id="ret">
+        <h2>Retention</h2>
+        <button class="more" aria-label="Retention options">
+          <svg width="16" height="4" fill="currentColor">
+            <circle cx="2" cy="2" r="1.6" />
+            <circle cx="8" cy="2" r="1.6" />
+            <circle cx="14" cy="2" r="1.6" />
+          </svg>
+        </button>
+        <div class="menu">
+          <button data-a="replay">Replay animation</button
+          ><button data-a="shuffle">Load next period</button>
+        </div>
+        <div
+          class="rfig"
+          id="rfig"
+          tabindex="0"
+          aria-label="Weekly retention, January to June. Arrow keys move the marker."
+        >
+          <svg id="rsvg"></svg>
+          <div class="pill" id="rpill"><b>42%</b></div>
+        </div>
+        <div class="months">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span
+          ><span>May</span><span>Jun</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
