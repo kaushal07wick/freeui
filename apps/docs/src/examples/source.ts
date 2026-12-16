@@ -25,7 +25,7 @@ export async function componentFiles(item: ReactEntry) {
       tsx: await highlight(slug + ".tsx", controlSource[path + ".tsx"], "tsx"),
       css: await highlight(slug + ".css", controlSource[path + ".css"], "css"),
     };
-    if (slug === "connection-badge") shared.notice = await highlight("Phosphor-LICENSE", glyphLicense, "text");
+    shared.notice = await highlight("Phosphor-LICENSE", glyphLicense, "text");
     const usage = controlDemos["./controls/" + slug + ".tsx"].replace("../../../../../" + collectionControls + "/", "./");
     const example: FileSet = { usage: await highlight("Usage.tsx", usage, "tsx") };
     if (slug === "recessed-inset") example.styles = await highlight("inset-sidebar.css", sidebarStyles, "css");

@@ -28,7 +28,7 @@ for (const item of reactCatalog) {
     await writeFile(join(target, "Usage.tsx"), usage.replace("../../../../../" + item.sourceDir + "/", "./"));
     await copyFile(join(demo, "inset-sidebar.css"), join(target, "inset-sidebar.css"));
   }
-  if (item.slug === "connection-badge") await copyFile(join(source, "Phosphor-LICENSE"), join(target, "Phosphor-LICENSE"));
+  if (item.slug === "connection-badge" || item.slug === "recessed-inset") await copyFile(join(source, "Phosphor-LICENSE"), join(target, "Phosphor-LICENSE"));
   if (item.slug === "shop-shutter") {
     for (const file of ["wordmark.svg", "shutter-halftone.svg", "shutter-enamel.svg"])
       await copyFile(join(publicDir, file), join(target, file));

@@ -16,13 +16,12 @@ test("Control sidebar selects nested pages, switches themes and collapses to a n
   await page.goBack();
   await expect(page.getByRole("link", { name: "Sites", exact: true })).toHaveAttribute("aria-current", "page");
 
-  const account = page.getByRole("button", { name: "Account menu" });
-  await account.click();
+  await more.click();
   const theme = page.getByRole("button", { name: "Dark theme" });
   await theme.press("Enter");
   await expect(rail).toHaveCSS("background-color", "rgb(8, 8, 10)");
   await theme.press("Escape");
-  await expect(account).toBeFocused();
+  await expect(more).toBeFocused();
   await page.getByRole("button", { name: "Collapse sidebar" }).press("Enter");
   await expect(rail).toHaveCSS("width", "64px");
   await page.getByRole("link", { name: "Sites", exact: true }).focus();
@@ -36,6 +35,7 @@ test("Control sidebar works in a narrow viewport and responds to an edge drag", 
   await page.setViewportSize({ width: 360, height: 450 });
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   await page.goto("lab/control-sidebar/index.html#reports");
+  await page.getByRole("button", { name: "Collapse sidebar" }).press("Enter");
   const handle = page.getByRole("button", { name: "Expand sidebar" });
   const box = (await handle.boundingBox())!;
   await page.mouse.move(box.x + 10, box.y + 20);
@@ -45,9 +45,11 @@ test("Control sidebar works in a narrow viewport and responds to an edge drag", 
   await expect(page.getByRole("button", { name: "Collapse sidebar" })).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("link", { name: "Reports", exact: true })).toHaveAttribute("aria-current", "page");
   const nav = page.getByRole("navigation");
-  await expect(nav.getByRole("link")).toHaveCount(4);
-  expect(await nav.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
-  await page.getByRole("button", { name: "Account menu" }).click();
+  await expect(nav.getByRole("link")).toHaveCount(13);
+  expect(await nav.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+  await nav.getByRole("link", { name: "AI", exact: true }).click();
+  await expect(nav.getByRole("link", { name: "AI", exact: true })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("button", { name: "More", exact: true }).click();
   await page.getByRole("button", { name: "Dark theme" }).click();
   await expect(page.locator(".control-sidebar")).toHaveAttribute("data-theme", "light");
 });

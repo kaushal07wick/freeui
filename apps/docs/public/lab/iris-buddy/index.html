@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-skin="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IRIS Buddy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="studio" aria-label="IRIS Buddy playground">
+    <header class="toolbar">
+      <h1>IRIS Buddy</h1>
+      <label class="skin-picker">Skin
+        <select id="skin">
+          <option value="dark">Dark</option><option value="light">Light</option>
+          <option value="cyberpunk">Cyberpunk</option><option value="oldschool">Old school</option>
+        </select>
+      </label>
+    </header>
+    <div class="playground" id="field">
+      <button type="button" class="mascot" id="buddy" aria-label="Open IRIS Buddy chat" aria-haspopup="dialog" aria-controls="chat" aria-expanded="false">
+        <span class="posture"><span class="face">
+          <svg width="74" height="86" viewBox="0 0 74 86" aria-hidden="true">
+            <line x1="37" y1="14" x2="37" y2="4" stroke="var(--edge)" stroke-width="2.5"/>
+            <circle class="tip" cx="37" cy="4" r="3.4" fill="var(--accent)"/>
+            <g class="feet" fill="var(--foot)"><rect x="16" y="72" width="16" height="11" rx="5.5"/><rect x="42" y="72" width="16" height="11" rx="5.5"/></g>
+            <rect x="10" y="14" width="54" height="60" rx="18" fill="var(--shell)" stroke="var(--edge)" stroke-width="2.5"/>
+            <rect x="17" y="24" width="40" height="28" rx="11" fill="var(--belly)"/>
+            <g fill="var(--socket)"><circle cx="29" cy="38" r="7.6"/><circle cx="45" cy="38" r="7.6"/></g>
+            <g class="pupils" fill="var(--eye)"><circle cx="29" cy="38" r="3.6"/><circle cx="45" cy="38" r="3.6"/></g>
+            <g class="lids" stroke="var(--eye)" stroke-width="2.4" stroke-linecap="round"><path d="M24.5 38h9m7 0h9"/></g>
+            <rect x="31" y="58" width="12" height="3.2" rx="1.6" fill="var(--edge)" opacity=".85"/>
+            <rect class="visor" x="15" y="29" width="44" height="18" rx="9" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+            <g class="hat"><ellipse cx="37" cy="15" rx="24" ry="5.5" fill="#4a3320" stroke="#2c1d10" stroke-width="1.5"/><path d="M24 15Q24 2 37 2Q50 2 50 15Z" fill="#5d4126" stroke="#2c1d10" stroke-width="1.5"/><rect x="24" y="10" width="26" height="3.6" fill="#2c1d10"/></g>
+          </svg>
+        </span></span>
+        <span class="pin" aria-hidden="true">📌</span>
+      </button>
+    </div>
+    <footer class="controls">
+      <p>Click to chat. Drag to pin. Shake to roam.</p>
+      <button type="button" id="motion" aria-pressed="false">Let roam</button>
+    </footer>
+  </main>
+
+  <dialog id="chat" aria-labelledby="chat-title">
+    <header class="chat-header">
+      <span class="chat-icon" aria-hidden="true">🤖</span>
+      <div><strong id="chat-title">IRIS <span>Buddy</span></strong><small>Local demo replies</small></div>
+      <button type="button" class="close" aria-label="Close chat">✕</button>
+    </header>
+    <div class="scroll" id="thread">
+      <div id="welcome">
+        <p><strong>Hi, I’m Buddy.</strong> Ask me about camera health, traffic, or alerts in the demo workspace.</p>
+        <div class="prompts">
+          <button type="button">Last 2 FRS alerts</button><button type="button">Camera health</button><button type="button">Vehicle count today</button>
+        </div>
+      </div>
+      <div id="messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+    </div>
+    <details class="launcher"><summary>⊞ Jump to module</summary><div class="tiles" id="tiles"></div></details>
+    <form id="compose">
+      <input id="query" aria-label="Message to Buddy" placeholder="Ask Buddy…" maxlength="500" autocomplete="off" required>
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+  </dialog>
+</body>
+</html>

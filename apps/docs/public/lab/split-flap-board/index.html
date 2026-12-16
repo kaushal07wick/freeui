@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split-flap message board</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="flap-demo">
+  <main class="studio">
+    <split-flap-board message="OSMOGREP&#10;SYSTEMS ONLINE"></split-flap-board>
+    <form class="composer">
+      <label for="message">Board message</label>
+      <textarea id="message" name="message" rows="2" maxlength="1024" spellcheck="false">OSMOGREP
+SYSTEMS ONLINE</textarea>
+      <div class="composer-actions">
+        <button type="button" class="flap-example">Next example</button>
+        <button type="submit">Display message</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

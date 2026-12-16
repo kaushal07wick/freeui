@@ -165,7 +165,8 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   background: #f5f5f5;
 }
 .detail-stage > * { max-width: 100%; }
-.playground > [role="tabpanel"]:has(> .stage-recessed-inset) { min-height: 360px; }
+.stage-recessed-inset { padding: 0; }
+.stage-recessed-inset .inset-rail-well { height: 100%; }
 .stage-assistant-orb { container-type: size; color-scheme: light dark; background: light-dark(#f8f8f9, #0a0a0c); }
 .stage-assistant-orb .fu-orb-stage { inline-size: min(100cqi, 100cqb, 540px); }
 .overview-sample:has(.fu-orb-stage) { container-type: size; }

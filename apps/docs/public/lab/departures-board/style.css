@@ -126,7 +126,6 @@ button:active {
   border-radius: 4px;
   background: linear-gradient(#f5f5f3, #f1f1ef);
   overflow: hidden;
-  perspective: 200px;
 }
 .flap canvas {
   position: absolute;
@@ -147,22 +146,13 @@ button:active {
 .flap.platform {
   background: #191a17;
 }
-.flap.flipping canvas {
-  animation: flip-letter 0.34s ease both;
-  animation-delay: var(--delay, 0ms);
-}
-@keyframes flip-letter {
-  0% {
-    transform: rotateX(80deg);
-    opacity: 0.1;
-  }
-  65% {
-    transform: rotateX(-15deg);
-    opacity: 1;
-  }
-  100% {
-    transform: none;
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .departures footer {
   position: absolute;
@@ -222,7 +212,4 @@ button:active {
     animation: none !important;
     transition: none !important;
   }
-}
-.is-asleep * {
-  animation-play-state: paused !important;
 }

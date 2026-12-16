@@ -1,19 +1,14 @@
 @font-face { font-family: "Control Sidebar Geist"; src: url("assets/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
-.cs-demo { margin: 0; display: grid; place-items: center; min-height: 100svh; background: #f3f3f5; }
-.cs-demo:has(.control-sidebar[data-theme="dark"]) { background: #18181b; }
-.cs-well {
-  padding: 5px; border-radius: 25px 0 0 25px; background: #dedee2;
-  box-shadow: inset 0 2px 4px #0004, inset 0 -1px #fff6;
-}
-.cs-well:has([data-theme="dark"]) { background: #29292d; }
+.cs-demo { margin: 0; min-height: 100svh; background: #f5f5f7; }
+.cs-demo:has(.control-sidebar[data-theme="dark"]) { background: #151518; }
 .control-sidebar {
   --surface: #fff; --soft: #f2f2f3; --border: #ececee; --text: #141416; --muted: #55555b;
   --on-selected: #fff; --selected: linear-gradient(180deg,#2a2a2e,#111113); --selected-edge: #111113;
   --inset: linear-gradient(180deg,#ededf0,#f4f4f6); --inset-shadow: inset 0 1px 2px #10101421,inset 0 -1px #ffffff80;
   --step: 46px; --tile: 40px; color-scheme: light;
   position: relative; box-sizing: border-box; display: flex; flex-direction: column;
-  width: 180px; height: min(368px, calc(100svh - 24px)); border-radius: 20px 0 0 20px; padding: 0 8px 10px; border-right: 1px solid var(--border);
+  width: 180px; height: 100svh; max-width: calc(100% - 10px); padding: 0 8px; border-right: 1px solid var(--border);
   background: var(--surface); color: var(--text); font: 500 12px/1.4 "Control Sidebar Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   -webkit-font-smoothing: antialiased; transition: width 200ms ease;
 }
@@ -30,18 +25,18 @@
 }
 .control-sidebar svg { display: block; width: 21px; height: 21px; fill: currentColor; }
 .control-sidebar .cs-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
-.control-sidebar :is(.cs-brand,.cs-row,.cs-account) {
+.control-sidebar .cs-row {
   position: relative; display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: center; width: 100%;
 }
-.control-sidebar :is(.cs-brand,.cs-row,.cs-account) svg { justify-self: center; }
-.control-sidebar :is(.cs-brand,.cs-row,.cs-account) span { padding-left: 3px; white-space: nowrap; overflow: hidden; transition: opacity 120ms; }
-.control-sidebar[data-expanded="false"] :is(.cs-brand,.cs-row,.cs-account) span { visibility: hidden; opacity: 0; }
-.control-sidebar .cs-brand { flex: 0 0 64px; font-size: 13px; font-weight: 600; }
-.control-sidebar .cs-brand svg { width: 29px; height: 29px; }
-@media (prefers-reduced-motion: no-preference) { .cs-brand svg { animation: cs-orbit 16s linear infinite; } }
-@keyframes cs-orbit { to { transform: rotate(1turn); } }
-.control-sidebar nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
-.cs-group { position: relative; margin-top: 4px; }
+.control-sidebar .cs-row svg { justify-self: center; }
+.control-sidebar .cs-row span { padding-left: 3px; white-space: nowrap; overflow: hidden; transition: opacity 120ms; }
+.control-sidebar[data-expanded="false"] .cs-row span { visibility: hidden; opacity: 0; }
+.control-sidebar nav { flex: 1; min-height: 0; padding: 16px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.cs-group { position: relative; }
+.cs-intelligence { margin-top: 23px; }
+.cs-intelligence::before { content: ""; position: absolute; inset: -12px 8px auto; border-top: 1px solid var(--border); }
+.cs-more-trigger::after { content: ""; position: absolute; right: 12px; border-block: 4px solid transparent; border-left: 5px solid currentColor; opacity: .6; }
+.control-sidebar[data-expanded="false"] .cs-more-trigger::after { display: none; }
 .control-sidebar .cs-row { height: var(--step); color: var(--muted); font-weight: 400; isolation: isolate; }
 .cs-indicator, .cs-row::before {
   position: absolute; left: calc((48px - var(--tile)) / 2); right: 6px; top: calc((var(--step) - var(--tile)) / 2);
@@ -55,15 +50,12 @@
 .cs-row:active :is(svg,span) { translate: 0 1px; }
 .control-sidebar .cs-row:not([aria-current],[data-selected]):hover { color: var(--text); }
 .control-sidebar :is(a,button):focus-visible { outline: 2px solid var(--text); outline-offset: -2px; border-radius: 8px; }
-.control-sidebar .cs-account { flex: 0 0 38px; margin-top: 10px; }
-.control-sidebar .cs-account svg { width: 36px; height: 36px; padding: 9px; background: var(--soft); border-radius: 9px; }
 .control-sidebar .cs-edge {
   position: absolute; z-index: 1; right: -10px; top: 50%; transform: translateY(-50%); display: grid; place-items: center;
-  width: 20px; height: 40px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); opacity: 0;
-  transition: opacity 120ms; touch-action: none; cursor: ew-resize; user-select: none;
+  width: 20px; height: 40px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); box-shadow: inset 0 1px 2px #13131b1a;
+  touch-action: none; cursor: ew-resize; user-select: none;
 }
 .cs-edge svg { width: 14px; height: 14px; }
-.control-sidebar:is(:hover,:focus-within) .cs-edge, .control-sidebar .cs-edge[data-dragging] { opacity: 1; }
 .cs-menu, .cs-tip { position: fixed; inset: auto; margin: 0; width: max-content; max-width: calc(100vw - 12px); }
 .cs-menu { max-height: calc(100svh - 12px); overflow: auto; padding: 4px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); box-shadow: 0 8px 28px #0002; }
 .cs-menu :is(a,button) { display: flex; width: 100%; align-items: center; gap: 9px; min-height: 34px; padding: 0 10px; border-radius: 6px; }
@@ -72,7 +64,6 @@
 .cs-theme[aria-pressed="true"] svg:first-child, .cs-theme[aria-pressed="false"] svg:nth-child(2) { display: none; }
 .cs-theme[aria-pressed="true"]::after { content: "✓"; }
 .cs-tip { pointer-events: none; padding: 7px 12px; border: 0; border-radius: 7px; background: var(--selected-edge); color: var(--on-selected); font-size: 13px; }
-@media (hover: none) { .control-sidebar .cs-edge { opacity: 1; } }
-@media (max-height: 380px) { .control-sidebar { --step: 40px; --tile: 34px; } }
-@media (max-height: 320px) { .control-sidebar { --step: 34px; --tile: 30px; } }
+@media (max-height: 850px) { .control-sidebar { --step: 40px; --tile: 34px; } }
+@media (max-height: 620px) { .control-sidebar { --step: 34px; --tile: 30px; } }
 @media (prefers-reduced-motion: reduce) { .control-sidebar, .control-sidebar * { transition: none !important; } }

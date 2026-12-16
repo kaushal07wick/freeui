@@ -18,8 +18,8 @@ const componentNames = [
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart",
   "Portfolio range chart", "Product segmented bar chart", "Retention step chart", "Support ticket bubble chart",
   "Task progress fill chart", "User activity column chart",
-  "Recessed inset", "User chip",
-  "Assistant orb", "Connection badge", "Upload HUD",
+  "Command search", "Recessed inset", "User chip",
+  "Assistant orb", "Connection badge", "IRIS Buddy", "Upload HUD",
   "ASCII Monolith sidebar", "Blocks Command", "Cobalt glass sign-in", "Control sidebar",
   "Edge toggle sidebar", "Frosted Phosphor sidebar", "Glyph scramble links", "Grain gradient sign-in", "Halftone wordmark footer",
   "Liquid Edge sidebar", "Liquid glass sidebar", "Paper textures", "Pixel Rail sidebar", "Rail Morph", "Shop shutter",
@@ -27,7 +27,7 @@ const componentNames = [
   "Cat mark", "Comet mark", "Eye mark", "Hourglass mark", "Jellyfish mark", "Keyhole mark", "Lantern mark",
   "Lighthouse mark", "Moon mark", "Moth mark", "Mushroom mark", "Octopus mark", "Orbit mark", "Owl mark",
   "Paper plane mark", "Planchette mark", "Prompt mark", "Radar mark", "Slime mark", "Tide mark", "Vortex mark",
-  "Cursor robot", "Departures board", "Device blueprint", "Halftone storm cloud", "Halftone type specimen", "Mac mini hand", "Rain window", "Receipt printer",
+  "Cursor robot", "Departures board", "Split-flap message board", "Device blueprint", "Halftone storm cloud", "Halftone type specimen", "Mac mini hand", "Rain window", "Receipt printer",
   "Tea timer", "Turntable", "VU recorder",
 ];
 
@@ -257,25 +257,35 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
       await expect(preview.locator("[data-compact]")).toHaveCount(6);
       await expect(badges.first()).toHaveAttribute("title", "Online");
     } else {
-      const rail = preview.getByRole("complementary", { name: "Reel Archive sidebar" });
-      const nav = rail.getByRole("navigation");
-      await expect(nav.getByRole("button")).toHaveCount(4);
-      await expect(rail).toHaveCSS("border-top-right-radius", "0px");
-      await expect(rail).toHaveCSS("border-bottom-right-radius", "0px");
-      const screenings = nav.getByRole("button", { name: "Screenings" });
-      await screenings.hover();
-      await expect(screenings).toHaveCSS("box-shadow", /inset/);
-      const hoverShadow = await screenings.evaluate(el => getComputedStyle(el).boxShadow);
-      await page.mouse.down();
-      await expect(screenings).toHaveCSS("translate", "0px 1px");
-      await expect(screenings).not.toHaveCSS("box-shadow", hoverShadow);
-      await page.mouse.up();
-      await expect(screenings).toHaveAttribute("aria-current", "page");
-      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
-      const theme = rail.getByRole("button", { name: "Dark mode" });
-      await theme.press("Space");
-      await expect(theme).toHaveAttribute("aria-pressed", "false");
+      const rail = preview.getByRole("complementary", { name: "Control sidebar" });
+      const nav = rail.getByRole("navigation", { name: "Primary navigation" });
+      await expect(nav.getByRole("button")).toHaveText([
+        "Home", "Sites", "SD-WAN", "Wi-Fi", "Tunnels", "Security", "Access", "Devices",
+        "Clients", "Alerts", "Reports", "More", "Cameras", "AI",
+      ]);
       await expect(rail).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(0);
+      const sites = nav.getByRole("button", { name: "Sites", exact: true });
+      await sites.hover();
+      await expect(sites).toHaveCSS("box-shadow", /inset/);
+      const hoverShadow = await sites.evaluate(el => getComputedStyle(el).boxShadow);
+      await page.mouse.down();
+      await expect(sites).toHaveCSS("translate", "0px 1px");
+      await expect(sites).not.toHaveCSS("box-shadow", hoverShadow);
+      await page.mouse.up();
+      await expect(sites).toHaveAttribute("aria-current", "page");
+      const more = nav.getByRole("button", { name: "More", exact: true });
+      await more.press("Enter");
+      const theme = rail.getByRole("button", { name: "Dark theme" });
+      await theme.press("Space");
+      await expect(theme).toHaveAttribute("aria-pressed", "true");
+      await expect(rail).toHaveCSS("background-color", "rgb(8, 8, 10)");
+      await theme.press("Escape");
+      await expect(more).toBeFocused();
+      await rail.getByRole("button", { name: "Collapse sidebar" }).press("Enter");
+      await expect(rail.getByRole("button", { name: "Expand sidebar" })).toHaveAttribute("aria-expanded", "false");
+      await expect(sites).toHaveAttribute("title", "Sites");
+      await rail.getByRole("button", { name: "Expand sidebar" }).press("Space");
       await page.setViewportSize({ width: 360, height: 550 });
       const bounds = await rail.boundingBox();
       const stage = await preview.boundingBox();
@@ -292,8 +302,8 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
     const compiled = ts.transpileModule(app, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
     const standalone = {} as { default: ComponentType };
     new Function("exports", "require", compiled.outputText)(standalone, createRequire(import.meta.url));
-    expect(renderToStaticMarkup(createElement(standalone.default))).toContain(slug === "connection-badge" ? "Unverified" : 'aria-label="Archive navigation"');
-    if (slug === "connection-badge") expect(app).toContain("Copyright (c) 2020 Phosphor Icons");
+    expect(renderToStaticMarkup(createElement(standalone.default))).toContain(slug === "connection-badge" ? "Unverified" : 'aria-label="Primary navigation"');
+    expect(app).toContain("Copyright (c) 2020 Phosphor Icons");
     await page.getByRole("button", { name: "Copy prompt" }).click();
     await expect.poll(copied).toContain("collections/network-overview/controls");
   });

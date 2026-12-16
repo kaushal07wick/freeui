@@ -1,42 +1,114 @@
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { RecessedInset } from "../../../../../collections/network-overview/controls/recessed-inset";
 import "./inset-sidebar.css";
 
-const sections = [
-  { name: "Home", path: "m3 10 9-7 9 7v10h-6v-6H9v6H3z" },
-  { name: "Screenings", path: "M3 5h18v12H3z M12 17v4 M8 21h8" },
-  { name: "Film reels", path: "M21 11a9 9 0 1 0-9 9h8 M10 7h.1 M15.5 10h.1 M13 15h.1 M7.5 12h.1" },
-  { name: "Reports", path: "M4 20h16 M6 16v-4 M12 16V5 M18 16V9" },
-];
+// Phosphor Icons (MIT). The license accompanies the example.
+const glyphs = {
+  "House": "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z",
+  "Buildings": "M239.73,208H224V96a16,16,0,0,0-16-16H164a4,4,0,0,0-4,4V208H144V32.41a16.43,16.43,0,0,0-6.16-13,16,16,0,0,0-18.72-.69L39.12,72A16,16,0,0,0,32,85.34V208H16.27A8.18,8.18,0,0,0,8,215.47,8,8,0,0,0,16,224H240a8,8,0,0,0,8-8.53A8.18,8.18,0,0,0,239.73,208ZM76,184a8,8,0,0,1-8.53,8A8.18,8.18,0,0,1,60,183.72V168.27A8.19,8.19,0,0,1,67.47,160,8,8,0,0,1,76,168Zm0-56a8,8,0,0,1-8.53,8A8.19,8.19,0,0,1,60,127.72V112.27A8.19,8.19,0,0,1,67.47,104,8,8,0,0,1,76,112Zm40,56a8,8,0,0,1-8.53,8,8.18,8.18,0,0,1-7.47-8.26V168.27a8.19,8.19,0,0,1,7.47-8.26,8,8,0,0,1,8.53,8Zm0-56a8,8,0,0,1-8.53,8,8.19,8.19,0,0,1-7.47-8.26V112.27a8.19,8.19,0,0,1,7.47-8.26,8,8,0,0,1,8.53,8Z",
+  "ShareNetwork": "M212,200a36,36,0,1,1-69.85-12.25l-53-34.05a36,36,0,1,1,0-51.4l53-34a36.09,36.09,0,1,1,8.67,13.45l-53,34.05a36,36,0,0,1,0,24.5l53,34.05A36,36,0,0,1,212,200Z",
+  "WifiHigh": "M244.35,92.8l-104,125.43A15.93,15.93,0,0,1,128,224h0a15.93,15.93,0,0,1-12.31-5.77L11.65,92.8A15.65,15.65,0,0,1,8.11,80.91,15.93,15.93,0,0,1,14.28,70.1,186.67,186.67,0,0,1,128,32,186.67,186.67,0,0,1,241.72,70.1a15.93,15.93,0,0,1,6.17,10.81A15.65,15.65,0,0,1,244.35,92.8Z",
+  "Plugs": "M149.66,149.66,131.31,168l18.35,18.34a8,8,0,0,1-11.32,11.32L132,191.31l-23.31,23.32a32.06,32.06,0,0,1-45.26,0l-5.37-5.38-28.4,28.41a8,8,0,0,1-11.32-11.32l28.41-28.4-5.38-5.37a32,32,0,0,1,0-45.26L64.69,124l-6.35-6.34a8,8,0,0,1,11.32-11.32L88,124.69l18.34-18.35a8,8,0,0,1,11.32,11.32L99.31,136,120,156.69l18.34-18.35a8,8,0,0,1,11.32,11.32Zm88-131.32a8,8,0,0,0-11.32,0l-28.4,28.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L124,64.69l-6.34-6.35a8,8,0,0,0-11.32,11.32l80,80a8,8,0,0,0,11.32-11.32L191.31,132l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,28.41-28.4A8,8,0,0,0,237.66,18.34Z",
+  "ShieldCheck": "M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z",
+  "Key": "M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM180,92a16,16,0,1,1,16-16A16,16,0,0,1,180,92Z",
+  "HardDrives": "M208,40H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40ZM180,92a12,12,0,1,1,12-12A12,12,0,0,1,180,92Z M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm-28,52a12,12,0,1,1,12-12A12,12,0,0,1,180,188Z",
+  "Users": "M164.47,195.63a8,8,0,0,1-6.7,12.37H10.23a8,8,0,0,1-6.7-12.37,95.83,95.83,0,0,1,47.22-37.71,60,60,0,1,1,66.5,0A95.83,95.83,0,0,1,164.47,195.63Zm87.91-.15a95.87,95.87,0,0,0-47.13-37.56A60,60,0,0,0,144.7,54.59a4,4,0,0,0-1.33,6A75.83,75.83,0,0,1,147,150.53a4,4,0,0,0,1.07,5.53,112.32,112.32,0,0,1,29.85,30.83,23.92,23.92,0,0,1,3.65,16.47,4,4,0,0,0,3.95,4.64h60.3a8,8,0,0,0,7.73-5.93A8.22,8.22,0,0,0,252.38,195.48Z",
+  "Warning": "M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z",
+  "ChartBar": "M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16h8V136a8,8,0,0,1,8-8H72a8,8,0,0,1,8,8v64H96V88a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8V200h16V40a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8V200h8A8,8,0,0,1,232,208Z",
+  "SecurityCamera": "M248,136a8,8,0,0,0-8,8v16H195.31L177,141.66l50.34-50.35a16,16,0,0,0,0-22.62L189.66,31h0L171.31,12.69a16,16,0,0,0-22.63,0L2.92,158.94A10,10,0,0,0,10,176H49.37l35.32,35.31a16,16,0,0,0,22.62,0L165.66,153,184,171.31A15.86,15.86,0,0,0,195.31,176H240v16a8,8,0,0,0,16,0V144A8,8,0,0,0,248,136ZM160,24l12.69,12.69L49.37,160H24.46Z",
+  "Brain": "M212,76V72a44,44,0,0,0-74.86-31.31,3.93,3.93,0,0,0-1.14,2.8v88.72a4,4,0,0,0,6.2,3.33A47.67,47.67,0,0,1,167.68,128a8.18,8.18,0,0,1,8.31,7.58,8,8,0,0,1-8,8.42,32,32,0,0,0-32,32v33.88a4,4,0,0,0,1.49,3.12,47.92,47.92,0,0,0,74.21-17.16,4,4,0,0,0-4.49-5.56A68.06,68.06,0,0,1,192,192h-7.73a8.18,8.18,0,0,1-8.25-7.47,8,8,0,0,1,8-8.53h8a51.6,51.6,0,0,0,24-5.88v0A52,52,0,0,0,212,76Zm-12,36h-4a36,36,0,0,1-36-36V72a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4a8,8,0,0,1,0,16ZM88,28A44.05,44.05,0,0,0,44,72v4a52,52,0,0,0-4,94.12h0A51.6,51.6,0,0,0,64,176h7.73A8.18,8.18,0,0,1,80,183.47,8,8,0,0,1,72,192H64a67.48,67.48,0,0,1-15.21-1.73,4,4,0,0,0-4.5,5.55A47.93,47.93,0,0,0,118.51,213a4,4,0,0,0,1.49-3.12V176a32,32,0,0,0-32-32,8,8,0,0,1-8-8.42A8.18,8.18,0,0,1,88.32,128a47.67,47.67,0,0,1,25.48,7.54,4,4,0,0,0,6.2-3.33V43.49a4,4,0,0,0-1.14-2.81A43.85,43.85,0,0,0,88,28Zm8,48a36,36,0,0,1-36,36H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,76V72a8,8,0,0,1,16,0Z",
+  "Graph": "M200,152a31.84,31.84,0,0,0-19.53,6.68l-23.11-18A31.65,31.65,0,0,0,160,128c0-.74,0-1.48-.08-2.21l13.23-4.41A32,32,0,1,0,168,104c0,.74,0,1.48.08,2.21l-13.23,4.41A32,32,0,0,0,128,96a32.59,32.59,0,0,0-5.27.44L115.89,81A32,32,0,1,0,96,88a32.59,32.59,0,0,0,5.27-.44l6.84,15.4a31.92,31.92,0,0,0-8.57,39.64L73.83,165.44a32.06,32.06,0,1,0,10.63,12l25.71-22.84a31.91,31.91,0,0,0,37.36-1.24l23.11,18A31.65,31.65,0,0,0,168,184a32,32,0,1,0,32-32Zm0-64a16,16,0,1,1-16,16A16,16,0,0,1,200,88ZM80,56A16,16,0,1,1,96,72,16,16,0,0,1,80,56ZM56,208a16,16,0,1,1,16-16A16,16,0,0,1,56,208Zm144-8a16,16,0,1,1,16-16A16,16,0,0,1,200,200Z",
+  "CellSignalFull": "M208,40V200a16,16,0,0,1-16,16H32A16,16,0,0,1,20.7,188.68l160-160A16,16,0,0,1,208,40Z",
+  "Cube": "M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,120,47.65,76,128,32l80.35,44Zm8,99.64V133.83l80-43.78v85.76Z",
+  "SlidersHorizontal": "M32,80a8,8,0,0,1,8-8H77.17a28,28,0,0,1,53.66,0H216a8,8,0,0,1,0,16H130.83a28,28,0,0,1-53.66,0H40A8,8,0,0,1,32,80Zm184,88H194.83a28,28,0,0,0-53.66,0H40a8,8,0,0,0,0,16H141.17a28,28,0,0,0,53.66,0H216a8,8,0,0,0,0-16Z",
+  "DotsThree": "M224,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V96A16,16,0,0,0,224,80ZM60,140a12,12,0,1,1,12-12A12,12,0,0,1,60,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm68,0a12,12,0,1,1,12-12A12,12,0,0,1,196,140Z",
+  "SidebarSimple": "M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z",
+  "Moon": "M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z",
+} as const;
+const network = [
+  ["Home", "House"],
+  ["Sites", "Buildings"],
+  ["SD-WAN", "ShareNetwork"],
+  ["Wi-Fi", "WifiHigh"],
+  ["Tunnels", "Plugs"],
+  ["Security", "ShieldCheck"],
+  ["Access", "Key"],
+  ["Devices", "HardDrives"],
+  ["Clients", "Users"],
+  ["Alerts", "Warning"],
+  ["Reports", "ChartBar"],
+] as const;
+const intelligence = [
+  ["Cameras", "SecurityCamera"],
+  ["AI", "Brain"],
+] as const;
+const morePages = [
+  ["Topology", "Graph"],
+  ["WAN links", "CellSignalFull"],
+  ["Applications", "Cube"],
+  ["Remote access", "Key"],
+  ["Network admin", "SlidersHorizontal"],
+] as const;
+
+function Glyph({ name }: { name: keyof typeof glyphs }) {
+  return <svg viewBox="0 0 256 256" aria-hidden="true"><path d={glyphs[name]} /></svg>;
+}
 
 export default function Example() {
-  const [active, setActive] = useState("Home");
-  const [dark, setDark] = useState(true);
+  const id = useId();
+  const menu = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState("");
+  const [expanded, setExpanded] = useState(true);
+  const [dark, setDark] = useState(false);
+
+  function choose(name: string) {
+    setActive(name);
+    menu.current?.hidePopover();
+  }
+
+  function row([name, icon]: readonly [string, keyof typeof glyphs]) {
+    return <RecessedInset key={name} className="inset-rail-row" aria-label={name}
+      title={expanded ? undefined : name} aria-current={active === name ? "page" : undefined}
+      onClick={() => choose(name)}>
+      <Glyph name={icon} /><span>{name}</span>
+    </RecessedInset>;
+  }
 
   return (
     <div className="inset-rail-well" data-theme={dark ? "dark" : "light"}>
-      <aside className="inset-rail" aria-label="Reel Archive sidebar">
-        <header className="inset-rail-brand">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="16" cy="16" r="12.5" /><circle cx="16" cy="16" r="8" />
-            <circle cx="16" cy="16" r="2.5" fill="currentColor" stroke="none" />
-          </svg>
-          Reel Archive
-        </header>
-        <nav aria-label="Archive navigation">
-          {sections.map(({ name, path }) => (
-            <RecessedInset key={name} aria-current={active === name ? "page" : undefined} onClick={() => setActive(name)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
-              {name}
+      <aside className="inset-rail" data-expanded={expanded} aria-label="Control sidebar">
+        <nav id={id + "-nav"} aria-label="Primary navigation">
+          <div role="group" aria-label="Network">
+            {network.map(row)}
+            <RecessedInset id={id + "-trigger"} className="inset-rail-row inset-rail-more" aria-label="More"
+              title={expanded ? undefined : "More"} popoverTarget={id + "-more"}
+              data-selected={morePages.some(([name]) => name === active) || undefined}>
+              <Glyph name="DotsThree" /><span>More</span>
             </RecessedInset>
-          ))}
+          </div>
+          <div className="inset-rail-intelligence" role="group" aria-label="Intelligence">
+            {intelligence.map(row)}
+          </div>
         </nav>
-        <footer>
-          <RecessedInset aria-pressed={dark} onClick={() => setDark(!dark)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" /></svg>
-            Dark mode<span className="inset-rail-switch" aria-hidden="true" />
+        <button type="button" className="inset-rail-edge" aria-expanded={expanded} aria-controls={id + "-nav"}
+          aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
+          onClick={() => { menu.current?.hidePopover(); setExpanded(!expanded); }}>
+          <Glyph name="SidebarSimple" />
+        </button>
+        <div ref={menu} id={id + "-more"} popover="auto" className="inset-rail-menu" aria-label="More network pages"
+          onToggle={event => {
+            if (event.newState !== "open" || !menu.current) return;
+            const anchor = document.getElementById(id + "-trigger")!.getBoundingClientRect();
+            const panel = event.currentTarget;
+            panel.style.left = Math.max(4, Math.min(anchor.right + 10, window.innerWidth - panel.offsetWidth - 4)) + "px";
+            panel.style.top = Math.max(4, Math.min(anchor.top, window.innerHeight - panel.offsetHeight - 4)) + "px";
+            panel.querySelector("button")?.focus({ preventScroll: true });
+          }}>
+          {morePages.map(row)}
+          <RecessedInset className="inset-rail-row" aria-pressed={dark} onClick={() => setDark(!dark)}>
+            <Glyph name="Moon" /><span>Dark theme</span>
           </RecessedInset>
-        </footer>
+        </div>
       </aside>
     </div>
   );

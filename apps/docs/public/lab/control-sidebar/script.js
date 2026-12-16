@@ -23,14 +23,14 @@
   });
 
   function selectLink() {
-    const active = links.find(link => link.hash === location.hash) || links[0];
+    const active = links.find(link => link.hash === location.hash);
     for (const link of links) {
       if (link === active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
     const moreTrigger = rail.querySelector('[popovertarget="cs-more"]');
-    moreTrigger.toggleAttribute("data-selected", more.contains(active));
-    const row = more.contains(active) ? moreTrigger : active;
+    moreTrigger.toggleAttribute("data-selected", more.contains(active ?? null));
+    const row = more.contains(active ?? null) ? moreTrigger : active;
     for (const group of nav.querySelectorAll(".cs-group")) {
       const index = [...group.querySelectorAll(".cs-row")].indexOf(row);
       group.querySelector(".cs-indicator").hidden = index < 0;
@@ -43,10 +43,9 @@
   function place(panel, trigger) {
     const anchor = trigger.getBoundingClientRect();
     const { width, height } = panel.getBoundingClientRect();
-    const account = trigger.classList.contains("cs-account") && panel !== tip;
-    let x = account ? anchor.left : anchor.right + 10;
-    if (!account && x + width > innerWidth && anchor.left >= width + 10) x = anchor.left - width - 10;
-    const y = account ? anchor.top - height - 6 : anchor.top + (panel === tip ? (anchor.height - height) / 2 : 0);
+    let x = anchor.right + 10;
+    if (x + width > innerWidth && anchor.left >= width + 10) x = anchor.left - width - 10;
+    const y = anchor.top + (panel === tip ? (anchor.height - height) / 2 : 0);
     panel.style.left = Math.max(4, Math.min(x, innerWidth - width - 4)) + "px";
     panel.style.top = Math.max(4, Math.min(y, innerHeight - height - 4)) + "px";
   }
@@ -81,7 +80,7 @@
   addEventListener("resize", dismiss);
 
   function showTip(event) {
-    const button = event.target.closest(".cs-row,.cs-account");
+    const button = event.target.closest(".cs-row");
     if (!button || rail.dataset.expanded === "true" || menus.some(menu => menu.matches(":popover-open"))) return;
     tipAnchor = button;
     tip.textContent = button.getAttribute("aria-label");
@@ -101,7 +100,7 @@
     edge.setAttribute("aria-label", expanded ? "Collapse sidebar" : "Expand sidebar");
     dismiss();
   }
-  setExpanded(!matchMedia("(max-width: 600px)").matches);
+  setExpanded(!matchMedia("(max-width: 220px)").matches);
 
   let drag;
   let skipClick = false;

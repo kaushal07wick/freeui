@@ -1,0 +1,143 @@
+split-flap-board {
+  display: block;
+  inline-size: 100%;
+  container-type: inline-size;
+  color-scheme: dark;
+}
+.sf-case {
+  --gap: clamp(1px, .28cqw, 4px);
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  gap: var(--gap);
+  padding: clamp(7px, 2.35cqw, 32px);
+  border: 1px solid #363738;
+  border-radius: clamp(5px, 1.25cqw, 20px);
+  background: linear-gradient(153deg, #262728 0%, #161718 31%, #111112 65%, #252526);
+  box-shadow: inset 0 1px 0 #515253, inset 0 -2px 1px #090909, 0 3px 2px #0004, 0 14px 30px -15px #000a;
+}
+.sf-case::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --screw: radial-gradient(circle, #171718 14%, #464647 24%, #19191a 41%, transparent 58%);
+  --s: clamp(3px, .85cqw, 11px);
+  --inset: .58cqw;
+  background: var(--screw) left var(--inset) top var(--inset) / var(--s) var(--s) no-repeat,
+    var(--screw) right var(--inset) top var(--inset) / var(--s) var(--s) no-repeat,
+    var(--screw) left var(--inset) bottom var(--inset) / var(--s) var(--s) no-repeat,
+    var(--screw) right var(--inset) bottom var(--inset) / var(--s) var(--s) no-repeat;
+}
+.sf-row { display: grid; grid-template-columns: repeat(22, minmax(0, 1fr)); gap: var(--gap); }
+.sf-cell {
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: .73;
+  overflow: hidden;
+  border-radius: clamp(.5px, .27cqw, 3px);
+  background: #080909;
+  box-shadow: 0 0 0 1px #080909;
+  color: #f2edda;
+  font: 650 3.6cqw/1 Arial, Helvetica, sans-serif;
+  text-align: center;
+  perspective: 12cqw;
+}
+.sf-cell::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: calc(50% - .03em) 0 auto;
+  height: max(.06em, 1px);
+  background: linear-gradient(90deg, #111 0 7%, #070808 7% 93%, #111 93%);
+  box-shadow: 0 1px 0 #ffffff08;
+  pointer-events: none;
+}
+.sf-leaf {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.sf-leaf::before {
+  content: attr(data-glyph);
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 200%;
+  left: 0;
+}
+.sf-top {
+  top: 0;
+  transform-origin: bottom;
+  background: linear-gradient(180deg, #303132 0%, #262728 85%, #232425);
+  box-shadow: inset 0 .03em 0 #ffffff0e;
+}
+.sf-top::before { top: 0; }
+.sf-bottom {
+  bottom: 0;
+  transform-origin: top;
+  color: #e8e3d2;
+  background: linear-gradient(180deg, #212223 0%, #28292a 75%, #242526 100%);
+}
+.sf-bottom::before { bottom: 0; }
+.sf-turn-top, .sf-turn-bottom { display: none; z-index: 1; }
+.sf-turning .sf-turn-top, .sf-turning .sf-turn-bottom { display: block; will-change: transform; }
+.sf-turning .sf-turn-top { animation: sf-drop .095s ease-in both; }
+.sf-turning .sf-turn-bottom { animation: sf-land .095s ease-out both; }
+@keyframes sf-drop { 0% { transform: rotateX(0); } 50%, 100% { transform: rotateX(-90deg); } }
+@keyframes sf-land { 0%, 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .sf-turning .sf-turn-top, .sf-turning .sf-turn-bottom { display: none; animation: none; }
+}
+
+.flap-demo {
+  margin: 0;
+  color-scheme: light;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100svh;
+  color: #31332e;
+  background: #efeee8;
+  font: 500 14px/1.45 system-ui, sans-serif;
+}
+.flap-demo .studio {
+  display: grid;
+  justify-items: center;
+  width: min(92%, 52rem);
+  gap: clamp(16px, 3vw, 32px);
+  padding-block: clamp(15px, 5vh, 40px);
+}
+.flap-demo .composer { display: grid; gap: 6px; width: min(100%, 36rem); }
+.flap-demo .composer label { font-size: .84rem; }
+.flap-demo textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.7rem;
+  padding: 8px 11px;
+  resize: vertical;
+  border: 1px solid #b8b8ad;
+  border-radius: 5px;
+  background: #faf9f3;
+  color: #242622;
+  font: .8rem/1.45 ui-monospace, monospace;
+}
+.flap-demo .composer-actions { display: flex; justify-content: flex-end; gap: 7px; padding-top: 2px; }
+.flap-demo button {
+  padding: 7px 11px;
+  border: 1px solid #2b2e28;
+  border-radius: 5px;
+  background: #2b2e28;
+  color: #fcfbf3;
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+.flap-demo button:hover { background: #484b40; }
+.flap-demo .flap-example { background: transparent; border-color: #b8b8ad; color: #3a3d33; }
+.flap-demo .flap-example:hover { background: #e4e5d9; }
+.flap-demo :is(button, textarea):focus-visible { outline: 2px solid #636d35; outline-offset: 2px; }

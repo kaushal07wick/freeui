@@ -39,6 +39,6 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 </div>
 
 <style>
-  .overview-sample:has(:global(.inset-rail-well)) { container-type: size; }
-  .overview-sample :global(.inset-rail-well) { font-size: min(12px, 4.3cqh); }
+  .overview-sample:has(:global(.inset-rail-well)) { container-type: size; padding: 0; }
+  .overview-sample :global(.inset-rail-well) { height: 100%; font-size: min(12px, 1.95cqh); }
 </style>
