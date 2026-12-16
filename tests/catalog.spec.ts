@@ -121,14 +121,6 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   await expect(index.locator('a svg[fill="currentColor"][aria-hidden="true"]')).toHaveCount(await index.getByRole("link").count());
   const chartGlyphs = await index.getByRole("list", { name: "Charts" }).locator("svg").evaluateAll(icons => icons.map(icon => icon.innerHTML));
   expect(new Set(chartGlyphs).size).toBe(chartGlyphs.length);
-  const footer = page.locator("#component-rail footer");
-  for (const name of ["Documentation", "Contribute", "MIT license"]) {
-    const link = footer.getByRole("link", { name, exact: true });
-    await expect(link).toHaveAttribute("title", name);
-    await expect(link).toHaveText("");
-    await expect(link.locator('svg[fill="currentColor"][aria-hidden="true"]')).toHaveCount(1);
-  }
-  expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(44);
 });
 
 test("browsing sidebar categories keeps the open preview until a component is selected", async ({ page }) => {
@@ -172,8 +164,8 @@ test("the component list scrolls without extending the page below the preview", 
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(viewport.height);
     expect(await page.evaluate(() => scrollY)).toBe(0);
     await page.getByRole("searchbox").fill("robot");
-    const footer = page.locator("#component-rail footer");
-    expect(await footer.evaluate(el => el.getBoundingClientRect().bottom)).toBeCloseTo(viewport.height, 0);
+    await expect(directory.getByRole("link", {name: "Cursor robot"})).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(viewport.height);
   }
 });
 
@@ -209,8 +201,8 @@ test("the directory uses the viewport and expands when the sidebar closes", asyn
     await expect.poll(() => gallery.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(columns);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport);
   }
-  await expect(page.locator("footer:not([inert] footer)")).toHaveCount(1);
-  await expect(rail.locator("footer")).toBeVisible();
+  await expect(page.locator("footer:not([inert] footer)")).toHaveCount(0);
+  await expect(rail.getByRole("link", {name: "Docs", exact: true})).toBeVisible();
   await expect(page.locator("html")).toHaveCSS("overscroll-behavior-y", "none");
   const before = (await gallery.boundingBox())!;
   await page.getByRole("button", { name: "Close sidebar" }).click();

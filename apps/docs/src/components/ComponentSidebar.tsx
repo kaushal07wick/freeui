@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRightEndOnRectangleIcon, RectangleGroupIcon, ViewColumnsIcon, SquaresPlusIcon,
+  BookOpenIcon, ArrowRightEndOnRectangleIcon, RectangleGroupIcon, ViewColumnsIcon, SquaresPlusIcon,
   AdjustmentsHorizontalIcon, ArrowTrendingDownIcon, Bars3BottomLeftIcon, Battery50Icon,
   CubeIcon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
   CheckBadgeIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
@@ -136,14 +136,20 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
       </label>
     </div>
     <div id="component-directory" key={term ? "results" : section ?? "root"}>
-      {atRoot ? <ul className="index-links index-sections" aria-label="Catalog categories">
-        {sections.map(name => {
-          const Icon = sectionIcons[name];
-          return <li key={name}><button type="button" id={"index-" + name} onClick={() => browse(name)}>
-            <Icon width={14} height={14} /> {name} <ChevronRightIcon width={14} height={14} />
-          </button></li>;
-        })}
-      </ul> : <div className="index-groups">{visibleGroups.filter(group => group.items.length > 0).map(group =>
+      {atRoot ? <>
+        <ul className="index-links index-sections" aria-label="Catalog categories">
+          {sections.map(name => {
+            const Icon = sectionIcons[name];
+            return <li key={name}><button type="button" id={"index-" + name} onClick={() => browse(name)}>
+              <Icon width={14} height={14} /> {name} <ChevronRightIcon width={14} height={14} />
+            </button></li>;
+          })}
+        </ul>
+        <ul className="index-links index-guides" aria-label="Guides">
+          <li><a href={base + "/guides/cli-mcp/"}><CommandLineIcon width={14} height={14} /> CLI &amp; MCP</a></li>
+          <li><a href={base + "/guides/installation/"}><BookOpenIcon width={14} height={14} /> Docs</a></li>
+        </ul>
+      </> : <div className="index-groups">{visibleGroups.filter(group => group.items.length > 0).map(group =>
         <div key={group.title} className="index-group">
           {group.title !== title && <h3>{group.title}<span aria-hidden="true">{group.items.length}</span></h3>}
           <ul className="index-links" aria-label={group.title}>{group.items.map(item => {

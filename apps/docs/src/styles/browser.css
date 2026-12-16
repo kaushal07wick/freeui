@@ -44,9 +44,6 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   padding: 6px 4px 16px 1px; scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: #babec4 transparent;
 }
 #component-directory:is(:hover, :focus-within) { scrollbar-color: #979da5 transparent; }
-.rail-panel .foot { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: auto; padding: 4px 0; }
-.rail-panel .foot a { justify-content: center; min-height: 34px; padding: 0; color: #555b63; }
-.rail-panel .foot a:is(:hover, :focus-visible) { color: #171819; background: #eff0f1; }
 .index-toolbar { flex: none; margin: 4px 0 10px; }
 .index-heading { margin: 0 0 4px; }
 .index-heading h2, .index-back { width: 100%; min-height: 36px; margin: 0; text-align: center; font: 550 14px/36px system-ui, sans-serif; color: #56585d; }
@@ -71,6 +68,7 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .index-links :is(a, button) { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 5px 9px; border-radius: 6px; color: #3d4148; font-size: .8125rem; line-height: 1.125rem; }
 .index-sections button { width: 100%; border: 0; background: transparent; font-family: inherit; font-weight: 500; }
 .index-sections button svg:last-child { margin-inline-start: auto; color: #8a8d93; }
+.index-guides { margin-top: 9px; border-top: 1px solid var(--rail-rule); padding-top: 8px; }
 .index-links svg { flex: none; color: #555b63; }
 .index-links a:is(:hover, :focus-visible, [aria-current="page"]) svg { color: inherit; }
 .index-links :is(a, button):is(:hover, :focus-visible) { color: #202124; background: #f7f7f7; }
@@ -78,8 +76,8 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .index-links :is(a, button):active { background: #e4e4e5; }
 .rail-panel :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 @media (prefers-reduced-motion: no-preference) {
-  .index-links :is(a, button), .rail-panel .foot a { transition: background-color 140ms ease-out, color 140ms ease-out, transform 110ms ease-out; }
-  .index-links :is(a, button):active, .rail-panel .foot a:active { transform: scale(.96); }
+  .index-links :is(a, button) { transition: background-color 140ms ease-out, color 140ms ease-out, transform 110ms ease-out; }
+  .index-links :is(a, button):active { transform: scale(.96); }
 }
 .index-empty { padding: 2px 8px; font-size: 14px; }
 .index-empty button { color: var(--browser-accent); }
@@ -210,7 +208,7 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   .sidebar-toggle { width: 40px; height: 44px; }
   .browser-rail { border: 0; border-bottom: 1px solid var(--rail-rule); }
   .rail-panel { position: static; height: auto; max-height: calc(100dvh - var(--mast-height) - 1px); }
-  .index-back, .index-links :is(a, button), .rail-panel .foot a { min-height: 44px; }
+  .index-back, .index-links :is(a, button) { min-height: 44px; }
   .browser-document { padding: 24px 16px 48px; }
   .browser-document.component-detail { gap: 10px; padding: 12px 10px 10px; }
   .source-tools { padding: 4px 6px; }

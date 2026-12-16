@@ -5,7 +5,10 @@ test("the agent guide exposes local setup and copies the selected client command
     writeText(value: string) { document.documentElement.dataset.clipboard = value; },
   }}));
   await page.goto("components/");
-  await page.getByRole("link", {name: "CLI & MCP", exact: true}).click();
+  const guides = page.getByRole("navigation", {name: "Component navigation"}).getByRole("list", {name: "Guides"});
+  await expect(guides.getByRole("link")).toHaveText(["CLI & MCP", "Docs"]);
+  await expect(guides.getByRole("link", {name: "Docs", exact:true})).toHaveAttribute("href", /\/guides\/installation\/$/);
+  await guides.getByRole("link", {name: "CLI & MCP", exact: true}).click();
   await expect(page.getByRole("heading", {name: "Use FreeUI in your agent"})).toBeVisible();
   await page.getByRole("tab", {name:"Codex", exact:true}).click();
   await page.getByRole("button", {name:"Copy connect codex"}).click();
@@ -19,4 +22,14 @@ test("the agent guide exposes local setup and copies the selected client command
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.getByRole("tab", {name:"Lovable", exact:true}).click();
   await expect(page.getByRole("tabpanel")).toContainText("publicly reachable server URL");
+});
+
+test("Docs opens from the mobile library menu", async ({page}) => {
+  await page.setViewportSize({width:390,height:780});
+  await page.goto("components/");
+  await page.getByRole("button", {name:"Open sidebar"}).click();
+  const rail = page.getByRole("navigation", {name:"Component navigation"});
+  await rail.getByRole("link", {name:"Docs", exact:true}).click();
+  await expect(page).toHaveURL(/\/guides\/installation\/$/);
+  await expect(page.locator("#install")).toBeVisible();
 });

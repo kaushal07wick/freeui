@@ -1,20 +1,141 @@
 ---
+import { Code } from "astro:components";
+import { ArrowRightIcon, CodeIcon, FileCodeIcon, TerminalIcon } from "@primer/octicons-react";
+import { ShopShutter } from "@kaushal1234/freeui";
 import { CopyButton } from "../../components/CopyButton";
 import Layout from "../../components/Layout.astro";
-import { base, cli, install, repo } from "../../site";
-const example = 'import { ShopShutter } from "@kaushal1234/freeui";\nimport "@kaushal1234/freeui/styles.css";\n\nexport default function Gallery() {\n  return <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>;\n}';
+import { base, cli, install, repo, shutterFinishes, wordmark } from "../../site";
+
+const app = `import { ShopShutter } from "@kaushal1234/freeui";
+import "@kaushal1234/freeui/styles.css";
+
+export default function Gallery() {
+  return (
+    <ShopShutter label="Open gallery" className="gallery-shutter">
+      Welcome to the gallery.
+    </ShopShutter>
+  );
+}`;
+const commands = `npx ${cli}@latest list charts
+npx ${cli}@latest add liquid-glass-sidebar`;
+const theme = `.gallery-shutter {
+  height: 24rem;
+  --fu-open-hem: 32px;
+}`;
+const sections = [
+  ["install", "React quickstart"], ["source", "Component source"], ["theme", "Theming"],
+];
 ---
-<Layout title="Installation" description="Install FreeUI for React 19 or copy individual components into your application." active="guides">
-  <div class="docs-grid"><aside class="doc-nav" aria-label="Guide navigation"><a href={base + "/components/"}>← Component library</a><a href="#install" aria-current="page">Installation</a><a href={base + "/guides/cli-mcp/"}>CLI &amp; MCP</a><a href="#source">Copy the source</a><a href="#theme">Theming</a></aside>
-    <article class="doc-body" id="install"><span class="micro">DOCUMENTATION</span><h1>Installation</h1><p class="lede">Use the versioned package in a React 19 app, or bring a single component into your project.</p>
-      <h2>Install the package</h2><p>Install the React package in a project that supports CSS imports.</p>
-      <div class="code-head"><strong>Terminal</strong><CopyButton text={install} label="Copy command" client:visible /></div><pre><code>{install}</code></pre>
-      <h2>Use a component</h2><p>Import the stylesheet once in your app entry point.</p><div class="code-head"><strong>App.tsx</strong><CopyButton text={example} label="Copy example" client:visible /></div><pre><code>{example}</code></pre>
-      <h2>Find and add a component</h2><p>Use Node.js 22 or later. Search the catalog, then copy a component and its assets into a new folder.</p>
-      <pre><code>{`npx ${cli}@latest list\nnpx ${cli}@latest add liquid-glass-sidebar`}</code></pre>
-      <p><a href={base + "/guides/cli-mcp/"}>Connect a coding agent to the local FreeUI catalog.</a></p>
-      <h2 id="source">Copy the source</h2><p>Choose a component from the <a href={base + "/components/"}>catalog</a>. In <strong>Code</strong>, choose <strong>Copy component</strong> and paste into an HTML file or a React project’s <code>App.tsx</code>. Styles, interactions, and artwork travel with the component. Use <strong>Copy file</strong> for the file on screen, or <strong>Download ZIP</strong> for all standalone variants and their original assets. Keep the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> with redistributed code.</p>
-      <h2 id="theme">Theming</h2><p>Set the visible height of the open shutter on its container.</p><pre><code>{".fu-shop {\n  --fu-open-hem: 32px;\n}"}</code></pre>
-    </article>
-  </div>
+<Layout title="Docs" description="Get started with FreeUI in React, copy a standalone component, and customize its appearance." active="guides">
+  <article class="docs">
+    <header class="docs-intro">
+      <div>
+        <h1>FreeUI Docs</h1>
+        <p>Build with the React package, bring a single component into your project, or explore the catalog with your coding agent.</p>
+        <div class="docs-actions">
+          <a class="primary" href="#install">Get started <ArrowRightIcon size={15} /></a>
+          <a href={base + "/guides/cli-mcp/"}><TerminalIcon size={16} /> CLI &amp; MCP</a>
+        </div>
+      </div>
+      <div class="shutter-demo">
+        <ShopShutter client:load sign={wordmark} texture={shutterFinishes.Halftone} label="Lift shutter">
+          <a class="preview-link" href={base + "/components/shop-shutter/"}>Explore Shop shutter <ArrowRightIcon size={16} /></a>
+        </ShopShutter>
+      </div>
+    </header>
+    <div class="docs-columns">
+      <nav class="contents" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>{sections.map(([id, title]) => <li><a href={"#" + id}>{title}</a></li>)}</ul>
+      </nav>
+      <div class="guide">
+        <section id="install" aria-labelledby="quickstart">
+          <h2 id="quickstart">React quickstart</h2>
+          <p>In a React 19 project with CSS imports enabled, install FreeUI with npm.</p>
+          <div class="snippet">
+            <div class="snippet-bar"><span><TerminalIcon size={15} /> Terminal</span><CopyButton client:visible text={install} label="Copy command" iconOnly /></div>
+            <Code code={install} lang="sh" theme="github-light" />
+          </div>
+          <h3>Render your first component</h3>
+          <p>Import the stylesheet once in your app. Place any content you want to reveal inside <code>ShopShutter</code>.</p>
+          <div class="snippet">
+            <div class="snippet-bar"><span><FileCodeIcon size={15} /> App.tsx</span><CopyButton client:visible text={app} label="Copy example" iconOnly /></div>
+            <Code code={app} lang="tsx" theme="github-light" />
+          </div>
+        </section>
+        <section id="source" aria-labelledby="source-title">
+          <h2 id="source-title">Component source</h2>
+          <p>Use the CLI to find a published component and copy its source, assets, and license notices into a new folder. The CLI runs on Node.js 22 or later.</p>
+          <div class="snippet">
+            <div class="snippet-bar"><span><TerminalIcon size={15} /> Terminal</span><CopyButton client:visible text={commands} label="Copy CLI commands" iconOnly /></div>
+            <Code code={commands} lang="sh" theme="github-light" />
+          </div>
+          <p>To copy from the <a href={base + "/components/"}>component library</a>, open a preview and select <strong>Code → Copy component</strong>. For standalone components, <strong>Download ZIP</strong> includes the individual files. Keep the <a href={repo + "/blob/main/LICENSE"}>license notices</a> with the source.</p>
+          <a class="text-link" href={base + "/guides/cli-mcp/"}>Set up the development CLI and MCP server <ArrowRightIcon size={15} /></a>
+        </section>
+        <section id="theme" aria-labelledby="theme-title">
+          <h2 id="theme-title">Theming</h2>
+          <p>Style a component through its class name. For the shutter above, set its height and how much of the door stays visible when open.</p>
+          <div class="snippet">
+            <div class="snippet-bar"><span><CodeIcon size={15} /> app.css</span><CopyButton client:visible text={theme} label="Copy styles" iconOnly /></div>
+            <Code code={theme} lang="css" theme="github-light" />
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
 </Layout>
+<style>
+  :global(body[data-section="guides"]) { background: #fff; }
+  .docs { --accent: #244eb8; --border: #e1e4ea; --secondary: #525a66; max-width: 76rem; margin: auto; padding: 0 clamp(16px, 5vw, 68px) 72px; color: #202329; }
+  .docs-intro { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(28px, 6vw, 90px); padding-block: clamp(36px, 5vw, 76px); border-bottom: 1px solid var(--border); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(46px, 6vw, 82px); line-height: .98; font-weight: 640; letter-spacing: -.072em; }
+  h2 { font-size: clamp(25px, 3vw, 34px); line-height: 1.15; font-weight: 635; letter-spacing: -.05em; }
+  h3 { margin-top: 24px; font-size: 19px; font-weight: 630; letter-spacing: -.03em; }
+  p { color: var(--secondary); line-height: 1.62; }
+  .docs-intro p { max-width: 41ch; margin-block: 16px 20px; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; }
+  .docs-actions, .docs-actions a, .text-link, .preview-link, .snippet-bar, .snippet-bar > span { display: flex; align-items: center; gap: 8px; }
+  .docs-actions { flex-wrap: wrap; gap: 6px; }
+  .docs-actions a, .preview-link { min-height: 42px; padding: 0 13px; border-radius: 7px; font-size: 14px; font-weight: 620; }
+  .docs-actions .primary { background: #202329; color: #fff; }
+  .docs-actions a:hover, .preview-link:hover { background: #f0f2f5; }
+  .docs-actions .primary:hover { background: #343941; }
+  .shutter-demo { overflow: hidden; border-radius: 12px; border: 1px solid #244eb838; background: #f2f5fc; }
+  .shutter-demo :global(.fu-shop) { height: auto; aspect-ratio: 1.95; }
+  .preview-link, .text-link, .guide p a { color: var(--accent); }
+  .docs-columns { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; gap: clamp(36px, 7vw, 100px); align-items: start; padding-top: clamp(28px, 4vw, 54px); }
+  .contents { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--mast-height) + 30px); }
+  .contents h2 { margin: 4px 0 10px; font-size: 13px; letter-spacing: 0; }
+  .contents ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--border); }
+  .contents a { display: block; padding: 6px 12px; color: var(--secondary); font-size: 13px; }
+  .contents a:hover, .contents a:focus-visible { color: var(--accent); background: #f4f6fb; }
+  .guide { grid-column: 1; grid-row: 1; min-width: 0; }
+  .guide section + section { border-top: 1px solid var(--border); margin-top: 38px; padding-top: 32px; }
+  .guide p { margin-top: 10px; font-size: 15px; }
+  .guide p a { text-decoration: underline; text-underline-offset: 3px; }
+  .guide p code { color: #353d4a; font: .89em var(--mono); }
+  .text-link { width: fit-content; margin-top: 12px; min-height: 40px; font-size: 14px; font-weight: 600; }
+  .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .snippet { margin-top: 16px; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .snippet-bar { justify-content: space-between; padding: 3px 8px 3px 14px; border-bottom: 1px solid var(--border); background: #f7f8fa; color: #4b5360; font: 12px var(--mono); }
+  .snippet-bar :global(.fu-copy) { min-height: 32px; padding: 6px 8px; border: 0; border-radius: 5px; background: transparent; box-shadow: none; color: #454d5b; }
+  .snippet-bar :global(.fu-copy:hover) { background: #e8ebf0; }
+  .snippet :global(pre) { margin: 0; padding: 16px; overflow-x: auto; font: 13px/1.7 var(--mono); }
+  @media (max-width: 760px) {
+    .docs-columns { display: flex; flex-direction: column; gap: 24px; }
+    .contents { position: static; width: 100%; }
+    .contents ul { display: flex; flex-wrap: wrap; gap: 0 14px; border: 0; }
+    .contents a { padding: 9px 0; }
+    .guide { width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .docs-intro { grid-template-columns: 1fr; gap: 24px; }
+    .shutter-demo { width: 100%; max-width: 27rem; }
+    .docs-actions a, .text-link, .contents a { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .docs-actions a, .contents a, .preview-link { transition: background-color .14s ease, color .14s ease; }
+    .docs-actions a:active { transform: translateY(1px); }
+  }
+</style>
