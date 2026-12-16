@@ -39,6 +39,8 @@ In the Code tab, **Copy component** copies the selected standalone design as a s
 
 [Paper textures](apps/docs/public/lab/paper-textures) includes six surfaces for printed film programs. [Sand footer](apps/docs/public/lab/sand-footer) includes the interactive day and night terrain. [Pixel story card](apps/docs/public/lab/pixel-story-card) includes five animated cinema scenes. [Project stamps](apps/docs/public/lab/project-stamps) includes all seven illustrated film covers with their scene notes.
 
+[Glyph scramble footer](apps/docs/public/lab/glyph-scramble-footer) pairs animated directory links with a shimmering ASCII wordmark and a day/night landscape.
+
 [Cursor robot](apps/docs/public/lab/cursor-robot) uses a bundled pointer-tracking Spline scene. Its head follows the pointer or arrow keys. Reduced-motion visitors see a still from the same scene.
 
 [Liquid glass sidebar](apps/docs/public/lab/liquid-glass-sidebar) opens a translucent film library. [Cobalt glass sign-in](apps/docs/public/lab/cobalt-glass-sign-in) includes pointer-reactive cobalt artwork for a Cybertron screening room and a local demo form. The [cinema footer collection](apps/docs/public/lab/cinema-footers) includes 27 film-archive footer layouts.

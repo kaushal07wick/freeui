@@ -89,7 +89,7 @@ test("the copied examples carry their artwork offline", async ({ page, context }
       writeText: (html: string) => { Object.assign(window, { copiedExample: html }); },
     }});
   });
-  for (const slug of ["sand-footer", "project-stamps", "paper-textures"]) {
+  for (const slug of ["sand-footer", "project-stamps", "paper-textures", "glyph-scramble-footer"]) {
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
     await page.getByRole("button", { name: "Copy component" }).click();
@@ -101,6 +101,11 @@ test("the copied examples carry their artwork offline", async ({ page, context }
     await offline.setContent(await copy.jsonValue() as string);
     for (const img of await offline.locator("img").all()) {
       await img.evaluate(async element => { const image = element as HTMLImageElement; image.loading = "eager"; await image.decode(); });
+    }
+    if (slug === "glyph-scramble-footer") {
+      await expect(offline.getByRole("navigation", { name: "Footer" }).getByRole("link")).toHaveCount(17);
+      await expect.poll(() => offline.locator("canvas").evaluate(el => el.width)).toBeGreaterThan(300);
+      expect(await offline.locator("style").textContent()).toContain("data:font/woff2");
     }
     if (slug === "paper-textures") {
       expect(await offline.locator(".tx-dither").evaluate(el => getComputedStyle(el).backgroundImage)).toContain("data:image/png");

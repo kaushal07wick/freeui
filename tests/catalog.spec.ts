@@ -11,7 +11,7 @@ const componentNames = [
   "Aviation stamps", "Folders", "Pixel story card", "Project stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
-  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
+  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Glyph scramble footer", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
   "Cursor robot", "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
