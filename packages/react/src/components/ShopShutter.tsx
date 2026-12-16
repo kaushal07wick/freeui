@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 
 export type ShopShutterProps = {
   children?: ReactNode;
@@ -11,11 +11,10 @@ export type ShopShutterProps = {
   onOpen?: () => void;
 };
 
-const count = 28;
-
 export function ShopShutter({ children, sign, texture, label = "Lift shutter", className = "", onOpen }: ShopShutterProps) {
   const root = useRef<HTMLDivElement>(null);
-  const slats = useRef<(HTMLDivElement | null)[]>([]);
+  const curtain = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(40);
   const position = useRef(0);
   const viewportHeight = useRef(0);
   const frame = useRef(0);
@@ -27,20 +26,21 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
 
   function paint(fraction: number, height: number) {
     position.current = fraction;
-    const pitch = height / count;
+    const rows = curtain.current!.children;
+    const pitch = height / rows.length;
     const radius = pitch * (1.65 + fraction * .65);
     const distance = fraction * (height + radius * Math.PI);
     const tangent = Math.min(distance, radius + .5 * pitch);
     root.current?.style.setProperty("--fu-roll-height", `${tangent + pitch * .1}px`);
     root.current?.style.setProperty("--fu-roll-phase", `${-distance}px`);
     root.current?.style.setProperty("--fu-rise", `${Math.min(distance, height)}px`);
-    slats.current.forEach((slat, i) => {
-      if (!slat) return;
+    for (let i = 0; i < rows.length; i++) {
+      const slat = rows[i] as HTMLDivElement;
       const center = (i + .5) * pitch;
       const offset = center - distance - tangent;
       if (offset <= -Math.PI * radius) {
         slat.style.visibility = "hidden";
-        return;
+        continue;
       }
       slat.style.visibility = "";
       // Above the tangent, each slat follows the same circular drum by arc length.
@@ -48,7 +48,7 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
       const y = tangent + (angle ? -Math.sin(angle) * radius : offset);
       const depth = radius * (Math.cos(angle) - 1);
       slat.style.transform = `translate3d(0,${y - center}px,${depth}px) rotateX(${angle}rad)`;
-    });
+    }
   }
 
   function settle(end: number) {
@@ -70,15 +70,25 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
     tick(time);
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = root.current!;
-    const observer = new ResizeObserver(() => {
-      viewportHeight.current = el.clientHeight;
-      paint(position.current, viewportHeight.current);
-    });
+    function measure() {
+      const height = el.clientHeight;
+      if (!height) return;
+      viewportHeight.current = height;
+      setCount(Math.max(12, Math.min(80, Math.round(height / 17))));
+      paint(position.current, height);
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => { observer.disconnect(); cancelAnimationFrame(frame.current); };
   }, []);
+
+  useLayoutEffect(() => {
+    // Newly mounted slats join the drum at the current lift position.
+    paint(position.current, viewportHeight.current);
+  }, [count]);
 
   function pointerDown(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return;
@@ -115,9 +125,9 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
     <div ref={root} className={`fu-shop ${className}`} style={skin} data-open={open}>
       <div className="fu-shop-content" id={contentId} inert={!open}>{children}</div>
       <div className="fu-shop-roll" aria-hidden="true" />
-      <div className="fu-shop-curtain" aria-hidden="true">
+      <div className="fu-shop-curtain" ref={curtain} aria-hidden="true">
         {Array.from({ length: count }, (_, i) => (
-          <div className="fu-shop-slat" key={i} ref={el => { slats.current[i] = el; }}
+          <div className="fu-shop-slat" key={i}
             style={{ "--row": i, "--grain-x": `${(i * 37) % 101}%`, "--grain-y": `${(i % 5) * 25}%` } as CSSProperties} />
         ))}
       </div>

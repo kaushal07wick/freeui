@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="enamel" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#193d72"/>
-      <stop offset=".035" stop-color="#224d87"/>
-      <stop offset=".095" stop-color="#3e6eb0"/>
-      <stop offset=".13" stop-color="#4979b8"/>
-      <stop offset=".20" stop-color="#3c6cad"/>
-      <stop offset=".39" stop-color="#3665a7"/>
-      <stop offset=".76" stop-color="#305d9e"/>
-      <stop offset=".86" stop-color="#28558f"/>
-      <stop offset=".91" stop-color="#21477b"/>
-      <stop offset=".946" stop-color="#345f9b"/>
-      <stop offset=".964" stop-color="#426ea7"/>
-      <stop offset="1" stop-color="#193b6b"/>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#132d74"/>
+      <stop offset=".04" stop-color="#294caa"/>
+      <stop offset=".085" stop-color="#6087e4"/>
+      <stop offset=".13" stop-color="#446ed4"/>
+      <stop offset=".24" stop-color="#345dc4"/>
+      <stop offset=".44" stop-color="#2a54bb"/>
+      <stop offset=".73" stop-color="#244db2"/>
+      <stop offset=".84" stop-color="#2147a4"/>
+      <stop offset=".89" stop-color="#193a8c"/>
+      <stop offset=".93" stop-color="#3d65bc"/>
+      <stop offset=".96" stop-color="#5178ce"/>
+      <stop offset="1" stop-color="#162f75"/>
     </linearGradient>
     <pattern id="slat" width="960" height="40" patternUnits="userSpaceOnUse">
       <path fill="url(#enamel)" d="M0 0h960v40H0z"/>

@@ -1,7 +1,7 @@
 ---
 import "../styles/site.css";
 import "@kaushal07wick/freeui/styles.css";
-import { base, repo } from "../site";
+import { base, repo, wordmark } from "../site";
 interface Props { title: string; description: string; active?: string; }
 const { title, description, active } = Astro.props;
 ---
@@ -11,18 +11,19 @@ const { title, description, active } = Astro.props;
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · FreeUI</title><meta name="description" content={description} />
     <meta name="page-type" content="software" /><meta name="site-kind" content="software" />
-    <link rel="icon" href={base + "/mark.svg"} type="image/svg+xml" />
+    <link rel="icon" href={base + "/mark.svg?v=chisel-vector"} type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href={base + "/chisel-icon.png"} sizes="180x180" />
   </head>
   <body>
     <slot name="entrance" />
     <noscript><style is:inline>.shop-entrance[open] { display: none; } body:has(.shop-entrance[open]) { overflow: auto; }</style></noscript>
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar"><nav class="wrap mast" aria-label="Main navigation">
-      <a class="brand" href={base + "/"} aria-label="FreeUI home"><img src={base + "/wordmark.svg"} alt="" width="92" height="36" /></a>
+      <a class="brand" href={base + "/"} aria-label="FreeUI home"><img src={wordmark} alt="" width="92" height="36" /></a>
       <div class="navlinks"><a href={base + "/components/"} aria-current={active === "library" ? "page" : undefined}>Components</a><a href={base + "/guides/installation/"} aria-current={active === "guides" ? "page" : undefined}>Docs</a></div>
       <a class="github" href={repo}>GitHub <span aria-hidden="true">↗</span></a>
     </nav></header>
     <main id="main" class="wrap"><slot /></main>
-    <footer class="wrap foot"><a class="brand" href={base + "/"} aria-label="FreeUI home"><img src={base + "/wordmark.svg"} alt="" width="76" height="30" /></a><a href={repo + "/blob/main/LICENSE"}>MIT license</a><a href={repo + "/blob/main/CONTRIBUTING.md"}>Contribute ↗</a></footer>
+    <footer class="wrap foot"><a class="brand" href={base + "/"} aria-label="FreeUI home"><img src={wordmark} alt="" width="76" height="30" /></a><a href={repo + "/blob/main/LICENSE"}>MIT license</a><a href={repo + "/blob/main/CONTRIBUTING.md"}>Contribute ↗</a></footer>
   </body>
 </html>

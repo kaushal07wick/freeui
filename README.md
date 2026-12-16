@@ -1,4 +1,4 @@
-# FreeUI
+# <img src="apps/docs/public/mark.svg" width="32" height="32" alt=""> FreeUI
 
 FreeUI is an MIT-licensed collection of React 19 components. Try a component in the interactive catalog, choose a variant, and copy the matching usage example. Each component also ships as an independent TSX file and stylesheet.
 
@@ -7,7 +7,7 @@ FreeUI is an MIT-licensed collection of React 19 components. Try a component in 
 In a React 19 project with CSS imports, install the versioned GitHub release.
 
 ```sh
-npm install https://github.com/kaushal07wick/freeui/releases/download/v0.1.1/freeui-0.1.1.tgz
+npm install https://github.com/kaushal07wick/freeui/releases/download/v0.1.2/freeui-0.1.2.tgz
 ```
 
 ```tsx

@@ -100,3 +100,18 @@ test("reduced motion opens the entrance immediately and direct catalog links byp
   await page.goto("components/");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("shutter slats keep their narrow pitch when the entrance is resized", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("./");
+  const slats = page.locator(".shop-entrance .fu-shop-slat");
+  const pitch = () => slats.first().evaluate(row => row.getBoundingClientRect().height);
+  await expect.poll(pitch).toBeLessThan(20);
+  const tallCount = await slats.count();
+  await page.setViewportSize({ width: 790, height: 510 });
+  await expect.poll(() => slats.count()).toBeLessThan(tallCount);
+  expect(await pitch()).toBeGreaterThan(15);
+  expect(await pitch()).toBeLessThan(20);
+  await page.getByRole("button", { name: "Lift to enter" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

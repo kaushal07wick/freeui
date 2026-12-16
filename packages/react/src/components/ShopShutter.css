@@ -8,23 +8,23 @@
 .fu-shop-slat {
   position: absolute; inset-inline: 0; top: calc(var(--row) * var(--fu-pitch)); height: calc(var(--fu-pitch) + 1px);
   overflow: hidden; transform-origin: 50% 50%; backface-visibility: hidden;
-  background-color: #28569e;
+  background-color: #244eb8;
   background-image: var(--fu-texture),
-    linear-gradient(180deg, #132f64 0%, #385f9f 5%, #3a69ae 12%, #3464aa 25%, #2e5ca2 70%, #29569a 88%, #234b88 95%, #173670 100%);
+    linear-gradient(#142f74, #446ed2 8%, #335cc2 20%, #2852b9 36%, #244cad 75%, #1c419b 87%, #4169bd 93%, #19387f 100%);
   background-size: 135% 500%, 100% 100%; background-position: var(--grain-x) var(--grain-y), center;
 }
 .fu-shop-slat::before {
   content: ""; position: absolute; inset-inline: 0; top: calc(-1 * var(--row) * var(--fu-pitch)); height: 100cqh;
-  background-image: var(--fu-sign), radial-gradient(ellipse at 42% 32%, #85a7ec17 0%, transparent 56%, #0a295522 100%);
+  background-image: var(--fu-sign), radial-gradient(ellipse at 30% 18%, #9dc6ff2e, transparent 61%, #0719423b);
   background-repeat: no-repeat; background-position: 50% 46%, center; background-size: min(57cqw, 77cqh, 780px) auto, cover;
 }
 .fu-shop-slat::after {
-  content: ""; position: absolute; inset: 0; background: linear-gradient(#0d327326, transparent 8%, #c5d9ff09 12%, transparent 34%, transparent 86%, #17386f12 96%, #0a2a571d);
+  content: ""; position: absolute; inset: 0; background: linear-gradient(#0a245322, transparent 8%, #cddfff0c 13%, transparent 33%, transparent 88%, #07215323);
 }
 .fu-shop-roll {
   position: absolute; inset: 0 0 auto; height: var(--fu-roll-height, 0); pointer-events: none;
-  background: linear-gradient(#16386f, #426da9 30%, #315c9b 63%, #14346d),
-    repeating-linear-gradient(#254c84 0 2px,#5175ac 3px 5px,#345a93 6px 11px);
+  background: linear-gradient(#122c72, #416bc6 30%, #284ba6 63%, #172f75),
+    repeating-linear-gradient(#234194 0 2px,#5074c9 3px 4px,#2a4ea5 5px 9px);
   background-blend-mode: soft-light; background-position: center, center var(--fu-roll-phase, 0);
 }
 .fu-shop-pull {
