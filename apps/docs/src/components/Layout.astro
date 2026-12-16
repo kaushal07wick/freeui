@@ -5,6 +5,8 @@ import "@kaushal07wick/freeui/styles.css";
 import { base, repo, tabIcon, wordmark } from "../site";
 interface Props { title: string; description: string; active?: string; }
 const { title, description, active } = Astro.props;
+// Development pages contain inline CSS that can change after a link was prefetched.
+if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache");
 ---
 <!doctype html>
 <html lang="en" data-type="software" transition:animate="none">

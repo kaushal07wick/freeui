@@ -12,9 +12,13 @@ test("visitors can filter, fuzzy-search, and browse the component directory", as
 
   const index = page.getByRole("navigation", { name: "Component navigation" });
   const links = index.getByRole("link");
-  const names = await links.allTextContents();
-  expect(names).toHaveLength(10);
-  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+  await expect(links).toHaveCount(10);
+  const sections = index.getByRole("list");
+  await expect(sections).toHaveCount(4);
+  for (const section of await sections.all()) {
+    const names = await section.getByRole("link").allTextContents();
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+  }
   await index.getByLabel("Filter by category").selectOption("Feedback");
   await expect(links).toHaveText(["Level meter", "Status badge"]);
   await index.getByRole("link").first().focus();
@@ -35,6 +39,23 @@ test("visitors can filter, fuzzy-search, and browse the component directory", as
   await rocker.focus();
   await page.keyboard.press("Space");
   await expect(rocker).not.toBeChecked();
+});
+
+test("the sidebar keeps its icons and blue highlights on navigation and Back", async ({ page }) => {
+  await page.goto("components/");
+  const index = page.getByRole("navigation", { name: "Component navigation" });
+  const badge = index.getByRole("link", { name: "Status badge" });
+  const slider = index.getByRole("link", { name: "Step slider" });
+  await badge.click();
+  await expect(badge).toHaveCSS("background-color", "rgb(229, 241, 255)");
+  await slider.hover();
+  await expect(slider).toHaveCSS("background-color", "rgb(237, 245, 255)");
+  await slider.click();
+  await expect(slider).toHaveAttribute("aria-current", "page");
+  await page.goBack();
+  await expect(badge).toHaveAttribute("aria-current", "page");
+  await expect(badge).toHaveCSS("background-color", "rgb(229, 241, 255)");
+  await expect(index.locator("a svg")).toHaveCount(10);
 });
 
 test("every component shows its package files and the selected usage example", async ({ page }) => {
