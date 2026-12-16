@@ -53,16 +53,17 @@ button, select { cursor: pointer; }
   .star-action .octicon-star { animation: star-glint var(--cue-duration) ease-in-out var(--cue-delay) infinite; }
   .coffee-action svg { overflow: visible; transform-origin: 50% 80%; animation: cup-tip var(--cue-duration) ease-in-out var(--cue-delay) infinite; }
   .coffee-action .cup-steam { animation: steam-rise var(--cue-duration) ease-out var(--cue-delay) infinite; }
-  .coffee-art::before, .coffee-art::after {
-    content: ""; position: absolute; pointer-events: none; opacity: 0;
-    background: linear-gradient(90deg, #64351f, #aa6a39 65%, #784227);
-  }
+  .coffee-art { --pour-length: clamp(140px, 23vh, 210px); }
+  .coffee-art::before, .coffee-art::after { content: ""; position: absolute; pointer-events: none; opacity: 0; }
   .coffee-art::before {
-    left: 0; top: 7px; width: 2px; height: 12px; border-radius: 50%; transform-origin: top;
-    animation: coffee-pour var(--cue-duration) ease-in-out var(--cue-delay) infinite;
+    left: -23px; top: 9px; width: 24px; height: var(--pour-length); transform-origin: 23px 0;
+    background: url("../assets/coffee-pour.svg") center / 100% 100% no-repeat;
+    animation: coffee-pour var(--cue-duration) linear var(--cue-delay) infinite;
   }
   .coffee-art::after {
-    left: -4px; top: 16px; width: 5px; height: 8px; border-radius: 55% 45% 50% 50% / 80% 75% 35% 35%;
+    left: -19px; top: calc(var(--pour-length) + 3px); width: 6px; height: 9px;
+    border-radius: 55% 45% 50% 50% / 80% 75% 35% 35%;
+    background: radial-gradient(ellipse at 35% 35%, #cc915d, #8e502c 42%, #60341f 80%);
     animation: coffee-drop var(--cue-duration) ease-in var(--cue-delay) infinite;
   }
   .star-glyph { --flare-cycle: calc(var(--cue-duration) * 3); animation: star-flare var(--flare-cycle) ease-out var(--cue-delay) infinite; }
@@ -73,15 +74,18 @@ button, select { cursor: pointer; }
     animation: star-spark var(--flare-cycle) ease-out var(--cue-delay) infinite;
   }
   @keyframes coffee-pour {
-    0%, 4%, 23%, 100% { opacity: 0; transform: rotate(14deg) scaleY(0); }
-    10%, 15% { opacity: 1; transform: rotate(14deg) scaleY(1); }
+    0%, 6% { opacity: 0; transform: scale(.08, .01); clip-path: inset(0); }
+    9% { opacity: 1; transform: scale(.35, .06); }
+    17% { transform: scale(.85, .4); }
+    25%, 34% { opacity: 1; transform: scale(1); clip-path: inset(0); }
+    43% { opacity: 1; clip-path: inset(85% 0 0 round 3px); }
+    46%, 100% { opacity: 0; transform: scale(1); clip-path: inset(100% 0 0); }
   }
   @keyframes coffee-drop {
-    0%, 9%, 46%, 100% { opacity: 0; }
-    9% { transform: scale(.3); }
-    16% { opacity: 1; transform: scale(1); }
-    39% { opacity: .95; transform: translate(-3px, 54px) scale(.85, 1.15); }
-    46%, 100% { transform: translate(-3px, 74px) scale(.7); }
+    0%, 42% { opacity: 0; transform: scale(.7); }
+    45% { opacity: 1; transform: scale(.9, 1.15); }
+    54% { opacity: .95; transform: translateY(32px) scale(.85, 1.2); }
+    60%, 100% { opacity: 0; transform: translateY(72px) scale(.75); }
   }
   @keyframes star-flare {
     0%, 2%, 8%, 100% { filter: none; }
@@ -109,10 +113,9 @@ button, select { cursor: pointer; }
     25% { rotate: 5deg; scale: 1.2; color: #b17400; }
   }
   @keyframes cup-tip {
-    0%, 32%, 100% { rotate: 0deg; translate: 0 0; }
-    7%, 12% { rotate: -48deg; translate: 0 -3px; }
-    20% { rotate: 10deg; translate: 0 0; }
-    25% { rotate: -5deg; translate: 0 -1px; }
+    0%, 48%, 100% { rotate: 0deg; translate: 0 0; }
+    8%, 34% { rotate: -54deg; translate: 0 -3px; }
+    41% { rotate: 7deg; translate: 0 0; }
   }
   @keyframes steam-rise {
     0%, 6%, 30%, 100% { translate: 0 0; opacity: 1; }

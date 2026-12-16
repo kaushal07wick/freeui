@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 180" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="espresso" x1="0" y1="0" x2="0.65" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#51301d"/>
+      <stop offset=".35" stop-color="#a66336"/>
+      <stop offset=".72" stop-color="#854425"/>
+      <stop offset="1" stop-color="#60341f"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#espresso)" d="M23 0C15 2 9 11 7 25C4 44 5 76 5.6 100S7 147 5.8 168C5.5 173 4.4 174 4.4 177C4.4 180.6 9.5 180.6 9.5 177C9.5 174 8 173 7.9 168C7.2 143 9.1 123 8.2 98S6.3 48 10.8 26C13.1 14 17.5 7 23 4Z"/>
+  <path fill="none" stroke="#f1b479" stroke-opacity=".8" stroke-width="1" stroke-linecap="round" d="M18 4.8C8.4 14 6.1 35 6.5 65"/>
+</svg>
