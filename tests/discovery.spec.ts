@@ -1,4 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { nativeCatalog } from "../apps/docs/src/examples/native-catalog";
+import { reactCatalog } from "../apps/docs/src/examples/react-catalog";
+
+test("every component has a share image", async ({ request }) => {
+  for (const { slug } of [...nativeCatalog, ...reactCatalog]) {
+    const image = await request.head("previews/" + slug + ".webp");
+    expect(image.status(), slug).toBe(200);
+    expect(image.headers()["content-type"], slug).toContain("image/webp");
+    expect(Number(image.headers()["content-length"]), slug).toBeGreaterThan(100);
+  }
+});
 
 test("crawlers can read the canonical pages, share artwork and site map without JavaScript", async ({ browser, baseURL, request }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
