@@ -15,6 +15,8 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...chartCatalog.map(chart => ({ ...chart, category: "Charts", scripted: true, variants: single } as const)),
+  { slug: "koi-pond", name: "Koi pond", category: "Backgrounds", keywords: ["fish", "water", "Natural", "Ink", "Violet", "dither", "pond bed"],
+    description: "Koi swim beneath rippling water. Switch between three looks and choose the image beneath the surface.", scripted: true, variants: single },
   { slug: "upload-hud", name: "Upload HUD", category: "Feedback", keywords: ["upload animation", "file", "progress", "gauge", "transfer"],
     description: "Follow a transfer with an orbiting indicator, segmented gauge, live throughput, and an approval state.", scripted: true, variants: single },
   { slug: "user-chip", name: "User chip", category: "Controls", keywords: ["account", "profile", "notifications"],

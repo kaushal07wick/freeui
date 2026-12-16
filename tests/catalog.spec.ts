@@ -9,6 +9,7 @@ import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const componentNames = [
+  "Koi pond",
   "Folders", "Pixel story card", "Stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "User activity column chart",
@@ -41,7 +42,7 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   const links = index.getByRole("list").getByRole("link");
   await expect(links).toHaveText(sidebarNames);
   const sections = index.getByRole("list");
-  await expect(sections).toHaveCount(6);
+  await expect(sections).toHaveCount(7);
   for (const section of await sections.all()) {
     const names = await section.getByRole("link").allTextContents();
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));

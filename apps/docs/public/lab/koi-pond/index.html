@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koi pond</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="freeui-picker.js"></script>
+  <script defer src="assets/koi-engine.js"></script>
+  <script defer src="pond.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="pond-demo" aria-label="Koi pond background">
+    <div class="pond-water" data-look="natural">
+      <img class="pond-still" src="assets/pond-natural.webp" alt="">
+      <canvas role="button" tabindex="0" aria-label="Feed the koi" aria-keyshortcuts="Enter Space" title="Double-tap to feed the koi, or focus the pond and press Enter">Koi pond</canvas>
+    </div>
+    <div class="pond-tools" aria-label="Pond appearance" role="group">
+      <fieldset aria-label="Pond look">
+        <label><input type="radio" name="look" value="natural" data-poster="assets/pond-natural.webp" checked>Natural</label>
+        <label><input type="radio" name="look" value="ink" data-poster="assets/pond-ink.webp">Ink</label>
+        <label><input type="radio" name="look" value="violet" data-poster="assets/pond-violet.webp">Dither</label>
+      </fieldset>
+      <freeui-picker>
+        <select aria-label="Background image">
+          <option value="">Original water</option>
+          <option value="assets/backdrops/river-stones.webp">River stones</option>
+          <option value="assets/backdrops/basalt.webp">Basalt</option>
+          <option value="assets/backdrops/green-water.webp">Green water</option>
+        </select>
+      </freeui-picker>
+    </div>
+    <p class="pond-message" role="status" hidden></p>
+  </main>
+</body>
+</html>

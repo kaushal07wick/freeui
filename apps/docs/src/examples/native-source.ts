@@ -13,7 +13,7 @@ export function nativeSourceNames(item: NativeEntry) {
     const dependencies = readdirSync(join(lab, item.slug)).filter(name => /\.(css|js)$/.test(name) && !name.startsWith("gallery.")).sort();
     return [...Object.values(item.variants), ...dependencies];
   }
-  return [...Object.values(item.variants), "style.css", ...(item.scripted ? ["script.js"] : []), ...(existsSync(join(lab, item.slug, "freeui-picker.js")) ? ["freeui-picker.js"] : [])];
+  return [...Object.values(item.variants), "style.css", ...(item.scripted ? ["script.js"] : []), ...(item.slug === "koi-pond" ? ["pond.js"] : []), ...(existsSync(join(lab, item.slug, "freeui-picker.js")) ? ["freeui-picker.js"] : [])];
 }
 
 export async function nativeSourceFile(item: NativeEntry, name: string) {

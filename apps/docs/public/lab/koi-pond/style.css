@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 500 14px/1.4 system-ui, sans-serif; color: #282b2b; }
+.pond-demo { position: relative; min-height: 100svh; isolation: isolate; background: #123d3e; }
+.pond-water, .pond-water canvas, .pond-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pond-water { background-size: cover; background-position: center; overflow: hidden; }
+.pond-water canvas { display: block; }
+.pond-water canvas:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.pond-still { display: block; object-fit: cover; }
+.pond-water[data-backdrop] .pond-still { mix-blend-mode: soft-light; }
+.pond-tools { position: absolute; z-index: 1; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; justify-content: center; align-items: center; gap: 8px; width: max-content; max-width: calc(100% - 24px); padding: 5px; border: 1px solid #dedfdb; border-radius: 11px; background: #fafaf8; box-shadow: 0 3px 16px #041b1e24; }
+.pond-tools fieldset { display: flex; gap: 2px; padding: 0; margin: 0; border: 0; }
+.pond-tools label { position: relative; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.pond-tools input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pond-tools label:has(:checked) { color: #fff; background: #244645; }
+.pond-tools label:has(:focus-visible) { outline: 2px solid #34748c; outline-offset: 1px; }
+.pond-tools freeui-picker { --picker-height: 34px; width: 132px; padding-left: 6px; border-left: 1px solid #d7dbd8; }
+.pond-message { position: absolute; bottom: 74px; left: 50%; transform: translateX(-50%); padding: 4px 10px; margin: 0; border-radius: 5px; background: #fafaf8; font-size: 12px; }
+[hidden] { display: none !important; }
+@media (max-width: 355px) {
+  .pond-tools { gap: 2px; }
+  .pond-tools label { padding-inline: 6px; }
+  .pond-tools freeui-picker { width: 114px; }
+}

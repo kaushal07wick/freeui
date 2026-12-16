@@ -18,6 +18,7 @@ const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
   "activity-skyline": CubeIcon,
+  "koi-pond": SwatchIcon,
   "connection-badge": CheckBadgeIcon,
   "conversion-columns": ChartBarIcon,
   "cursor-robot": CpuChipIcon,
