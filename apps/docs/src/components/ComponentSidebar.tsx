@@ -31,6 +31,7 @@ const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
   "mac-mini-hand": CpuChipIcon,
   "activity-skyline": CubeIcon,
   "koi-pond": SwatchIcon,
+  "assistant-orb": ChatBubbleLeftRightIcon,
   "connection-badge": CheckBadgeIcon,
   "conversion-columns": ChartBarIcon,
   "cursor-robot": CpuChipIcon,

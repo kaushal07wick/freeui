@@ -17,7 +17,7 @@ const componentNames = [
   "Portfolio range chart", "Product segmented bar chart", "Retention step chart", "Support ticket bubble chart",
   "Task progress fill chart", "User activity column chart",
   "Recessed inset", "User chip",
-  "Connection badge", "Upload HUD",
+  "Assistant orb", "Connection badge", "Upload HUD",
   "ASCII Monolith sidebar", "Blocks Command", "Cinema footers", "Cobalt glass sign-in", "Control sidebar",
   "Edge toggle sidebar", "Frosted Phosphor sidebar", "Glyph scramble links", "Grain gradient sign-in", "Halftone wordmark footer",
   "Liquid Edge sidebar", "Liquid glass sidebar", "Paper textures", "Pixel Rail sidebar", "Rail Morph", "Shop shutter",

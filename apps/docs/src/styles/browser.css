@@ -170,6 +170,11 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 }
 .detail-stage > * { max-width: 100%; }
 .playground > [role="tabpanel"]:has(> .stage-recessed-inset) { min-height: 360px; }
+.stage-assistant-orb { container-type: size; color-scheme: light dark; background: light-dark(#f8f8f9, #0a0a0c); }
+.stage-assistant-orb .fu-orb-stage { inline-size: min(100cqi, 100cqb, 540px); }
+.overview-sample:has(.fu-orb-stage) { container-type: size; }
+.overview-sample .fu-orb-stage { width: min(100cqi, 100cqb); }
+.playground:has(.stage-assistant-orb) .example-options { flex-wrap: wrap; }
 .stage-shop-shutter, .stage-native { padding: 0; }
 .stage-shop-shutter .fu-shop { width: 100%; height: 100%; background: #edf3f8; }
 /* The footer collection follows the document scroll so its contents stay alongside the designs. */

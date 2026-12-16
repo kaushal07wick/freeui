@@ -8,7 +8,7 @@ test("each component ships types, an export, standalone source and its styleshee
   const sourceFiles = await readdir(directory);
   const styles = await readFile(new URL(import.meta.resolve("@kaushal1234/freeui/styles.css")), "utf8");
   const names = sourceFiles.filter(name => name.endsWith(".tsx")).map(name => name.slice(0, -4)).sort();
-  assert.deepEqual(names, ["ShopShutter"]);
+  assert.deepEqual(names, ["AssistantOrb", "ShopShutter"]);
   assert.deepEqual(Object.keys(components).sort(), names);
   for (const name of names) {
     assert.ok(sourceFiles.includes(name + ".css"));

@@ -15,6 +15,17 @@ export default function Gallery() {
 }
 ```
 
+Use `AssistantOrb` for the Control dashboard face. Its `status` prop accepts `healthy`, `attention`, `unavailable`, or `loading`. Loading holds the thinking expression while a request is pending.
+
+```tsx
+import { AssistantOrb } from "@kaushal1234/freeui";
+import "@kaushal1234/freeui/styles.css";
+
+<AssistantOrb status={pending ? "loading" : "healthy"} />
+```
+
+Set `emotion` to `happy`, `giggling`, `laughing`, `sad`, `crying`, or `thinking` to choose the expression it returns to after pointer or keyboard interactions.
+
 Installation, source files, and the local documentation site are available in the [FreeUI repository](https://github.com/kaushal07wick/freeui). MIT licensed.
 
 This package includes the complete source catalog. Run `npm exec -- freeui list` to browse it, then `npm exec -- freeui add liquid-glass-sidebar` to copy a component. For a one-off install, use `npx @kaushal1234/freeui-cli@latest add liquid-glass-sidebar`. [FreeUI CLI](https://www.npmjs.com/package/@kaushal1234/freeui-cli)

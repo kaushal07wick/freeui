@@ -1,7 +1,7 @@
 import BadgeExample from "./controls/connection-badge";
 import InsetExample from "./controls/recessed-inset";
 import type { ReactElement } from "react";
-import { ShopShutter } from "@kaushal1234/freeui";
+import { AssistantOrb, ShopShutter } from "@kaushal1234/freeui";
 import { shutterFinishes, wordmark, type ReactSlug } from "../site";
 
 type Example = ReactElement<Record<string, string | number | boolean>>;
@@ -11,6 +11,16 @@ type Reference = {
 };
 
 export const references: Record<ReactSlug, Reference> = {
+  "assistant-orb": {
+    variants: {
+      Happy: <AssistantOrb />,
+      Giggling: <AssistantOrb emotion="giggling" />,
+      Laughing: <AssistantOrb emotion="laughing" />,
+      Sad: <AssistantOrb emotion="sad" />,
+      Crying: <AssistantOrb status="unavailable" />,
+      Thinking: <AssistantOrb status="loading" />,
+    },
+  },
   "connection-badge": { variants: { Default: <BadgeExample /> } },
   "recessed-inset": { variants: { Default: <InsetExample /> } },
   "shop-shutter": {
