@@ -1,7 +1,10 @@
-# Glyph scramble footer
+# Glyph scramble links
 
-Hover or keyboard-focus a directory link. An orange pixel leads the letters as they resolve into their label, followed by a sliding arrow. The canvas draws a shimmering version of the wordmark over four ridges, with a walking pixel character. At 18:00 India time the landscape changes to moonlight, then returns to daylight at 06:00.
+Apply `.glyph-text` to any text for a light sweep across the letters. Put a label inside a `.glyph-link` anchor to scramble its letters on hover or keyboard focus. The label resolves from left to right between an orange pixel and a sliding arrow.
 
-Copy the self-contained component from the Code tab, or keep index.html, style.css, script.js and assets/ together. Edit the wordmark in the element marked data-wordmark and replace the example film links with your own. Point “back to top” at an element on your page.
+```html
+<span class="glyph-text">Film index</span>
+<a class="glyph-link" href="/films"><span>Browse films</span></a>
+```
 
-Links work with JavaScript disabled. Reduced motion keeps the landscape still and the labels readable. The asset directory includes the font licenses.
+Copy the component from the Code tab or load the stylesheet and deferred script alongside the font in `assets/`. Replace the example labels and destinations. The effects work independently anywhere on the page. Reduced motion keeps the text still, and native links also work with JavaScript disabled.

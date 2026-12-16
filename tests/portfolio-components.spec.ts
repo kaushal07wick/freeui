@@ -103,8 +103,8 @@ test("the copied examples carry their artwork offline", async ({ page, context }
       await img.evaluate(async element => { const image = element as HTMLImageElement; image.loading = "eager"; await image.decode(); });
     }
     if (slug === "glyph-scramble-footer") {
-      await expect(offline.getByRole("navigation", { name: "Footer" }).getByRole("link")).toHaveCount(17);
-      await expect.poll(() => offline.locator("canvas").evaluate(el => el.width)).toBeGreaterThan(300);
+      await expect(offline.getByRole("navigation", { name: "Film index" }).getByRole("link")).toHaveCount(3);
+      await expect(offline.locator("footer, canvas, svg, img")).toHaveCount(0);
       expect(await offline.locator("style").textContent()).toContain("data:font/woff2");
     }
     if (slug === "paper-textures") {

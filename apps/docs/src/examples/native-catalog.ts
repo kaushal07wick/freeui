@@ -65,8 +65,8 @@ export const nativeCatalog = [
       "Bumblebee feature": "bumblebee.html",
       "Site navigation": "navigation.html",
     } },
-  { slug: "glyph-scramble-footer", name: "Glyph scramble footer", category: "Layout", keywords: ["ASCII", "footer", "link", "scramble", "wordmark"],
-    description: "Hover or focus a link to see its letters resolve beside a sliding pixel arrow. An ASCII wordmark shimmers above the landscape.", scripted: true, variants: single },
+  { slug: "glyph-scramble-footer", name: "Glyph scramble links", category: "Layout", keywords: ["footer", "link", "scramble", "text", "shimmer"],
+    description: "A highlight sweeps across the text. Hover or focus a link to resolve its letters between an orange pixel and a sliding arrow.", scripted: true, variants: single },
   { slug: "paper-textures", name: "Paper textures", category: "Layout", keywords: ["backgrounds", "cinema", "grain", "dither"],
     description: "Six print textures for film programs, with tiled surfaces and softly fading section textures.", scripted: false, variants: {
       "All textures": "index.html", "Dithered paper": "dither.html", Engraved: "engraved.html", Pinstripe: "pinstripe.html",
