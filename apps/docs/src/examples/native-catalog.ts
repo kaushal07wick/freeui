@@ -4,7 +4,6 @@ export const chartCatalog = [
   { slug: "activity-skyline", name: "Activity skyline", keywords: ["3D", "3D chart", "isometric chart"], description: "Inspect a year of film-archive activity as rising isometric towers, stacked by format and scaled by bytes." },
   { slug: "payments-funnel", name: "Payments funnel chart", navName: "Payments funnel", description: "Follow five stages of a Marvel screening reservation, pin a stage, and switch between counts and conversion percentages." },
   { slug: "retention-step", name: "Retention step chart", navName: "Retention step line", description: "Trace repeat screenings on a stepped line and move the marker to read each percentage." },
-  { slug: "transaction-dot-matrix", name: "Transaction dot matrix", description: "Explore Wasseypur ticket sales as columns of green dots with a daily readout." },
   { slug: "customer-dot-matrix", name: "Customer dot matrix", description: "Compare Fight Club attendance across days with a blue dot matrix and a peak-day marker." },
   { slug: "conversion-columns", name: "Conversion column chart", navName: "Conversion columns", description: "Compare Autobot audition stages with striped columns and switch reporting periods." },
   { slug: "product-segmented-bars", name: "Product segmented bar chart", navName: "Product bar segments", description: "Read five screening metrics on horizontal segmented bars and switch months." },
@@ -77,12 +76,11 @@ export const nativeCatalog = [
   { slug: "sand-footer", name: "Sand footer", category: "Layout", keywords: ["terrain", "landscape", "sand", "hover", "footer"],
     description: "Rake the dune with your pointer. Sand gathers along the furrow and settles into a day or night landscape.", scripted: true, variants: single },
   { slug: "pixel-story-card", name: "Pixel story card", category: "Cards", keywords: ["mosaic", "flip tiles", "pixel art", "cinema"], description: "Five illustrated film scenes flip into view tile by tile. Hover to hold a frame or use the arrow keys to explore.", scripted: true, variants: single },
-  { slug: "project-stamps", name: "Project stamps", category: "Cards", keywords: ["film", "postage", "cinema", "gallery"],
-    description: "Seven illustrated film stamps with perforated edges, scene notes, and a keyboard-accessible detail view.", scripted: true, variants: single },
-  { slug: "aviation-stamps", name: "Aviation stamps", category: "Cards", description: "Three dithered aircraft prints in classic, experimental, and full-bleed editions.", scripted: false, variants: {
+  { slug: "stamps", name: "Stamps", category: "Cards", keywords: ["aviation", "aircraft", "tiger", "peonies", "postage", "Wasseypur"],
+    description: "An illustrated tiger and nine aircraft stamps in classic, experimental, and full-bleed editions.", scripted: false, variants: {
     "All stamps": "index.html", "F-22 · Classic": "f22-classic.html", "SR-71 · Classic": "sr71-classic.html", "B-2 · Classic": "b2-classic.html",
     "F-22 · Experimental": "f22-experimental.html", "SR-71 · Experimental": "sr71-experimental.html", "B-2 · Experimental": "b2-experimental.html",
-    "F-22 · Full bleed": "f22-full.html", "SR-71 · Full bleed": "sr71-full.html", "B-2 · Full bleed": "b2-full.html",
+    "F-22 · Full bleed": "f22-full.html", "SR-71 · Full bleed": "sr71-full.html", "B-2 · Full bleed": "b2-full.html", "Tiger": "tiger.html",
   } },
 ] as const;
 

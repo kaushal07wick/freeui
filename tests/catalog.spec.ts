@@ -8,9 +8,9 @@ import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const componentNames = [
-  "Aviation stamps", "Folders", "Pixel story card", "Project stamps",
+  "Folders", "Pixel story card", "Stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
-  "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
+  "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "User activity column chart",
   "Recessed inset", "User chip", "Connection badge", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Glyph scramble links", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
   "Cursor robot", "Departures board", "Device blueprint", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
@@ -62,9 +62,8 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
     await expect(links.first()).toHaveAttribute("title", "Product segmented bar chart");
   }
   await search.fill("charts");
-  for (const name of ["Customer dot matrix", "Transaction dot matrix"]) {
-    await expect(index.getByRole("link", { name, exact: true })).toBeVisible();
-  }
+  await expect(index.getByRole("link", { name: "Customer dot matrix", exact: true })).toBeVisible();
+  await expect(index.getByRole("link", { name: "Transaction dot matrix", exact: true })).toHaveCount(0);
   await search.fill("cnnection bdge");
   await expect(links.first()).toHaveText("Connection badge");
   await links.first().click();
@@ -257,7 +256,6 @@ async function checkDownload(page: Page, slug: string) {
 const standaloneImports = [
   ["payments-funnel", "Marvel premiere reservations", "#heads > *", 5],
   ["retention-step", "Fight Club return screenings", "#rsvg path", 1],
-  ["transaction-dot-matrix", "Wasseypur ticket sales", ".dots .col", 15],
   ["customer-dot-matrix", "Paper Street attendance", ".dots .col", 15],
   ["conversion-columns", "Autobot auditions", ".cbars .cb", 4],
   ["product-segmented-bars", "Wakanda box office", ".pp .pr", 5],
@@ -405,10 +403,10 @@ test("Glass opens from the keyboard and Replay inside the Folders collection", a
 });
 
 const artFamilies = [
-  { slug: "aviation-stamps", art: "figure.stamp", files: [
+  { slug: "stamps", art: "figure.stamp", files: [
     "f22-classic.html", "sr71-classic.html", "b2-classic.html",
     "f22-experimental.html", "sr71-experimental.html", "b2-experimental.html",
-    "f22-full.html", "sr71-full.html", "b2-full.html",
+    "f22-full.html", "sr71-full.html", "b2-full.html", "tiger.html",
   ] },
   { slug: "folders", art: "article, button.glass-folder", files: [
     "glass.html", "original.html", "folded-pocket.html", "clean.html",
@@ -421,8 +419,8 @@ for (const { slug, files, art } of artFamilies) {
     await expect(page.getByLabel("Example")).toHaveCount(0);
     const frame = page.frameLocator(".detail-stage iframe");
     await expect(frame.locator(art)).toHaveCount(files.length);
-    if (slug === "aviation-stamps") {
-      await expect(frame.locator("section h1")).toHaveText(["Classic", "Experimental", "Full bleed"]);
+    if (slug === "stamps") {
+      await expect(frame.locator("section h1")).toHaveText(["Full bleed", "Classic", "Experimental"]);
       for (const stamp of await frame.locator(art).all()) await expect(stamp).toBeInViewport({ ratio: 1 });
     } else {
       await page.getByRole("button", { name: "Replay" }).click();
@@ -463,25 +461,25 @@ test("the storefront switches and copies both package commands before lifting th
 
 test("install commands copy when the asynchronous clipboard is unavailable", async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
-  await page.goto("components/aviation-stamps/");
+  await page.goto("components/stamps/");
   await page.getByLabel("Installation options").click();
   await page.getByRole("button", { name: "Copy npx command" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeFocused();
-  await expect(page.locator(".install-menu code").last()).toHaveText("npx @kaushal1234/freeui-cli@latest add aviation-stamps");
+  await expect(page.locator(".install-menu code").last()).toHaveText("npx @kaushal1234/freeui-cli@latest add stamps");
 });
 
 test("the toolbar exposes available installs, copies a component prompt, and enters fullscreen", async ({ page, baseURL }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => sessionStorage.setItem("copied", text) } });
   });
-  await page.goto("components/aviation-stamps/");
+  await page.goto("components/stamps/");
   const options = page.getByLabel("Installation options");
   await options.click();
-  await expect(page.getByRole("link", { name: "Download source ZIP" })).toHaveJSProperty("href", new URL("downloads/aviation-stamps.zip", baseURL).href);
+  await expect(page.getByRole("link", { name: "Download source ZIP" })).toHaveJSProperty("href", new URL("downloads/stamps.zip", baseURL).href);
   await page.getByRole("button", { name: "Copy npm install" }).click();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npm install @kaushal1234/freeui && npm exec -- freeui add aviation-stamps");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npm install @kaushal1234/freeui && npm exec -- freeui add stamps");
   await page.getByRole("button", { name: "Copy npx command" }).click();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx @kaushal1234/freeui-cli@latest add aviation-stamps");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx @kaushal1234/freeui-cli@latest add stamps");
   await options.press("Escape");
   await expect(page.getByRole("link", { name: "Download source ZIP" })).toBeHidden();
   await page.getByRole("tab", { name: "Code" }).click();
@@ -636,7 +634,7 @@ test("Copy component produces runnable HTML with scripts and embedded artwork", 
   const paste = await context.newPage();
   await paste.emulateMedia({ reducedMotion: "reduce" });
   await paste.route(/^https?:/, route => route.abort());
-  for (const slug of ["folders", "aviation-stamps", "tea-timer"]) {
+  for (const slug of ["folders", "stamps", "tea-timer"]) {
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
     if (slug === "folders") {
@@ -654,8 +652,8 @@ test("Copy component produces runnable HTML with scripts and embedded artwork", 
     if (slug === "folders") {
       await paste.getByRole("button", { name: "Files" }).press("Space");
       await expect(paste.getByRole("button", { name: "Files" })).toHaveAttribute("aria-pressed", "true");
-    } else if (slug === "aviation-stamps") {
-      await expect(paste.locator(".stamp img")).toHaveCount(9);
+    } else if (slug === "stamps") {
+      await expect(paste.locator(".stamp img")).toHaveCount(10);
       expect(await paste.locator("img").evaluateAll(images => images.every(i => i.complete && i.naturalWidth > 0))).toBe(true);
       expect(html).toContain("data:font/ttf;base64,");
     } else {

@@ -3,13 +3,15 @@ import react from "@astrojs/react";
 import { fileURLToPath } from "node:url";
 
 const base = process.env.BASE_PATH || "/freeui";
-const folders = base.replace(/\/$/, "") + "/components/folders/";
+const components = base.replace(/\/$/, "") + "/components/";
 
 export default defineConfig({
   site: process.env.SITE_URL || "https://kaushal07wick.github.io",
   base,
   redirects: {
-    "/components/glass-folder": folders,
+    "/components/glass-folder": components + "folders/",
+    "/components/aviation-stamps": components + "stamps/",
+    "/components/project-stamps": components + "stamps/",
   },
   integrations: [react()],
   devToolbar: { enabled: false },

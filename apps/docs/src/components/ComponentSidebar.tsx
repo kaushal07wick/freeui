@@ -4,8 +4,8 @@ import {
   AdjustmentsHorizontalIcon, ArrowTrendingDownIcon, Bars3BottomLeftIcon, Battery50Icon,
   CubeIcon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
   CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
-  InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon, PaperAirplaneIcon,
-  PresentationChartBarIcon, PrinterIcon, QrCodeIcon, Squares2X2Icon,
+  InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon,
+  PresentationChartBarIcon, PrinterIcon, Squares2X2Icon,
   Square3Stack3DIcon, CommandLineIcon, SunIcon, SwatchIcon, TicketIcon, UserCircleIcon,
 } from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
@@ -18,7 +18,6 @@ const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
   "activity-skyline": CubeIcon,
-  "aviation-stamps": PaperAirplaneIcon,
   "connection-badge": CheckBadgeIcon,
   "conversion-columns": ChartBarIcon,
   "cursor-robot": CpuChipIcon,
@@ -35,7 +34,7 @@ const componentIcons = {
   "liquid-glass-sidebar": ViewColumnsIcon,
   "cinema-footers": RectangleGroupIcon,
   "pixel-story-card": SquaresPlusIcon,
-  "project-stamps": TicketIcon,
+  stamps: TicketIcon,
   "rain-window": CloudIcon,
   "receipt-printer": PrinterIcon,
   "recessed-inset": InboxArrowDownIcon,
@@ -45,7 +44,6 @@ const componentIcons = {
   "support-ticket-bubbles": ChatBubbleLeftRightIcon,
   "task-progress-fill": Battery50Icon,
   "tea-timer": ClockIcon,
-  "transaction-dot-matrix": QrCodeIcon,
   turntable: MusicalNoteIcon,
   "upload-hud": CloudArrowUpIcon,
   "user-activity-columns": PresentationChartBarIcon,

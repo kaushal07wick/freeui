@@ -20,26 +20,21 @@ test("six paper finishes are available individually and in the source archive", 
   }
 });
 
-test("all seven project stamps open the matching art and restore keyboard focus", async ({ page }) => {
+test("both former stamp pages open the same album, with the original tiger in its own source file", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 650 });
-  await page.goto("lab/project-stamps/");
-  const cards = page.locator(".project-card");
-  await expect(cards).toHaveCount(7);
-  for (const card of await cards.all()) {
-    const name = await card.locator("h3").innerText();
-    await card.focus();
-    await card.press("Enter");
-    const dialog = page.getByRole("dialog", { name });
-    await expect(dialog).toBeVisible();
-    const cover = dialog.locator(".stamp-face img");
-    await expect(cover).toHaveAttribute("src", (await card.locator(".stamp-face img").getAttribute("src"))!);
-    await expect.poll(() => cover.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    await expect(dialog.getByRole("link").first()).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-    await expect(card).toBeFocused();
+  for (const slug of ["aviation-stamps", "project-stamps"]) {
+    await page.goto("components/" + slug + "/");
+    await expect(page.getByRole("heading", { level: 1, name: "Stamps", exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/\/components\/stamps\/$/);
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  const album = page.frameLocator(".detail-stage iframe");
+  const tiger = album.getByRole("img", { name: /tiger among peonies/i });
+  await expect(tiger).toBeInViewport();
+  await expect.poll(() => tiger.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(900);
+  expect(await tiger.evaluate(img => img.ownerDocument.documentElement.scrollWidth <= img.ownerDocument.documentElement.clientWidth)).toBe(true);
+  await page.getByRole("tab", { name: "Code" }).click();
+  await page.getByRole("combobox", { name: "Source file" }).selectOption("tiger.html");
+  await expect(page.locator(".source-view")).toContainText("images/tiger-peonies.webp");
 });
 
 test("sand throws grains on pointer movement and respects reduced motion", async ({ page }) => {
@@ -89,7 +84,7 @@ test("the copied examples carry their artwork offline", async ({ page, context }
       writeText: (html: string) => { Object.assign(window, { copiedExample: html }); },
     }});
   });
-  for (const slug of ["sand-footer", "project-stamps", "paper-textures", "glyph-scramble-footer"]) {
+  for (const slug of ["sand-footer", "paper-textures", "glyph-scramble-footer"]) {
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
     await page.getByRole("button", { name: "Copy component" }).click();
