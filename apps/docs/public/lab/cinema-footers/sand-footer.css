@@ -1,0 +1,49 @@
+body { margin: 0; }
+.site-footer { position: relative; isolation: isolate; overflow: hidden; height: clamp(280px, 36vw, 560px); background: #23140f; }
+.footer-art .hero-night { opacity: 0; }
+@media (prefers-color-scheme: dark) { .footer-art .hero-night { opacity: 1; } }
+.footer-art {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Matched terrain plates stay aligned during the day/night dissolve. */
+.footer-art img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform-origin: 50% 50%;
+}
+.site-footer[data-sand-effect="static"] .footer-sand-canvas {
+  display: none;
+}
+.footer-sand-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.site-footer[data-sand-effect="ready"] .footer-dither {
+  opacity: 0;
+}
+.footer-dither {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.26;
+  mix-blend-mode: soft-light;
+  background-image: repeating-conic-gradient(#030b0d 0 25%, #f7eed2 0 50%);
+  background-size: 3px 3px;
+}
+@media (prefers-reduced-motion: reduce) { .footer-sand-canvas { display: none; } }

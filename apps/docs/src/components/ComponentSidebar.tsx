@@ -6,7 +6,7 @@ import {
   CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
   InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon,
   PresentationChartBarIcon, PrinterIcon, Squares2X2Icon,
-  Square3Stack3DIcon, CommandLineIcon, SunIcon, SwatchIcon, TicketIcon, UserCircleIcon,
+  Square3Stack3DIcon, CommandLineIcon, SwatchIcon, TicketIcon, UserCircleIcon,
 } from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
@@ -40,7 +40,6 @@ const componentIcons = {
   "receipt-printer": PrinterIcon,
   "recessed-inset": InboxArrowDownIcon,
   "retention-step": ArrowTrendingDownIcon,
-  "sand-footer": SunIcon,
   "shop-shutter": BuildingStorefrontIcon,
   "support-ticket-bubbles": ChatBubbleLeftRightIcon,
   "task-progress-fill": Battery50Icon,

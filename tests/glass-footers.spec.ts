@@ -71,57 +71,65 @@ test('Cobalt glass has an offline still and a working local sign-in demo', async
   expect(requests).toEqual([]);
 });
 
-test('Cinema design picker previews the selected footer and loads its source on demand', async ({ page }) => {
-  const requests: string[] = [];
-  page.on('request', request => { if (request.url().includes('/source/cinema-footers/')) requests.push(request.url()); });
+const footerNames = ['Silver screen', 'Charged bars', 'Animated directory', 'Folder index', 'Marquee reveal', 'Illuminated wordmark', 'Blue timeline', 'Orange grid', 'Night horizon', 'Line study', 'Sand footer'];
+
+test('cinema contents navigate the stacked footers and copy the selected design offline', async ({ page, context }) => {
+  await page.setViewportSize({ width: 1440, height: 850 });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {value: {
+    writeText: (html: string) => { document.documentElement.dataset.copy = html; }
+  }}));
   await page.goto('components/cinema-footers/');
-  const design = page.getByRole('combobox', {name:'Design'});
-  await design.click();
-  await expect(page.getByRole('option')).toHaveCount(27);
-  await design.press('Escape');
-  const filmDirectory = page.locator('.detail-stage iframe').contentFrame();
-  for (const name of ['Marvel', 'Transformers', 'Fight Club', 'Gangs of Wasseypur']) {
-    await expect(filmDirectory.getByRole('heading', { name, exact: true })).toBeVisible();
-  }
-  await expect(filmDirectory.getByRole('link', { name: 'Optimus Prime' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Optimus_Prime');
-  await page.getByRole('tab', {name:'Preview'}).press('Tab');
-  await expect(design).toBeFocused();
-  await design.pressSequentially('pearl');
-  await expect(design).toHaveText('Pearl directory');
-  await expect(filmDirectory.locator('body')).toHaveAttribute('data-design','published');
-  expect(requests).toEqual([]);
-  await page.getByRole('tab', {name:'Code'}).click();
-  await expect(page.getByRole('combobox', {name:'Source file'})).toHaveText('published.html');
-  await page.getByRole('tab', {name:'Preview'}).click();
-  await expect(design).toHaveText('Pearl directory');
-  await pickOption(page, 'Design', 'Orange grid');
-  const preview = page.locator('.detail-stage iframe').contentFrame();
-  await preview.getByRole('button', {name:'Hide grid'}).click();
-  await expect(preview.locator('#footer-print-grid')).toBeHidden();
-  expect(requests.some(url => url.endsWith('/grid.html.json'))).toBe(false);
-  await page.getByRole('tab', {name:'Code'}).click();
+  const contents = page.getByRole('navigation', {name:'Footer contents'});
+  await expect(contents.getByRole('link')).toHaveText(footerNames);
+  await expect(page.locator('.footer-editions h2')).toHaveText(footerNames);
+  const link = contents.getByRole('link', {name:'Orange grid'});
+  await link.click();
+  await expect(link).toHaveAttribute('aria-current','location');
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await expect(contents).toBeInViewport();
+  const design = page.frameLocator('iframe[title="Orange grid"]');
+  await design.getByRole('button', {name:'Hide grid'}).click();
+  await expect(design.locator('#footer-print-grid')).toBeHidden();
+  await page.getByRole('link', {name:'View code for Orange grid'}).click();
+  await expect(page.getByRole('combobox', {name:'Source file'})).toHaveText('orange-grid.html');
   await expect(page.locator('.source-view')).toContainText('footer-print-grid');
-  expect(requests.some(url => url.endsWith('/grid.html.json'))).toBe(true);
-  await pickOption(page, 'Source file', 'script.js');
-  await expect(page.locator('.source-view')).toContainText('pointermove');
+  const sourcePicker = page.getByRole('combobox', {name:'Source file'});
+  await sourcePicker.click();
+  await expect(page.getByRole('option', {name:'orange-grid.js'})).toBeVisible();
+  await expect(page.getByRole('option', {name:'charged-bars.js'})).toHaveCount(0);
+  await sourcePicker.press('Escape');
+  await page.getByRole('button', {name:'Copy component'}).click();
+  await expect.poll(() => page.locator('html').getAttribute('data-copy')).toContain('<!doctype html>');
+  const copied = (await page.locator('html').getAttribute('data-copy'))!;
+  const offline = await context.newPage();
+  const requests: string[] = [];
+  await offline.route(/^https?:/, route => { requests.push(route.request().url()); return route.abort(); });
+  await offline.setContent(copied);
+  await offline.getByRole('button', {name:'Hide grid'}).click();
+  await expect(offline.locator('#footer-print-grid')).toBeHidden();
+  await expect(offline.locator('link[rel="stylesheet"], script[src]')).toHaveCount(0);
+  expect(requests).toEqual([]);
+  await page.getByRole('tab', {name:'Preview'}).click();
+  await expect(page.locator('#orange-grid h2')).toBeInViewport();
 });
 
-test('every cinema edition renders within a mobile viewport', async ({page}) => {
-  test.slow();
-  await page.setViewportSize({ width:360, height:640 });
+test('the standalone footer gallery lists exactly the eleven downloadable designs at mobile width', async ({page}) => {
+  await page.setViewportSize({width:360, height:640});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('components/cinema-footers/');
-  const design = page.getByRole('combobox', {name:'Design'});
-  expect((await design.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  const editions = await page.locator('freeui-picker select option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value));
   const failures: string[] = [];
   page.on('pageerror', error => failures.push(error.message));
   page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
-  for (const edition of editions) {
-    await page.goto('lab/cinema-footers/' + edition);
-    await expect(page.locator('footer').first(), edition).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), edition).toBe(true);
+  await page.goto('lab/cinema-footers/index.html');
+  const frames = page.locator('.footer-editions iframe');
+  await expect(frames).toHaveCount(footerNames.length);
+  for (const [i,name] of footerNames.entries()) {
+    const frame = frames.nth(i);
+    await expect(frame).toHaveAttribute('title', name);
+    const footer = frame.contentFrame().locator('footer');
+    await expect(footer).toBeVisible();
+    expect(await footer.evaluate(el => el.ownerDocument.documentElement.scrollWidth <= el.ownerDocument.defaultView!.innerWidth), name).toBe(true);
   }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   expect(failures).toEqual([]);
 });
 

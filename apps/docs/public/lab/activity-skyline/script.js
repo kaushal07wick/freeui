@@ -144,6 +144,10 @@
     function render(time, selected) {
       ctx.clearRect(0, 0, canvas.width / ratio, canvas.height / ratio);
       hit = [];
+      const palette = getComputedStyle(canvas);
+      const floor = palette.getPropertyValue('--sky-floor').trim();
+      const edges = palette.getPropertyValue('--sky-edge').trim();
+      const selection = palette.getPropertyValue('--sky-selected').trim();
       const point = positions.point;
       function face(corners, color, index, opacity = 1, edge = 0) {
         const path = new Path2D();
@@ -158,12 +162,12 @@
         ctx.fill(path);
         ctx.globalAlpha = 1;
         if (edge > 0) {
-          ctx.strokeStyle = 'rgba(255,179,120,' + edge + ')';
+          ctx.strokeStyle = 'rgba(' + edges + ',' + edge + ')';
           ctx.lineWidth = 0.8;
           ctx.stroke(path);
         }
         if (index === selected) {
-          ctx.strokeStyle = '#ffe1c7';
+          ctx.strokeStyle = selection;
           ctx.lineWidth = 1;
           ctx.stroke(path);
         }
@@ -184,7 +188,7 @@
             [x + a, 0, z + a],
             [x - a, 0, z + a],
           ],
-          '#333033',
+          floor,
           index,
         );
         const bar = bars.get(index);
@@ -259,6 +263,11 @@
   }
 
   class ActivitySkyline extends HTMLElement {
+    static observedAttributes = ['data-theme'];
+    attributeChangedCallback() {
+      if (this.layout && this.stage?.clientWidth) this.view.render(this.elapsed, this.selected);
+    }
+
     constructor() {
       super();
       this.selected = -1;

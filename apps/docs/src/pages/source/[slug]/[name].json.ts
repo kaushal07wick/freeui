@@ -4,7 +4,7 @@ import type { NativeEntry } from "../../../examples/native-catalog";
 import type { APIRoute } from "astro";
 
 export function getStaticPaths() {
-  return nativeCatalog.flatMap(item => "variantPicker" in item
+  return nativeCatalog.flatMap(item => "gallery" in item
     ? nativeSourceNames(item).map(name => ({ params: { slug: item.slug, name }, props: { item, name } }))
     : []);
 }

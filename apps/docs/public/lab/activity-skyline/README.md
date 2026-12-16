@@ -2,6 +2,8 @@
 
 Open `index.html` for a replayable example. To embed the chart, include `style.css` and `script.js` and add a `<freeui-activity-skyline>` element. Keep the bundled font under `assets/`.
 
+Use the Light/Dark switch to change the preview in place. Set `data-theme="light"` or `data-theme="dark"` on each element to choose its appearance. Both use the same API.
+
 ```js
 await customElements.whenDefined('freeui-activity-skyline');
 const skyline = document.querySelector('freeui-activity-skyline');

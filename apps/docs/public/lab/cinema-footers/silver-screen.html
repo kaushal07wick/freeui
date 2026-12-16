@@ -3,45 +3,53 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Night horizon</title>
+    <title>Silver screen</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="wordmark.css" />
+    <link rel="stylesheet" href="screen-layouts.css" />
+    <script defer src="wordmark.js"></script>
     <script defer src="script.js"></script>
   </head>
-  <body class="sheet-5 sheet-6" data-design="horizon">
-    <footer class="reel-footer ref-footer ref-horizon">
+  <body data-design="silver-screen">
+    <footer class="reel-footer ref-footer ref-metal">
       <div class="ref-composition">
-        <div aria-hidden="true" class="horizon-light"></div>
-        <div class="horizon-caption">
-          <span>Cinema after dark</span
-          ><a href="https://en.wikipedia.org/wiki/Portal:Film">Reel Index</a>
+        <div aria-hidden="true" class="metal-beam">
+          <i style="--offset: 12%"></i><i style="--offset: 5%"></i
+          ><i style="--offset: 35%"></i><i style="--offset: 35%"></i
+          ><i style="--offset: 35%"></i><i style="--offset: 8%"></i
+          ><i style="--offset: 18%"></i><i style="--offset: 7%"></i
+          ><i style="--offset: 28%"></i><i style="--offset: 14%"></i
+          ><i style="--offset: 33%"></i><i style="--offset: 10%"></i>
         </div>
-        <div class="horizon-base">
-          <div
-            aria-hidden="true"
-            class="reel-signature-band"
-            id="footer-wordmark"
-          >
-            <svg class="reel-signature" viewbox="0 0 1400 228">
-              <text
-                lengthadjust="spacingAndGlyphs"
-                stroke="currentColor"
-                text-anchor="middle"
-                textlength="1344"
-                x="700"
-                y="194"
-              >
-                REEL INDEX
-              </text></svg
-            ><canvas class="reel-signature-field"></canvas>
-          </div>
+        <div class="metal-intro">
+          <p>
+            A late show in four worlds, from the streets of Wasseypur to the roads of Cybertron.
+          </p>
           <nav aria-label="Quick links">
-            <a href="https://en.wikipedia.org/wiki/Portal:Film">About the films</a
-            ><a href="https://en.wikipedia.org/wiki/Film_screening"
-              >Screenings</a
-            ><a href="https://en.wikipedia.org/wiki/Soundtrack"
-              >Soundtracks</a
-            >
+            <a href="https://en.wikipedia.org/wiki/Film_screening">Screenings</a
+            ><a href="https://en.wikipedia.org/wiki/Gangs_of_Wasseypur">Wasseypur</a
+            ><a href="https://en.wikipedia.org/wiki/Portal:Film">Film notes</a>
           </nav>
+        </div>
+        <div aria-hidden="true" class="reel-signature-band" id="footer-wordmark">
+          <svg class="reel-signature" viewbox="0 0 1400 228">
+            <text
+              lengthadjust="spacingAndGlyphs"
+              stroke="currentColor"
+              text-anchor="middle"
+              textlength="1344"
+              x="700"
+              y="194"
+            >
+              REEL INDEX
+            </text></svg
+          ><canvas class="reel-signature-field"></canvas>
+        </div>
+        <div class="reference-meta">
+          <a href="https://en.wikipedia.org/wiki/Portal:Film">Reel Index</a
+          ><a href="https://en.wikipedia.org/wiki/Film_score"
+            >Soundtrack notes</a
+          >
         </div>
       </div>
       <details class="ref-directory">

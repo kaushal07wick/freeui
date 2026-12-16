@@ -28,30 +28,26 @@ test("the source picker fits above an edge trigger and stays usable in fullscree
   await expect(menu.getByRole("option").last()).toBeInViewport({ ratio: 1 });
   await source.press("Escape");
   await expect(source).toBeFocused();
-  await expect(source).toHaveText("index.html");
+  await expect(source).toHaveText("silver-screen.html");
   await page.getByRole("button", {name:"Open full screen"}).click();
   await expect.poll(() => page.evaluate(() => document.fullscreenElement?.className)).toBe("playground");
   await source.click();
   await expectInsideViewport(menu);
-  await menu.getByRole("option", { name: "published.html" }).click();
-  await expect(page.locator(".source-view")).toContainText("Pearl directory");
+  await menu.getByRole("option", { name: "marquee-reveal.html" }).click();
+  await expect(page.locator(".source-view")).toContainText("Marquee reveal");
   await expect(menu).toBeHidden();
 });
 
-test("Design and Install stay inside the viewport and support dismissal", async ({page}) => {
+test("source and install menus stay within the mobile viewport and dismiss with Escape", async ({page}) => {
   await page.setViewportSize({width: 320, height: 420});
   await page.goto("components/cinema-footers/");
-  const design = page.getByRole("combobox", {name:"Design"});
-  await design.focus();
-  await design.press("ArrowDown");
-  const options = page.getByRole("listbox", {name:"Design"});
-  await expectInsideViewport(options);
-  await design.pressSequentially("pearl");
-  await design.press("Enter");
-  await expect(design).toHaveText("Pearl directory");
-  await design.click();
-  await page.frameLocator(".detail-stage iframe").locator("footer a").first().focus();
-  await expect(options).toBeHidden();
+  await page.getByRole("tab", {name:"Code"}).click();
+  const source = page.getByRole("combobox", {name:"Source file"});
+  await source.press("ArrowDown");
+  await expectInsideViewport(page.getByRole("listbox", {name:"Source file"}));
+  await source.pressSequentially("folder-index.html");
+  await source.press("Enter");
+  await expect(source).toHaveText("folder-index.html");
   const install = page.getByRole("button", { name: "Installation options" });
   await install.click();
   await expectInsideViewport(page.locator(".install-menu"));

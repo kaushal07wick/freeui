@@ -73,6 +73,13 @@ test("stamp artwork stays still while the full-bleed scene note rises on hover o
   await expect(tiger.locator("p")).toHaveCSS("transition-duration", "0s");
 });
 
+test("the sand bookmark opens its edition in the cinema collection", async ({ page }) => {
+  await page.goto("components/sand-footer/");
+  await expect(page).toHaveURL(/cinema-footers\/#sand-footer$/);
+  await expect(page.locator("#sand-footer h2")).toBeInViewport();
+  await expect(page.getByRole("navigation", {name: "Footer contents"}).getByRole("link", {name: "Sand footer"})).toHaveAttribute("aria-current", "location");
+});
+
 test("sand throws grains on pointer movement and respects reduced motion", async ({ page }) => {
   await page.addInitScript(() => {
     if (typeof WebGLRenderingContext === "undefined") return;
@@ -82,8 +89,10 @@ test("sand throws grains on pointer movement and respects reduced motion", async
       draw.call(this, mode, first, count);
     };
   });
-  await page.goto("lab/sand-footer/");
+  await page.goto("lab/cinema-footers/sand-footer.html");
   const footer = page.locator("footer");
+  await expect(footer).toHaveText("");
+  await expect(footer.locator("a")).toHaveCount(0);
   const canvas = footer.locator("canvas");
   await expect(footer).toHaveAttribute("data-sand-effect", /ready|static/);
   if (await footer.getAttribute("data-sand-effect") === "ready") {
@@ -108,7 +117,7 @@ test("sand retains its terrain artwork when WebGL is unavailable", async ({ page
       return type === "webgl" ? null : Reflect.apply(original, this, [type, ...args]);
     } as typeof original;
   });
-  await page.goto("lab/sand-footer/");
+  await page.goto("lab/cinema-footers/sand-footer.html");
   await expect(page.locator("footer")).toHaveAttribute("data-sand-effect", "static");
   await expect(page.locator("canvas")).toBeHidden();
   await expect(page.locator(".hero-day")).toBeVisible();
@@ -121,8 +130,13 @@ test("the copied examples carry their artwork offline", async ({ page, context }
     }});
   });
   for (const slug of ["sand-footer", "paper-textures", "glyph-scramble-footer"]) {
-    await page.goto("components/" + slug + "/");
-    await page.getByRole("tab", { name: "Code" }).click();
+    if (slug === "sand-footer") {
+      await page.goto("components/cinema-footers/");
+      await page.getByRole("link", { name: "View code for Sand footer" }).click();
+    } else {
+      await page.goto("components/" + slug + "/");
+      await page.getByRole("tab", { name: "Code" }).click();
+    }
     await page.getByRole("button", { name: "Copy component" }).click();
     const copy = await page.waitForFunction(() => (window as Window & { copiedExample?: string }).copiedExample);
     const offline = await context.newPage();

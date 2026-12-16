@@ -14,7 +14,19 @@ for (const [slug, search] of [['activity-skyline', '3D chart'], ['upload-hud', '
     await expect(match).toHaveJSProperty('href', new URL('components/' + slug + '/', baseURL).href);
     await match.click();
     const preview = page.locator('.detail-stage iframe').contentFrame();
-    await expect(preview.locator('freeui-' + slug)).toBeVisible();
+    const example = preview.locator('freeui-' + slug);
+    await expect(example).toHaveCount(1);
+    await example.evaluate(el => el.setAttribute('data-instance', 'original'));
+    await expect(example).toHaveAttribute('data-theme', 'dark');
+    const dark = await example.evaluate(el => getComputedStyle(el).backgroundColor);
+    await preview.getByRole('radio', { name: 'Light' }).check();
+    await expect(example).toHaveAttribute('data-theme', 'light');
+    expect(await example.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(dark);
+    await page.getByRole('button', { name: 'Replay', exact: true }).click();
+    await expect(example).toHaveAttribute('data-theme', 'light');
+    await preview.getByRole('radio', { name: 'Dark' }).check();
+    await expect(example).toHaveAttribute('data-instance', 'original');
+    await expect(example).toHaveCSS('background-color', dark);
     await page.getByRole('tab', { name: 'Code' }).click();
     await page.getByRole('button', { name: 'Copy component' }).click();
     await expect.poll(() => page.locator('html').getAttribute('data-copy')).toContain('<!doctype html>');
@@ -26,6 +38,8 @@ for (const [slug, search] of [['activity-skyline', '3D chart'], ['upload-hud', '
     offline.on('pageerror', error => failures.push(error.message));
     await offline.route(/^https?:/, route => { failures.push(route.request().url()); return route.abort(); });
     await offline.setContent(copied);
+    await offline.getByRole('radio', { name: 'Light' }).check();
+    await expect(offline.locator('freeui-' + slug)).toHaveAttribute('data-theme', 'light');
 
     if (slug === 'activity-skyline') {
       const chart = offline.locator('freeui-activity-skyline');

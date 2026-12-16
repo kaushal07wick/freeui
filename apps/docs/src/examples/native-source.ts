@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +9,10 @@ import { highlight, type FileSet } from "./source";
 const lab = fileURLToPath(new URL("public/lab/", import.meta.resolve("@freeui/docs/package.json")));
 
 export function nativeSourceNames(item: NativeEntry) {
+  if ("gallery" in item) {
+    const dependencies = readdirSync(join(lab, item.slug)).filter(name => /\.(css|js)$/.test(name) && !name.startsWith("gallery.")).sort();
+    return [...Object.values(item.variants), ...dependencies];
+  }
   return [...Object.values(item.variants), "style.css", ...(item.scripted ? ["script.js"] : []), ...(existsSync(join(lab, item.slug, "freeui-picker.js")) ? ["freeui-picker.js"] : [])];
 }
 
@@ -21,9 +25,14 @@ export async function nativeFiles(item: NativeEntry) {
   const shared: FileSet = {};
   for (const name of nativeSourceNames(item)) {
     const key = name === "index.html" ? "html" : name === "style.css" ? "css" : name === "script.js" ? "js" : name;
-    shared[key] = "variantPicker" in item
-      ? { name, text: "", highlighted: "" }
-      : await nativeSourceFile(item, name);
+    if ("gallery" in item) {
+      const file = { name, text: "", highlighted: "" };
+      if (name.endsWith(".html")) {
+        const html = await readFile(join(lab, item.slug, name), "utf8");
+        const dependencies = Array.from(html.matchAll(/<(?:script|link)\b[^>]*? (?:src|href)="([^"]+\.(?:js|css))"/g), match => match[1]);
+        shared[key] = { ...file, dependencies };
+      } else shared[key] = file;
+    } else shared[key] = await nativeSourceFile(item, name);
   }
   return { shared, examples: {} };
 }

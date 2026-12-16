@@ -161,7 +161,12 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .detail-stage > * { max-width: 100%; }
 .stage-shop-shutter, .stage-native { padding: 0; }
 .stage-shop-shutter .fu-shop { width: 100%; height: 100%; background: #edf3f8; }
-.design-picker { --picker-height: 40px; width: 13rem; }
+/* The footer collection follows the document scroll so its contents stay alongside the designs. */
+.browser-document.component-detail:has([role="tabpanel"]:not([hidden]) > freeui-footer-gallery) { height: auto; min-height: calc(100dvh - var(--mast-height)); }
+.playground > [role="tabpanel"]:has(> freeui-footer-gallery) { overflow: visible; border: 0; padding-block: 10px 24px; }
+.playground:fullscreen:has(freeui-footer-gallery) { overflow-y: auto; }
+.playground:fullscreen freeui-footer-gallery { --mast-height: 0px; }
+
 .stage-native iframe { display: block; width: 100%; height: 100%; border: 0; }
 .playground .source-panel { flex: 0 1 auto; border: 1px solid var(--browser-line); border-radius: 12px; background: #fff; }
 .source-tools { flex: none; flex-wrap: nowrap; padding: 3px 8px 3px 14px; border-bottom: 1px solid var(--browser-line); color: #62656a; }
@@ -199,7 +204,7 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   .browser-document { padding: 24px 16px 48px; }
   .browser-document.component-detail { gap: 10px; padding: 12px 10px 10px; }
   .source-tools { padding: 4px 6px; }
-  .design-picker, .source-file { --picker-height: 44px; }
+  .source-file { --picker-height: 44px; }
   .viewer-toolbar :is(button, .full-screen), .source-tools .fu-copy, .source-tools .source-download { min-height: 38px; }
   .full-screen { width: 36px; }
   .overview-sample { aspect-ratio: 16 / 10; }
@@ -207,7 +212,6 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 
 @media (max-width: 480px) {
   .viewer-toolbar { column-gap: 8px; }
-  .design-picker { flex: 1 1 9.5rem; min-width: 0; }
   .source-tools { flex-wrap: wrap; gap: 2px 6px; }
   .source-file { flex: 1 1 11rem; }
   .replay span { display: none; }

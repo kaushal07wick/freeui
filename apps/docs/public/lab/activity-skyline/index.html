@@ -9,10 +9,17 @@
   </head>
   <body class="skyline-demo">
     <main aria-label="Wakanda film archive">
-      <freeui-activity-skyline></freeui-activity-skyline>
-      <button type="button">Replay skyline</button>
+      <fieldset class="theme-switch" aria-label="Preview theme">
+        <label><input type="radio" name="theme" value="light">Light</label>
+        <label><input type="radio" name="theme" value="dark" checked>Dark</label>
+      </fieldset>
+      <freeui-activity-skyline data-theme="dark"></freeui-activity-skyline>
+      <button type="button" data-replay-control>Replay skyline</button>
     </main>
     <script>
+      document.querySelector('.theme-switch').addEventListener('change', event => {
+        document.querySelector('freeui-activity-skyline').dataset.theme = event.target.value;
+      });
       // Replace the sample with {date, format, size (bytes), count} records.
       customElements.whenDefined('freeui-activity-skyline').then(() => {
         const chart = document.querySelector('freeui-activity-skyline');

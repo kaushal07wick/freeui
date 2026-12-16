@@ -9,10 +9,17 @@
   </head>
   <body class="upload-demo">
     <main>
-      <freeui-upload-hud></freeui-upload-hud>
-      <footer><span>Transformers · Film transfer</span><button type="button">Replay transfer</button></footer>
+      <fieldset class="theme-switch" aria-label="Preview theme">
+        <label><input type="radio" name="theme" value="light">Light</label>
+        <label><input type="radio" name="theme" value="dark" checked>Dark</label>
+      </fieldset>
+      <freeui-upload-hud data-theme="dark"></freeui-upload-hud>
+      <footer><span>Transformers · Film transfer</span><button type="button" data-replay-control>Replay transfer</button></footer>
     </main>
     <script>
+      document.querySelector('.theme-switch').addEventListener('change', event => {
+        document.querySelector('freeui-upload-hud').dataset.theme = event.target.value;
+      });
       customElements.whenDefined('freeui-upload-hud').then(() => {
         const hud = document.querySelector('freeui-upload-hud');
         const name = 'cybertron-night-reel.mov',

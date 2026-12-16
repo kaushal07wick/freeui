@@ -2,6 +2,8 @@
 
 Open `index.html` for the simulated transfer. To display your own transfer, include `style.css` and `script.js`, keep the font under `assets/`, and add a `<freeui-upload-hud>` element.
 
+Use the Light/Dark switch to change the preview in place. Set `data-theme="light"` or `data-theme="dark"` on each element to choose its appearance. Both use the same API.
+
 ```js
 await customElements.whenDefined('freeui-upload-hud');
 const hud = document.querySelector('freeui-upload-hud');

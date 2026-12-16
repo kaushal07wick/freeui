@@ -20,11 +20,24 @@ function dataUrl(bytes: Uint8Array, type: string) {
   return "data:" + type + ";base64," + btoa(strFromU8(bytes, true));
 }
 
-function completeHtml(html: string, css: string, notices: string, files: Record<string, Uint8Array>) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const style = doc.createElement("style");
-  style.textContent = "\n" + css + "\n";
-  doc.querySelector('link[rel="stylesheet"]')!.replaceWith(style);
+function embedAssets(source: string, files: Record<string, Uint8Array>) {
+  for (const [path, bytes] of Object.entries(files)) {
+    const type = assetTypes[path.split(".").pop()!];
+    if (type && source.includes(path)) source = source.replaceAll(path, dataUrl(bytes, type));
+  }
+  return source;
+}
+
+export async function nativeCopy(slug: string, filename: string) {
+  const files = unzipSync(await fetchBytes(base + "/downloads/" + slug + ".zip"));
+  const doc = new DOMParser().parseFromString(embedAssets(strFromU8(files[filename]), files), "text/html");
+  for (const link of doc.querySelectorAll('link[rel="stylesheet"]')) {
+    const bytes = files[link.getAttribute("href")!];
+    if (!bytes) throw new Error("Component stylesheet is missing.");
+    const style = doc.createElement("style");
+    style.textContent = "\n" + embedAssets(strFromU8(bytes), files) + "\n";
+    link.replaceWith(style);
+  }
   for (const externalScript of doc.querySelectorAll("script[src]")) {
     const bytes = files[externalScript.getAttribute("src")!];
     const script = bytes && strFromU8(bytes);
@@ -34,24 +47,9 @@ function completeHtml(html: string, css: string, notices: string, files: Record<
     inline.textContent = "\n" + script.replace(/<\/script/gi, "<\\/script") + "\n";
     doc.body.append(inline);
   }
+  const notices = Object.entries(files).filter(([path]) => path.endsWith(".txt")).map(([, bytes]) => strFromU8(bytes)).join("\n\n");
   doc.head.append(doc.createComment("\n" + notices + "\n"));
   return "<!doctype html>\n" + doc.documentElement.outerHTML + "\n";
-}
-
-export async function nativeCopy(slug: string, filename: string) {
-  const files = unzipSync(await fetchBytes(base + "/downloads/" + slug + ".zip"));
-  let html = strFromU8(files[filename]);
-  let css = strFromU8(files["style.css"]);
-  const notices: string[] = [];
-  for (const [path, bytes] of Object.entries(files)) {
-    if (path.endsWith(".txt")) notices.push(strFromU8(bytes));
-    const type = assetTypes[path.split(".").pop()!];
-    if (!type || (!html.includes(path) && !css.includes(path))) continue;
-    const url = dataUrl(bytes, type);
-    html = html.replaceAll(path, url);
-    css = css.replaceAll(path, url);
-  }
-  return completeHtml(html, css, notices.join("\n\n"), files);
 }
 
 export async function reactCopy(shared: FileSet, example: FileSet) {

@@ -3,36 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Color spectrum</title>
+    <title>Night horizon</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="wordmark.css" />
+    <link rel="stylesheet" href="screen-layouts.css" />
+    <script defer src="wordmark.js"></script>
     <script defer src="script.js"></script>
   </head>
-  <body class="sheet-5 sheet-6" data-design="spectrum">
-    <footer class="reel-footer ref-footer ref-spectrum">
+  <body data-design="night-horizon">
+    <footer class="reel-footer ref-footer ref-horizon">
       <div class="ref-composition">
-        <div class="spectrum-intro">
-          <a href="https://en.wikipedia.org/wiki/Portal:Film">Reel Index</a
-          ><span>Four worlds on film</span>
-          <nav aria-label="Social links">
-            <a href="https://en.wikipedia.org/wiki/Closing_credits">Film credits</a
-            ><a href="https://en.wikipedia.org/wiki/Portal:Film"
-              >Film guide</a
-            >
-          </nav>
+        <div aria-hidden="true" class="horizon-light"></div>
+        <div class="horizon-caption">
+          <span>Cinema after dark</span
+          ><a href="https://en.wikipedia.org/wiki/Portal:Film">Reel Index</a>
         </div>
-        <nav aria-label="Quick links" class="spectrum-links">
-          <a href="https://en.wikipedia.org/wiki/Film_score"
-            >Soundtrack notes</a
-          ><a href="https://en.wikipedia.org/wiki/Actor">Cast</a>
-        </nav>
-        <div class="spectrum-stage">
-          <div aria-hidden="true" class="spectrum-arch">
-            <i style="--rise: 20%"></i><i style="--rise: 42%"></i
-            ><i style="--rise: 60%"></i><i style="--rise: 79%"></i
-            ><i style="--rise: 100%"></i><i style="--rise: 79%"></i
-            ><i style="--rise: 60%"></i><i style="--rise: 42%"></i
-            ><i style="--rise: 20%"></i>
-          </div>
+        <div class="horizon-base">
           <div
             aria-hidden="true"
             class="reel-signature-band"
@@ -51,6 +37,14 @@
               </text></svg
             ><canvas class="reel-signature-field"></canvas>
           </div>
+          <nav aria-label="Quick links">
+            <a href="https://en.wikipedia.org/wiki/Portal:Film">About the films</a
+            ><a href="https://en.wikipedia.org/wiki/Film_screening"
+              >Screenings</a
+            ><a href="https://en.wikipedia.org/wiki/Soundtrack"
+              >Soundtracks</a
+            >
+          </nav>
         </div>
       </div>
       <details class="ref-directory">

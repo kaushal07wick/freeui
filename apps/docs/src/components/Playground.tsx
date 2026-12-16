@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon, VersionsIcon } from "@primer/octicons-react";
+import { DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon } from "@primer/octicons-react";
 import { CopyButton } from "./CopyButton";
 import { InstallOptions } from "./InstallOptions";
 import { references } from "../examples";
@@ -18,31 +18,35 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const names = Object.keys(examples);
   const [choice, setChoice] = useState(names[0]);
   const [view, setView] = useState<typeof views[number]>("Preview");
-  const [file, setFile] = useState(native ? "html" : "tsx");
-  const [htmlFilename, setHtmlFilename] = useState("index.html");
+  const gallery = native && "gallery" in native ? native : undefined;
+  const firstDesign = gallery ? Object.values(gallery.variants)[0] : "index.html";
+  const [file, setFile] = useState(native ? (gallery ? firstDesign : "html") : "tsx");
+  const [htmlFilename, setHtmlFilename] = useState<string>(firstDesign);
   const [replay, setReplay] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
   const [fullscreenError, setFullscreenError] = useState("");
   const viewer = useRef<HTMLElement>(null);
+  const footerGallery = useRef<(HTMLElement & { mount(): void }) | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const id = useId();
   const example = examples[choice];
   const files: FileSet = native ? shared : { ...shared, ...example };
   const selectedFile = file in files ? file : "html";
   const fileInfo = files[selectedFile];
+  const sourceChoices = Object.entries(files).filter(([, data]) =>
+    !gallery || data.name.endsWith(".html") || shared[htmlFilename]?.dependencies?.includes(data.name));
   const [loaded, setLoaded] = useState<FileSet>({});
   const [sourceError, setSourceError] = useState("");
   const [retry, setRetry] = useState(0);
   const source = loaded[selectedFile] ?? fileInfo;
   const trigger = reference?.replayControl;
-  const canReplay = trigger || native?.scripted;
+  const canReplay = !gallery && (trigger || native?.scripted);
   const fullScreen = slug === "shop-shutter" && (choice === "Halftone" || choice === "Oracle");
-  const picker = native && "variantPicker" in native && native.variantPicker;
-  const previewFile = picker ? htmlFilename : "index.html";
+  const previewFile = "index.html";
   const preview = native && base + "/lab/" + slug + "/" + previewFile;
   useEffect(() => {
-    if (!picker || view !== "Code" || source.highlighted) return;
+    if (!gallery || view !== "Code" || source.highlighted) return;
     const controller = new AbortController();
     setSourceError("");
     fetch(base + "/source/" + slug + "/" + fileInfo.name + ".json", { signal: controller.signal })
@@ -53,12 +57,16 @@ export function Playground({ slug, native, shared, examples }: Props) {
       .then(value => { if (!controller.signal.aborted) setLoaded(prev => ({ ...prev, [selectedFile]: value })); })
       .catch(() => { if (!controller.signal.aborted) setSourceError(fileInfo.name); });
     return () => controller.abort();
-  }, [picker, view, slug, fileInfo.name, selectedFile, source.highlighted, retry]);
+  }, [gallery, view, slug, fileInfo.name, selectedFile, source.highlighted, retry]);
+  useEffect(() => {
+    if (gallery) customElements.whenDefined("freeui-footer-gallery").then(() => footerGallery.current?.mount());
+  }, [gallery]);
+
   const reactItem = reactCatalog.find(item => item.slug === slug);
   const componentName = native?.name ?? reactItem!.name;
   const sourceUrl = reactItem && "sourceDir" in reactItem ? repo + "/tree/main/" + reactItem.sourceDir : undefined;
   const prompt = native
-    ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${view === "Code" && source.name.endsWith(".html") ? source.name : previewFile} and its linked stylesheet and scripts.`
+    ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${gallery || view === "Code" ? htmlFilename : previewFile} and its linked stylesheet and scripts.`
     : sourceUrl ? `Integrate FreeUI’s ${componentName} in my React project. Use ${slug}.tsx and ${slug}.css from ${sourceUrl} and retain their license notices.\n\n${example.usage.text}`
     : `Integrate FreeUI’s ${componentName} into my React project using the ${choice} example. Install the React package with:\n${install}\n\n${example.usage.text}`;
 
@@ -115,6 +123,30 @@ export function Playground({ slug, native, shared, examples }: Props) {
     return () => listeners.abort();
   }, [slug, view, shared, id]);
 
+  function replayPreview() {
+    const control = stage.current?.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>("[data-replay-control]");
+    if (control) control.click();
+    else setReplay(n => n + 1);
+  }
+
+  function showCode(filename: string) {
+    setFile(filename);
+    setHtmlFilename(filename);
+    setView("Code");
+  }
+
+  function selectView(next: typeof view) {
+    if (gallery && next === "Code" && view === "Preview") {
+      const current = viewer.current?.querySelector<HTMLAnchorElement>('freeui-footer-gallery nav a[aria-current]');
+      showCode(current?.dataset.sourceFile ?? firstDesign);
+    } else {
+      setView(next);
+      if (gallery && next === "Preview" && view === "Code") {
+        requestAnimationFrame(() => document.getElementById(htmlFilename.replace(/\.html$/, ""))?.scrollIntoView());
+      }
+    }
+  }
+
   function switchTab(event: KeyboardEvent<HTMLButtonElement>) {
     let next: typeof view;
     switch (event.key) {
@@ -124,7 +156,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
       default: return;
     }
     event.preventDefault();
-    setView(next);
+    selectView(next);
     document.getElementById(id + next)?.focus();
   }
 
@@ -132,28 +164,16 @@ export function Playground({ slug, native, shared, examples }: Props) {
     <div className="viewer-toolbar">
       <div className="viewer-tabs" role="tablist" aria-label="Component view">
         {views.map(name => <button type="button" key={name} id={id + name} role="tab" aria-controls={id + name + "-panel"}
-          aria-selected={view === name} tabIndex={view === name ? 0 : -1} onKeyDown={switchTab} onClick={() => setView(name)}>
+          aria-selected={view === name} tabIndex={view === name ? 0 : -1} onKeyDown={switchTab} onClick={() => selectView(name)}>
           {name === "Preview" ? <DeviceDesktopIcon size={14} /> : <TerminalIcon size={14} />} {name}
         </button>)}
       </div>
-      {picker && view === "Preview" && <freeui-picker class="design-picker" data-value={htmlFilename}>
-        <span slot="icon"><VersionsIcon size={16} aria-hidden="true" /></span>
-        <select aria-label="Design" value={htmlFilename} onChange={event => {
-          const filename = event.target.value;
-          setHtmlFilename(filename);
-          setFile(filename === "index.html" ? "html" : filename);
-          setReplay(0);
-        }}>
-          {Object.entries(native.variants).map(([name, filename]) =>
-            <option key={filename} value={filename}>{name}</option>)}
-        </select>
-      </freeui-picker>}
       <div className="viewer-actions">
         {names.length > 1 && <div className="example-options" role="group" aria-label="Example">
           {names.map(name => <button key={name} type="button" aria-pressed={choice === name}
             onClick={() => { setChoice(name); setReplay(0); }}>{name}</button>)}
         </div>}
-        {view === "Preview" && canReplay && <button type="button" className="replay" aria-label="Replay" title="Replay" onClick={() => setReplay(n => n + 1)}>
+        {view === "Preview" && canReplay && <button type="button" className="replay" aria-label="Replay" title="Replay" onClick={replayPreview}>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v5l4-3-4-3M12 5a8 8 0 1 0 7.6 5.5" /></svg>
           <span>Replay</span>
         </button>}
@@ -172,7 +192,18 @@ export function Playground({ slug, native, shared, examples }: Props) {
     </div>
     {fullscreenError && <span role="status">{fullscreenError}</span>}
     <div id={id + "Preview-panel"} role="tabpanel" aria-labelledby={id + "Preview"} hidden={view !== "Preview"}>
-      <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
+      {gallery ? <freeui-footer-gallery ref={footerGallery} data-docs="" onClick={event => {
+        const link = (event.target as Element).closest<HTMLAnchorElement>(".footer-editions a[data-source-file]");
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        showCode(link.dataset.sourceFile!);
+        document.getElementById(id + "Code")?.focus();
+      }}>
+        <nav aria-label="Footer contents"><strong>Contents</strong>
+          {Object.entries(gallery.variants).map(([name, filename]) =>
+            <a key={filename} href={base + "/lab/" + slug + "/" + filename}>{name}</a>)}
+        </nav>
+      </freeui-footer-gallery> : <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
         {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name}
           onLoad={replay > 0 && slug === "folders" ? event => {
             const frame = event.currentTarget.contentWindow;
@@ -184,7 +215,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
             frame.setTimeout(() => cards.forEach(card => card.removeAttribute("data-replay")), 1300);
           } : undefined} />
           : <Demo key={choice + ":" + replay} slug={slug} choice={choice} />}
-      </div>
+      </div>}
     </div>
     <div className="source-panel" id={id + "Code-panel"} role="tabpanel" aria-labelledby={id + "Code"} hidden={view !== "Code"}>
       {view === "Code" && <>
@@ -196,7 +227,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
               setFile(key);
               if (native && files[key].name.endsWith(".html")) setHtmlFilename(files[key].name);
             }}>
-              {Object.entries(files).map(([key, data]) => <option key={key} value={key}>{data.name}</option>)}
+              {sourceChoices.map(([key, data]) => <option key={key} value={key}>{data.name}</option>)}
             </select>
           </freeui-picker>
           <div className="source-actions">

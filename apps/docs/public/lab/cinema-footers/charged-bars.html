@@ -3,20 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Silver directory</title>
+    <title>Charged bars</title>
     <link rel="stylesheet" href="style.css" />
-    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="charged-bars.css" />
+    <script defer src="charged-bars.js"></script>
   </head>
-  <body class="sheet-7 sheet-8" data-design="metal-directory">
-    <footer class="reel-footer ref-footer ref-metal" id="site-footer">
-      <div aria-hidden="true" class="metal-beam">
-        <i style="--offset: 12%"></i><i style="--offset: 5%"></i
-        ><i style="--offset: 35%"></i><i style="--offset: 35%"></i
-        ><i style="--offset: 35%"></i><i style="--offset: 8%"></i
-        ><i style="--offset: 18%"></i><i style="--offset: 7%"></i
-        ><i style="--offset: 28%"></i><i style="--offset: 14%"></i
-        ><i style="--offset: 33%"></i><i style="--offset: 10%"></i>
-      </div>
+  <body data-design="charged-bars">
+    <footer class="reel-footer" id="site-footer">
       <div class="reel-footer-wrap">
         <nav aria-label="Footer navigation" class="reel-footer-links">
           <section>
@@ -284,21 +277,14 @@
           </nav>
         </div>
       </div>
-      <div class="metal-intro">
-        <p>
-          A late show in four worlds, from the streets of Wasseypur to the roads of Cybertron.
-        </p>
-        <nav aria-label="Quick links">
-          <a href="https://en.wikipedia.org/wiki/Film_screening">Screenings</a
-          ><a href="https://en.wikipedia.org/wiki/Gangs_of_Wasseypur">Wasseypur</a
-          ><a href="https://en.wikipedia.org/wiki/Portal:Film">Film notes</a>
-        </nav>
-      </div>
-      <div class="reference-meta" id="footer-wordmark">
-        <a href="https://en.wikipedia.org/wiki/Portal:Film">Reel Index</a
-        ><a href="https://en.wikipedia.org/wiki/Film_score"
-          >Soundtrack notes</a
-        >
+      <div class="reel-footer-horizon" id="footer-wordmark">
+        <div aria-hidden="true" class="reel-footer-glow">
+          <i style="--rise: 34%"></i><i style="--rise: 51%"></i
+          ><i style="--rise: 74%"></i><i style="--rise: 100%"></i
+          ><i style="--rise: 74%"></i><i style="--rise: 51%"></i
+          ><i style="--rise: 34%"></i
+          ><canvas aria-hidden="true" class="reel-static-charge"></canvas>
+        </div>
       </div>
     </footer>
   </body>
