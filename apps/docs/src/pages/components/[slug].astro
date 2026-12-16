@@ -11,11 +11,13 @@ export function getStaticPaths() {
   return catalog.map(item => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
+const parents = [{ label: "Components", href: base + "/components/" }];
+if (item.category === "Marks") parents.push({ label: "Marks", href: browseHref(item) });
 const viewer = "variants" in item
   ? { slug: item.slug, native: item, ...await nativeFiles(item) }
   : { slug: item.slug, ...await componentFiles(item) };
 ---
-<Layout title={item.name} description={item.description} active="library">
+<Layout title={item.name} description={item.description} active="library" parents={parents}>
   <Collection slug={item.slug}>
     <header class="component-intro">
       {item.category === "Marks" && <a href={browseHref(item)} class="mark-return">← All marks</a>}

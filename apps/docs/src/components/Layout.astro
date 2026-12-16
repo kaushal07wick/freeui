@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRightIcon, MarkGithubIcon } from "@primer/octicons-react";
+import { ChevronRightIcon, MarkGithubIcon, StarIcon } from "@primer/octicons-react";
 import { CoffeeIcon } from "./CoffeeIcon";
 import SiteFooter from "./SiteFooter.astro";
 import SidebarToggle from "./SidebarToggle.astro";
@@ -7,8 +7,14 @@ import { ClientRouter } from "astro:transitions";
 import "../styles/site.css";
 import "@kaushal1234/freeui/styles.css";
 import { base, coffeeUrl, repo, tabIcon, wordmark } from "../site";
-interface Props { title: string; description: string; active?: string; }
-const { title, description, active } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  active: "library" | "guides" | "agents";
+  parents?: { label: string; href: string }[];
+}
+const { title, description, active, parents = [] } = Astro.props;
+const currentPage = active === "library" && parents.length === 0 ? "Components" : title;
 // Development pages contain inline CSS that can change after a link was prefetched.
 if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache");
 ---
@@ -32,17 +38,21 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
         <a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="94" height="26" /></a>
         {active === "library" && <SidebarToggle />}
       </div>
-      <a class="mast-components" href={base + "/components/"} aria-current={active === "library" ? "page" : undefined}>Components</a>
-      <a class="mast-components" href={base + "/guides/cli-mcp/"} aria-current={active === "agents" ? "page" : undefined}>CLI &amp; MCP</a>
+      <nav class="mast-trail" aria-label="Breadcrumb">
+        <ol>
+          {parents.map(({ label, href }) => <li><a href={href}>{label}</a><ChevronRightIcon size={12} aria-hidden="true" /></li>)}
+          <li aria-current="page" title={currentPage}>{currentPage}</li>
+        </ol>
+      </nav>
+      <a class="mast-shortcut" href={base + (active === "library" ? "/guides/cli-mcp/" : "/components/")}>
+        {active === "library" ? "CLI & MCP" : "Components"}
+      </a>
       <div class="mast-actions">
-        <a class="mast-action star-action" href={repo} aria-label="Star on GitHub">
-          <MarkGithubIcon size={16} />
-          <span>Star<span class="action-long"> on GitHub</span></span>
-          <span class="star-arrow" aria-hidden="true"><ArrowUpRightIcon size={14} /></span>
+        <a class="mast-action star-action" href={repo} aria-label="Star on GitHub" title="Star on GitHub">
+          <MarkGithubIcon size={16} aria-hidden="true" /><span><span class="action-long">Star on </span>GitHub</span><StarIcon size={14} aria-hidden="true" />
         </a>
-        <a class="mast-action coffee-action" href={coffeeUrl} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee">
-          <CoffeeIcon />
-          <span class="action-long">Buy me a coffee</span><span class="action-short">Coffee</span>
+        <a class="mast-action coffee-action" href={coffeeUrl} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" title="Buy me a coffee">
+          <CoffeeIcon /><span><span class="action-long">Buy me a </span>coffee</span>
         </a>
       </div>
     </nav></header>

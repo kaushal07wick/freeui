@@ -630,6 +630,25 @@ test("the glass folder bookmark leads to the combined collection", async ({ page
   }
 });
 
+test("the breadcrumb follows the current page and links to its parents", async ({ page }) => {
+  const trail = page.getByRole("navigation", { name: "Breadcrumb" });
+  const current = trail.locator('[aria-current="page"]');
+  await page.goto("components/mark-jellyfish/");
+  await expect(current).toHaveText("Jellyfish mark");
+  await expect(trail.getByRole("link")).toHaveText(["Components", "Marks"]);
+  await trail.getByRole("link", { name: "Marks" }).click();
+  await expect(page).toHaveURL(/\/components\/marks\/#mark-jellyfish$/);
+  await expect(current).toHaveText("Marks");
+  await page.goBack();
+  await expect(current).toHaveText("Jellyfish mark");
+  await trail.getByRole("link", { name: "Components" }).click();
+  await expect(current).toHaveText("Components");
+  await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "CLI & MCP" }).click();
+  await expect(current).toHaveText("CLI & MCP");
+  await trail.getByRole("link", { name: "Docs" }).click();
+  await expect(current).toHaveText("Docs");
+});
+
 test("the shutter fills its preview and the header has both support actions", async ({ page }) => {
   await page.goto("components/shop-shutter/");
   const mast = page.getByRole("navigation", { name: "Main navigation" });
@@ -638,16 +657,15 @@ test("the shutter fills its preview and the header has both support actions", as
   const star = actions.getByRole("link", { name: "Star on GitHub" });
   await expect(actions.locator("a, button")).toHaveCount(2);
   await expect(star).toHaveAttribute("href", repo);
-  await expect(star.locator(".octicon-mark-github")).toHaveCSS("fill", "rgb(255, 255, 255)");
-  const arrow = star.locator(".star-arrow svg");
+  const starIcon = star.locator(".octicon-star");
   await star.hover();
-  await expect(arrow).toHaveCSS("transform", "matrix(1, 0, 0, 1, 2, -2)");
+  await expect(starIcon).not.toHaveCSS("transform", "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(arrow).toHaveCSS("transform", "none");
-  await expect(arrow).toHaveCSS("animation-name", "none");
+  await expect(starIcon).toHaveCSS("transform", "none");
   await expect(actions.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL || "https://buymeacoffee.com/kaushalc64h");
   for (const [width, height] of [[320, 720], [844, 390], [1920, 995]]) {
     await page.setViewportSize({ width, height });
+    await expect(mast.getByRole("navigation", { name: "Breadcrumb" }).getByText("Shop shutter")).toBeInViewport({ ratio: 1 });
     const stage = page.locator(".detail-stage");
     expect(await stage.locator(".fu-shop").boundingBox()).toEqual(await stage.boundingBox());
     await expect(stage).toBeInViewport({ ratio: 1 });
