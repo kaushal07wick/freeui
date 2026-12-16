@@ -1,0 +1,42 @@
+---
+import { catalog, base } from "../site";
+import { Demo } from "./Demo";
+const { standalone = false } = Astro.props;
+const Heading = standalone ? "h1" : "h2";
+---
+<section class="collection" id="library" aria-labelledby="library-title">
+  <div class="catalog-head"><div class="collection-name"><Heading id="library-title" tabindex="-1">Component library</Heading><span class="count">{String(catalog.length).padStart(2, "0")}</span></div>
+    <label class="search"><span aria-hidden="true" class="search-icon"></span><input type="search" placeholder="Find a component…" aria-label="Find a component" /><kbd>/</kbd></label>
+  </div>
+  <div class="filters" role="group" aria-label="Filter by category">{["All components", ...new Set(catalog.map(item => item.category))].map((category, i) => <button type="button" aria-pressed={i === 0} data-filter={category}>{category}</button>)}</div>
+  <div class="tiles">{catalog.map(item => <article class="tile" data-name={item.name.toLowerCase()} data-category={item.category}>
+    <div class={"tile-stage stage-" + item.slug}><Demo slug={item.slug} client:visible /></div>
+    <a class="tile-link" href={base + "/components/" + item.slug + "/"}><div><span class="micro">{item.category}</span><h3>{item.name}</h3></div><span aria-hidden="true">↗</span></a>
+  </article>)}</div>
+  <p class="empty" hidden>No matching components. <button type="button">Clear filters</button></p>
+  <span class="sr-only" role="status" id="result-count"></span>
+</section>
+<script>
+  const input = document.querySelector<HTMLInputElement>(".search input")!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLElement>(".tile");
+  const empty = document.querySelector<HTMLElement>(".empty")!;
+  let category = "All components";
+  function filter() {
+    let count = 0;
+    for (const card of cards) {
+      card.hidden = (category !== "All components" && card.dataset.category !== category) || !card.dataset.name!.includes(input.value.trim().toLowerCase());
+      if (!card.hidden) count++;
+    }
+    for (const button of buttons) button.setAttribute("aria-pressed", String(category === button.dataset.filter));
+    empty.hidden = count !== 0;
+    document.querySelector("#result-count")!.textContent = `${count} components found`;
+    document.querySelector(".count")!.textContent = String(count).padStart(2, "0");
+  }
+  input.addEventListener("input", filter);
+  buttons.forEach(button => button.addEventListener("click", () => { category = button.dataset.filter!; filter(); }));
+  empty.querySelector("button")!.addEventListener("click", () => { category = "All components"; input.value = ""; filter(); input.focus(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); input.focus(); }
+  });
+</script>

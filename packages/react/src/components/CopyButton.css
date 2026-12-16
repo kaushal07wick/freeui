@@ -1,0 +1,12 @@
+.fu-copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65em;
+  min-height: 2.65rem; padding: .55rem 1rem; border: 1px solid #d2d3c9; border-radius: .6rem;
+  background: linear-gradient(#fff, #f4f4ed); color: #292b25;
+  box-shadow: 0 2px 0 #c6c8bb, 0 4px 7px #24251e12;
+  font: 600 .9rem/1.2 system-ui, sans-serif; cursor: pointer;
+}
+.fu-copy:active { transform: translateY(1px); box-shadow: 0 1px 0 #c6c8bb; }
+.fu-copy:focus-visible { outline: 3px solid var(--fu-focus, #346cc2); outline-offset: 3px; }
+.fu-copy:disabled { opacity: .5; cursor: not-allowed; }
+.fu-copy-icon { height: .8em; width: .7em; border-radius: 2px; border: 1.5px solid currentColor; position: relative; margin-right: 2px; }
+.fu-copy-icon::after { content: ""; position: absolute; inset: -4px 2px 2px -4px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; border-radius: 2px; }

@@ -1,0 +1,28 @@
+{
+  "name": "freeui-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run build -w @kaushal07wick/freeui && npm run dev -w @freeui/docs",
+    "typecheck": "npm run build -w @kaushal07wick/freeui && npm run check -w @freeui/docs",
+    "build": "npm run build -w @kaushal07wick/freeui && npm run build -w @freeui/docs",
+    "test": "npm run build -w @kaushal07wick/freeui && node --test tests/package.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
+  }
+}

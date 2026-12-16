@@ -1,0 +1,8 @@
+---
+import Layout from "../components/Layout.astro";
+import { ShopEntrance } from "../components/ShopEntrance";
+import Collection from "../components/Collection.astro";
+---
+<Layout title="Open-source interface parts" description="Try, customize, and copy tactile React components for the web.">
+  <ShopEntrance slot="entrance" client:load /><Collection standalone />
+</Layout>

@@ -1,0 +1,75 @@
+.fu-rocker {
+  display: inline-grid;
+  position: relative;
+  vertical-align: middle;
+  font-size: 1rem;
+  width: 4.35em;
+  height: 2.36em;
+  flex: none;
+}
+.fu-rocker input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.fu-rocker-track {
+  position: relative;
+  display: block;
+  border-radius: 1.3em;
+  background: linear-gradient(165deg, #141613, #373932);
+  border: .15em solid #484940;
+  box-shadow: inset 0 .1em .23em #090a08, 0 .12em 0 #242520, 0 .18em .18em #10130f48;
+}
+.fu-rocker-track::before, .fu-rocker-track::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  transform: translateY(-50%);
+}
+.fu-rocker-track::before {
+  left: .78em;
+  width: .13em;
+  height: .53em;
+  background: #eaeae2;
+  border-radius: .1em;
+}
+.fu-rocker-track::after {
+  right: .64em;
+  width: .41em;
+  height: .41em;
+  border: .1em solid #c8cabe;
+  border-radius: 100%;
+}
+.fu-rocker-knob {
+  position: absolute;
+  z-index: 1;
+  top: .09em;
+  bottom: .12em;
+  left: .1em;
+  width: 1.88em;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #c5c5ba);
+  box-shadow: inset 0 .045em .025em #ffffffc9, inset 0 -.09em .045em #0003, 0 .08em .13em #0009;
+  transition: transform .22s cubic-bezier(.2,.75,.25,1), background .2s;
+}
+.fu-rocker-knob::after {
+  content: "";
+  position: absolute;
+  inset: 29% 34%;
+  background: repeating-linear-gradient(90deg, #0002 0 .055em, #fff5 .065em .1em, transparent .11em .22em);
+  border-radius: .1em;
+}
+.fu-rocker input:checked + .fu-rocker-track .fu-rocker-knob {
+  transform: translateX(1.98em);
+  background: linear-gradient(145deg, #ffe59f, var(--fu-accent, #ffb52e) 70%, #f4a321);
+}
+.fu-rocker input:focus-visible + span { outline: 3px solid var(--fu-focus, #346cc2); outline-offset: 4px; }
+.fu-rocker:has(input:disabled) { opacity: .5; }
+.fu-rocker input:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .fu-rocker-knob { transition: none; } }
+@media (forced-colors: active) { .fu-rocker input { opacity: 1; appearance: auto; } .fu-rocker-track { visibility: hidden; } }

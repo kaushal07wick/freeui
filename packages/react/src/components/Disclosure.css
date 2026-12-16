@@ -1,0 +1,4 @@
+.fu-disclosure { box-sizing: border-box; width: 16rem; max-width: 100%; border: 1px solid #babdb3; border-radius: .5rem; background: #fafbf7; color: #292d24; font: 500 .875rem/1.5 system-ui, sans-serif; }
+.fu-disclosure summary { padding: .75em 1em; cursor: pointer; font-weight: 650; }
+.fu-disclosure summary:focus-visible { outline: 2px solid var(--fu-focus, #346cc2); outline-offset: 2px; }
+.fu-disclosure > div { padding: 0 1em .9em; }

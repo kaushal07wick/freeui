@@ -1,0 +1,10 @@
+.fu-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.65rem;
+  padding: .55rem 1rem; border: 1px solid #282b24; border-radius: .5rem;
+  background: #282b24; color: #fff; cursor: pointer; font: 600 .9rem/1.3 system-ui, sans-serif;
+}
+.fu-button[data-variant="outline"] { background: #fff; color: #282b24; }
+.fu-button:hover:enabled { box-shadow: inset 0 0 0 8rem #80808022; }
+.fu-button:active:enabled { transform: translateY(1px); }
+.fu-button:focus-visible { outline: 3px solid var(--fu-focus, #346cc2); outline-offset: 3px; }
+.fu-button:disabled { cursor: not-allowed; opacity: .5; }
