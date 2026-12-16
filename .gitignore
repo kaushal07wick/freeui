@@ -1,19 +1,39 @@
+# npm, Astro and TypeScript build output
 node_modules/
 dist/
 .astro/
-.taste-skill/
+*.tsbuildinfo
+*.tgz
+npm-debug.log*
+
+# Playwright and test coverage
 test-results/
 playwright-report/
-*.tgz
+blob-report/
+coverage/
+
+# Local configuration (keep shareable environment templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+.taste-skill/
 .DS_Store
 
-# Component preview assets copied or generated during the docs build.
+# Bundled Spline runtime and shared preview scripts
 apps/docs/public/lab/cursor-robot/assets/spline.mjs
 apps/docs/public/lab/cursor-robot/assets/process.wasm
 apps/docs/public/lab/*/freeui-picker.js
+apps/docs/public/lab/bi-search-modal-with-detail/script.js
+
+# Mark assets copied from collections/ghostboard-marks/shared/
 apps/docs/public/lab/mark-*/mark-renderer.js
 apps/docs/public/lab/mark-*/style.css
 apps/docs/public/lab/mark-*/fonts/
+
+# Standalone footers built from apps/docs/public/lab/cinema-footers/
 apps/docs/public/lab/silver-screen/
 apps/docs/public/lab/charged-bars/
 apps/docs/public/lab/animated-directory/
@@ -25,5 +45,3 @@ apps/docs/public/lab/orange-grid/
 apps/docs/public/lab/night-horizon/
 apps/docs/public/lab/line-study/
 apps/docs/public/lab/sand-footer/
-
-apps/docs/public/lab/bi-search-modal-with-detail/script.js
