@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cobalt glass sign-in</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="login">
+      <div class="art">
+        <div class="glass"><img src="assets/fluted.jpg" alt="" /></div>
+        <div class="brand">
+          <img
+            src="assets/orbit.png"
+            width="46"
+            height="46"
+            alt=""
+          />OrionEdge<span>.AI</span>
+        </div>
+        <p>Network, video &amp; analytics</p>
+      </div>
+      <div class="panel">
+        <form>
+          <h1>Sign in</h1>
+          <p class="lede">To continue to your control plane</p>
+          <label for="identifier">Username or work email</label
+          ><input id="identifier" autocomplete="off" required />
+          <label for="password">Password</label>
+          <div class="password">
+            <input
+              type="password"
+              id="password"
+              autocomplete="off"
+              required
+            /><button
+              id="show-password"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+          <label class="keep"
+            ><input type="checkbox" /> Keep me signed in</label
+          >
+          <button class="submit" type="submit">
+            Sign in <span aria-hidden="true">↗</span>
+          </button>
+          <p role="status">Preview only · use sample credentials.</p>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

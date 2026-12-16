@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 0 128 128" fill="none" role="img" aria-label="OrionEdge AI">
+  <defs><linearGradient id="ogx" gradientUnits="userSpaceOnUse" x1="1.711" y1="38.843" x2="119.95" y2="69.031"><stop offset="0" stop-color="#5CE8FF"/><stop offset="1" stop-color="#6C5CFF"/></linearGradient></defs>
+  <path d="M17.743 29.686A50.314 50.314 0 1 0 99.763 41.944" stroke="url(#ogx)" stroke-width="10.8" stroke-linecap="round"/>
+  <path d="M62.412 14.305A50.314 50.314 0 0 1 85.518 24.352" stroke="url(#ogx)" stroke-width="10.8" stroke-linecap="round"/>
+  <circle cx="105.432" cy="33.422" r="14.088" fill="url(#ogx)"/>
+  <circle cx="54.541" cy="64" r="9.308" fill="url(#ogx)"/>
+</svg>

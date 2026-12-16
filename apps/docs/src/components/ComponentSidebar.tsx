@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowRightEndOnRectangleIcon, RectangleGroupIcon, ViewColumnsIcon, SquaresPlusIcon,
   AdjustmentsHorizontalIcon, ArrowTrendingDownIcon, Bars3BottomLeftIcon, Battery50Icon,
   BuildingOffice2Icon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
   CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
@@ -29,6 +30,10 @@ const componentIcons = {
   "payments-funnel": FunnelIcon,
   "portfolio-range": AdjustmentsHorizontalIcon,
   "product-segmented-bars": Bars3BottomLeftIcon,
+  "cobalt-glass-sign-in": ArrowRightEndOnRectangleIcon,
+  "liquid-glass-sidebar": ViewColumnsIcon,
+  "orion-footers": RectangleGroupIcon,
+  "pixel-story-card": SquaresPlusIcon,
   "project-stamps": TicketIcon,
   "rain-window": CloudIcon,
   "receipt-printer": PrinterIcon,

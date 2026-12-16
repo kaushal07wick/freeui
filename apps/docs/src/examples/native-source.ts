@@ -7,17 +7,23 @@ import { highlight, type FileSet } from "./source";
 
 const lab = fileURLToPath(new URL("public/lab/", import.meta.resolve("@freeui/docs/package.json")));
 
+export function nativeSourceNames(item: NativeEntry) {
+  return [...Object.values(item.variants), "style.css", ...(item.scripted ? ["script.js"] : [])];
+}
+
+export async function nativeSourceFile(item: NativeEntry, name: string) {
+  const language = name.endsWith(".html") ? "html" : name.endsWith(".css") ? "css" : "js";
+  return highlight(name, await readFile(join(lab, item.slug, name), "utf8"), language);
+}
+
 export async function nativeFiles(item: NativeEntry) {
-  const directory = join(lab, item.slug);
-  async function load(file: string, language: "html" | "css" | "js") {
-    return highlight(file, await readFile(join(directory, file), "utf8"), language);
-  }
   const shared: FileSet = {};
-  for (const file of Object.values(item.variants)) {
-    shared[file === "index.html" ? "html" : file] = await load(file, "html");
+  for (const name of nativeSourceNames(item)) {
+    const key = name === "index.html" ? "html" : name === "style.css" ? "css" : name === "script.js" ? "js" : name;
+    shared[key] = "variantPicker" in item
+      ? { name, text: "", highlighted: "" }
+      : await nativeSourceFile(item, name);
   }
-  shared.css = await load("style.css", "css");
-  if (item.scripted) shared.js = await load("script.js", "js");
   return { shared, examples: {} };
 }
 

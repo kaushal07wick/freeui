@@ -158,6 +158,8 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .detail-stage > * { max-width: 100%; }
 .stage-shop-shutter, .stage-native { padding: 0; }
 .stage-shop-shutter .fu-shop { width: 100%; height: 100%; background: #edf3f8; }
+.native-variant { display: flex; align-items: center; gap: .65rem; padding: .5rem .8rem; font-size: .85rem; }
+.native-variant select { max-width: 75%; color: inherit; }
 .stage-native iframe { display: block; width: 100%; height: 100%; border: 0; }
 .stage-rocker-switch .fu-rocker { font-size: clamp(24px, 2.4vw, 38px); }
 .stage-level-meter .fu-meter { width: min(100%, 22em); font-size: clamp(.82rem, 1.3vw, 1.1rem); }

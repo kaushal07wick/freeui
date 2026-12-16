@@ -4,7 +4,7 @@ import { base, releaseArtwork } from "../site";
 import type { FileSet } from "./source";
 
 const assetTypes: Record<string, string> = {
-  png: "image/png", webp: "image/webp", svg: "image/svg+xml",
+  jpg: "image/jpeg", png: "image/png", webp: "image/webp", svg: "image/svg+xml",
   mjs: "text/javascript", wasm: "application/wasm", splinecode: "application/octet-stream",
   ttf: "font/ttf", woff2: "font/woff2",
 };

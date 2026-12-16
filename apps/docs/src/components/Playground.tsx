@@ -5,7 +5,7 @@ import { InstallOptions } from "./InstallOptions";
 import { references } from "../examples";
 import { base, install, reactCatalog, repo, type ReactSlug } from "../site";
 import { Demo } from "./Demo";
-import type { FileSet } from "../examples/source";
+import type { FileSet, SourceFile } from "../examples/source";
 import type { NativeEntry } from "../examples/native-catalog";
 
 type Props = { shared: FileSet; examples: Record<string, FileSet> } & (
@@ -30,16 +30,35 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const example = examples[choice];
   const files: FileSet = native ? shared : { ...shared, ...example };
   const selectedFile = file in files ? file : "html";
-  const source = files[selectedFile];
+  const fileInfo = files[selectedFile];
+  const [loaded, setLoaded] = useState<FileSet>({});
+  const [sourceError, setSourceError] = useState("");
+  const [retry, setRetry] = useState(0);
+  const source = loaded[selectedFile] ?? fileInfo;
   const trigger = reference?.variants[choice].props.disabled ? undefined : reference?.replayControl;
   const canReplay = trigger || native?.scripted;
   const fullScreen = slug === "shop-shutter" && (choice === "Halftone" || choice === "Oracle");
-  const preview = native && base + "/lab/" + slug + "/index.html";
+  const picker = native && "variantPicker" in native && native.variantPicker;
+  const previewFile = picker ? htmlFilename : "index.html";
+  const preview = native && base + "/lab/" + slug + "/" + previewFile;
+  useEffect(() => {
+    if (!picker || view !== "Code" || source.highlighted) return;
+    const controller = new AbortController();
+    setSourceError("");
+    fetch(base + "/source/" + slug + "/" + fileInfo.name + ".json", { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error();
+        return response.json() as Promise<SourceFile>;
+      })
+      .then(value => { if (!controller.signal.aborted) setLoaded(prev => ({ ...prev, [selectedFile]: value })); })
+      .catch(() => { if (!controller.signal.aborted) setSourceError(fileInfo.name); });
+    return () => controller.abort();
+  }, [picker, view, slug, fileInfo.name, selectedFile, source.highlighted, retry]);
   const reactItem = reactCatalog.find(item => item.slug === slug);
   const componentName = native?.name ?? reactItem!.name;
   const sourceUrl = reactItem && "sourceDir" in reactItem ? repo + "/tree/main/" + reactItem.sourceDir : undefined;
   const prompt = native
-    ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${view === "Code" && source.name.endsWith(".html") ? source.name : "index.html"} and its linked stylesheet and scripts.`
+    ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${view === "Code" && source.name.endsWith(".html") ? source.name : previewFile} and its linked stylesheet and scripts.`
     : sourceUrl ? `Integrate FreeUI’s ${componentName} in my React project. Use ${slug}.tsx and ${slug}.css from ${sourceUrl} and retain their license notices.\n\n${example.usage.text}`
     : `Integrate FreeUI’s ${componentName} into my React project using the ${choice} example. Install the GitHub release with:\n${install}\n\n${example.usage.text}`;
 
@@ -119,6 +138,17 @@ export function Playground({ slug, native, shared, examples }: Props) {
     </div>
     {fullscreenError && <span role="status">{fullscreenError}</span>}
     <div id={id + "Preview-panel"} role="tabpanel" aria-labelledby={id + "Preview"} hidden={view !== "Preview"}>
+      {picker && <label className="native-variant">Design
+        <select value={htmlFilename} onChange={event => {
+          const filename = event.target.value;
+          setHtmlFilename(filename);
+          setFile(filename === "index.html" ? "html" : filename);
+          setReplay(0);
+        }}>
+          {Object.entries(native.variants).map(([name, filename]) =>
+            <option key={filename} value={filename}>{name}</option>)}
+        </select>
+      </label>}
       <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
         {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name}
           onLoad={replay > 0 && slug === "folders" ? event => {
@@ -148,11 +178,14 @@ export function Playground({ slug, native, shared, examples }: Props) {
           </label>
           <div className="source-actions">
             {native && <a className="source-download" href={base + "/downloads/" + slug + ".zip"} download aria-label="Download ZIP" title="Download ZIP"><DownloadIcon size={16} aria-hidden="true" /></a>}
-            <CopyButton key={"file-" + file + choice} text={source.text} label="Copy file" iconOnly />
+            {source.highlighted && <CopyButton key={"file-" + file + choice} text={source.text} label="Copy file" iconOnly />}
             <CopyButton key={"component-" + htmlFilename + choice + selectedFile} text={copyComponent} label="Copy component"
               title={native ? `Copy self-contained ${htmlFilename}` : selectedFile === "html" ? "Copy standalone HTML" : "Copy a complete App.tsx"} />
           </div>
         </div>
+        {!source.highlighted && (sourceError === fileInfo.name
+          ? <p role="status">Could not load this file. <button type="button" onClick={() => setRetry(n => n + 1)}>Retry</button></p>
+          : <p role="status">Loading source…</p>)}
         <div className="source-view" key={file + choice} role="region" tabIndex={0} aria-label={source.name} dangerouslySetInnerHTML={{ __html: source.highlighted }} />
       </>}
     </div>

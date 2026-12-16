@@ -1,0 +1,227 @@
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --ink: #171717;
+  --sidebar-ink: #45454b;
+  --material: rgb(255 255 255 / 88%);
+  --hover: #8882;
+  --edge: #0001;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101011;
+  --ink: #f4f4f4;
+  --sidebar-ink: #e3ddd7;
+  --material: rgb(0 0 0 / 58%);
+  --edge: #fff2;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: clamp(12px, 3vw, 35px);
+  color: var(--ink);
+  background: repeating-linear-gradient(
+    90deg,
+    #8f2b0b 0,
+    #b7430c 26px,
+    #f78b20 48px,
+    #e06411 75px,
+    #a32f08 96px,
+    #b73e09 118px,
+    #fd9f36 145px,
+    #ffb34b 162px,
+    #ba430d 185px
+  );
+}
+.window {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  width: min(100%, 670px);
+  min-height: 380px;
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 70px #0005,
+    0 0 0 1px #0006;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 64px 14px 16px;
+  background: var(--material);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: inset -1px 0 var(--edge);
+}
+.traffic {
+  display: flex;
+  gap: 8px;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+.traffic i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff6058;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.traffic i:nth-child(2) {
+  background: #ffbe2e;
+}
+.traffic i:nth-child(3) {
+  background: #2aca44;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 10px 28px;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+}
+.wordmark img {
+  object-fit: contain;
+}
+nav {
+  display: grid;
+  gap: 7px;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--sidebar-ink);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 12px;
+  height: 38px;
+  font-size: 13px;
+}
+button:hover {
+  background: var(--hover);
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c65700;
+  outline-offset: 1px;
+}
+button[aria-current] {
+  background: #ff942f;
+  color: #231307;
+}
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.tools {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.tools button {
+  padding: 0 8px;
+}
+.theme {
+  justify-content: center;
+}
+.content {
+  min-width: 0;
+  background: var(--surface);
+  padding: clamp(22px, 5vw, 48px) clamp(13px, 4vw, 32px);
+}
+h1 {
+  margin: 12px 0 22px;
+  font-size: clamp(21px, 4vw, 32px);
+  letter-spacing: -0.045em;
+}
+.decks {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 14px;
+  list-style: none;
+}
+.decks li {
+  font-size: 12px;
+  font-weight: 600;
+}
+.cover {
+  display: block;
+  aspect-ratio: 1.5;
+  border-radius: 6px;
+  margin-bottom: 9px;
+}
+.folds {
+  background: repeating-conic-gradient(
+    from 36deg at 76% 70%,
+    #45322e 0deg 15deg,
+    #da8b59 18deg 35deg,
+    #f3deae 36deg 48deg
+  );
+}
+.iris {
+  background: repeating-radial-gradient(
+    ellipse at 28% 110%,
+    #374c61 0 12%,
+    #b0c8c3 13% 24%,
+    #dde4d8 25% 37%
+  );
+}
+.proof {
+  background: repeating-linear-gradient(
+    125deg,
+    #714e56 0 16px,
+    #ddb494 18px 36px
+  );
+}
+.settings {
+  font-size: 13px;
+}
+.settings select {
+  margin: 8px 0;
+  max-width: 100%;
+  display: block;
+}
+.content [hidden] {
+  display: none;
+}
+@media (max-width: 410px) {
+  .window {
+    grid-template-columns: 142px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding-inline: 8px;
+  }
+  .content {
+    padding-inline: 12px;
+  }
+}
+@media (forced-colors: active) {
+  button[aria-current] {
+    outline: 2px solid Highlight;
+  }
+}
