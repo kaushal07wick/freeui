@@ -44,9 +44,7 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
           <li aria-current="page" title={currentPage}>{currentPage}</li>
         </ol>
       </nav>
-      <a class="mast-shortcut" href={base + (active === "library" ? "/guides/cli-mcp/" : "/components/")}>
-        {active === "library" ? "CLI & MCP" : "Components"}
-      </a>
+      {active !== "library" && <a class="mast-shortcut" href={base + "/components/"}>Components</a>}
       <div class="mast-actions">
         <a class="mast-action star-action" href={repo} aria-label="Star on GitHub" title="Star on GitHub">
           <MarkGithubIcon size={16} aria-hidden="true" /><span><span class="action-long">Star on </span>GitHub</span><StarIcon size={14} aria-hidden="true" />

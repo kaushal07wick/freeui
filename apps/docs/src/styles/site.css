@@ -35,36 +35,50 @@ button, select { cursor: pointer; }
 .star-action:is(:hover, :focus-visible) .octicon-star { color: #946500; }
 @media (prefers-reduced-motion: no-preference) {
   .mast-action {
-    position: relative; --cue-delay: .55s; --cue-ring: #d5ac50;
+    position: relative; --cue-delay: .25s; --cue-duration: 4.8s; --cue-ring: #bd8b20; --cue-light: #ffc95666;
     transition: background-color 140ms, box-shadow 120ms;
   }
-  .coffee-action { --cue-delay: 3.1s; --cue-ring: #c78f59; }
+  .coffee-action { --cue-delay: 2.65s; --cue-ring: #ab713c; --cue-light: #fff9e0dd; }
+  .mast-action::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: linear-gradient(110deg, transparent 42%, var(--cue-light) 50%, transparent 58%) 100% 50% / 260% 100%;
+    animation: support-sheen var(--cue-duration) ease-in-out var(--cue-delay) infinite;
+  }
+  .mast-action > :is(span, svg) { position: relative; }
   .mast-action::after {
     content: ""; position: absolute; inset: 0; border: 1px solid var(--cue-ring); border-radius: inherit;
-    opacity: 0; pointer-events: none; animation: support-ring 8s ease-out var(--cue-delay) infinite;
+    opacity: 0; pointer-events: none; animation: support-ring var(--cue-duration) ease-out var(--cue-delay) infinite;
   }
-  .star-action .octicon-star { animation: star-glint 8s ease-in-out var(--cue-delay) infinite; }
-  .coffee-action svg { transform-origin: 50% 80%; animation: cup-tip 8s ease-in-out var(--cue-delay) infinite; }
-  .coffee-action .cup-steam { animation: steam-rise 8s ease-out var(--cue-delay) infinite; }
+  .star-action .octicon-star { animation: star-glint var(--cue-duration) ease-in-out var(--cue-delay) infinite; }
+  .coffee-action svg { overflow: visible; transform-origin: 50% 80%; animation: cup-tip var(--cue-duration) ease-in-out var(--cue-delay) infinite; }
+  .coffee-action .cup-steam { animation: steam-rise var(--cue-duration) ease-out var(--cue-delay) infinite; }
+  @keyframes support-sheen {
+    0% { opacity: 0; background-position-x: 100%; }
+    5%, 24% { opacity: 1; }
+    30%, 100% { opacity: 0; background-position-x: 0%; }
+  }
   @keyframes support-ring {
-    0% { opacity: 0; transform: scale(1); }
-    4% { opacity: .75; }
-    16%, 100% { opacity: 0; transform: scale(1.045, 1.18); }
+    0% { opacity: 0; transform: scale(.98); }
+    8% { opacity: .9; }
+    30%, 100% { opacity: 0; transform: scale(1.07, 1.3); }
   }
   @keyframes star-glint {
-    0%, 16%, 100% { rotate: 0deg; scale: 1; }
-    5% { rotate: -15deg; scale: 1.32; color: #a66d08; }
-    10% { rotate: 8deg; scale: 1.12; }
+    0%, 32%, 100% { rotate: 0deg; scale: 1; translate: 0 0; }
+    5% { rotate: -22deg; scale: .9; }
+    12% { rotate: 24deg; scale: 1.48; translate: 0 -2px; color: #b17400; }
+    19% { rotate: -12deg; scale: 1.08; }
+    25% { rotate: 5deg; scale: 1.2; color: #b17400; }
   }
   @keyframes cup-tip {
-    0%, 17%, 100% { rotate: 0deg; }
-    5% { rotate: -13deg; }
-    10% { rotate: 6deg; }
+    0%, 32%, 100% { rotate: 0deg; translate: 0 0; }
+    7% { rotate: -18deg; translate: 0 -3px; }
+    14% { rotate: 12deg; translate: 0 0; }
+    21% { rotate: -8deg; translate: 0 -2px; }
   }
   @keyframes steam-rise {
-    0%, 4%, 18%, 100% { translate: 0 0; opacity: 1; }
-    12% { translate: 0 -2px; opacity: 0; }
-    13% { translate: 0 1px; opacity: 0; }
+    0%, 6%, 30%, 100% { translate: 0 0; opacity: 1; }
+    19% { translate: 1px -5px; opacity: 0; }
+    20% { translate: -1px 2px; opacity: 0; }
   }
   .mast-action svg { transition: transform 160ms ease-out; }
   .star-action:is(:hover, :focus-visible) .octicon-star { transform: rotate(-12deg); }
@@ -83,12 +97,12 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
   .coffee-action > span { text-transform: capitalize; }
 }
 @media (max-width: 1050px) and (prefers-reduced-motion: no-preference) {
-  .star-action .octicon-mark-github { animation: star-glint 8s ease-in-out var(--cue-delay) infinite; }
+  .star-action .octicon-mark-github { animation: star-glint var(--cue-duration) ease-in-out var(--cue-delay) infinite; }
 }
 @media (max-width: 650px) {
   :root { --mast-height: 76px; }
   .brand img { width: 70px; height: auto; }
-  .mast-actions { gap: 4px; }
+  .mast-actions { grid-column: -2; gap: 4px; }
   .mast-action { width: 44px; height: 44px; padding: 0; }
   .mast-action span, .star-action .octicon-star { display: none; }
   .foot a { min-height: 44px; }

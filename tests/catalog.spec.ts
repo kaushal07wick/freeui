@@ -645,7 +645,8 @@ test("the breadcrumb follows the current page and links to its parents", async (
   await expect(current).toHaveText("Jellyfish mark");
   await trail.getByRole("link", { name: "Components" }).click();
   await expect(current).toHaveText("Components");
-  await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "CLI & MCP" }).click();
+  await expect(page.getByRole("banner").getByRole("link", { name: "CLI & MCP" })).toHaveCount(0);
+  await page.getByRole("navigation", { name: "Component navigation" }).getByRole("link", { name: "CLI & MCP" }).click();
   await expect(current).toHaveText("CLI & MCP");
   await trail.getByRole("link", { name: "Docs" }).click();
   await expect(current).toHaveText("Docs");
