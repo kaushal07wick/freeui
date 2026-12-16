@@ -29,6 +29,15 @@ export const nativeCatalog = [
   { slug: "tea-timer", name: "Tea timer", category: "Widgets", description: "Turn the dial to set a steeping time, then start or pause the countdown.", scripted: true, variants: single },
   { slug: "receipt-printer", name: "Receipt printer", category: "Widgets", description: "Print and tear off an itemized paper receipt.", scripted: true, variants: single },
   { slug: "vu-recorder", name: "VU recorder", category: "Widgets", description: "A simulated playback deck with a moving VU needle, pause, and rewind.", scripted: true, variants: single },
+  { slug: "paper-textures", name: "Paper textures", category: "Layout", keywords: ["backgrounds", "Osmogrep", "grain", "dither"],
+    description: "Six paper backgrounds from Osmogrep, with tiled surfaces and softly fading section textures.", scripted: false, variants: {
+      "All textures": "index.html", "Dithered paper": "dither.html", Engraved: "engraved.html", Pinstripe: "pinstripe.html",
+      "Film grain": "film.html", "Soft grain": "grain.html", "Dark speckle": "speckle.html",
+    } },
+  { slug: "sand-footer", name: "Sand footer", category: "Layout", keywords: ["terrain", "landscape", "sand", "hover", "footer"],
+    description: "Rake the dune with your pointer. Sand gathers along the furrow and settles into a day or night landscape.", scripted: true, variants: single },
+  { slug: "project-stamps", name: "Project stamps", category: "Cards", keywords: ["portfolio", "postage", "Osmogrep", "gallery"],
+    description: "Seven illustrated project stamps with perforated edges, hover summaries, and a keyboard-accessible detail view.", scripted: true, variants: single },
   { slug: "aviation-stamps", name: "Aviation stamps", category: "Cards", description: "Three dithered aircraft prints in classic, experimental, and full-bleed editions.", scripted: false, variants: {
     "All stamps": "index.html", "F-22 · Classic": "f22-classic.html", "SR-71 · Classic": "sr71-classic.html", "B-2 · Classic": "b2-classic.html",
     "F-22 · Experimental": "f22-experimental.html", "SR-71 · Experimental": "sr71-experimental.html", "B-2 · Experimental": "b2-experimental.html",

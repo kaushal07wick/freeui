@@ -37,6 +37,8 @@ The Charts section has eleven standalone charts, from the [payments funnel](apps
 
 In the Code tab, **Copy component** copies the selected standalone design as a single HTML document with its styles, scripts, images, fonts, and license notices. For React it copies a complete `App.tsx` with the selected example and its styles. Choosing a React component's HTML example copies standalone HTML instead. **Copy file** copies just the file on screen. **Download ZIP** includes every standalone variant and its original assets.
 
+[Paper textures](apps/docs/public/lab/paper-textures) includes six original Osmogrep surfaces. [Sand footer](apps/docs/public/lab/sand-footer) includes the interactive day and night terrain. [Project stamps](apps/docs/public/lab/project-stamps) includes all seven illustrated portfolio covers with their project notes.
+
 The six tactile widgets come from the Dots & Dials study, an independent implementation inspired by [Tactile Widgets](https://uberdesigner.ai/t/tactile-widgets/dots).
 
 ## Run the catalog

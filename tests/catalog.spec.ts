@@ -8,10 +8,10 @@ import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const componentNames = [
-  "Aviation stamps", "Folders",
+  "Aviation stamps", "Folders", "Project stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
-  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Shop shutter",
+  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Paper textures", "Sand footer", "Shop shutter",
   "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
