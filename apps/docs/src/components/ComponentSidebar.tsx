@@ -30,6 +30,7 @@ const componentIcons = {
   "payments-funnel": FunnelIcon,
   "portfolio-range": AdjustmentsHorizontalIcon,
   "product-segmented-bars": Bars3BottomLeftIcon,
+  "grain-gradient-sign-in": ArrowRightEndOnRectangleIcon,
   "cobalt-glass-sign-in": ArrowRightEndOnRectangleIcon,
   "edge-toggle-sidebar": RectangleGroupIcon,
   "liquid-glass-sidebar": ViewColumnsIcon,

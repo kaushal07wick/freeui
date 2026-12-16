@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grain gradient sign-in</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/paper-grain.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="grain-sign-in">
+    <section class="grain-panel" aria-labelledby="signin-title">
+      <div class="grain-fields">
+        <div class="grain-mark" aria-hidden="true"></div>
+        <h1 id="signin-title">Sign in</h1>
+        <form autocomplete="off">
+          <label>Username<input required maxlength="128" autocapitalize="none" spellcheck="false" autocomplete="username"></label>
+          <label>Password<input required maxlength="256" type="password" autocomplete="current-password"></label>
+          <button type="submit" disabled>Sign in</button>
+          <p class="grain-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section class="grain-art" aria-labelledby="archive-title">
+      <div class="grain-canvas" aria-hidden="true"></div>
+      <div class="grain-caption">
+        <h2 id="archive-title">Framehouse</h2>
+        <p>Your films, cuts, and screening notes in one place.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

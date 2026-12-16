@@ -34,6 +34,8 @@ export const nativeCatalog = [
     description: "A dashboard sidebar that folds down to an icon rail. Click or drag the handle halfway down its edge.", scripted: true, variants: single },
   { slug: "liquid-glass-sidebar", name: "Liquid glass sidebar", category: "Layout", keywords: ["film reels", "sidebar", "clear glass", "navigation"],
     description: "A translucent film-library sidebar, with working collection filters and light and dark appearances.", scripted: true, variants: single },
+  { slug: "grain-gradient-sign-in", name: "Grain gradient sign-in", category: "Layout", keywords: ["login", "authentication", "paper", "WebGL", "orange"],
+    description: "A paper-textured sign-in form beside an animated orange grain gradient.", scripted: true, variants: single },
   { slug: "cobalt-glass-sign-in", name: "Cobalt glass sign-in", category: "Layout", keywords: ["Cybertron", "login", "mouse animation", "WebGL", "fluted"],
     description: "Pointer-driven ripples bend the reflections in a fluted cobalt sign-in panel.", scripted: true, variants: single },
   { slug: "cinema-footers", name: "Cinema footers", category: "Layout", keywords: ["cinema", "footer", "film", "sand footer", "terrain", "silver screen", "marquee", "directory", "site index"],

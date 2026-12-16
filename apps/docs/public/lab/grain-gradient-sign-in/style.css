@@ -1,0 +1,78 @@
+body { margin: 0; }
+.grain-sign-in, .grain-sign-in * { box-sizing: border-box; }
+.grain-sign-in {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  min-height: 100svh;
+  padding: 12px;
+  gap: 24px;
+  background: white;
+  color: black;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.grain-panel {
+  display: grid;
+  place-items: center;
+  padding: 40px clamp(24px, 4vw, 56px);
+  border: 1px solid #0003;
+  border-radius: 6px;
+  background-color: #f3efe9;
+  background-image:
+    radial-gradient(circle, #3c2b2424 .45px, transparent .85px),
+    radial-gradient(circle, #8f502220 .35px, transparent .8px),
+    radial-gradient(ellipse at 50% 42%, #fcfaf6 12%, transparent 75%);
+  background-position: 0 0, 2px 1px, center;
+  background-size: 4px 4px, 6px 6px, 100% 100%;
+}
+.grain-fields { width: min(100%, 400px); }
+.grain-mark {
+  position: relative;
+  margin: 0 auto 20px;
+  width: 52px;
+  height: 52px;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  background: radial-gradient(circle, #140d0a 9px, #79503b 9.5px, #1c1410 10.4px, transparent 11px),
+              linear-gradient(145deg, #30241e, #0a0909 70%);
+}
+.grain-mark::before, .grain-mark::after { content: ""; position: absolute; }
+.grain-mark::before {
+  inset: 17%;
+  border-radius: 50%;
+  background: conic-gradient(from 50deg, transparent 0 17%, #7a4326 17% 29%, transparent 29% 62%, #ff9b60 62% 80%, transparent 80%);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 1.5px), black 0);
+  animation: grain-scan 4.8s ease-in-out both;
+}
+.grain-mark::after { inset: 44%; rotate: 45deg; border-radius: 1px; background: #ff9054; box-shadow: 0 0 9px #f06a2c; }
+@keyframes grain-scan { to { rotate: 1turn; } }
+.grain-fields h1 { margin: 0; text-align: center; font-size: clamp(30px, 4vw, 36px); line-height: 1.25; letter-spacing: -.045em; font-weight: 600; }
+.grain-fields form { display: grid; gap: 20px; margin-top: 32px; position: relative; }
+.grain-fields label { display: grid; gap: 8px; font-size: 14px; font-weight: 500; }
+.grain-fields input, .grain-fields button { width: 100%; height: 50px; border-radius: 10px; font: inherit; }
+.grain-fields input { padding: 0 16px; border: 1px solid #888; color: black; background: white; font-size: 16px; }
+.grain-fields input:hover { border-color: #444; }
+.grain-fields :is(input,button):focus-visible { outline: 2px solid #e85002; outline-offset: 2px; }
+.grain-fields button { margin-top: 4px; border: 0; background: black; color: white; font-size: 15px; font-weight: 600; cursor: pointer; }
+.grain-fields button:hover { background: #282424; }
+.grain-status { position: absolute; top: 100%; margin: 8px 0 0; font-size: 14px; }
+.grain-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000 url("assets/grain-still.webp") center / cover no-repeat;
+  color: white;
+}
+.grain-canvas, .grain-art::after { position: absolute; inset: 0; }
+.grain-canvas[data-paper-shader] { background: black; }
+.grain-art::after { content: ""; background: linear-gradient(135deg, #0009, transparent 55%); pointer-events: none; }
+.grain-caption { position: relative; z-index: 1; padding: clamp(48px, 8vw, 112px) clamp(24px, 4vw, 48px); text-shadow: 0 2px 7px #0009; }
+.grain-caption h2 { margin: 0; font-size: clamp(32px, 5vw, 70px); font-weight: 500; letter-spacing: -.05em; line-height: 1.02; }
+.grain-caption p { max-width: 24rem; margin: 20px 0 0; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.625; text-wrap: balance; }
+@media (max-width: 640px) {
+  .grain-sign-in { grid-template-columns: minmax(0, 1fr); }
+  .grain-panel { min-height: 410px; }
+  .grain-art { min-height: 288px; }
+  .grain-caption { padding: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .grain-mark::before { animation: none; } }
