@@ -20,6 +20,7 @@ export function ShopShutter({ children, caption, sign, texture, label = "Lift sh
   const position = useRef(0);
   const viewportHeight = useRef(0);
   const travel = useRef(0);
+  const bentRows = useRef({ first: 0, end: 0 });
   const frame = useRef(0);
   const drag = useRef<{ y: number; from: number; moved: boolean; time: number; velocity: number } | null>(null);
   const suppressClick = useRef(false);
@@ -34,16 +35,20 @@ export function ShopShutter({ children, caption, sign, texture, label = "Lift sh
     const radius = pitch * 2.6;
     const distance = fraction * travel.current;
     const tangent = Math.min(distance, pitch * 1.15);
-    door.current!.style.transform = `translateY(${-distance}px)`;
-    // The flat face travels as one piece. Only the slats entering the drum need a local transform.
-    for (let i = 0; i < rows.length; i++) {
+    door.current!.style.transform = `translate3d(0, ${-distance}px, 0)`;
+    if (!pitch) return;
+    // The flat face travels as one layer. Update only the slats touching or leaving the roller.
+    const first = Math.max(0, Math.ceil((distance + tangent - Math.PI * radius / 2) / pitch - .5));
+    const end = Math.min(rows.length, Math.ceil((distance + tangent) / pitch - .5));
+    for (let i = bentRows.current.first; i < Math.min(bentRows.current.end, rows.length); i++) {
+      if (i < first || i >= end) (rows[i] as HTMLElement).style.removeProperty("transform");
+    }
+    bentRows.current.first = first;
+    bentRows.current.end = end;
+    for (let i = first; i < end; i++) {
       const slat = rows[i] as HTMLDivElement;
       const center = (i + .5) * pitch;
       const offset = center - distance - tangent;
-      if (offset >= 0 || offset <= -Math.PI * radius / 2) {
-        if (slat.style.transform) slat.style.removeProperty("transform");
-        continue;
-      }
       const angle = -offset / radius;
       const bend = -Math.sin(angle) * radius - offset;
       slat.style.transform = `translateY(${bend}px) rotateX(${angle}rad)`;
@@ -56,14 +61,14 @@ export function ShopShutter({ children, caption, sign, texture, label = "Lift sh
     const start = position.current;
     if (end === 0) setOpen(false);
     const delta = end - start;
-    const fullDuration = Math.min(760, 370 + travel.current * .42) * (end ? 1 : .9);
+    const fullDuration = Math.min(1040, 430 + travel.current * .6) * (end ? 1 : .9);
     const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : fullDuration * Math.sqrt(Math.abs(delta));
     const slope = delta ? Math.max(0, Math.min(3, velocity * duration / delta)) : 0;
     const time = performance.now();
     function tick(now: number) {
-      const t = duration ? Math.min(1, (now - time) / duration) : 1;
-      // Match the release speed, then brake to rest with a level tangent at the stop.
-      const eased = 1 - (1 - t) ** 3 * (1 + (3 - slope) * t);
+      const t = duration ? Math.max(0, Math.min(1, (now - time) / duration)) : 1;
+      // A minimum-jerk lift starts and lands gently. A released drag carries its speed into the roll.
+      const eased = t ** 3 * (10 - 15 * t + 6 * t * t) + slope * t * (1 - t) ** 3;
       paint(start + delta * eased, viewportHeight.current);
       if (t < 1) frame.current = requestAnimationFrame(tick);
       else {

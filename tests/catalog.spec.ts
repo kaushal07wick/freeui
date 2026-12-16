@@ -978,6 +978,34 @@ test("a moving shutter reverses from its current position and lands with the han
   expect(await handleTop()).toBeCloseTo(closed, 1);
 });
 
+test("the entrance eases into the lift and settles before handing focus to the catalog", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  const entrance = page.getByRole("dialog");
+  const handle = entrance.getByRole("button", { name: "Show components" });
+  await handle.focus();
+  const door = entrance.locator(".fu-shop-door");
+  const lift = () => door.evaluate(el => -el.getBoundingClientRect().top / el.clientHeight);
+  const time = new Date("2026-01-01T12:00:00Z");
+  await page.clock.install({ time });
+  await page.clock.pauseAt(new Date(time.getTime() + 1000));
+  await page.keyboard.press("Enter");
+  await page.clock.runFor(220);
+  const early = await lift();
+  expect(early).toBeGreaterThan(0);
+  expect(early).toBeLessThan(.18);
+  await page.clock.runFor(240);
+  const middle = await lift();
+  expect(middle).toBeGreaterThan(.4);
+  expect(middle).toBeLessThan(.65);
+  await page.clock.runFor(240);
+  expect(await lift()).toBeGreaterThan(.85);
+  await page.clock.runFor(350);
+  await expect(entrance).toBeHidden();
+  await expect(page.locator("#library-title")).toBeFocused();
+});
+
 test("reduced motion opens the entrance immediately and direct catalog links bypass it", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");

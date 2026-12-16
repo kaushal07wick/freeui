@@ -195,6 +195,13 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
   margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent;
 }
 .shop-entrance::backdrop { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .shop-entrance[open] .fu-shop-door { will-change: transform; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* Reuse a raster of the halftone artwork across the wide shutter's moving slats. */
+  .shop-entrance--welcome .fu-shop-slat { --fu-texture: url("../assets/shutter-halftone.webp"); }
+}
 .shop-entrance > .fu-shop {
   --fu-open-hem: 0px;
   --fu-pull-top: min(82cqh, calc(100cqh - 46px));
