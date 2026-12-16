@@ -3,7 +3,8 @@ import { test, expect } from "@playwright/test";
 test("visitors can filter, search, and reset the catalog", async ({ page }) => {
   await page.goto("./");
   const entrance = page.getByRole("dialog", { name: "FreeUI shop entrance" });
-  await entrance.getByRole("button", { name: "Lift to enter" }).focus();
+  await expect(entrance.getByRole("heading", { name: "This shutter is a component, too." })).toBeVisible();
+  await entrance.getByRole("button", { name: "Show components" }).focus();
   await page.keyboard.press("Enter");
   await expect(entrance).toBeHidden();
   await expect(page.getByRole("heading", { name: "Component library" })).toBeFocused();
@@ -63,7 +64,7 @@ test("mobile navigation and source keep the viewport width", async ({ page }) =>
   await page.setViewportSize({ width: 320, height: 720 });
   for (const path of ["./", "components/rocker-switch/", "guides/installation/"]) {
     await page.goto(path);
-    if (path === "./") await page.getByRole("button", { name: "Lift to enter" }).click();
+    if (path === "./") await page.getByRole("button", { name: "Show components" }).click();
     await expect(page.locator("main h1")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
@@ -131,7 +132,7 @@ test("a moving shutter reverses from its current position and lands with the han
 test("reduced motion opens the entrance immediately and direct catalog links bypass it", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
-  await page.getByRole("button", { name: "Lift to enter" }).click();
+  await page.getByRole("button", { name: "Show components" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 500 });
   await page.goto("components/");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -163,6 +164,15 @@ test("shutter slats keep their narrow pitch when the entrance is resized", async
   await expect.poll(() => slats.count()).toBeLessThan(tallCount);
   expect(await pitch()).toBeGreaterThan(15);
   expect(await pitch()).toBeLessThan(20);
-  await page.getByRole("button", { name: "Lift to enter" }).click();
+  const caption = page.getByRole("heading", { name: "This shutter is a component, too." });
+  const before = (await caption.boundingBox())!;
+  const button = (await page.getByRole("button", { name: "Show components" }).boundingBox())!;
+  const x = button.x + button.width / 2;
+  const y = button.y + button.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 80, { steps: 8 });
+  expect((await caption.boundingBox())!.y).toBeCloseTo(before.y - 80, 0);
+  await page.mouse.up();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

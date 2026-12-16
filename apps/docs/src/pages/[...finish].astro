@@ -13,5 +13,5 @@ export function getStaticPaths() {
 const { texture } = Astro.props;
 ---
 <Layout title="Open-source interface parts" description="Try, customize, and copy tactile React components for the web.">
-  <ShopEntrance slot="entrance" client:load texture={texture} /><Collection standalone />
+  <ShopEntrance slot="entrance" client:load texture={texture} oracle={Astro.params.finish === "oracle"} /><Collection standalone />
 </Layout>

@@ -7,7 +7,7 @@ FreeUI is an MIT-licensed collection of React 19 components. Try a component in 
 In a React 19 project with CSS imports, install the versioned GitHub release.
 
 ```sh
-npm install https://github.com/kaushal07wick/freeui/releases/download/v0.1.3/freeui-0.1.3.tgz
+npm install https://github.com/kaushal07wick/freeui/releases/download/v0.1.4/freeui-0.1.4.tgz
 ```
 
 ```tsx
@@ -39,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Astro at `/freeui/`. Lift the shop shutter by dragging its handle or pressing Enter. Visit `/freeui/components/` to enter the catalog directly. The catalog includes search, category filters, keyboard notes, props, and copyable source files. The documentation site builds to `apps/docs/dist/`. Set `SITE_URL` and `BASE_PATH` when building for a different hostname or path.
+Open the local address printed by Astro at `/freeui/`. Activate **Show components** or drag the handle upward to lift the shutter. Visit `/freeui/components/` to enter the catalog directly. The catalog includes search, category filters, keyboard notes, props, and copyable source files. The documentation site builds to `apps/docs/dist/`. Set `SITE_URL` and `BASE_PATH` when building for a different hostname or path.
 
 ## Repository
 

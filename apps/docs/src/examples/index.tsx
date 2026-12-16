@@ -17,7 +17,7 @@ export const references: Record<Slug, Reference> = {
       ])),
       Gallery: <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>,
     },
-    props: [["children", "ReactNode", "Content behind the shutter."], ["label", "string", "Text on the handle while closed."], ["sign", "string", "Optional artwork URL painted across the moving slats."], ["texture", "string", "Optional material image containing five stacked slats."], ["onOpen", "() => void", "Called when the shutter has finished rolling up."], ["className", "string", "Set the frame size or apply local styles."]],
+    props: [["children", "ReactNode", "Content behind the shutter."], ["caption", "ReactNode", "Optional text displayed above the handle that moves with the shutter."], ["label", "string", "Text on the handle while closed."], ["sign", "string", "Optional artwork URL painted across the moving slats."], ["texture", "string", "Optional material image containing five stacked slats."], ["onOpen", "() => void", "Called when the shutter has finished rolling up."], ["className", "string", "Set the frame size or apply local styles."]],
     keyboard: "Focus the handle with Tab. Enter or Space opens and closes the shutter. Drag the handle vertically for direct control. Reduced motion skips the release animation.",
   },
   "rocker-switch": {

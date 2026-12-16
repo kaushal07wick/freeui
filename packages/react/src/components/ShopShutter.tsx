@@ -4,6 +4,7 @@ import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type Poin
 
 export type ShopShutterProps = {
   children?: ReactNode;
+  caption?: ReactNode;
   sign?: string;
   texture?: string;
   label?: string;
@@ -11,7 +12,7 @@ export type ShopShutterProps = {
   onOpen?: () => void;
 };
 
-export function ShopShutter({ children, sign, texture, label = "Lift shutter", className = "", onOpen }: ShopShutterProps) {
+export function ShopShutter({ children, caption, sign, texture, label = "Lift shutter", className = "", onOpen }: ShopShutterProps) {
   const root = useRef<HTMLDivElement>(null);
   const door = useRef<HTMLDivElement>(null);
   const curtain = useRef<HTMLDivElement>(null);
@@ -141,6 +142,7 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
               style={{ "--row": i, "--grain-x": `${(i * 37) % 101}%`, "--grain-y": `${(i % 5) * 25}%` } as CSSProperties} />
           ))}
         </div>
+        {caption != null && <div className="fu-shop-caption" inert={open}>{caption}</div>}
         <button className="fu-shop-pull" type="button" aria-expanded={open} aria-controls={contentId}
           onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={event => pointerEnd(event)}
           onPointerCancel={event => pointerEnd(event, true)}

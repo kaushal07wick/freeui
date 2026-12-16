@@ -133,3 +133,52 @@ body:has(.shop-entrance[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .shop-entrance .fu-shop-slat::before { background-size: min(73cqw, 77cqh) auto, cover; }
 }
+
+.shop-entrance--welcome .fu-shop-door {
+  --mark-width: min(74cqw, 73cqh, 750px);
+  --mark-top: max(8px, calc(50cqh - var(--mark-width) * .14 - 100px));
+  display: flex; flex-direction: column; align-items: center;
+  /* Reserve the painted wordmark's 402 × 112 aspect ratio above the live copy. */
+  padding-top: calc(var(--mark-top) + var(--mark-width) * 112 / 402 + clamp(14px, 2.8cqh, 30px));
+  gap: clamp(14px, 2.8cqh, 30px);
+}
+.shop-entrance--welcome .fu-shop-slat::before {
+  background-size: var(--mark-width) auto, cover;
+  background-position: 50% var(--mark-top), center;
+}
+.shop-entrance--welcome .fu-shop-caption,
+.shop-entrance--welcome .fu-shop-pull { position: relative; inset: auto; transform: none; }
+.shop-entrance--welcome .fu-shop-caption {
+  width: min(90cqw, 590px); color: #f5f8ff; text-wrap: balance;
+  text-shadow: 0 1px 2px #102e67;
+}
+.shop-entrance--welcome .fu-shop-caption h2 {
+  margin: 0; font-size: clamp(20px, 2.1cqw, 29px); font-weight: 640;
+  line-height: 1.15; letter-spacing: -.04em;
+}
+.shop-entrance--welcome .fu-shop-caption p {
+  margin: .55em 0 0; font-size: clamp(14px, 1.25cqw, 17px); line-height: 1.5;
+}
+.shop-entrance--welcome .fu-shop-pull {
+  flex: none; padding: 3px 4px 5px; border-radius: 9px; background: #163674;
+  box-shadow: inset 0 1px 2px #0b2259, 0 1px 0 #8baee3;
+}
+.shop-entrance--welcome .fu-shop-grip { display: none; }
+.shop-entrance--welcome .fu-shop-action {
+  display: flex; align-items: center; gap: .65em; padding: 10px 21px; border-radius: 6px;
+  color: #193763; background: linear-gradient(#f4f8ff, #d7e5f8);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #7993b9;
+  font: 650 15px/1.4 "DM Sans", system-ui, sans-serif;
+  transition: transform 150ms ease-out;
+}
+.shop-entrance--welcome .fu-shop-action span { margin: 0; transition: transform 150ms ease-out; }
+@media (hover: hover) {
+  .shop-entrance--welcome .fu-shop-pull:hover .fu-shop-action { transform: translateY(-1px); }
+  .shop-entrance--welcome .fu-shop-pull:hover .fu-shop-action span { transform: translateY(-2px); }
+}
+.shop-entrance--welcome .fu-shop-pull:active .fu-shop-action { transform: translateY(2px); }
+.shop-entrance--welcome .fu-shop-pull:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .shop-entrance--welcome .fu-shop-pull .fu-shop-action,
+  .shop-entrance--welcome .fu-shop-pull .fu-shop-action span { transform: none; transition: none; }
+}
