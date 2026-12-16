@@ -441,6 +441,15 @@ for (const { slug, files, art } of artFamilies) {
   });
 }
 
+test("install commands copy when the asynchronous clipboard is unavailable", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await page.goto("components/aviation-stamps/");
+  await page.getByLabel("Installation options").click();
+  await page.getByRole("button", { name: "Copy npx command" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeFocused();
+  await expect(page.locator(".install-menu code").last()).toHaveText("npx @kaushal1234/freeui-cli@latest add aviation-stamps");
+});
+
 test("the toolbar exposes available installs, copies a component prompt, and enters fullscreen", async ({ page, baseURL }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => sessionStorage.setItem("copied", text) } });

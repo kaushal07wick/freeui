@@ -1,6 +1,6 @@
 import "../styles/copy-button.css";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { CheckIcon, CopyIcon } from "@primer/octicons-react";
 
 export function CopyButton({ text, label, iconOnly = false, title }: { text: string | (() => Promise<string>); label: string; iconOnly?: boolean; title?: string }) {
@@ -8,12 +8,27 @@ export function CopyButton({ text, label, iconOnly = false, title }: { text: str
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const request = useRef(0);
   useEffect(() => () => { request.current++; clearTimeout(timer.current); }, []);
-  async function copy() {
+  async function copy(event: MouseEvent<HTMLButtonElement>) {
     const id = ++request.current;
     clearTimeout(timer.current);
     let result: string;
     try {
-      if (typeof text === "string") {
+      if (!navigator.clipboard && typeof text === "string") {
+        // HTTP previews can still copy a selected command during a user click.
+        const trigger = event.currentTarget;
+        const input = document.createElement("textarea");
+        input.value = text;
+        input.readOnly = true;
+        input.style.cssText = "position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none";
+        trigger.after(input);
+        try {
+          input.select();
+          if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+        } finally {
+          trigger.focus({ preventScroll: true });
+          input.remove();
+        }
+      } else if (typeof text === "string") {
         await navigator.clipboard.writeText(text);
       } else {
         setMessage("Copying…");
