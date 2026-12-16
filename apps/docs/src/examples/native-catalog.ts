@@ -23,6 +23,8 @@ export const nativeCatalog = [
   { slug: "folders", name: "Folders", category: "Cards", keywords: ["Glass folder", "Skynet folder cards", "Original", "Folded pocket", "Clean"], description: "Four interactive folders with layered covers and file previews.", scripted: true, variants: {
     "All folders": "index.html", Glass: "glass.html", Original: "original.html", "Folded pocket": "folded-pocket.html", Clean: "clean.html",
   } },
+  { slug: "cursor-robot", name: "Cursor robot", category: "Widgets", keywords: ["IRIS", "3D", "pointer follower", "mascot"],
+    description: "A chrome robot turns its head and shoulders to follow your pointer.", scripted: true, variants: single },
   { slug: "turntable", name: "Turntable", category: "Widgets", description: "Spin a dot-printed record, change its speed, and turn the volume dial.", scripted: true, variants: single },
   { slug: "departures-board", name: "Departures board", category: "Widgets", description: "A split-flap departure display with changing trains and platforms.", scripted: true, variants: single },
   { slug: "rain-window", name: "Rain window", category: "Widgets", description: "A weather window with moving raindrops and a switch to clear skies.", scripted: true, variants: single },

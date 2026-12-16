@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, GraphIcon, HourglassIcon, ImageIcon, NoteIcon, PersonIcon, PulseIcon, RowsIcon, SearchIcon, SingleSelectIcon, TableIcon, VerifiedIcon } from "@primer/octicons-react";
+import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, GraphIcon, HourglassIcon, HubotIcon, ImageIcon, NoteIcon, PersonIcon, PulseIcon, RowsIcon, SearchIcon, SingleSelectIcon, TableIcon, VerifiedIcon } from "@primer/octicons-react";
 import type { chartCatalog } from "../examples/native-catalog";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
@@ -18,6 +18,7 @@ const componentIcons = {
   "project-stamps": ImageIcon,
   "paper-textures": RowsIcon,
   "sand-footer": ImageIcon,
+  "cursor-robot": HubotIcon,
   "departures-board": TableIcon,
   folders: FileDirectoryIcon,
   "rain-window": CloudIcon,

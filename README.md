@@ -39,6 +39,8 @@ In the Code tab, **Copy component** copies the selected standalone design as a s
 
 [Paper textures](apps/docs/public/lab/paper-textures) includes six original Osmogrep surfaces. [Sand footer](apps/docs/public/lab/sand-footer) includes the interactive day and night terrain. [Project stamps](apps/docs/public/lab/project-stamps) includes all seven illustrated portfolio covers with their project notes.
 
+[Cursor robot](apps/docs/public/lab/cursor-robot) uses the original IRIS landing-page scene. Its head follows the pointer or arrow keys. Reduced-motion visitors see a still from the same scene.
+
 The six tactile widgets come from the Dots & Dials study, an independent implementation inspired by [Tactile Widgets](https://uberdesigner.ai/t/tactile-widgets/dots).
 
 ## Run the catalog

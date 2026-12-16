@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursor robot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="robot">
+    <img src="assets/robot.webp" alt="Chrome robot with white LED eyes" width="900" height="720">
+    <canvas hidden aria-label="Chrome robot. Move your pointer or use the arrow keys to guide its gaze."
+      tabindex="0" data-runtime="assets/spline.mjs" data-wasm="assets/process.wasm" data-scene="assets/robot.splinecode"></canvas>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

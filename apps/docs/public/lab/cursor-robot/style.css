@@ -1,0 +1,7 @@
+html, body { height: 100%; margin: 0; background: #18191c; }
+body { display: grid; place-items: center; }
+.robot { position: relative; width: min(100%, 125vh); aspect-ratio: 5 / 4; }
+.robot img, .robot canvas { display: block; width: 100%; height: 100%; }
+.robot canvas { position: absolute; inset: 0; touch-action: pan-y; }
+.robot [hidden] { visibility: hidden; }
+.robot canvas:focus-visible { outline: 2px solid white; outline-offset: -3px; }
