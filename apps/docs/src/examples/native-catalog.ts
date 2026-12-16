@@ -19,8 +19,8 @@ export const nativeCatalog = [
     description: "Follow a transfer with an orbiting indicator, segmented gauge, live throughput, and an approval state.", scripted: true, variants: single },
   { slug: "user-chip", name: "User chip", category: "Controls", keywords: ["account", "profile", "notifications"],
     description: "A recessed account chip with a notification bell, account details, and light and dark themes.", scripted: true, variants: single },
-  { slug: "folders", name: "Folders", category: "Cards", keywords: ["Glass folder", "Film folders", "Original", "Folded pocket", "Clean"], description: "Four interactive folders with layered covers and file previews.", scripted: true, variants: {
-    "All folders": "index.html", Glass: "glass.html", Original: "original.html", "Folded pocket": "folded-pocket.html", Clean: "clean.html",
+  { slug: "folders", name: "Folders", category: "Cards", keywords: ["Glass folder", "Film folders", "Tech Mono Straight", "Tech Mono Folder", "Material Texture"], description: "Four interactive folders with layered covers and file previews.", scripted: true, variants: {
+    "All folders": "index.html", Glass: "glass.html", "Tech Mono Straight": "tech-mono-straight.html", "Tech Mono Folder": "tech-mono-folder.html", "Material Texture": "material-texture.html",
   } },
   { slug: "cursor-robot", name: "Cursor robot", category: "Widgets", keywords: ["Cybertron", "3D", "pointer follower", "mascot"],
     description: "A chrome robot turns its head and shoulders to follow your pointer.", scripted: true, variants: single },

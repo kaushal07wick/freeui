@@ -399,7 +399,7 @@ test("Glass opens from the keyboard and Replay inside the Folders collection", a
   await checkNativeSource(page, slug, "glass.html", "glass.html");
   await checkNativeSource(page, slug, "css", "style.css");
   await checkNativeSource(page, slug, "js", "script.js");
-  await checkNativeSource(page, slug, "clean.html", "clean.html");
+  await checkNativeSource(page, slug, "material-texture.html", "material-texture.html");
 });
 
 const artFamilies = [
@@ -409,7 +409,7 @@ const artFamilies = [
     "f22-full.html", "sr71-full.html", "b2-full.html", "tiger.html",
   ] },
   { slug: "folders", art: "article, button.glass-folder", files: [
-    "glass.html", "original.html", "folded-pocket.html", "clean.html",
+    "glass.html", "tech-mono-straight.html", "tech-mono-folder.html", "material-texture.html",
   ] },
 ];
 
@@ -501,7 +501,7 @@ test("the default folder gallery keeps all four styles reachable on a narrow scr
   await page.setViewportSize({ width: 360, height: 720 });
   await page.goto("components/folders/");
   const frame = page.frameLocator(".detail-stage iframe");
-  await expect(frame.locator("figcaption")).toHaveText(["Glass", "Original", "Folded pocket", "Clean"]);
+  await expect(frame.locator("figcaption")).toHaveText(["Glass", "Tech Mono Straight", "Tech Mono Folder", "Material Texture"]);
   const html = frame.locator("html");
   expect(await html.evaluate(el => el.scrollWidth)).toBe(await html.evaluate(el => el.clientWidth));
   const last = frame.locator("article").last();
@@ -515,7 +515,7 @@ test("the glass folder bookmark leads to the combined collection", async ({ page
   await expect(page).toHaveURL("components/folders/");
   await expect(page.getByRole("heading", { name: "Folders", exact: true })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Component navigation" });
-  for (const name of ["Glass folder", "Film folders", "Folded pocket"]) {
+  for (const name of ["Glass folder", "Film folders", "Tech Mono Straight", "Tech Mono Folder", "Material Texture"]) {
     await nav.getByRole("searchbox").fill(name);
     await expect(nav.getByRole("link", { name: "Folders", exact: true })).toBeVisible();
   }
