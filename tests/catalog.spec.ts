@@ -11,7 +11,7 @@ test("visitors can filter, fuzzy-search, and browse the component directory", as
   await expect(page.getByRole("heading", { level: 1, name: "Component library" })).toBeFocused();
 
   const index = page.getByRole("navigation", { name: "Component navigation" });
-  const links = index.getByRole("link");
+  const links = index.getByRole("list").getByRole("link");
   await expect(links).toHaveCount(10);
   const sections = index.getByRole("list");
   await expect(sections).toHaveCount(4);
@@ -21,7 +21,7 @@ test("visitors can filter, fuzzy-search, and browse the component directory", as
   }
   await index.getByLabel("Filter by category").selectOption("Feedback");
   await expect(links).toHaveText(["Level meter", "Status badge"]);
-  await index.getByRole("link").first().focus();
+  await links.first().focus();
   await page.keyboard.press("/");
   const search = index.getByRole("searchbox");
   await expect(search).toBeFocused();
@@ -58,10 +58,41 @@ test("the sidebar keeps its icons and blue highlights on navigation and Back", a
   await expect(index.locator("a svg")).toHaveCount(10);
 });
 
+test("the directory uses the viewport and expands when the sidebar closes", async ({ page }) => {
+  await page.goto("components/");
+  const gallery = page.locator(".overview-links");
+  const rail = page.locator("#component-rail");
+  for (const [width, columns] of [[320, 1], [768, 2], [1440, 3], [1920, 4], [3440, 8]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const viewport = await page.evaluate(() => document.documentElement.clientWidth);
+    await expect.poll(() => page.locator("#main").evaluate(el => el.getBoundingClientRect().width)).toBe(viewport);
+    await expect.poll(() => gallery.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(columns);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport);
+  }
+  await expect(page.locator("footer")).toHaveCount(1);
+  await expect(rail.locator("footer")).toBeVisible();
+  await expect(page.locator("html")).toHaveCSS("overscroll-behavior-y", "none");
+  const before = (await gallery.boundingBox())!;
+  await page.getByRole("button", { name: "Close sidebar" }).click();
+  await expect(rail).toBeHidden();
+  expect((await gallery.boundingBox())!.width).toBeGreaterThan(before.width);
+  await page.keyboard.press("Control+Backslash");
+  await expect(rail).toBeVisible();
+  await page.getByRole("button", { name: "Close sidebar" }).click();
+  await page.keyboard.press("/");
+  await expect(page.getByRole("searchbox")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(rail).toBeHidden();
+  await expect(page.getByRole("button", { name: "Open sidebar" })).toBeFocused();
+  await gallery.getByRole("link", { name: "Copy button", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Copy button");
+  await expect(rail).toBeHidden();
+});
+
 test("every component shows its package files and the selected usage example", async ({ page }) => {
   await page.goto("components/");
   const directory = page.getByRole("navigation", { name: "Component navigation" });
-  const links = await directory.getByRole("link").evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).href));
+  const links = await directory.getByRole("list").getByRole("link").evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).href));
   expect(links).toHaveLength(10);
   for (const href of links) {
     await page.goto(href);
@@ -157,10 +188,14 @@ test("mobile navigation and source keep the viewport width", async ({ page }) =>
     if (path === "./") await page.getByRole("button", { name: "Show components" }).click();
     await expect(page.locator("main h1")).toBeVisible();
     if (path === "components/rocker-switch/") {
-      await page.getByRole("button", { name: "Browse components" }).click();
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const before = await page.evaluate(() => window.scrollY);
+      await page.getByRole("button", { name: "Open sidebar" }).click();
+      await expect(page.getByRole("searchbox")).toBeInViewport();
+      expect(await page.evaluate(() => window.scrollY)).toBe(before);
       await page.getByRole("searchbox").fill("shuter");
       await page.getByRole("link", { name: "Shop shutter" }).click();
-      await expect(page.getByRole("button", { name: "Browse components" })).toHaveAttribute("aria-expanded", "false");
+      await expect(page.getByRole("button", { name: "Open sidebar" })).toHaveAttribute("aria-expanded", "false");
       await page.getByRole("tab", { name: "Code" }).click();
       await expect(page.locator(".source-view")).toContainText("ShopShutter");
     }

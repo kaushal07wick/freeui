@@ -22,7 +22,6 @@ const iconPaths: Record<Slug, string> = {
 export function ComponentSidebar({ current }: { current?: Slug }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
-  const [expanded, setExpanded] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const term = query.trim();
   const matches = term ? index.search(term).map(hit => hit.item) : alphabetical;
@@ -37,18 +36,18 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
       if (event.key !== "/" || event.ctrlKey || event.altKey || event.metaKey || document.querySelector("dialog[open]")) return;
       if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest("input, textarea, select"))) return;
       event.preventDefault();
-      setExpanded(true);
+      document.querySelector<HTMLButtonElement>('#sidebar-toggle[aria-expanded="false"]')?.click();
       requestAnimationFrame(() => search.current?.focus());
     }
     document.addEventListener("keydown", shortcut);
     return () => document.removeEventListener("keydown", shortcut);
   }, []);
 
-  return <nav className="component-index" aria-label="Component navigation" data-expanded={expanded}>
-    <h2 className="index-heading">Components</h2>
-    <button className="index-toggle" type="button" aria-expanded={expanded} aria-controls="component-directory" onClick={() => setExpanded(!expanded)}>
-      Browse components <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-    </button>
+  return <nav className="component-index" aria-label="Component navigation">
+    <div className="index-top">
+      <a href={base + "/components/"} aria-label="Back to component overview"><span aria-hidden="true">‹</span></a>
+      <h2>Components</h2>
+    </div>
     <div id="component-directory">
       <label className="index-search">
         <span className="search-icon" aria-hidden="true" />
@@ -64,7 +63,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
         <div key={title} className="index-group">
           <h3>{title}<span aria-hidden="true">{items.length}</span></h3>
           <ul className="index-links" aria-label={title}>{items.map(item => <li key={item.slug}>
-            <a href={base + "/components/" + item.slug + "/"} aria-current={item.slug === current ? "page" : undefined} onClick={() => setExpanded(false)}>
+            <a href={base + "/components/" + item.slug + "/"} aria-current={item.slug === current ? "page" : undefined}>
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                 <path d={iconPaths[item.slug]} />
               </svg>

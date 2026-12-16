@@ -1,15 +1,21 @@
 ---
 import "../styles/browser.css";
-import { base, catalog, type Slug } from "../site";
+import { base, catalog, shutterFinishes, wordmark, type Slug } from "../site";
+import { references } from "../examples";
+import SiteFooter from "./SiteFooter.astro";
+import { Demo } from "./Demo";
 import { ComponentSidebar } from "./ComponentSidebar";
 
 interface Props { slug?: Slug }
 const { slug } = Astro.props;
-const categories = [...new Set(catalog.map(item => item.category))].sort();
+const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 ---
 <div class="component-browser" id="library">
-  <aside class="browser-rail">
-    <ComponentSidebar current={slug} client:load transition:persist="component-index" />
+  <aside class="browser-rail" id="component-rail">
+    <div class="rail-panel">
+      <ComponentSidebar current={slug} client:load transition:persist="component-index" />
+      <SiteFooter />
+    </div>
   </aside>
   <article class="browser-document doc-body">
     <slot>
@@ -17,17 +23,17 @@ const categories = [...new Set(catalog.map(item => item.category))].sort();
         <h1 id="library-title" tabindex="-1">Component library</h1>
         <p class="lede">Choose a component to try its live preview and copy its source.</p>
       </header>
-      {categories.map(category => <section>
-        <h2>{category}</h2>
-        <ul class="overview-links">
-          {catalog.filter(item => item.category === category).map(item => <li>
-            <a href={base + "/components/" + item.slug + "/"}>
-              <strong>{item.name}</strong>
-              <span>{item.description}</span>
-            </a>
-          </li>)}
-        </ul>
-      </section>)}
+      <ul class="overview-links">
+        {items.map(item => <li>
+          <div class="overview-sample" data-category={item.category} inert aria-hidden="true">
+            {item.slug === "shop-shutter"
+              ? <div class="shutter-swatch" style={{ backgroundImage: `url(${shutterFinishes.Halftone})` }}><img src={wordmark} alt="" width="144" height="40" /></div>
+              : <Demo slug={item.slug} choice={Object.keys(references[item.slug].variants)[0]} />}
+          </div>
+          <div class="overview-caption"><a href={base + "/components/" + item.slug + "/"}>{item.name}</a><small>{item.category}</small></div>
+          <p>{item.description}</p>
+        </li>)}
+      </ul>
     </slot>
   </article>
 </div>

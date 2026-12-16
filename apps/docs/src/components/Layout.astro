@@ -1,4 +1,6 @@
 ---
+import SiteFooter from "./SiteFooter.astro";
+import SidebarToggle from "./SidebarToggle.astro";
 import { ClientRouter } from "astro:transitions";
 import "../styles/site.css";
 import "@kaushal07wick/freeui/styles.css";
@@ -22,12 +24,15 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
     <slot name="entrance" />
     <noscript><style is:inline>.shop-entrance[open] { display: none; } body:has(.shop-entrance[open]) { overflow: auto; }</style></noscript>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="bar"><nav class="wrap mast" aria-label="Main navigation">
-      <a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="94" height="26" /></a>
+    <header class="bar"><nav class="mast" aria-label="Main navigation">
+      <div class="mast-brand">
+        <a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="94" height="26" /></a>
+        {active === "library" && <SidebarToggle />}
+      </div>
       <div class="navlinks"><a href={base + "/components/"} aria-current={active === "library" ? "page" : undefined}>Components</a><a href={base + "/guides/installation/"} aria-current={active === "guides" ? "page" : undefined}>Docs</a></div>
       <a class="github" href={repo}>GitHub <span aria-hidden="true">↗</span></a>
     </nav></header>
-    <main id="main" class="wrap"><slot /></main>
-    <footer class="wrap foot"><a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="80" height="22" /></a><a href={repo + "/blob/main/LICENSE"}>MIT license</a><a href={repo + "/blob/main/CONTRIBUTING.md"}>Contribute ↗</a></footer>
+    <main id="main"><slot /></main>
+    {active !== "library" && <SiteFooter />}
   </body>
 </html>
