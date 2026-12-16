@@ -6,7 +6,7 @@ const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "e
 const index = new Fuse(alphabetical, { keys: ["name", "symbol"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
-export function ComponentSidebar({ current }: { current: Slug }) {
+export function ComponentSidebar({ current }: { current?: Slug }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [expanded, setExpanded] = useState(false);

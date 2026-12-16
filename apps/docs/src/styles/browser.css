@@ -35,6 +35,10 @@ body[data-section="library"] #main { width: min(1552px, 100%); }
 .component-heading h1 { margin: 14px 0 8px; font-size: clamp(34px, 3vw, 46px); line-height: 1.05; letter-spacing: -.055em; font-weight: 630; }
 .component-heading h1:focus { outline: 0; }
 .component-heading .lede { margin: 0 0 26px; font-size: clamp(16px, 1.3vw, 19px); color: #646973; }
+.overview-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+.overview-links a { display: block; height: 100%; padding: 16px; border: 1px solid var(--browser-line); border-radius: 8px; }
+.overview-links a:hover, .overview-links a:focus-visible { border-color: var(--browser-accent); color: var(--browser-accent); }
+.overview-links span { display: block; margin-top: 5px; color: #626873; font-size: 14px; line-height: 1.5; }
 .playground { border: 1px solid #dce0e5; border-radius: 12px; overflow: hidden; background: #fff; }
 .viewer-toolbar, .source-tools, .play-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; }
 .viewer-toolbar { border-bottom: 1px solid var(--browser-line); min-height: 57px; }

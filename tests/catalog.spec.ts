@@ -8,7 +8,7 @@ test("visitors can filter, fuzzy-search, and browse the component directory", as
   await entrance.getByRole("button", { name: "Show components" }).focus();
   await page.keyboard.press("Enter");
   await expect(entrance).toBeHidden();
-  await expect(page.getByRole("heading", { level: 1, name: "Shop shutter" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1, name: "Component library" })).toBeFocused();
 
   const index = page.getByRole("navigation", { name: "Component navigation" });
   const links = index.getByRole("link");
@@ -86,23 +86,26 @@ test("Replay restarts animated examples and respects the selected variant", asyn
   await expect(replay).toHaveCount(0);
 });
 
-test("the header wordmark returns directly to the library from components and docs", async ({ page }) => {
-  await page.goto("components/text-field/");
+test("clicking the header logo opens the overview without either shutter", async ({ page }) => {
   const mast = page.getByRole("navigation", { name: "Main navigation" });
-  const home = mast.getByRole("link", { name: "FreeUI home" });
-  await page.getByRole("searchbox").fill("text");
-  await home.click();
-  await expect(page.getByRole("searchbox")).toHaveValue("");
-  await expect(page).toHaveURL(/\/components\/$/);
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await mast.getByRole("link", { name: "Docs" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Installation");
-  await home.click();
-  await expect(page).toHaveURL(/\/components\/$/);
+  const logo = mast.getByRole("link", { name: "FreeUI home" }).locator("img");
+  for (const path of ["./", "components/shop-shutter/", "guides/installation/", "components/"]) {
+    await page.goto(path);
+    if (path === "./") await page.getByRole("button", { name: "Show components" }).click();
+    if (path === "components/shop-shutter/") await page.getByRole("searchbox").fill("shutter");
+    await logo.click();
+    await expect(page).toHaveURL(/\/components\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Component library");
+    await expect(page.locator(".fu-shop, .shop-entrance")).toHaveCount(0);
+    await expect(page.getByRole("searchbox")).toHaveValue("");
+  }
+  const overview = page.getByRole("article");
+  await expect(overview.getByRole("link")).toHaveCount(10);
+  await overview.getByRole("link", { name: /Shop shutter/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop shutter");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Lift shutter" })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Installation");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Component library");
 });
 
 test("the clipboard action writes the requested text and reports failure", async ({ page }) => {
