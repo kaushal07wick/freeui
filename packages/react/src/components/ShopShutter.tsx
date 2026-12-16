@@ -121,8 +121,6 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
             style={{ "--row": i, "--grain-x": `${(i * 37) % 101}%`, "--grain-y": `${(i % 5) * 25}%` } as CSSProperties} />
         ))}
       </div>
-      <div className="fu-shop-rail fu-shop-left" aria-hidden="true" /><div className="fu-shop-rail fu-shop-right" aria-hidden="true" />
-      <div className="fu-shop-hood" aria-hidden="true" /><div className="fu-shop-foot" aria-hidden="true" />
       <button className="fu-shop-pull" type="button" aria-expanded={open} aria-controls={contentId}
         onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={event => pointerEnd(event)}
         onPointerCancel={event => pointerEnd(event, true)}

@@ -17,7 +17,7 @@ export function ShopEntrance() {
   return (
     <dialog ref={dialog} className="shop-entrance" open aria-label="FreeUI shop entrance" onCancel={enter}>
       <h1 className="sr-only" tabIndex={-1}>FreeUI component shop</h1>
-      <ShopShutter sign={base + "/wordmark.svg"} texture={base + "/shutter.webp"} label="Lift to enter" onOpen={enter} />
+      <ShopShutter sign={base + "/wordmark.svg"} label="Lift to enter" onOpen={enter} />
     </dialog>
   );
 }

@@ -7,7 +7,7 @@ FreeUI is an MIT-licensed collection of React 19 components. Try a component in 
 In a React 19 project with CSS imports, install the versioned GitHub release.
 
 ```sh
-npm install https://github.com/kaushal07wick/freeui/releases/download/v0.1.0/freeui-0.1.0.tgz
+npm install https://github.com/kaushal07wick/freeui/releases/download/v0.1.1/freeui-0.1.1.tgz
 ```
 
 ```tsx

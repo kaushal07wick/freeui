@@ -1,6 +1,6 @@
 export const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const repo = "https://github.com/kaushal07wick/freeui";
-export const install = `npm install ${repo}/releases/download/v0.1.0/freeui-0.1.0.tgz`;
+export const install = `npm install ${repo}/releases/download/v0.1.1/freeui-0.1.1.tgz`;
 export const catalog = [
   { slug: "shop-shutter", name: "Shop shutter", symbol: "ShopShutter", category: "Layout", description: "A steel rolling shutter you can lift by its handle to reveal content." },
   { slug: "rocker-switch", name: "Rocker switch", symbol: "RockerSwitch", category: "Controls", description: "A two-position switch with a ridged thumb and a mechanical snap." },
