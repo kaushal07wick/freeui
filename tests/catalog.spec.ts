@@ -243,7 +243,7 @@ async function checkNativeSource(page: Page, slug: string, kind: string, filenam
 
 async function checkDownload(page: Page, slug: string) {
   const link = page.getByRole("link", { name: "Download ZIP" });
-  await expect(link).toHaveAttribute("href", "/freeui/downloads/" + slug + ".zip");
+  await expect(link).toHaveJSProperty("href", new URL("downloads/" + slug + ".zip", test.info().project.use.baseURL).href);
   const pending = page.waitForEvent("download");
   await link.click();
   const download = await pending;
@@ -368,11 +368,11 @@ const widgetInteractions = [
 ];
 
 for (const { slug, control, output, before, after } of widgetInteractions) {
-  test(slug + " runs in Preview, replays, and ships its complete source", async ({ page }) => {
+  test(slug + " runs in Preview, replays, and ships its complete source", async ({ page, baseURL }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("components/" + slug + "/");
     const iframe = page.locator(".detail-stage iframe");
-    await expect(iframe).toHaveAttribute("src", "/freeui/lab/" + slug + "/index.html");
+    await expect(iframe).toHaveJSProperty("src", new URL("lab/" + slug + "/index.html", baseURL).href);
     const widget = iframe.contentFrame();
     await expect(widget.locator(output)).toHaveText(before);
     await widget.locator(control).click();
@@ -389,11 +389,11 @@ for (const { slug, control, output, before, after } of widgetInteractions) {
   });
 }
 
-test("Glass opens from the keyboard and Replay inside the Folders collection", async ({ page }) => {
+test("Glass opens from the keyboard and Replay inside the Folders collection", async ({ page, baseURL }) => {
   const slug = "folders";
   await page.goto("components/" + slug + "/");
   const iframe = page.locator(".detail-stage iframe");
-  await expect(iframe).toHaveAttribute("src", "/freeui/lab/folders/index.html");
+  await expect(iframe).toHaveJSProperty("src", new URL("lab/folders/index.html", baseURL).href);
   const folder = iframe.contentFrame().getByRole("button", { name: "Files", exact: true });
   await expect(folder).toHaveAttribute("aria-pressed", "false");
   await folder.press("Space");
@@ -447,14 +447,14 @@ for (const { slug, files, art } of artFamilies) {
   });
 }
 
-test("the toolbar exposes available installs, copies a component prompt, and enters fullscreen", async ({ page }) => {
+test("the toolbar exposes available installs, copies a component prompt, and enters fullscreen", async ({ page, baseURL }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => sessionStorage.setItem("copied", text) } });
   });
   await page.goto("components/aviation-stamps/");
   const options = page.getByLabel("Installation options");
   await options.click();
-  await expect(page.getByRole("link", { name: "Download source ZIP" })).toHaveAttribute("href", "/freeui/downloads/aviation-stamps.zip");
+  await expect(page.getByRole("link", { name: "Download source ZIP" })).toHaveJSProperty("href", new URL("downloads/aviation-stamps.zip", baseURL).href);
   await expect(page.getByLabel("Upcoming package options").getByRole("listitem")).toHaveText(["npm registry Coming soon", "npx CLI Coming soon"]);
   await options.press("Escape");
   await expect(page.getByLabel("Upcoming package options")).toBeHidden();
@@ -488,7 +488,7 @@ test("the default folder gallery keeps all four styles reachable on a narrow scr
 
 test("the glass folder bookmark leads to the combined collection", async ({ page }) => {
   await page.goto("components/glass-folder/");
-  await expect(page).toHaveURL(/\/freeui\/components\/folders\/$/);
+  await expect(page).toHaveURL("components/folders/");
   await expect(page.getByRole("heading", { name: "Folders", exact: true })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Component navigation" });
   for (const name of ["Glass folder", "Film folders", "Folded pocket"]) {

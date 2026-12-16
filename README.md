@@ -1,10 +1,26 @@
-# <img src="apps/docs/public/wordmark.svg#brand" width="144" height="40" alt="FreeUI">
+# FreeUI
 
-FreeUI is a collection of React 19 and standalone web components. Try a component in the catalog, choose a variant, and open its Code tab to copy the source. Standalone components also have an offline ZIP with their assets.
+FreeUI is an open-source library of tactile, interactive components for the web. Lift a rolling shop shutter, flip through an album of stamps, or put a record on a turntable. Every demo opens alongside the source you can copy into your own project.
 
-## Install the React components
+[Open the storefront](https://freeui.frommybalcony.com/) · [Browse components](https://freeui.frommybalcony.com/components/) · [Installation guide](https://freeui.frommybalcony.com/guides/installation/)
 
-In a React 19 project with CSS imports, install the versioned GitHub release.
+| [Liquid glass sidebar](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/) | [Project stamps](https://freeui.frommybalcony.com/components/project-stamps/) | [Turntable](https://freeui.frommybalcony.com/components/turntable/) |
+| --- | --- | --- |
+| [![A translucent sidebar over a river print](apps/docs/public/previews/liquid-glass-sidebar.webp)](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/) | [![An album of seven illustrated stamps](apps/docs/public/previews/project-stamps.webp)](https://freeui.frommybalcony.com/components/project-stamps/) | [![A record player with a speed selector and volume dial](apps/docs/public/previews/turntable.webp)](https://freeui.frommybalcony.com/components/turntable/) |
+
+## Use a component
+
+Find a component in the catalog, try it in **Preview**, then open **Code**.
+
+| Action | What you get |
+| --- | --- |
+| **Copy component** | A standalone HTML document including its CSS, JavaScript, and assets, or a React `App.tsx` with the selected example and styles. |
+| **Copy file** | The source file currently on screen. |
+| **Download ZIP** | Every variant of a standalone component, its assets, and license notices. Open `index.html` locally to try it offline. |
+
+## Use the React package
+
+The [v0.2.0 release](https://github.com/kaushal07wick/freeui/releases/tag/v0.2.0) includes `RockerSwitch`, `LevelMeter`, and `ShopShutter` for React 19. Install the release tarball with npm and import the stylesheet once.
 
 ```sh
 npm install https://github.com/kaushal07wick/freeui/releases/download/v0.2.0/freeui-0.2.0.tgz
@@ -19,56 +35,21 @@ export default function Notifications() {
 }
 ```
 
-For individual components, copy the matching TSX and CSS files from [the source directory](packages/react/src/components). Import that stylesheet in your application and import the component from the local TSX file. Keep the [MIT notice](LICENSE) with redistributed copies.
+Individual components are also available as [TSX and CSS](packages/react/src/components). The [connection badge and recessed inset](collections/network-overview/controls) ship as copyable source.
 
-## React components
+## Run locally
 
-| Controls | Feedback | Layout |
-| --- | --- | --- |
-| RockerSwitch | LevelMeter | ShopShutter |
-
-The [Connection badge and Recessed inset controls](collections/network-overview/controls) are available as copyable React source in the catalog.
-
-## Standalone components
-
-The [standalone collection](apps/docs/public/lab) includes Folders, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). The [Folders gallery](apps/docs/public/lab/folders) shows Glass, Original, Folded pocket, and Clean together. The [stamp album](apps/docs/public/lab/aviation-stamps) opens with all nine prints. The Code tab includes each design’s standalone file.
-
-The Charts section has eleven standalone charts, from the [payments funnel](apps/docs/public/lab/payments-funnel) to the [portfolio range chart](apps/docs/public/lab/portfolio-range). Each has its own preview, source, and integration prompt. [User chip](apps/docs/public/lab/user-chip) includes account details, notifications, and a light/dark switch. The [activity skyline](apps/docs/public/lab/activity-skyline) renders a year of dated file activity in 3D. The [upload HUD](apps/docs/public/lab/upload-hud) animates byte progress and server confirmation. All standalone downloads run offline.
-
-In the Code tab, **Copy component** copies the selected standalone design as a single HTML document with its styles, scripts, images, fonts, and license notices. For React it copies a complete `App.tsx` with the selected example and its styles. Choosing a React component's HTML example copies standalone HTML instead. **Copy file** copies just the file on screen. **Download ZIP** includes every standalone variant and its original assets.
-
-[Paper textures](apps/docs/public/lab/paper-textures) includes six surfaces for printed film programs. [Sand footer](apps/docs/public/lab/sand-footer) includes the interactive day and night terrain. [Pixel story card](apps/docs/public/lab/pixel-story-card) includes five animated cinema scenes. [Project stamps](apps/docs/public/lab/project-stamps) includes all seven illustrated film covers with their scene notes.
-
-[Device blueprint](apps/docs/public/lab/device-blueprint) is an interactive exploded drawing of a portable cassette player.
-
-[Glyph scramble links](apps/docs/public/lab/glyph-scramble-footer) provides shimmering text and links that unscramble on hover or keyboard focus.
-
-[Cursor robot](apps/docs/public/lab/cursor-robot) uses a bundled pointer-tracking Spline scene. Its head follows the pointer or arrow keys. Reduced-motion visitors see a still from the same scene.
-
-[Liquid glass sidebar](apps/docs/public/lab/liquid-glass-sidebar) opens a translucent film library. [Cobalt glass sign-in](apps/docs/public/lab/cobalt-glass-sign-in) includes pointer-reactive cobalt artwork for a Cybertron screening room and a local demo form. The [cinema footer collection](apps/docs/public/lab/cinema-footers) includes 27 film-archive footer layouts.
-
-The six tactile widgets come from the Dots & Dials study, an independent implementation inspired by [Tactile Widgets](https://uberdesigner.ai/t/tactile-widgets/dots).
-
-## Run the catalog
-
-Use Node.js 24 or later.
+Use Node.js 24 or later. From the repository root, run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local address printed by Astro at `/freeui/`. Activate **Show components** or drag the handle upward to lift the shutter. Visit `/freeui/components/` to enter the catalog directly. Find a component by name with fuzzy search in the sidebar. In **Preview**, try an example or replay its animation. In **Code**, copy the React source, stylesheet, or selected usage example. Rocker switch and Level meter also include standalone HTML examples. The documentation site builds to `apps/docs/dist/`. Set `SITE_URL` and `BASE_PATH` when building for a different hostname or path.
+Open the address Astro prints. The shutter entrance is at `/freeui/` and the catalog is at `/freeui/components/`. The production site runs at the root of the custom domain. GitHub Actions builds, tests, and publishes `apps/docs/dist/` from `main`. The optional coffee link reads `PUBLIC_BUY_ME_A_COFFEE_URL` at build time.
 
-Set `PUBLIC_BUY_ME_A_COFFEE_URL` to your creator profile URL when you’re ready to enable the coffee button.
+## Contribute
 
-## Repository
+Start with the [contributing guide](CONTRIBUTING.md) for local checks and how to add a component. The [React package](packages/react), [standalone examples](apps/docs/public/lab), [catalog](apps/docs), and [browser tests](tests) live in this repository.
 
-| Directory | Contents |
-| --- | --- |
-| [packages/react](packages/react) | Components, styles, types, and package exports |
-| [apps/docs](apps/docs) | Static Astro site with interactive React previews |
-| [tests](tests) | Package contract and Firefox browser tests |
-| [.github/workflows](.github/workflows) | Pull request and branch checks |
-
-See [Contributing](CONTRIBUTING.md) to run checks or add a component. FreeUI is available under the [MIT license](LICENSE).
+FreeUI is [MIT licensed](LICENSE). Keep the license notices bundled with redistributed code and assets. The six Dots & Dials widgets are independent implementations inspired by [Tactile Widgets](https://uberdesigner.ai/t/tactile-widgets/dots).

@@ -28,3 +28,21 @@ npm run test:e2e
 ```
 
 The browser tests serve the production build on loopback. CI runs the same checks. New source contributions use the project's MIT license.
+
+## Publish the React package
+
+From the repository root, preview the public release. The workspace's `prepack` script builds the JavaScript and TypeScript declarations.
+
+```sh
+npm publish --workspace @kaushal07wick/freeui --access public --dry-run
+```
+
+For a release, sign in with an npm account that can publish under `@kaushal07wick` and complete the two-factor prompt. Each release needs a version that is available on the registry.
+
+```sh
+npm login
+npm publish --workspace @kaushal07wick/freeui --access public
+npm view @kaushal07wick/freeui version
+```
+
+After publication, users can install it with `npm install @kaushal07wick/freeui`. The package currently exports React components and CSS. To also support `npx`, ship an executable with a Node shebang, list it in the package's `bin` and `files` fields, and publish the version containing it. Then `npx @kaushal07wick/freeui@latest` can run that executable. [npm publishing guide](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/) · [npm executable resolution](https://docs.npmjs.com/cli/v11/commands/npm-exec/)
