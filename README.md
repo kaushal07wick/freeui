@@ -2,21 +2,26 @@
   <a href="https://freeui.frommybalcony.com/"><img src=".github/media/freeui-shutter.webp" width="100%" alt="FreeUI — open the blue shop shutter"></a>
 </p>
 
+<h1 align="center">A shutter should roll. A receipt should tear.</h1>
+
 <p align="center">
-  <a href="https://freeui.frommybalcony.com/"><img alt="Live storefront" src="https://img.shields.io/badge/Storefront-Open-244eb8?style=flat-square"></a>
+  Open-source React and HTML components for people who care how an interface moves.<br>
+  Try the demo, take the source, and tune the details yourself.
+</p>
+
+<p align="center">
+  <strong><a href="https://freeui.frommybalcony.com/components/">Browse components →</a></strong>
+  &nbsp;·&nbsp; <a href="https://freeui.frommybalcony.com/guides/installation/">Installation</a>
+  &nbsp;·&nbsp; <a href="https://freeui.frommybalcony.com/guides/cli-mcp/">CLI &amp; MCP</a>
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/@kaushal1234/freeui"><img alt="FreeUI on npm" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui?style=flat-square&amp;label=npm&amp;logo=npm&amp;color=cb3837"></a>
   <a href="https://www.npmjs.com/package/@kaushal1234/freeui-cli"><img alt="Install with the FreeUI npx CLI" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui-cli?style=flat-square&amp;label=npx%20CLI&amp;color=335bb7"></a>
   <a href="https://www.npmjs.com/package/@kaushal1234/freeui-mcp"><img alt="FreeUI MCP on npm" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui-mcp?style=flat-square&amp;label=MCP&amp;color=455462"></a>
   <a href="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml"><img alt="Build and browser checks" src="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-455462?style=flat-square"></a>
-  <a href="https://buymeacoffee.com/kaushalc64h"><img alt="Buy Kaushal a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=flat-square&amp;logo=buymeacoffee&amp;logoColor=242424"></a>
 </p>
-
-# FreeUI
-
-A component library for interfaces you can play with. Lift a steel shutter, assemble a cassette player, or tear a receipt from a printer. Each component comes with a live preview and the source that runs it.
-
-**[Browse the catalog](https://freeui.frommybalcony.com/components/)** · [Open freeui.frommybalcony.com](https://freeui.frommybalcony.com/) · [Installation guide](https://freeui.frommybalcony.com/guides/installation/)
 
 ## Try a component
 
@@ -91,5 +96,7 @@ Open the address Astro prints. The shutter entrance is at `/freeui/` and the cat
 ## Contribute
 
 Start with the [contributing guide](CONTRIBUTING.md) for local checks and how to add a component. The [React package](packages/react), [standalone examples](apps/docs/public/lab), [catalog](apps/docs), and [browser tests](tests) live in this repository.
+
+If a component made it into your project, you can [buy me a coffee](https://buymeacoffee.com/kaushalc64h).
 
 FreeUI is [MIT licensed](LICENSE). Keep the license notices bundled with redistributed code and assets. The six Dots & Dials widgets are independent implementations inspired by [Tactile Widgets](https://uberdesigner.ai/t/tactile-widgets/dots).
