@@ -66,7 +66,8 @@ test('the Marks gallery links search results, its contents and individual source
   await contents.getByRole('link', { name: 'Owl', exact: true }).click();
   await expect(page.locator('#mark-owl iframe')).toBeInViewport();
   await expect(contents.locator('[aria-current]')).toHaveText('Owl');
-  await page.locator('#mark-owl').getByRole('link', { name: 'View code for Owl mark' }).click();
+  await expect(page.getByRole('link', { name: /View code/i })).toHaveCount(0);
+  await page.getByRole('heading', { name: 'Owl mark' }).getByRole('link').click();
   await expect(page.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true');
   await page.getByRole('link', { name: /All marks/ }).click();
   await expect(page).toHaveURL(/#mark-owl$/);

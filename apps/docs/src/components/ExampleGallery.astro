@@ -1,7 +1,7 @@
 ---
 interface Props {
   label: string;
-  entries: { id: string; name: string; label?: string; description?: string; code: string; preview: string }[];
+  entries: { id: string; name: string; label?: string; description?: string; code?: string; preview: string }[];
 }
 const { label, entries } = Astro.props;
 ---
@@ -14,10 +14,7 @@ const { label, entries } = Astro.props;
   </nav>
   <div class="gallery-list">
     {entries.map(entry => <section id={entry.id} aria-labelledby={entry.id + "-title"} tabindex="-1">
-      <header>
-        <h2 id={entry.id + "-title"}>{entry.name}</h2>
-        <a class="source-link" href={entry.code} aria-label={"View code for " + entry.name}>View code</a>
-      </header>
+      <h2 id={entry.id + "-title"}>{entry.code ? <a href={entry.code}>{entry.name}</a> : entry.name}</h2>
       {entry.description && <p>{entry.description}</p>}
       <iframe title={entry.name} src={entry.preview} loading="lazy"></iframe>
     </section>)}
@@ -34,10 +31,8 @@ const { label, entries } = Astro.props;
   .gallery-list { grid-area: 1 / 1; min-width: 0; }
   .gallery-list section { container-type: inline-size; }
   .gallery-list section + section { margin-top: clamp(28px, 4vw, 56px); }
-  .gallery-list header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
   .gallery-list h2 { margin: 0; font-size: clamp(19px, 2vw, 25px); line-height: 1.2; letter-spacing: -.035em; }
-  .source-link { flex: none; color: var(--browser-accent); font-size: 13px; font-weight: 600; }
-  .source-link:hover { text-decoration: underline; }
+  .gallery-list h2 a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
   .gallery-list p { margin: 5px 0 0; color: #626873; font-size: 14px; line-height: 1.5; }
   iframe { display: block; width: 100%; margin-top: 10px; height: clamp(358px, 93cqi, 498px); border: 1px solid var(--browser-line); border-radius: 9px; background: var(--gallery-preview, #f6f3e9); }
   @media (max-width: 900px) {

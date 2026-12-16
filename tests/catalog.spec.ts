@@ -612,11 +612,13 @@ test("the default folder gallery keeps all four styles reachable on a narrow scr
   await card.focus();
   await expect(card).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-  await section.getByRole("link", { name: "View code for Material Texture" }).click();
+  await expect(page.getByRole("link", { name: /View code/i })).toHaveCount(0);
+  await page.getByRole("tab", { name: "Code" }).click();
+  await pickOption(page, "Source file", "material-texture.html");
   await expect(page.getByRole("tab", { name: "Code" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("region", { name: "material-texture.html", exact: true })).toBeVisible();
-  await page.goBack();
-  await expect(section.getByRole("heading")).toBeInViewport();
+  await page.getByRole("tab", { name: "Preview" }).click();
+  await expect(section.getByRole("heading")).toBeVisible();
 });
 
 test("the glass folder bookmark leads to the combined collection", async ({ page }) => {

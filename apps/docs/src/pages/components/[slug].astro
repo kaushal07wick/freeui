@@ -29,7 +29,6 @@ const viewer = "variants" in item
         .filter(([, filename]) => filename !== "index.html")
         .map(([name, filename]) => ({
           id: filename.replace(/\.html$/, ""), name, preview: base + "/lab/folders/" + filename,
-          code: base + "/components/folders/?file=" + filename + "#code",
         }))} />}
     </Playground>
     <noscript>{"variants" in item
