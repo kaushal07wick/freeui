@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/site.css";
 import "@kaushal07wick/freeui/styles.css";
 import { base, repo, tabIcon, wordmark } from "../site";
@@ -6,24 +7,25 @@ interface Props { title: string; description: string; active?: string; }
 const { title, description, active } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="en" data-type="software" transition:animate="none">
   <head>
+    <ClientRouter fallback="swap" />
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · FreeUI</title><meta name="description" content={description} />
     <meta name="page-type" content="software" /><meta name="site-kind" content="software" />
     <link rel="icon" href={tabIcon} type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href={base + "/apple-touch-icon.png"} sizes="180x180" />
   </head>
-  <body>
+  <body data-section={active}>
     <slot name="entrance" />
     <noscript><style is:inline>.shop-entrance[open] { display: none; } body:has(.shop-entrance[open]) { overflow: auto; }</style></noscript>
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar"><nav class="wrap mast" aria-label="Main navigation">
-      <a class="brand" href={base + "/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="94" height="26" /></a>
+      <a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="94" height="26" /></a>
       <div class="navlinks"><a href={base + "/components/"} aria-current={active === "library" ? "page" : undefined}>Components</a><a href={base + "/guides/installation/"} aria-current={active === "guides" ? "page" : undefined}>Docs</a></div>
       <a class="github" href={repo}>GitHub <span aria-hidden="true">↗</span></a>
     </nav></header>
     <main id="main" class="wrap"><slot /></main>
-    <footer class="wrap foot"><a class="brand" href={base + "/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="80" height="22" /></a><a href={repo + "/blob/main/LICENSE"}>MIT license</a><a href={repo + "/blob/main/CONTRIBUTING.md"}>Contribute ↗</a></footer>
+    <footer class="wrap foot"><a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="80" height="22" /></a><a href={repo + "/blob/main/LICENSE"}>MIT license</a><a href={repo + "/blob/main/CONTRIBUTING.md"}>Contribute ↗</a></footer>
   </body>
 </html>

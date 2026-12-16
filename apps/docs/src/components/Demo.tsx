@@ -1,12 +1,15 @@
+import { cloneElement, useState, type ComponentProps, type ReactElement } from "react";
 import { Button } from "@kaushal07wick/freeui";
-import { useState } from "react";
 import { references } from "../examples";
 import type { Slug } from "../site";
 
-export function Demo({ slug }: { slug: Slug }) {
+export function Demo({ slug, choice }: { slug: Slug; choice: string }) {
   const [saved, setSaved] = useState(false);
-  if (slug === "button") {
-    return <Button aria-pressed={saved} onClick={() => setSaved(!saved)}>{saved ? "Saved" : "Save item"}</Button>;
+  const example = references[slug].variants[choice];
+  if (slug === "button" && !example.props.disabled) {
+    return cloneElement(example as ReactElement<ComponentProps<typeof Button>>, {
+      "aria-pressed": saved, onClick: () => setSaved(!saved),
+    }, saved ? "Saved" : example.props.children);
   }
-  return Object.values(references[slug].variants)[0];
+  return example;
 }

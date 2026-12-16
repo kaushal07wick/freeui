@@ -1,46 +1,108 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
-test("visitors can filter, search, and reset the catalog", async ({ page }) => {
+test("visitors can filter, fuzzy-search, and browse the component directory", async ({ page }) => {
   await page.goto("./");
   const entrance = page.getByRole("dialog", { name: "FreeUI shop entrance" });
   await expect(entrance.getByRole("heading", { name: "This shutter is a component, too." })).toBeVisible();
   await entrance.getByRole("button", { name: "Show components" }).focus();
   await page.keyboard.press("Enter");
   await expect(entrance).toBeHidden();
-  await expect(page.getByRole("heading", { name: "Component library" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 1, name: "Shop shutter" })).toBeFocused();
+
+  const index = page.getByRole("navigation", { name: "Component navigation" });
+  const links = index.getByRole("link");
+  const names = await links.allTextContents();
+  expect(names).toHaveLength(10);
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+  await index.getByLabel("Filter by category").selectOption("Feedback");
+  await expect(links).toHaveText(["Level meter", "Status badge"]);
+  await index.getByRole("link").first().focus();
+  await page.keyboard.press("/");
+  const search = index.getByRole("searchbox");
+  await expect(search).toBeFocused();
+  await search.fill("unknown");
+  await expect(index.getByText("No matching components.")).toBeVisible();
+  await index.getByRole("button", { name: "Clear filters" }).click();
+  await expect(links).toHaveCount(10);
+  await search.fill("rokr swtch");
+  await expect(links).toHaveText(["Rocker switch"]);
+  await links.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Rocker switch");
+  await expect(links).toHaveAttribute("aria-current", "page");
+  await expect(search).toHaveValue("rokr swtch");
   const rocker = page.getByRole("switch", { name: "Power" });
   await rocker.focus();
   await page.keyboard.press("Space");
   await expect(rocker).not.toBeChecked();
-  await page.getByRole("button", { name: "Feedback", exact: true }).click();
-  await expect(page.locator(".tile:visible")).toHaveCount(2);
-  await page.keyboard.press("/");
-  const search = page.getByRole("searchbox");
-  await expect(search).toBeFocused();
-  await search.fill("unknown");
-  await expect(page.getByText("No matching components.")).toBeVisible();
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.locator(".tile:visible")).toHaveCount(10);
 });
 
-test("every gallery entry has a copyable implementation, CSS, and changing usage", async ({ page }) => {
+test("every component shows its package files and the selected usage example", async ({ page }) => {
   await page.goto("components/");
-  const links = await page.locator(".tile-link").evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).href));
+  const directory = page.getByRole("navigation", { name: "Component navigation" });
+  const links = await directory.getByRole("link").evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).href));
   expect(links).toHaveLength(10);
   for (const href of links) {
     await page.goto(href);
-    const example = page.getByRole("combobox", { name: "Example" });
-    const usage = page.locator(".playground pre");
-    const initial = await usage.innerText();
-    await example.selectOption({ index: 1 });
-    await expect(usage).not.toHaveText(initial);
-    const files = page.locator(".code-file");
-    await expect(files).toHaveCount(2);
-    for (const file of await files.all()) {
-      await file.locator("summary").click();
-      await expect(file.locator("pre")).not.toBeEmpty();
+    await page.getByRole("tab", { name: "Preview" }).press("ArrowRight");
+    await expect(page.getByRole("tab", { name: "Code" })).toBeFocused();
+    const file = page.getByRole("combobox", { name: "Source file" });
+    const source = page.locator(".source-view");
+    for (const extension of ["tsx", "css"]) {
+      await file.selectOption(extension);
+      const filename = await file.locator("option:checked").innerText();
+      const original = readFileSync("packages/react/src/components/" + filename, "utf8");
+      await expect(source).toHaveText(original);
     }
+    await file.selectOption("usage");
+    const example = page.getByRole("combobox", { name: "Example" });
+    const initial = await source.innerText();
+    await example.selectOption({ index: 1 });
+    await expect(source).toContainText("export default function Example()");
+    await expect(source).not.toHaveText(initial);
   }
+});
+
+test("Replay restarts animated examples and respects the selected variant", async ({ page }) => {
+  await page.goto("components/shop-shutter/");
+  const replay = page.getByRole("button", { name: "Replay" });
+  const handle = page.locator(".detail-stage").getByRole("button");
+  await replay.click();
+  await expect(handle).toHaveAccessibleName("Close shutter");
+  const first = await handle.elementHandle();
+  await replay.click();
+  await expect.poll(() => first!.evaluate(el => el.isConnected)).toBe(false);
+  await expect(handle).toHaveAccessibleName("Close shutter");
+  const index = page.getByRole("navigation", { name: "Component navigation" });
+  await index.getByRole("link", { name: "Rocker switch" }).click();
+  await replay.click();
+  await expect(page.getByRole("switch")).not.toBeChecked();
+  await page.getByLabel("Example").selectOption("Off");
+  await replay.click();
+  await expect(page.getByRole("switch")).toBeChecked();
+  await page.getByLabel("Example").selectOption("Disabled");
+  await expect(replay).toHaveCount(0);
+  await index.getByRole("link", { name: "Button", exact: true }).click();
+  await expect(replay).toHaveCount(0);
+});
+
+test("the header wordmark returns directly to the library from components and docs", async ({ page }) => {
+  await page.goto("components/text-field/");
+  const mast = page.getByRole("navigation", { name: "Main navigation" });
+  const home = mast.getByRole("link", { name: "FreeUI home" });
+  await page.getByRole("searchbox").fill("text");
+  await home.click();
+  await expect(page.getByRole("searchbox")).toHaveValue("");
+  await expect(page).toHaveURL(/\/components\/$/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await mast.getByRole("link", { name: "Docs" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Installation");
+  await home.click();
+  await expect(page).toHaveURL(/\/components\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop shutter");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Installation");
 });
 
 test("the clipboard action writes the requested text and reports failure", async ({ page }) => {
@@ -55,6 +117,10 @@ test("the clipboard action writes the requested text and reports failure", async
   await stage.getByRole("button").click();
   await expect(stage.getByRole("button")).toHaveText("Copied");
   expect(await page.evaluate(() => sessionStorage.getItem("copied"))).toBe("Hello from FreeUI");
+  await page.getByRole("tab", { name: "Code" }).click();
+  await page.getByRole("button", { name: "Copy code" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(readFileSync("packages/react/src/components/CopyButton.tsx", "utf8"));
+  await page.getByRole("tab", { name: "Preview" }).click();
   await page.evaluate(() => sessionStorage.setItem("blocked", "1"));
   await stage.getByRole("button").click();
   await expect(stage.getByRole("button")).toHaveText("Copy unavailable");
@@ -66,6 +132,14 @@ test("mobile navigation and source keep the viewport width", async ({ page }) =>
     await page.goto(path);
     if (path === "./") await page.getByRole("button", { name: "Show components" }).click();
     await expect(page.locator("main h1")).toBeVisible();
+    if (path === "components/rocker-switch/") {
+      await page.getByRole("button", { name: "Browse components" }).click();
+      await page.getByRole("searchbox").fill("shuter");
+      await page.getByRole("link", { name: "Shop shutter" }).click();
+      await expect(page.getByRole("button", { name: "Browse components" })).toHaveAttribute("aria-expanded", "false");
+      await page.getByRole("tab", { name: "Code" }).click();
+      await expect(page.locator(".source-view")).toContainText("ShopShutter");
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
 });

@@ -39,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Astro at `/freeui/`. Activate **Show components** or drag the handle upward to lift the shutter. Visit `/freeui/components/` to enter the catalog directly. The catalog includes search, category filters, keyboard notes, props, and copyable source files. The documentation site builds to `apps/docs/dist/`. Set `SITE_URL` and `BASE_PATH` when building for a different hostname or path.
+Open the local address printed by Astro at `/freeui/`. Activate **Show components** or drag the handle upward to lift the shutter. Visit `/freeui/components/` to enter the catalog directly. Find a component by name with fuzzy search in the sidebar. In **Preview**, try an example or replay its animation. In **Code**, copy the component’s TSX, CSS, or usage example. The documentation site builds to `apps/docs/dist/`. Set `SITE_URL` and `BASE_PATH` when building for a different hostname or path.
 
 ## Repository
 

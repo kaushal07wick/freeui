@@ -1,6 +1,0 @@
----
-import { CopyButton } from "@kaushal07wick/freeui";
-interface Props { name: string; content: string; }
-const { name, content } = Astro.props;
----
-<details class="code-file"><summary>{name}</summary><div class="code-head"><span>File contents</span><CopyButton text={content} label={"Copy " + name} client:visible /></div><pre><code>{content}</code></pre></details>

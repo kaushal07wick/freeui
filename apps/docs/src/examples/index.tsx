@@ -7,10 +7,12 @@ type Reference = {
   variants: Record<string, Example>;
   props: [string, string, string][];
   keyboard: string;
+  replayControl?: string;
 };
 
 export const references: Record<Slug, Reference> = {
   "shop-shutter": {
+    replayControl: ".fu-shop-pull",
     variants: {
       ...Object.fromEntries(Object.entries(shutterFinishes).map(([name, texture]) => [
         name, <ShopShutter label="Lift shutter" sign={wordmark} texture={texture}>The shop is open.</ShopShutter>,
@@ -21,6 +23,7 @@ export const references: Record<Slug, Reference> = {
     keyboard: "Focus the handle with Tab. Enter or Space opens and closes the shutter. Drag the handle vertically for direct control. Reduced motion skips the release animation.",
   },
   "rocker-switch": {
+    replayControl: '[role="switch"]',
     variants: {
       On: <RockerSwitch label="Power" defaultChecked />,
       Off: <RockerSwitch label="Power" />,

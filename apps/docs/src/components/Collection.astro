@@ -1,42 +1,42 @@
 ---
-import { catalog, base } from "../site";
-import { Demo } from "./Demo";
-const { standalone = false } = Astro.props;
-const Heading = standalone ? "h1" : "h2";
+import "../styles/browser.css";
+import { Code } from "astro:components";
+import { base, catalog, repo, shutterFinishes, wordmark, type Slug } from "../site";
+import { references } from "../examples";
+import { ComponentSidebar } from "./ComponentSidebar";
+import { Playground } from "./Playground";
+
+interface Props { slug?: Slug }
+const { slug = "shop-shutter" } = Astro.props;
+const item = catalog.find(entry => entry.slug === slug)!;
+const reference = references[slug];
+const source = import.meta.glob<string>("../../../../packages/react/src/components/*", { query: "?raw", import: "default", eager: true });
+const file = (extension: string) => source[`../../../../packages/react/src/components/${item.symbol}.${extension}`];
 ---
-<section class="collection" id="library" aria-labelledby="library-title">
-  <div class="catalog-head"><div class="collection-name"><Heading id="library-title" tabindex="-1">Component library</Heading><span class="count">{String(catalog.length).padStart(2, "0")}</span></div>
-    <label class="search"><span aria-hidden="true" class="search-icon"></span><input type="search" placeholder="Find a component…" aria-label="Find a component" /><kbd>/</kbd></label>
-  </div>
-  <div class="filters" role="group" aria-label="Filter by category">{["All components", ...new Set(catalog.map(item => item.category))].map((category, i) => <button type="button" aria-pressed={i === 0} data-filter={category}>{category}</button>)}</div>
-  <div class="tiles">{catalog.map(item => <article class="tile" data-name={item.name.toLowerCase()} data-category={item.category}>
-    <div class={"tile-stage stage-" + item.slug}><Demo slug={item.slug} client:visible /></div>
-    <a class="tile-link" href={base + "/components/" + item.slug + "/"}><div><span class="micro">{item.category}</span><h3>{item.name}</h3></div><span aria-hidden="true">↗</span></a>
-  </article>)}</div>
-  <p class="empty" hidden>No matching components. <button type="button">Clear filters</button></p>
-  <span class="sr-only" role="status" id="result-count"></span>
-</section>
-<script>
-  const input = document.querySelector<HTMLInputElement>(".search input")!;
-  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
-  const cards = document.querySelectorAll<HTMLElement>(".tile");
-  const empty = document.querySelector<HTMLElement>(".empty")!;
-  let category = "All components";
-  function filter() {
-    let count = 0;
-    for (const card of cards) {
-      card.hidden = (category !== "All components" && card.dataset.category !== category) || !card.dataset.name!.includes(input.value.trim().toLowerCase());
-      if (!card.hidden) count++;
-    }
-    for (const button of buttons) button.setAttribute("aria-pressed", String(category === button.dataset.filter));
-    empty.hidden = count !== 0;
-    document.querySelector("#result-count")!.textContent = `${count} components found`;
-    document.querySelector(".count")!.textContent = String(count).padStart(2, "0");
-  }
-  input.addEventListener("input", filter);
-  buttons.forEach(button => button.addEventListener("click", () => { category = button.dataset.filter!; filter(); }));
-  empty.querySelector("button")!.addEventListener("click", () => { category = "All components"; input.value = ""; filter(); input.focus(); });
-  document.addEventListener("keydown", e => {
-    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); input.focus(); }
-  });
-</script>
+<div class="component-browser" id="library">
+  <aside class="browser-rail">
+    <ComponentSidebar current={slug} client:load transition:persist="component-index" />
+  </aside>
+  <article class="browser-document doc-body">
+    <header class="component-heading">
+      <div class="component-path"><a href={base + "/components/"}>Components</a><span aria-hidden="true">/</span>{item.category}</div>
+      <h1 id="library-title" tabindex="-1">{item.name}</h1>
+      <p class="lede">{item.description}</p>
+    </header>
+    <Playground slug={slug} tsx={file("tsx")} css={file("css")} client:load>
+      <Code slot="implementation" code={file("tsx")} lang="tsx" theme="github-dark" />
+      <Code slot="stylesheet" code={file("css")} lang="css" theme="github-dark" />
+    </Playground>
+    <noscript><p>View <a href={repo + "/blob/main/packages/react/src/components/" + item.symbol + ".tsx"}>{item.symbol}.tsx</a> and <a href={repo + "/blob/main/packages/react/src/components/" + item.symbol + ".css"}>{item.symbol}.css</a> on GitHub.</p></noscript>
+    {slug === "shop-shutter" && <p>Open the <a href={base + "/"}>storefront</a> or <a href={base + "/oracle/"}>Oracle</a> shutter full screen.</p>}
+    <h2>Props</h2>
+    <div class="table-scroll"><table><thead><tr><th>Prop</th><th>Type</th><th>Behavior</th></tr></thead>
+      <tbody>{reference.props.map(([name, type, desc]) => <tr><th scope="row"><code>{name}</code></th><td><code>{type}</code></td><td>{desc}</td></tr>)}</tbody>
+    </table></div>
+    <h2>Keyboard and accessibility</h2><p>{reference.keyboard}</p>
+    <h2>Using the source</h2>
+    <p>Save the TSX and CSS files from the Code tab together and import <code>./{item.symbol}.css</code> alongside the component. Keep the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> with your copy.</p>
+    {slug === "shop-shutter" && <p>Download the <a href={wordmark} download="freeui-wordmark.svg">FreeUI wordmark</a> for <code>sign</code> and the <a href={shutterFinishes.Halftone} download>white halftone</a> or <a href={shutterFinishes.Oracle} download>Oracle enamel</a> for <code>texture</code>.</p>}
+    <a class="text-link" href={base + "/guides/installation/"}>Install the library →</a>
+  </article>
+</div>
