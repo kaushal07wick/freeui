@@ -19,7 +19,7 @@ const viewer = "variants" in item
 ---
 <Layout title={item.name} searchTitle={item.name + ("variants" in item ? " – HTML component" : " – React component")}
   description={item.description} component topics={[item.category, ...("keywords" in item ? item.keywords ?? [] : [])]}
-  previewSlug={"variants" in item ? item.slug : undefined} active="library" parents={parents}>
+  previewSlug={item.slug} active="library" parents={parents}>
   <Collection slug={item.slug}>
     <header class="component-intro">
       {item.category === "Marks" && <a href={browseHref(item)} class="mark-return">← All marks</a>}
@@ -33,6 +33,13 @@ const viewer = "variants" in item
           id: filename.replace(/\.html$/, ""), name, preview: base + "/lab/folders/" + filename,
         }))} />}
     </Playground>
+    <details class="recording">
+      <summary>Watch recording</summary>
+      <video controls muted playsinline preload="none" poster={base + "/previews/" + item.slug + ".webp"}
+        aria-label={item.name + " demonstration"} width="960" height="540"
+        src={base + "/previews/" + item.slug + ".mp4"}></video>
+      <a href={base + "/previews/" + item.slug + ".mp4"} download>Download MP4</a>
+    </details>
     <noscript>{"variants" in item
       ? <a href={base + "/lab/" + item.slug + "/index.html"}>Open the standalone component</a>
       : <a href={repo + "/tree/main/" + ("sourceDir" in item ? item.sourceDir : "packages/react/src/components")}>View component source on GitHub</a>}</noscript>
@@ -40,6 +47,19 @@ const viewer = "variants" in item
 </Layout>
 
 <style>
+  .recording { margin-block: 14px; font-size: 14px; color: #454951; }
+  .recording summary { cursor: pointer; width: fit-content; padding-block: 6px; }
+  .recording video { display: block; width: min(100%, 960px); height: auto; margin-block: 8px; border-radius: 8px; background: #141518; }
+  .recording a { display: inline-block; padding-block: 6px; text-decoration: underline; text-underline-offset: 3px; }
   .mark-return { display: inline-block; margin-bottom: 8px; color: var(--browser-accent); font-size: 13px; }
   .mark-return:hover { text-decoration: underline; }
 </style>
+
+<script>
+  document.addEventListener("toggle", event => {
+    const details = event.target;
+    if (details instanceof HTMLDetailsElement && details.matches(".recording") && !details.open) {
+      details.querySelector("video")?.pause();
+    }
+  }, true);
+</script>
