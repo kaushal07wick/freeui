@@ -272,29 +272,6 @@ body {
   width: min(100%, 680px);
   padding: clamp(12px, 3vw, 24px);
 }
-.period {
-  display: inline-flex;
-  align-items: center;
-  background: var(--soft);
-  color: var(--ink);
-  padding: 0 8px 0 12px;
-  gap: 4px;
-  border-radius: 12px;
-}
-.period select {
-  font:
-    500 14px Urbanist,
-    sans-serif;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  height: 38px;
-  cursor: pointer;
-  max-width: 100%;
-}
-.period:focus-within {
-  outline: 2px solid var(--P);
-}
 @media (max-width: 420px) {
   .card {
     padding: 18px 14px;

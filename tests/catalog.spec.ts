@@ -335,7 +335,8 @@ for (const [slug, heading, marks, count] of standaloneImports) {
         await expect(start).toHaveAttribute("aria-valuenow", String(value + 1));
       } else {
         const select = offline.getByRole("combobox", { name: "Reporting period" });
-        await select.click();
+        await offline.locator('.period svg[slot="icon"]').click();
+        await expect(select).toHaveAttribute("aria-expanded", "true");
         const second = offline.getByRole("option").nth(1);
         const label = await second.innerText();
         await second.click();
