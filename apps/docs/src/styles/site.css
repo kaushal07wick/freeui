@@ -245,7 +245,7 @@ body:has(.shop-entrance[open]) { overflow: hidden; }
 .shop-entrance--welcome .fu-shop-caption,
 .shop-entrance--welcome .fu-shop-pull { position: relative; inset: auto; transform: none; }
 .shop-entrance--welcome .fu-shop-caption {
-  width: min(90cqw, 590px); color: #f5f8ff; text-wrap: balance;
+  width: min(90cqw, 42rem); color: #f5f8ff; text-wrap: balance;
   text-shadow: 0 1px 2px #102e67;
 }
 .shop-entrance--welcome .fu-shop-caption h2 {
@@ -256,7 +256,7 @@ body:has(.shop-entrance[open]) { overflow: hidden; }
   margin: .55em 0 0; font-size: clamp(14px, 1.25cqw, 17px); line-height: 1.5;
 }
 .shutter-install {
-  width: min(100%, 28rem); margin: clamp(12px, 2.5cqh, 23px) auto 0;
+  width: min(100%, 41.5rem); margin: clamp(12px, 2.5cqh, 23px) auto 0;
   text-shadow: none; text-align: left; pointer-events: auto;
 }
 .shutter-install-head, .shutter-managers, .shutter-coffee, .shutter-command { display: flex; align-items: center; }
@@ -280,6 +280,12 @@ body:has(.shop-entrance[open]) { overflow: hidden; }
 .shutter-npm-mark { width: 29px; flex: none; color: #dfebff; }
 .shutter-shadcn-mark { width: 29px; height: 19px; flex: none; color: #dfebff; }
 .shutter-command code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 500 clamp(11px, 1.7cqw, 13px)/1.4 var(--mono, monospace); user-select: all; }
+.shutter-registry-command { display: flex; white-space: pre; }
+.shutter-registry-command > span:first-child { flex: none; }
+.shutter-registry-url { min-width: 0; overflow: hidden; direction: rtl; text-align: left; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+  .shutter-command .shutter-shadcn-mark { display: none; }
+}
 .shutter-command .fu-copy { min-height: 36px; min-width: 36px; padding: 6px; border: 0; border-radius: 5px; box-shadow: none; color: #ebf2ff; background: transparent; }
 .shutter-command .fu-copy:hover { background: #ffffff1c; }
 .shutter-install :is(button,a):focus-visible { outline: 2px solid white; outline-offset: 2px; }

@@ -1,14 +1,15 @@
 import { ShopShutter } from "@kaushal1234/freeui";
 import { useEffect, useRef, useState } from "react";
-import { cli, coffeeUrl, install, shadcnAdd, wordmark } from "../site";
+import { cli, coffeeUrl, install, registryUrl, wordmark } from "../site";
 import { CopyButton } from "./CopyButton";
 import { CoffeeIcon } from "./CoffeeIcon";
 
-const commands = { npx: `npx ${cli}@latest list`, npm: install, shadcn: shadcnAdd("shop-shutter") };
+const commands = { npx: `npx ${cli}@latest list`, npm: install, shadcn: `npx shadcn add ${registryUrl("shop-shutter")}` };
 
 export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boolean }) {
   const [manager, setManager] = useState<keyof typeof commands>("npx");
   const command = commands[manager];
+  const urlStart = command.indexOf("https://");
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current!;
@@ -45,7 +46,9 @@ export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boo
               </svg> : <svg className="shutter-npm-mark" aria-hidden="true" viewBox="0 0 18 7" fill="currentColor">
                 <path fillRule="evenodd" d="M0 0h18v6H9v1H5V6H0zm1 1v4h2V2h1v3h1V1zm5 0v5h2V5h2V1zm2 1h1v2H8zm3-1v4h2V2h1v3h1V2h1v3h1V1z"/>
               </svg>}
-              <code>{command}</code>
+              {manager === "shadcn" ? <code className="shutter-registry-command" title={command} aria-label={command}>
+                <span>{command.slice(0, urlStart)}</span><span className="shutter-registry-url"><bdi dir="ltr">{command.slice(urlStart)}</bdi></span>
+              </code> : <code>{command}</code>}
               <CopyButton key={manager} text={command} label={`Copy ${manager} command`} iconOnly />
             </div>
           </div>

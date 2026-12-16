@@ -579,10 +579,15 @@ test("the storefront switches and copies npm, npx and shadcn commands before lif
   for (const [name, command] of [
     ["npx", "npx @kaushal1234/freeui-cli@latest list"],
     ["npm", "npm install @kaushal1234/freeui"],
-    ["shadcn", "npx shadcn@latest add https://freeui.frommybalcony.com/r/shop-shutter.json"],
+    ["shadcn", "npx shadcn add https://freeui.frommybalcony.com/r/shop-shutter.json"],
   ]) {
     await install.getByRole("button", { name, exact: true }).press("Enter");
-    await expect(install.locator("code")).toHaveText(command);
+    const code = install.locator("code");
+    await expect(code).toHaveText(command);
+    if (name === "shadcn") {
+      await expect(code).toHaveAttribute("title", command);
+      expect(await code.evaluate(el => el.clientHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight)))).toBe(true);
+    }
     await install.getByRole("button", { name: "Copy " + name + " command" }).press("Space");
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(command);
     await expect(door).toBeVisible();
