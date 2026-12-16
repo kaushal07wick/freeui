@@ -13,12 +13,14 @@ export type ShopShutterProps = {
 
 export function ShopShutter({ children, sign, texture, label = "Lift shutter", className = "", onOpen }: ShopShutterProps) {
   const root = useRef<HTMLDivElement>(null);
+  const door = useRef<HTMLDivElement>(null);
   const curtain = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(40);
   const position = useRef(0);
   const viewportHeight = useRef(0);
+  const travel = useRef(0);
   const frame = useRef(0);
-  const drag = useRef<{ y: number; from: number; moved: boolean; height: number } | null>(null);
+  const drag = useRef<{ y: number; from: number; moved: boolean; time: number; velocity: number } | null>(null);
   const suppressClick = useRef(false);
   const target = useRef(0);
   const [open, setOpen] = useState(false);
@@ -28,39 +30,40 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
     position.current = fraction;
     const rows = curtain.current!.children;
     const pitch = height / rows.length;
-    const radius = pitch * (1.65 + fraction * .65);
-    const distance = fraction * (height + radius * Math.PI);
-    const tangent = Math.min(distance, radius + .5 * pitch);
-    root.current?.style.setProperty("--fu-roll-height", `${tangent + pitch * .1}px`);
-    root.current?.style.setProperty("--fu-roll-phase", `${-distance}px`);
-    root.current?.style.setProperty("--fu-rise", `${Math.min(distance, height)}px`);
+    const radius = pitch * 2.6;
+    const distance = fraction * travel.current;
+    const tangent = Math.min(distance, pitch * 1.15);
+    door.current!.style.transform = `translateY(${-distance}px)`;
+    // The flat face travels as one piece. Only the slats entering the drum need a local transform.
     for (let i = 0; i < rows.length; i++) {
       const slat = rows[i] as HTMLDivElement;
       const center = (i + .5) * pitch;
       const offset = center - distance - tangent;
-      if (offset <= -Math.PI * radius) {
-        slat.style.visibility = "hidden";
+      if (offset >= 0 || offset <= -Math.PI * radius / 2) {
+        if (slat.style.transform) slat.style.removeProperty("transform");
         continue;
       }
-      slat.style.visibility = "";
-      // Above the tangent, each slat follows the same circular drum by arc length.
-      const angle = Math.max(0, -offset / radius);
-      const y = tangent + (angle ? -Math.sin(angle) * radius : offset);
-      const depth = radius * (Math.cos(angle) - 1);
-      slat.style.transform = `translate3d(0,${y - center}px,${depth}px) rotateX(${angle}rad)`;
+      const angle = -offset / radius;
+      const bend = -Math.sin(angle) * radius - offset;
+      slat.style.transform = `translateY(${bend}px) rotateX(${angle}rad)`;
     }
   }
 
-  function settle(end: number) {
+  function settle(end: number, velocity = 0) {
     cancelAnimationFrame(frame.current);
     target.current = end;
     const start = position.current;
     if (end === 0) setOpen(false);
-    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1250 * Math.abs(end - start);
+    const delta = end - start;
+    const fullDuration = Math.min(760, 370 + travel.current * .42) * (end ? 1 : .9);
+    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : fullDuration * Math.sqrt(Math.abs(delta));
+    const slope = delta ? Math.max(0, Math.min(3, velocity * duration / delta)) : 0;
     const time = performance.now();
     function tick(now: number) {
       const t = duration ? Math.min(1, (now - time) / duration) : 1;
-      paint(start + (end - start) * t * t * (3 - 2 * t), viewportHeight.current || root.current!.clientHeight);
+      // Match the release speed, then brake to rest with a level tangent at the stop.
+      const eased = 1 - (1 - t) ** 3 * (1 + (3 - slope) * t);
+      paint(start + delta * eased, viewportHeight.current);
       if (t < 1) frame.current = requestAnimationFrame(tick);
       else {
         setOpen(end === 1);
@@ -76,6 +79,7 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
       const height = el.clientHeight;
       if (!height) return;
       viewportHeight.current = height;
+      travel.current = door.current!.offsetHeight + 2;
       setCount(Math.max(12, Math.min(80, Math.round(height / 17))));
       paint(position.current, height);
     }
@@ -94,7 +98,7 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
     if (!event.isPrimary || event.button !== 0) return;
     cancelAnimationFrame(frame.current);
     suppressClick.current = false;
-    drag.current = { y: event.clientY, from: position.current, moved: false, height: root.current!.clientHeight };
+    drag.current = { y: event.clientY, from: position.current, moved: false, time: event.timeStamp, velocity: 0 };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function pointerMove(event: PointerEvent<HTMLButtonElement>) {
@@ -102,7 +106,12 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
     if (!gesture || !event.isPrimary) return;
     const dy = gesture.y - event.clientY;
     if (Math.abs(dy) > 5) gesture.moved = true;
-    if (gesture.moved) paint(Math.max(0, Math.min(1, gesture.from + dy / gesture.height)), gesture.height);
+    if (!gesture.moved) return;
+    const next = Math.max(0, Math.min(1, gesture.from + dy / travel.current));
+    const elapsed = event.timeStamp - gesture.time;
+    if (elapsed > 0) gesture.velocity = (next - position.current) / elapsed;
+    gesture.time = event.timeStamp;
+    paint(next, viewportHeight.current);
   }
   function pointerEnd(event: PointerEvent<HTMLButtonElement>, cancelled = false) {
     const gesture = drag.current;
@@ -112,7 +121,8 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
     if (cancelled) settle(target.current);
     else if (gesture.moved) {
       const change = position.current - gesture.from;
-      settle(Math.abs(change) > .08 ? Number(change > 0) : target.current);
+      const velocity = event.timeStamp - gesture.time < 80 ? gesture.velocity : 0;
+      settle(Math.abs(change) > .08 ? Number(change > 0) : target.current, velocity);
     }
   }
 
@@ -124,23 +134,24 @@ export function ShopShutter({ children, sign, texture, label = "Lift shutter", c
   return (
     <div ref={root} className={`fu-shop ${className}`} style={skin} data-open={open}>
       <div className="fu-shop-content" id={contentId} inert={!open}>{children}</div>
-      <div className="fu-shop-roll" aria-hidden="true" />
-      <div className="fu-shop-curtain" ref={curtain} aria-hidden="true">
-        {Array.from({ length: count }, (_, i) => (
-          <div className="fu-shop-slat" key={i}
-            style={{ "--row": i, "--grain-x": `${(i * 37) % 101}%`, "--grain-y": `${(i % 5) * 25}%` } as CSSProperties} />
-        ))}
+      <div className="fu-shop-door" ref={door}>
+        <div className="fu-shop-curtain" ref={curtain} aria-hidden="true">
+          {Array.from({ length: count }, (_, i) => (
+            <div className="fu-shop-slat" key={i}
+              style={{ "--row": i, "--grain-x": `${(i * 37) % 101}%`, "--grain-y": `${(i % 5) * 25}%` } as CSSProperties} />
+          ))}
+        </div>
+        <button className="fu-shop-pull" type="button" aria-expanded={open} aria-controls={contentId}
+          onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={event => pointerEnd(event)}
+          onPointerCancel={event => pointerEnd(event, true)}
+          onClick={event => {
+            if (event.detail === 0 || !suppressClick.current) settle(1 - target.current);
+            suppressClick.current = false;
+          }}>
+          <span className="fu-shop-grip" aria-hidden="true" />
+          <span className="fu-shop-action"><span aria-hidden="true">{open ? "↓" : "↑"}</span>{open ? "Close shutter" : label}</span>
+        </button>
       </div>
-      <button className="fu-shop-pull" type="button" aria-expanded={open} aria-controls={contentId}
-        onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={event => pointerEnd(event)}
-        onPointerCancel={event => pointerEnd(event, true)}
-        onClick={event => {
-          if (event.detail === 0 || !suppressClick.current) settle(1 - target.current);
-          suppressClick.current = false;
-        }}>
-        <span className="fu-shop-grip" aria-hidden="true" />
-        <span className="fu-shop-action"><span aria-hidden="true">{open ? "↓" : "↑"}</span>{open ? "Close shutter" : label}</span>
-      </button>
     </div>
   );
 }

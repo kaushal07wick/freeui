@@ -79,6 +79,8 @@ test("dragging coils individual slats around the roller and reveals the content"
   await page.mouse.move(x, y);
   await page.mouse.down();
   await page.mouse.move(x, y - 65, { steps: 12 });
+  const lifted = (await handle.boundingBox())!;
+  expect(lifted.y).toBeCloseTo(box.y - 65, 0);
   const folded = await shop.locator(".fu-shop-slat").evaluateAll(slats => slats.some(slat => {
     const transform = new DOMMatrixReadOnly(getComputedStyle(slat).transform);
     return getComputedStyle(slat).visibility === "visible" && Math.abs(transform.m23) > .1;
@@ -90,6 +92,40 @@ test("dragging coils individual slats around the roller and reveals the content"
   await handle.focus();
   await page.keyboard.press("Space");
   await expect(handle).toHaveAttribute("aria-expanded", "false");
+});
+
+test("a moving shutter reverses from its current position and lands with the handle attached", async ({ page }) => {
+  await page.goto("components/shop-shutter/");
+  const shop = page.locator(".detail-stage .fu-shop");
+  const handle = shop.getByRole("button");
+  await handle.focus();
+  const handleTop = () => handle.evaluate(el => el.getBoundingClientRect().top);
+  const closed = await handleTop();
+  const time = new Date("2026-01-01T12:00:00Z");
+  await page.clock.install({ time });
+  await page.clock.pauseAt(new Date(time.getTime() + 1000));
+  await page.keyboard.press("Enter");
+  await page.clock.runFor(160);
+  const turning = await handleTop();
+  expect(turning).toBeLessThan(closed - 20);
+  await page.keyboard.press("Enter");
+  expect(await handleTop()).toBeCloseTo(turning, 1);
+  await page.clock.runFor(96);
+  expect(await handleTop()).toBeGreaterThan(turning);
+  await page.clock.runFor(600);
+  expect(await handleTop()).toBeCloseTo(closed, 1);
+  await expect(shop.locator(".fu-shop-content")).toHaveAttribute("inert", "");
+  await page.keyboard.press("Space");
+  await page.clock.runFor(800);
+  await expect(handle).toHaveAccessibleName("Close shutter");
+  const frame = (await shop.boundingBox())!;
+  const dock = (await handle.boundingBox())!;
+  const hem = (await shop.locator(".fu-shop-slat").last().boundingBox())!;
+  expect(dock.y).toBeCloseTo(frame.y, 0);
+  expect(dock.y + dock.height).toBeLessThanOrEqual(hem.y + hem.height);
+  await page.keyboard.press("Enter");
+  await page.clock.runFor(800);
+  expect(await handleTop()).toBeCloseTo(closed, 1);
 });
 
 test("reduced motion opens the entrance immediately and direct catalog links bypass it", async ({ page }) => {

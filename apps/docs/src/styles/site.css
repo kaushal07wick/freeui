@@ -105,7 +105,11 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
   margin: 0; padding: 0; border: 0; overflow: hidden; background: transparent;
 }
 .shop-entrance::backdrop { background: transparent; }
-.shop-entrance > .fu-shop { height: 100%; }
+.shop-entrance > .fu-shop {
+  --fu-open-hem: 0px;
+  --fu-pull-top: min(82cqh, calc(100cqh - 46px));
+  height: 100%;
+}
 body:has(.shop-entrance[open]) { overflow: hidden; }
 .stage-shop-shutter { background: #e0e9e5; }
 .stage-shop-shutter > astro-island { display: contents; }
