@@ -11,6 +11,9 @@ import { test, expect, type Page } from "@playwright/test";
 const cinemaFooterNames = ["Animated directory", "Blue timeline", "Charged bars", "Folder index", "Illuminated wordmark", "Line study", "Marquee reveal", "Night horizon", "Orange grid", "Sand footer", "Silver screen"];
 const componentNames = [
   ...cinemaFooterNames,
+  "Fluted glass rectangle",
+  "Editorial masthead", "Split cover hero", "Screening marquee", "Glass feature grid",
+  "Floating spec sheet", "Mosaic steps", "Glass ticket CTA", "Editorial directory footer",
   "Amber Fluted Glass", "Aurora", "Cobalt Prism Glass", "Copper Ripple Glass", "Coral Prism Glass", "Crimson Noir",
   "Deep Teal Mist", "Dithered Halo", "Fluted Smoke", "Graphite Dusk", "Koi pond", "Midnight Iris", "Neon Corrugated Wave",
   "Obsidian Ember", "Paper & Ink", "Peach Ember", "Pure Graphite", "Sage Ripple Glass", "Teal & Amber Lightscape",
@@ -69,7 +72,7 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
       expect(group).toEqual([...group].sort((a, b) => a.localeCompare(b, "en")));
       names.push(...group);
     }
-    if (parent === "Footers") await expect(links).toHaveText([...cinemaFooterNames, "Glyph scramble links", "Halftone wordmark footer"].sort());
+    if (parent === "Footers") await expect(links).toHaveText([...cinemaFooterNames, "Editorial directory footer", "Glyph scramble links", "Halftone wordmark footer"].sort());
     if (parent === "Backgrounds") {
       await expect(index.getByRole("list", { name: "Animated" }).getByRole("link")).toHaveText(["Koi pond", "Sand footer"]);
       await expect(index.getByRole("list", { name: "Still" }).getByRole("link", { name: "Paper textures" })).toBeVisible();

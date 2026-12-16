@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fluted glass rectangle</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/three-r160.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <figure class="fluted-glass" data-renderer="poster">
+      <img
+        class="fluted-poster"
+        src="assets/slab.webp"
+        alt="A cobalt-blue fluted glass slab casting a blue shadow on pale studio tiles."
+      />
+      <canvas
+        hidden
+        tabindex="0"
+        role="button"
+        aria-label="Turn the fluted glass rectangle"
+        aria-describedby="fluted-controls"
+        aria-keyshortcuts="Enter Space R"
+      ></canvas>
+      <figcaption id="fluted-controls">
+        Move to turn · hover to lift · click or press Enter to spin ·
+        double-click or press R to replay
+      </figcaption>
+    </figure>
+  </body>
+</html>

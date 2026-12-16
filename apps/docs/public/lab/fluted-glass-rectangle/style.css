@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+.fluted-glass {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e8e9ed;
+  color: #484e5d;
+  font:
+    13px/1.45 system-ui,
+    sans-serif;
+}
+.fluted-glass canvas,
+.fluted-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fluted-poster {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.fluted-glass canvas {
+  touch-action: pan-y;
+}
+.fluted-glass canvas.hot {
+  cursor: pointer;
+}
+.fluted-glass canvas:focus-visible {
+  outline: 2px solid #395fc4;
+  outline-offset: -4px;
+}
+.fluted-glass figcaption {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  max-width: calc(100% - 58px);
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 84%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.fluted-glass[data-interacted] figcaption {
+  opacity: 0;
+}
+.fluted-glass:focus-within figcaption {
+  opacity: 1;
+}
+.fluted-glass [hidden],
+.fluted-glass[data-renderer="poster"] figcaption {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fluted-glass figcaption {
+    transition: none;
+  }
+}

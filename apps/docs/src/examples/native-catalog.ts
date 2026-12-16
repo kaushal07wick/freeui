@@ -1,5 +1,6 @@
 import { cinemaFooters } from "./cinema-footers.ts";
 import { designCollections } from "./design-collections.ts";
+import { editorialSections } from "./editorial-sections.ts";
 import { wallpapers } from "./wallpapers.ts";
 
 const single = { Default: "index.html" };
@@ -19,7 +20,10 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...designCollections,
+  ...editorialSections,
   ...wallpapers,
+  { slug: "fluted-glass-rectangle", name: "Fluted glass rectangle", category: "Widgets", keywords: ["3D", "slab", "reeded glass", "refraction", "WebGL"],
+    description: "Lift a cobalt glass slab from a tiled floor. Move to turn it, hover to lift it, and click to spin it a quarter turn.", scripted: true, variants: single },
   { slug: "mac-mini-hand", name: "Mac mini hand", category: "Widgets", keywords: ["halftone", "spring", "landing", "parallax", "computer"],
     description: "A halftone hand rises to catch a Mac mini. Move the pointer to tilt it or replay the spring landing.", scripted: true, variants: single },
   ...chartCatalog.map(chart => ({ ...chart, category: "Charts", scripted: true, variants: single } as const)),

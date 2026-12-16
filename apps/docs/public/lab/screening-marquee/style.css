@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #0b0b12; background: #fff; font-family: "Inter Tight", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+body { min-height: 100svh; display: grid; align-content: center; }
+main { min-width: 0; }
+.marquee { position: relative; background: #081df4; color: #fff; font: 500 15px/1.4 ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; }
+.window { overflow: hidden; }
+.track { display: flex; width: max-content; animation: scroll 34s linear infinite; }
+.strip { display: flex; justify-content: space-around; align-items: center; min-width: 100vw; gap: 48px; padding: 22px 24px; white-space: nowrap; }
+.strip i { font-style: normal; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+.playback { position: absolute; inset: 0 0 0 auto; z-index: 1; display: grid; place-content: center; width: 48px; background: #081df4; box-shadow: -12px 0 12px #081df4; }
+.playback input { appearance: none; position: absolute; inset: 0; margin: 0; cursor: pointer; }
+.playback input:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.playback span { width: 10px; height: 12px; border-inline: 3px solid currentColor; pointer-events: none; }
+.playback input:checked + span { border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: #fff; }
+.marquee:has(input:checked) .track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; width: auto; }
+  .strip { width: 100%; flex-wrap: wrap; gap: 12px 24px; white-space: normal; }
+  .strip[aria-hidden], .playback { display: none; }
+}
