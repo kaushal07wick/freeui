@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
-test("visitors can filter, fuzzy-search, and browse the component directory", async ({ page }) => {
+test("visitors can fuzzy-search and browse the component directory", async ({ page }) => {
   await page.goto("./");
   const entrance = page.getByRole("dialog", { name: "FreeUI shop entrance" });
   await expect(entrance.getByRole("heading", { name: "This shutter is a component, too." })).toBeVisible();
@@ -19,15 +19,16 @@ test("visitors can filter, fuzzy-search, and browse the component directory", as
     const names = await section.getByRole("link").allTextContents();
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
   }
-  await index.getByLabel("Filter by category").selectOption("Feedback");
-  await expect(links).toHaveText(["Level meter", "Status badge"]);
+  await expect(index.getByRole("combobox")).toHaveCount(0);
+  await expect(index.getByRole("link", { name: "Back to component overview" })).toHaveCount(0);
+  await expect(index.getByRole("heading", { name: "Components", exact: true })).toHaveCount(0);
   await links.first().focus();
   await page.keyboard.press("/");
   const search = index.getByRole("searchbox");
   await expect(search).toBeFocused();
   await search.fill("unknown");
   await expect(index.getByText("No matching components.")).toBeVisible();
-  await index.getByRole("button", { name: "Clear filters" }).click();
+  await index.getByRole("button", { name: "Clear search" }).click();
   await expect(links).toHaveCount(10);
   await search.fill("rokr swtch");
   await expect(links).toHaveText(["Rocker switch"]);
@@ -41,20 +42,22 @@ test("visitors can filter, fuzzy-search, and browse the component directory", as
   await expect(rocker).not.toBeChecked();
 });
 
-test("the sidebar keeps its icons and blue highlights on navigation and Back", async ({ page }) => {
+test("the sidebar marks the current component on navigation and Back", async ({ page }) => {
   await page.goto("components/");
   const index = page.getByRole("navigation", { name: "Component navigation" });
   const badge = index.getByRole("link", { name: "Status badge" });
   const slider = index.getByRole("link", { name: "Step slider" });
   await badge.click();
-  await expect(badge).toHaveCSS("background-color", "rgb(229, 241, 255)");
+  await expect(badge).toHaveCSS("color", "rgb(36, 88, 172)");
   await slider.hover();
   await expect(slider).toHaveCSS("background-color", "rgb(237, 245, 255)");
   await slider.click();
   await expect(slider).toHaveAttribute("aria-current", "page");
   await page.goBack();
   await expect(badge).toHaveAttribute("aria-current", "page");
-  await expect(badge).toHaveCSS("background-color", "rgb(229, 241, 255)");
+  await expect(badge).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(badge).toHaveCSS("background-image", "none");
+  await expect(badge).toHaveCSS("box-shadow", "none");
   await expect(index.locator("a svg")).toHaveCount(10);
 });
 

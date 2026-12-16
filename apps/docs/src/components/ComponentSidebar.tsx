@@ -21,15 +21,13 @@ const iconPaths: Record<Slug, string> = {
 
 export function ComponentSidebar({ current }: { current?: Slug }) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("");
   const search = useRef<HTMLInputElement>(null);
   const term = query.trim();
   const matches = term ? index.search(term).map(hit => hit.item) : alphabetical;
-  const visible = matches.filter(item => !category || item.category === category);
 
   const groups = term
-    ? [{ title: "Search results", items: visible }]
-    : categories.map(title => ({ title, items: visible.filter(item => item.category === title) }));
+    ? [{ title: "Search results", items: matches }]
+    : categories.map(title => ({ title, items: matches.filter(item => item.category === title) }));
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -44,24 +42,15 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
   }, []);
 
   return <nav className="component-index" aria-label="Component navigation">
-    <div className="index-top">
-      <a href={base + "/components/"} aria-label="Back to component overview"><span aria-hidden="true">‹</span></a>
-      <h2>Components</h2>
-    </div>
+    <label className="index-search">
+      <span className="search-icon" aria-hidden="true" />
+      <input ref={search} type="search" aria-label="Find a component" placeholder="Search components" value={query} onChange={event => setQuery(event.target.value)} />
+      <kbd aria-hidden="true">/</kbd>
+    </label>
     <div id="component-directory">
-      <label className="index-search">
-        <span className="search-icon" aria-hidden="true" />
-        <input ref={search} type="search" aria-label="Find a component" placeholder="Search components" value={query} onChange={event => setQuery(event.target.value)} />
-        <kbd aria-hidden="true">/</kbd>
-      </label>
-      <div className="index-filter">
-        <select aria-label="Filter by category" value={category} onChange={event => setCategory(event.target.value)}>
-          <option value="">All categories</option>{categories.map(name => <option key={name}>{name}</option>)}
-        </select>
-      </div>
       <div className="index-groups">{groups.filter(group => group.items.length > 0).map(({ title, items }) =>
         <div key={title} className="index-group">
-          <h3>{title}<span aria-hidden="true">{items.length}</span></h3>
+          <h2>{title}<span aria-hidden="true">{items.length}</span></h2>
           <ul className="index-links" aria-label={title}>{items.map(item => <li key={item.slug}>
             <a href={base + "/components/" + item.slug + "/"} aria-current={item.slug === current ? "page" : undefined}>
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -72,8 +61,8 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
           </li>)}</ul>
         </div>
       )}</div>
-      {!visible.length && <div className="index-empty"><p>No matching components.</p><button type="button" onClick={() => { setQuery(""); setCategory(""); search.current?.focus(); }}>Clear filters</button></div>}
-      <span className="sr-only" role="status">{visible.length} components found</span>
+      {!matches.length && <div className="index-empty"><p>No matching components.</p><button type="button" onClick={() => { setQuery(""); search.current?.focus(); }}>Clear search</button></div>}
+      <span className="sr-only" role="status">{matches.length} components found</span>
     </div>
   </nav>;
 }

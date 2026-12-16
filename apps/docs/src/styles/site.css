@@ -49,13 +49,13 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
   background-size: 100% 100%, 16px 16px, 16px 16px;
 }
 .doc-nav { display: flex; flex-direction: column; align-self: start; gap: 2px; margin: 16px; padding: 10px; border: 1px solid var(--rail-rule); border-radius: 8px; }
-.doc-nav a:hover, .index-links a:hover { background-color: #edf5ff; color: var(--rail-accent); }
-.doc-nav a[aria-current], .index-links a[aria-current="page"] {
-  background-color: #e5f1ff; color: #194e98; font-weight: 650;
-  box-shadow: inset 3px 0 var(--rail-accent), inset 0 0 0 1px #c6ddf6;
+.doc-nav a:not([aria-current]):hover, .index-links a:not([aria-current]):hover { background-color: #edf5ff; color: var(--rail-accent); }
+.doc-nav a[aria-current], .index-links a[aria-current="page"] { color: var(--rail-accent); font-weight: 600; }
+.doc-nav a[aria-current]::after, .index-links a[aria-current="page"]::after {
+  content: ""; flex: none; width: 5px; height: 5px; margin-inline-start: auto; border-radius: 50%; background: currentColor;
 }
 .doc-nav a:focus-visible, .component-index :focus-visible { outline-color: var(--rail-accent); }
-.doc-nav a { border-radius: 6px; padding: 9px 12px; font-size: 14px; }
+.doc-nav a { display: flex; align-items: center; border-radius: 6px; padding: 9px 12px; font-size: 14px; }
 .doc-nav a:first-child { margin-bottom: 12px; font-weight: 600; }
 .doc-body { min-width: 0; }
 .doc-body > .micro { color: var(--muted); }
