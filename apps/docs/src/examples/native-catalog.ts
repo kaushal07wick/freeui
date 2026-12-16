@@ -1,6 +1,5 @@
 import { cinemaFooters } from "./cinema-footers.ts";
 import { designCollections } from "./design-collections.ts";
-import { editorialSections } from "./editorial-sections.ts";
 import { wallpapers } from "./wallpapers.ts";
 
 const single = { Default: "index.html" };
@@ -20,7 +19,10 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...designCollections,
-  ...editorialSections,
+  { slug: "screening-marquee", name: "Screening marquee", category: "Layout", keywords: ["ticker", "scrolling", "film lineup"],
+    description: "A continuous screening lineup with slash dividers and a pause control.", scripted: false, variants: single },
+  { slug: "glass-feature-grid", name: "Glass feature grid", category: "Cards", keywords: ["frosted", "waves", "features"],
+    description: "Four translucent crew cards lift over a field of moving blue waves.", scripted: false, variants: single },
   ...wallpapers,
   { slug: "fluted-glass-rectangle", name: "Fluted glass rectangle", category: "Widgets", keywords: ["3D", "slab", "reeded glass", "refraction", "WebGL"],
     description: "Lift a cobalt glass slab from a tiled floor. Move to turn it, hover to lift it, and click to spin it a quarter turn.", scripted: true, variants: single },

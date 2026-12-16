@@ -1,11 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { unzipSync } from "fflate";
 
-const slugs = [
-  "editorial-masthead", "split-cover-hero", "screening-marquee", "glass-feature-grid",
-  "floating-spec-sheet", "mosaic-steps", "glass-ticket-cta", "editorial-directory-footer",
-  "fluted-glass-rectangle",
-];
+const slugs = ["screening-marquee", "glass-feature-grid", "fluted-glass-rectangle"];
 
 test("each extraction has its own preview, source archive and thumbnail", async ({request}) => {
   for (const slug of slugs) {
@@ -25,15 +21,13 @@ test("each extraction has its own preview, source archive and thumbnail", async 
   }
 });
 
-test("the standalone screening controls work with a keyboard", async ({page}) => {
+test("the screening marquee pauses and resumes with the keyboard", async ({page}) => {
   await page.goto("lab/screening-marquee/index.html");
   const pause = page.getByRole("checkbox", {name: "Pause scrolling"});
   await pause.press("Space");
   await expect(pause).toBeChecked();
   await expect(page.locator(".track")).toHaveCSS("animation-play-state", "paused");
-  await page.goto("lab/glass-ticket-cta/index.html");
-  await page.getByRole("button", {name: "View screening pass"}).press("Enter");
-  await expect(page.locator("#pass")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.locator("#pass")).toBeHidden();
+  await pause.press("Space");
+  await expect(pause).not.toBeChecked();
+  await expect(page.locator(".track")).toHaveCSS("animation-play-state", "running");
 });
