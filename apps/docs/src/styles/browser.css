@@ -11,12 +11,13 @@ body[data-section="library"] .mast { padding-inline-start: 0; gap: var(--page-gu
 }
 .mast-brand .brand img { width: 76px; height: auto; }
 .sidebar-toggle {
-  position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  color: #54565a; background: transparent; border: 0; border-radius: 6px;
+  position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  color: #232426; background: transparent; border: 0; border-radius: 6px;
 }
-.sidebar-toggle:is(:hover, :focus-visible) { background: #f4f4f4; }
-.sidebar-toggle:not([aria-expanded="false"]) .octicon-sidebar-expand,
-.sidebar-toggle[aria-expanded="false"] .octicon-sidebar-collapse { display: none; }
+.sidebar-toggle:is(:hover, :focus-visible) { background: #e3e3e3; }
+@media (hover: hover) and (pointer: fine) {
+  .mast-brand:not(:hover) .sidebar-toggle:not(:focus-visible) { opacity: 0; }
+}
 .sidebar-tip {
   position: absolute; z-index: 1; inset: calc(100% + 5px) auto auto 50%; transform: translateX(-50%);
   display: none; gap: 3px; padding: 7px 9px; border-radius: 5px; background: #20242b;

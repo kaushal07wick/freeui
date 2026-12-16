@@ -64,6 +64,27 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   await expect(footer.locator("a > .octicon:first-child")).toHaveCount(3);
 });
 
+test("the sidebar toggle appears on header hover and keyboard focus", async ({ page }) => {
+  await page.goto("components/");
+  const header = page.locator(".mast-brand");
+  const toggle = header.getByRole("button");
+  const content = page.getByRole("heading", { name: "Component library" });
+  await content.hover();
+  await expect(toggle).toHaveCSS("opacity", "0");
+  await header.hover();
+  await expect(toggle).toHaveCSS("opacity", "1");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleName("Open sidebar");
+  await content.hover();
+  await expect(toggle).toHaveCSS("opacity", "0");
+  await header.getByRole("link").focus();
+  await page.keyboard.press("Tab");
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Enter");
+  await expect(toggle).toHaveAccessibleName("Close sidebar");
+});
+
 test("the directory uses the viewport and expands when the sidebar closes", async ({ page }) => {
   await page.goto("components/");
   const gallery = page.locator(".overview-links");
