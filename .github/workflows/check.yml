@@ -25,6 +25,12 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps firefox
+      - name: Set up audio output for the vinyl playback test
+        run: |
+          sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=freeui_test
+          pactl set-default-sink freeui_test
       - run: npm run test:e2e
       - run: npm pack --workspace @kaushal1234/freeui --dry-run
       - name: Upload verified site
