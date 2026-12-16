@@ -26,11 +26,11 @@ const componentNames = [
   "Portfolio range chart", "Product segmented bar chart", "Retention step chart", "Support ticket bubble chart",
   "Task progress fill chart", "User activity column chart",
   "Bi-search modal with detail", "Search modal", "Recessed inset", "User chip",
-  "Assistant orb", "Connection badge", "IRIS Buddy", "Upload HUD",
+  "Assistant orb", "Connection badge", "Upload HUD",
   "Glyph scramble links", "Halftone wordmark footer", "Paper textures",
   "Marks",
   "Cursor robot", "Departures board", "Split-flap message board", "Device blueprint", "Halftone storm cloud", "Halftone type specimen", "Mac mini hand", "Rain window", "Receipt printer",
-  "Tea timer", "Turntable", "VU recorder",
+  "Tea timer", "Turntable", "Vinyl player", "VU recorder",
 ];
 
 const sidebarChartNames: Record<string, string> = {

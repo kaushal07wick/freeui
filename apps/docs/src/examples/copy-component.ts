@@ -5,6 +5,7 @@ import type { FileSet } from "./source";
 
 const assetTypes: Record<string, string> = {
   jpg: "image/jpeg", png: "image/png", webp: "image/webp", svg: "image/svg+xml",
+  mp3: "audio/mpeg",
   mjs: "text/javascript", wasm: "application/wasm", splinecode: "application/octet-stream",
   ttf: "font/ttf", woff2: "font/woff2",
 };
