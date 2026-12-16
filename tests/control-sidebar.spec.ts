@@ -45,7 +45,8 @@ test("Control sidebar works in a narrow viewport and responds to an edge drag", 
   await expect(page.getByRole("button", { name: "Collapse sidebar" })).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("link", { name: "Reports", exact: true })).toHaveAttribute("aria-current", "page");
   const nav = page.getByRole("navigation");
-  expect(await nav.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+  await expect(nav.getByRole("link")).toHaveCount(4);
+  expect(await nav.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
   await page.getByRole("button", { name: "Account menu" }).click();
   await page.getByRole("button", { name: "Dark theme" }).click();
   await expect(page.locator(".control-sidebar")).toHaveAttribute("data-theme", "light");

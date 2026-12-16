@@ -1,6 +1,5 @@
 ---
 import "../styles/browser.css";
-import snapshot from "../examples/controls/dashboard-snapshot.webp?url";
 import { base, catalog, shutterFinishes, wordmark, type Slug } from "../site";
 import { references } from "../examples";
 import SiteFooter from "./SiteFooter.astro";
@@ -29,8 +28,6 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
           <div class="overview-sample" data-category={item.category} inert aria-hidden="true">
             {"variants" in item
               ? <img class="lab-thumbnail" src={base + "/previews/" + item.slug + ".webp"} alt="" loading="lazy" decoding="async" />
-              : item.slug === "recessed-inset"
-              ? <img class="lab-thumbnail" src={snapshot} alt="" loading="lazy" decoding="async" />
               : item.slug === "shop-shutter"
               ? <div class="shutter-swatch" style={{ backgroundImage: `url(${shutterFinishes.Halftone})` }}><img src={wordmark} alt="" width="144" height="40" /></div>
               : <Demo slug={item.slug} choice={Object.keys(references[item.slug].variants)[0]} />}
@@ -42,3 +39,8 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
     </slot>
   </article>
 </div>
+
+<style>
+  .overview-sample:has(:global(.inset-rail-well)) { container-type: size; }
+  .overview-sample :global(.inset-rail-well) { font-size: min(12px, 4.3cqh); }
+</style>

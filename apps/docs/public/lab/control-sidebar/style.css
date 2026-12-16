@@ -1,14 +1,19 @@
 @font-face { font-family: "Control Sidebar Geist"; src: url("assets/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-/* The demo only supplies a neutral surface around the isolated rail. */
+
 .cs-demo { margin: 0; display: grid; place-items: center; min-height: 100svh; background: #f3f3f5; }
 .cs-demo:has(.control-sidebar[data-theme="dark"]) { background: #18181b; }
+.cs-well {
+  padding: 5px; border-radius: 25px 0 0 25px; background: #dedee2;
+  box-shadow: inset 0 2px 4px #0004, inset 0 -1px #fff6;
+}
+.cs-well:has([data-theme="dark"]) { background: #29292d; }
 .control-sidebar {
   --surface: #fff; --soft: #f2f2f3; --border: #ececee; --text: #141416; --muted: #55555b;
   --on-selected: #fff; --selected: linear-gradient(180deg,#2a2a2e,#111113); --selected-edge: #111113;
   --inset: linear-gradient(180deg,#ededf0,#f4f4f6); --inset-shadow: inset 0 1px 2px #10101421,inset 0 -1px #ffffff80;
   --step: 46px; --tile: 40px; color-scheme: light;
   position: relative; box-sizing: border-box; display: flex; flex-direction: column;
-  width: 180px; height: min(100svh, 860px); padding: 0 8px 10px; border-right: 1px solid var(--border);
+  width: 180px; height: min(368px, calc(100svh - 24px)); border-radius: 20px 0 0 20px; padding: 0 8px 10px; border-right: 1px solid var(--border);
   background: var(--surface); color: var(--text); font: 500 12px/1.4 "Control Sidebar Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   -webkit-font-smoothing: antialiased; transition: width 200ms ease;
 }
@@ -37,8 +42,6 @@
 @keyframes cs-orbit { to { transform: rotate(1turn); } }
 .control-sidebar nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .cs-group { position: relative; margin-top: 4px; }
-.cs-group + .cs-group { margin-top: 23px; }
-.cs-group + .cs-group::before { content: ""; position: absolute; inset: -12px 8px auto; height: 1px; background: var(--border); }
 .control-sidebar .cs-row { height: var(--step); color: var(--muted); font-weight: 400; isolation: isolate; }
 .cs-indicator, .cs-row::before {
   position: absolute; left: calc((48px - var(--tile)) / 2); right: 6px; top: calc((var(--step) - var(--tile)) / 2);
@@ -48,6 +51,8 @@
 .cs-indicator { background: var(--selected); box-shadow: inset 0 0 0 1px var(--selected-edge); transform: translateY(calc(var(--index,0) * var(--step))); transition: transform 200ms cubic-bezier(.22,1,.36,1); }
 .control-sidebar .cs-row:is([aria-current="page"],[data-selected]) { color: var(--on-selected); font-weight: 500; }
 .cs-row:not([aria-current],[data-selected]):is(:hover,:focus-visible)::before { content: ""; z-index: -1; background: var(--inset); box-shadow: var(--inset-shadow); }
+.control-sidebar .cs-group .cs-row:active::before { content: ""; z-index: -1; box-shadow: inset 0 2px 4px #0006; }
+.cs-row:active :is(svg,span) { translate: 0 1px; }
 .control-sidebar .cs-row:not([aria-current],[data-selected]):hover { color: var(--text); }
 .control-sidebar :is(a,button):focus-visible { outline: 2px solid var(--text); outline-offset: -2px; border-radius: 8px; }
 .control-sidebar .cs-account { flex: 0 0 38px; margin-top: 10px; }
@@ -68,6 +73,6 @@
 .cs-theme[aria-pressed="true"]::after { content: "✓"; }
 .cs-tip { pointer-events: none; padding: 7px 12px; border: 0; border-radius: 7px; background: var(--selected-edge); color: var(--on-selected); font-size: 13px; }
 @media (hover: none) { .control-sidebar .cs-edge { opacity: 1; } }
-@media (max-height: 850px) { .control-sidebar { --step: 40px; --tile: 34px; } }
-@media (max-height: 650px) { .control-sidebar { --step: 34px; --tile: 30px; } }
+@media (max-height: 380px) { .control-sidebar { --step: 40px; --tile: 34px; } }
+@media (max-height: 320px) { .control-sidebar { --step: 34px; --tile: 30px; } }
 @media (prefers-reduced-motion: reduce) { .control-sidebar, .control-sidebar * { transition: none !important; } }

@@ -1,6 +1,6 @@
 # Control sidebar
 
-Open `index.html` or use **Copy component** in FreeUI to get a self-contained HTML file. The standalone example includes the navigation rail and its two menus.
+Open `index.html` or use **Copy component** in FreeUI to get a self-contained HTML file. Four destinations sit on a rail with rounded left corners inside a recessed frame. Hover for the shallow inset, press for the deeper edge, and release to move the selection. More holds the remaining destinations.
 
 The rail starts in the system color scheme. Open **Account menu → Dark theme** to switch between white and near-black. Click the handle, drag it horizontally, or focus it and press Enter to switch between the 180 px sidebar and the 64 px icon rail. On short screens, the navigation scrolls and the account control stays in reach.
 

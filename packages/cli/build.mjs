@@ -26,7 +26,7 @@ for (const item of reactCatalog) {
     const demo = join(root, "apps/docs/src/examples/controls");
     const usage = await readFile(join(demo, "recessed-inset.tsx"), "utf8");
     await writeFile(join(target, "Usage.tsx"), usage.replace("../../../../../" + item.sourceDir + "/", "./"));
-    for (const file of ["snapshot-viewer.css", "dashboard-snapshot.webp"]) await copyFile(join(demo, file), join(target, file));
+    await copyFile(join(demo, "inset-sidebar.css"), join(target, "inset-sidebar.css"));
   }
   if (item.slug === "connection-badge") await copyFile(join(source, "Phosphor-LICENSE"), join(target, "Phosphor-LICENSE"));
   if (item.slug === "shop-shutter") {

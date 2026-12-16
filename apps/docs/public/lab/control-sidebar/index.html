@@ -8,6 +8,7 @@
   <script defer src="script.js"></script>
 </head>
 <body class="cs-demo">
+  <div class="cs-well">
   <aside class="control-sidebar" data-expanded="true" aria-label="Control sidebar">
     <svg class="cs-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="cs-House" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"></path></symbol>
@@ -41,27 +42,24 @@
         <i class="cs-indicator" aria-hidden="true"></i>
         <a href="#home" class="cs-row" aria-label="Home" aria-current="page"><svg aria-hidden="true"><use href="#cs-House"/></svg><span>Home</span></a>
         <a href="#sites" class="cs-row" aria-label="Sites"><svg aria-hidden="true"><use href="#cs-Buildings"/></svg><span>Sites</span></a>
-        <a href="#sd-wan" class="cs-row" aria-label="SD-WAN"><svg aria-hidden="true"><use href="#cs-ShareNetwork"/></svg><span>SD-WAN</span></a>
-        <a href="#wi-fi" class="cs-row" aria-label="Wi-Fi"><svg aria-hidden="true"><use href="#cs-WifiHigh"/></svg><span>Wi-Fi</span></a>
-        <a href="#tunnels" class="cs-row" aria-label="Tunnels"><svg aria-hidden="true"><use href="#cs-Plugs"/></svg><span>Tunnels</span></a>
-        <a href="#security" class="cs-row" aria-label="Security"><svg aria-hidden="true"><use href="#cs-ShieldCheck"/></svg><span>Security</span></a>
-        <a href="#access" class="cs-row" aria-label="Access"><svg aria-hidden="true"><use href="#cs-Key"/></svg><span>Access</span></a>
         <a href="#devices" class="cs-row" aria-label="Devices"><svg aria-hidden="true"><use href="#cs-HardDrives"/></svg><span>Devices</span></a>
-        <a href="#clients" class="cs-row" aria-label="Clients"><svg aria-hidden="true"><use href="#cs-Users"/></svg><span>Clients</span></a>
-        <a href="#alerts" class="cs-row" aria-label="Alerts"><svg aria-hidden="true"><use href="#cs-Warning"/></svg><span>Alerts</span></a>
         <a href="#reports" class="cs-row" aria-label="Reports"><svg aria-hidden="true"><use href="#cs-ChartBar"/></svg><span>Reports</span></a>
         <button class="cs-row" aria-label="More" popovertarget="cs-more"><svg aria-hidden="true"><use href="#cs-DotsThree"/></svg><span>More</span></button>
-      </div>
-      <div class="cs-group" role="group" aria-label="Intelligence">
-        <i class="cs-indicator" aria-hidden="true" hidden></i>
-        <a href="#cameras" class="cs-row" aria-label="Cameras"><svg aria-hidden="true"><use href="#cs-SecurityCamera"/></svg><span>Cameras</span></a>
-        <a href="#attendance" class="cs-row" aria-label="Attendance"><svg aria-hidden="true"><use href="#cs-UserCheck"/></svg><span>Attendance</span></a>
-        <a href="#ai" class="cs-row" aria-label="AI"><svg aria-hidden="true"><use href="#cs-Brain"/></svg><span>AI</span></a>
       </div>
     </nav>
     <button class="cs-account" aria-label="Account menu" popovertarget="cs-account-menu"><svg aria-hidden="true"><use href="#cs-UserCircle"/></svg><span>Account</span></button>
     <button class="cs-edge" aria-label="Collapse sidebar" aria-controls="cs-nav" aria-expanded="true"><svg aria-hidden="true"><use href="#cs-SidebarSimple"/></svg></button>
     <div class="cs-menu" id="cs-more" popover aria-label="More network pages">
+      <a href="#sd-wan" aria-label="SD-WAN"><svg aria-hidden="true"><use href="#cs-ShareNetwork"/></svg><span>SD-WAN</span></a>
+      <a href="#wi-fi" aria-label="Wi-Fi"><svg aria-hidden="true"><use href="#cs-WifiHigh"/></svg><span>Wi-Fi</span></a>
+      <a href="#tunnels" aria-label="Tunnels"><svg aria-hidden="true"><use href="#cs-Plugs"/></svg><span>Tunnels</span></a>
+      <a href="#security" aria-label="Security"><svg aria-hidden="true"><use href="#cs-ShieldCheck"/></svg><span>Security</span></a>
+      <a href="#access" aria-label="Access"><svg aria-hidden="true"><use href="#cs-Key"/></svg><span>Access</span></a>
+      <a href="#clients" aria-label="Clients"><svg aria-hidden="true"><use href="#cs-Users"/></svg><span>Clients</span></a>
+      <a href="#alerts" aria-label="Alerts"><svg aria-hidden="true"><use href="#cs-Warning"/></svg><span>Alerts</span></a>
+      <a href="#cameras" aria-label="Cameras"><svg aria-hidden="true"><use href="#cs-SecurityCamera"/></svg><span>Cameras</span></a>
+      <a href="#attendance" aria-label="Attendance"><svg aria-hidden="true"><use href="#cs-UserCheck"/></svg><span>Attendance</span></a>
+      <a href="#ai" aria-label="AI"><svg aria-hidden="true"><use href="#cs-Brain"/></svg><span>AI</span></a>
       <a href="#topology" aria-label="Topology"><svg aria-hidden="true"><use href="#cs-Graph"/></svg><span>Topology</span></a>
       <a href="#wan-links" aria-label="WAN links"><svg aria-hidden="true"><use href="#cs-CellSignalFull"/></svg><span>WAN links</span></a>
       <a href="#applications" aria-label="Applications"><svg aria-hidden="true"><use href="#cs-Cube"/></svg><span>Applications</span></a>
@@ -73,5 +71,6 @@
     </div>
     <span class="cs-tip" popover="manual" aria-hidden="true"></span>
   </aside>
+  </div>
 </body>
 </html>
