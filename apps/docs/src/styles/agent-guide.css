@@ -1,0 +1,52 @@
+body[data-section="agents"] { background: white; }
+.agent-guide {
+  --guide-border: #e1e4ea; --guide-ink: #202329; --guide-secondary: #525a66; --guide-blue: #244eb8;
+  max-width: 76rem; margin: auto; padding: 0 clamp(16px, 5vw, 68px) 64px; color: var(--guide-ink);
+}
+.agent-intro { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-block: clamp(32px, 4vw, 60px); }
+.agent-docs-link { color: var(--guide-secondary); font-size: 14px; }
+.agent-docs-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.agent-intro h1 { margin: 9px 0 10px; font-size: clamp(40px, 5vw, 68px); font-weight: 640; line-height: 1; letter-spacing: -.065em; }
+.agent-intro p { max-width: 47ch; margin: 0; color: var(--guide-secondary); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; }
+.agent-pair { display: flex; align-items: center; flex: none; }
+.agent-brand-tile { display: grid; place-items: center; width: 72px; aspect-ratio: 1; border: 1px solid var(--guide-border); border-radius: 16px; background: white; }
+.agent-brand-tile img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.agent-brand-tile .agent-f { color-scheme: light; }
+.agent-brand-tile [data-brand="npm"] { width: 46px; }
+.agent-connector { width: 20px; height: 1px; background: #c9ced8; }
+.agent-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--guide-border); }
+.agent-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: -1px; padding: 11px 17px; min-height: 46px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--guide-secondary); font-size: 14px; font-weight: 600; }
+.agent-tabs button[aria-selected="true"] { color: var(--guide-ink); border-bottom-color: var(--guide-blue); }
+.agent-tabs button:hover { background: #f5f6f8; color: var(--guide-ink); }
+.agent-tabs img { display: block; width: 20px; height: 18px; object-fit: contain; }
+.agent-tabs img[src$="/npm.svg"] { width: 28px; }
+.agent-guide #agent-steps { max-width: 51rem; padding-top: 24px; }
+.agent-guide h2 { margin: 24px 0 6px; font-size: clamp(25px, 3vw, 34px); line-height: 1.15; font-weight: 635; letter-spacing: -.05em; }
+.agent-guide h3 { margin: 26px 0 6px; font-size: 19px; font-weight: 630; letter-spacing: -.03em; }
+.agent-guide section p, .agent-prep p { margin: 6px 0 14px; color: var(--guide-secondary); font-size: 15px; line-height: 1.6; }
+.agent-prep { border-bottom: 1px solid var(--guide-border); padding-bottom: 14px; }
+.agent-prep summary { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 32px; cursor: pointer; font-size: 14px; font-weight: 570; }
+.agent-prep summary::-webkit-details-marker { display: none; }
+.agent-prep[open] summary svg { transform: rotate(90deg); }
+.agent-snippet { margin: 12px 0 18px; border: 1px solid var(--guide-border); border-radius: 8px; overflow: hidden; }
+.agent-snippet-bar, .agent-url { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px; }
+.agent-snippet-bar { min-height: 36px; background: #f7f8fa; border-bottom: 1px solid var(--guide-border); font-size: 12px; font-weight: 580; color: var(--guide-secondary); }
+.agent-snippet pre { margin: 0; padding: 15px; background: white; white-space: pre-wrap; overflow-wrap: anywhere; }
+.agent-snippet code, .agent-url code { font: 13px/1.6 var(--mono); }
+.agent-url { min-height: 44px; border: 1px solid var(--guide-border); border-radius: 7px; overflow-wrap: anywhere; }
+.agent-guide .fu-copy { min-height: 30px; padding: 5px; border: 0; border-radius: 5px; color: #454d5b; background: transparent; box-shadow: none; }
+.agent-guide .fu-copy:hover { background: #e8ebf0; }
+@media(prefers-reduced-motion: no-preference) {
+  .agent-product { animation: agent-brand-in .16s ease-out; }
+  @keyframes agent-brand-in { from { opacity: .35; } to { opacity: 1; } }
+}
+@media(max-width: 600px) {
+  .agent-intro { flex-direction: column-reverse; align-items: start; gap: 14px; padding-block: 22px; }
+  .agent-brand-tile { width: 46px; border-radius: 10px; }
+  .agent-brand-tile img { width: 25px; height: 25px; }
+  .agent-brand-tile [data-brand="npm"] { width: 31px; }
+  .agent-connector { width: 13px; }
+  .agent-tabs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0; }
+  .agent-tabs button { flex-direction: column; gap: 4px; padding: 8px 0; min-height: 55px; font-size: 13px; }
+  .agent-guide #agent-steps { padding-top: 12px; }
+}

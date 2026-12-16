@@ -9,19 +9,36 @@ test("the agent guide exposes local setup and copies the selected client command
   await expect(guides.getByRole("link")).toHaveText(["CLI & MCP", "Docs"]);
   await expect(guides.getByRole("link", {name: "Docs", exact:true})).toHaveAttribute("href", /\/guides\/installation\/$/);
   await guides.getByRole("link", {name: "CLI & MCP", exact: true}).click();
-  await expect(page.getByRole("heading", {name: "Use FreeUI in your agent"})).toBeVisible();
+  const title = page.getByRole("heading", {name: "CLI & MCP", level:1});
+  await expect(title).toBeVisible();
+  await expect(title).toHaveCSS("font-family", /DM Sans/);
+  await expect(page.getByRole("tab")).toHaveText(["Claude", "Codex", "Gemini", "npm", "MCP"]);
+  const guide = page.locator(".agent-guide");
+  const mark = guide.getByRole("img", {name:"FreeUI", exact:true});
+  await expect(mark).toHaveAttribute("src", /\/mark\.svg.*#brand$/);
+  await expect(mark).toHaveJSProperty("naturalWidth", 64);
+  for (const name of ["Claude", "Codex", "Gemini", "npm", "MCP"]) {
+    await page.getByRole("tab", {name, exact:true}).click();
+    const logo = guide.getByRole("img", {name:name + " logo", exact:true});
+    await expect(logo).toHaveAttribute("src", new RegExp("/brands/" + name.toLowerCase() + "\\.svg$"));
+    await expect.poll(() => logo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(page.getByRole("tabpanel", {name, exact:true})).toBeVisible();
+  }
   await page.getByRole("tab", {name:"Codex", exact:true}).click();
   await page.getByRole("button", {name:"Copy connect codex"}).click();
   await expect(page.locator("html")).toHaveAttribute("data-clipboard", /codex mcp add freeui -- node/);
   await page.getByRole("tab", {name:"Codex", exact:true}).press("ArrowRight");
-  await expect(page.getByRole("tab", {name:"Cursor", exact:true})).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("127.0.0.1:4340/mcp");
+  await expect(page.getByRole("tab", {name:"Gemini", exact:true})).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText('gemini mcp add --scope user --transport stdio freeui node "$PWD/');
+  await expect(page.getByRole("button", {name:"Copy connect gemini"})).toBeVisible();
   await page.setViewportSize({width:320,height:640});
   await page.getByRole("tab", {name:"npm", exact:true}).click();
   await expect(page.getByRole("tabpanel")).toContainText("kaushal1234-freeui-mcp-0.1.0.tgz");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  await page.getByRole("tab", {name:"Lovable", exact:true}).click();
-  await expect(page.getByRole("tabpanel")).toContainText("publicly reachable server URL");
+  await page.getByRole("tab", {name:"npm", exact:true}).press("End");
+  await expect(page.getByRole("tab", {name:"MCP", exact:true})).toBeFocused();
+  await page.getByRole("button", {name:"Copy server URL"}).click();
+  await expect(page.locator("html")).toHaveAttribute("data-clipboard", "http://127.0.0.1:4340/mcp");
 });
 
 test("Docs opens from the mobile library menu", async ({page}) => {

@@ -1,38 +1,8 @@
 ---
 import Layout from "../../components/Layout.astro";
 import { AgentSetup } from "../../components/AgentSetup";
-import { base, tabIcon } from "../../site";
+import "../../styles/agent-guide.css";
 ---
-<Layout title="CLI & MCP" description="Search, inspect, and install FreeUI components from your terminal or coding agent." active="agents">
-  <article class="agent-guide">
-    <header>
-      <div class="agent-mark" aria-hidden="true"><img src={tabIcon} width="44" height="44" alt="" /><span>›_</span></div>
-      <h1>Use FreeUI in your agent</h1>
-      <p>Explore the catalog, read the source, and bring a component into your project from your terminal or coding agent.</p>
-    </header>
-    <AgentSetup client:load />
-    <a class="agent-browse" href={base + "/components/"}>Browse components →</a>
-  </article>
+<Layout title="CLI & MCP" description="Connect FreeUI to Claude, Codex or Gemini, run the CLI with npm, or configure a local MCP client." active="agents">
+  <AgentSetup client:load />
 </Layout>
-<style is:global>
-  .agent-guide { max-width: 54rem; margin: 0 auto; padding: clamp(32px,6vw,80px) 20px 64px; color: #242629; }
-  .agent-guide > header { text-align: center; margin: 0 auto clamp(28px,4vw,50px); }
-  .agent-mark { width: fit-content; display: flex; align-items: center; gap: 5px; margin: auto; padding: 4px; border: 1px solid #e4e5e8; border-radius: 30px; }
-  .agent-mark img, .agent-mark span { width: 36px; height: 36px; border-radius: 50%; }
-  .agent-mark span { display: grid; place-items: center; background: #edf0f8; color: #244ab5; font: 700 21px/1 var(--mono); }
-  .agent-guide h1 { margin: 20px 0 8px; font: 530 clamp(2rem,5vw,3.9rem)/1.06 Georgia,serif; letter-spacing: -.055em; }
-  .agent-guide header p { max-width: 37rem; margin: 12px auto 0; color: #5a5e65; font-size: clamp(15px,2vw,18px); line-height: 1.5; }
-  .agent-tabs { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 10px; background: #efeff1; }
-  .agent-tabs button { flex: 1 1 auto; padding: 8px 11px; border: 0; border-radius: 7px; color: #595c63; background: transparent; font: inherit; font-size: 14px; font-weight: 550; line-height: 1.3; }
-  .agent-tabs button[aria-selected=true] { background: white; color: #202124; box-shadow: 0 1px 3px #20202024; }
-  .agent-tabs button:hover { color: #15171a; }
-  .agent-setup ol { padding-inline-start: 1.65rem; }
-  .agent-setup li { padding-inline-start: 3px; margin: 24px 0; }
-  .agent-setup li::marker { color: #515761; font-weight: 600; }
-  .agent-guide h2 { margin: 0; font-size: 18px; line-height: 1.4; }
-  .agent-setup p { margin: 5px 0 10px; line-height: 1.5; color: #535860; }
-  .agent-code { display: flex; align-items: start; gap: 8px; padding: 10px 12px; background: white; border: 1px solid #dedfe2; border-radius: 8px; }
-  .agent-code pre { flex: 1; min-width: 0; margin: 0; padding: 4px 0; color: #262930; background: transparent; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.55 var(--mono); }
-  .agent-code .fu-copy { min-height: 28px; padding: 4px 6px; border: 0; background: transparent; box-shadow: none; color: #535861; }
-  .agent-browse { color: #244ab5; text-decoration: underline; text-underline-offset: 3px; }
-</style>

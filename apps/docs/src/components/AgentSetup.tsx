@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
+import { ChevronRightIcon } from "@primer/octicons-react";
 import { CopyButton } from "./CopyButton";
-
+import { base, tabIcon } from "../site";
 import cliPackage from "../../../../packages/cli/package.json";
 import reactPackage from "../../../../packages/react/package.json";
 import mcpPackage from "../../../../packages/mcp/package.json";
@@ -10,64 +11,91 @@ const pack = "npm pack " + packages.map(pkg => "-w " + pkg.name).join(" ");
 const installTarballs = "npm install " + packages.map(pkg =>
   "/path/to/freeui/" + pkg.name.slice(1).replace("/", "-") + "-" + pkg.version + ".tgz"
 ).join(" ");
-const prepare = "npm ci\nnpm run build:catalog";
-const http = "http://127.0.0.1:4340/mcp";
-const serve = "npm exec --offline -- freeui-mcp --http";
-const tabs = ["CLI", "npm", "Claude Code", "Codex", "Cursor", "Lovable", "MCP"] as const;
+const tabs = ["Claude", "Codex", "Gemini", "npm", "MCP"] as const;
 type Tab = typeof tabs[number];
-type Step = { title: string; text: string; code?: string };
-const ask = "Find an animated FreeUI background. Show me its source files and the command to add it to my project.";
+const register = {
+  Claude: "claude mcp add --transport stdio --scope user freeui --",
+  Codex: "codex mcp add freeui --",
+  Gemini: "gemini mcp add --scope user --transport stdio freeui",
+};
+const clients = {Claude: "Claude Code", Codex: "Codex", Gemini: "Gemini CLI"};
+const ask = "Find an animated background in FreeUI. Show me its source files and the command to install it.";
+const logo = (tab: Tab) => base + "/brands/" + tab.toLowerCase() + ".svg";
 
-function instructions(tab: Tab): Step[] {
-  if (tab === "CLI") return [
-    { title: "Find a component", text: "From your FreeUI checkout, search by name, category, or keyword.", code: "npm exec --offline -- freeui search animated background" },
-    { title: "Inspect and install", text: "Inspect the file list, then copy the complete example into a new folder.", code: "npm exec --offline -- freeui info koi-pond\nnpm exec --offline -- freeui add koi-pond" },
-  ];
-  if (tab === "npm") return [
-    {title: "Pack the local build", text: "Create the three npm tarballs from the root of your FreeUI checkout.", code: pack},
-    {title: "Install the packages in your app", text: "Replace /path/to/freeui with your checkout. npm will install the local versions together.", code: installTarballs},
-    {title: "Import a React component", text: "Import the shared styles once in your app.", code: 'import { ShopShutter } from "@kaushal1234/freeui";\nimport "@kaushal1234/freeui/styles.css";'},
-  ];
-  if (tab === "Lovable") return [
-    {title: "Use a FreeUI component in Lovable", text: "Open a component in the catalog and choose Copy prompt. Download its source ZIP and attach the files in Lovable so the agent can work with this dev version."},
-    {title: "Remote MCP connection", text: "Lovable needs a publicly reachable server URL. FreeUI currently runs on your machine. Direct Lovable MCP setup will be available when a hosted endpoint is released."},
-  ];
-  if (tab === "Claude Code" || tab === "Codex") {
-    const command = tab === "Codex" ? "codex mcp add freeui --" : "claude mcp add --transport stdio --scope user freeui --";
-    return [
-      {title: "Connect " + tab, text: "Run this from the FreeUI checkout. The client saves the absolute path and starts the local server when needed.", code: command + ' node "$PWD/packages/mcp/bin/freeui-mcp.mjs"'},
-      {title: "Try it in a conversation", text: "Start a new session with the server enabled.", code: ask},
-    ];
-  }
-  return [
-    {title: "Start the local server", text: "Leave this terminal running while your client uses FreeUI.", code: serve},
-    tab === "Cursor"
-      ? {title: "Configure Cursor", text: "Add this server to the mcpServers object in .cursor/mcp.json.", code: JSON.stringify({mcpServers:{freeui:{url:http}}}, null, 2)}
-      : {title: "Connect an MCP client", text: "Choose Streamable HTTP and enter this URL.", code: http},
-    {title: "Try it in a conversation", text: "The server can search the catalog, list assets, and read source files.", code: ask},
-  ];
+function Snippet({text, label, prompt = false}: {text: string; label: string; prompt?: boolean}) {
+  return <div className="agent-snippet">
+    <div className="agent-snippet-bar">
+      <span>{prompt ? "Prompt" : "Terminal"}</span>
+      <CopyButton key={text} text={text} label={"Copy " + label} iconOnly />
+    </div>
+    <pre><code>{text}</code></pre>
+  </div>;
 }
 
 export function AgentSetup() {
-  const [active, setActive] = useState<Tab>("CLI");
-  return <section className="agent-setup" aria-label="FreeUI setup">
+  const [tab, setTab] = useState<Tab>("Claude");
+  function navigate(event: KeyboardEvent<HTMLButtonElement>) {
+    const index = tabs.indexOf(tab);
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight": next = (index + 1) % tabs.length; break;
+      case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+      case "Home": next = 0; break;
+      case "End": next = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setTab(tabs[next]);
+    document.getElementById("agent-tab-" + tabs[next])?.focus();
+  }
+  return <article className="agent-guide">
+    <header className="agent-intro">
+      <div>
+        <a className="agent-docs-link" href={base + "/guides/installation/"}>Docs</a>
+        <h1>CLI &amp; MCP</h1>
+        <p>Find components, read their source, and add them to your project through your coding agent or terminal.</p>
+      </div>
+      <div className="agent-pair">
+        <span className="agent-brand-tile"><img className="agent-f" src={tabIcon + "#brand"} alt="FreeUI" /></span>
+        <span className="agent-connector" aria-hidden="true"></span>
+        <span className="agent-brand-tile"><img key={tab} className="agent-product" data-brand={tab} src={logo(tab)} alt={tab + " logo"} /></span>
+      </div>
+    </header>
     <div className="agent-tabs" role="tablist" aria-label="Setup method">
-      {tabs.map((tab, i) => <button key={tab} type="button" role="tab" id={"agent-tab-" + i}
-        aria-controls="agent-steps" aria-selected={tab === active} tabIndex={tab === active ? 0 : -1}
-        onClick={() => setActive(tab)} onKeyDown={event => {
-          const offset = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-          if (!offset && event.key !== "Home" && event.key !== "End") return;
-          event.preventDefault();
-          const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (i + offset + tabs.length) % tabs.length;
-          setActive(tabs[next]);
-          document.getElementById("agent-tab-" + next)?.focus();
-        }}>{tab}</button>)}
+      {tabs.map(name => <button type="button" key={name} role="tab" id={"agent-tab-" + name} aria-selected={name === tab}
+        aria-controls="agent-steps" tabIndex={name === tab ? 0 : -1} onClick={() => setTab(name)} onKeyDown={navigate}>
+        <img src={logo(name)} alt="" />{name}
+      </button>)}
     </div>
-    <div id="agent-steps" role="tabpanel" aria-labelledby={"agent-tab-" + tabs.indexOf(active)}>
-      <ol>{[...(active === "Lovable" ? [] : [{title: "Prepare the dev catalog", text: "Run once in the FreeUI repository with Node.js 24 or later.", code: prepare}]), ...instructions(active)].map(step =>
-        <li key={step.title}><h2>{step.title}</h2><p>{step.text}</p>
-          {step.code && <div className="agent-code"><pre><code>{step.code}</code></pre><CopyButton text={step.code} label={"Copy " + step.title.toLowerCase()} iconOnly /></div>}
-        </li>)}</ol>
-    </div>
-  </section>;
+    <section id="agent-steps" role="tabpanel" aria-labelledby={"agent-tab-" + tab}>
+      <details className="agent-prep"><summary><ChevronRightIcon size={15} /> Prepare your local checkout</summary>
+        <p>Run these commands once in the FreeUI repository with Node.js 24 or later.</p>
+        <Snippet text={"npm ci\nnpm run build:catalog"} label="preparation commands" />
+      </details>
+      {tab === "npm" ? <>
+        <h2>Install from the terminal</h2>
+        <p>Run the workspace CLI from your FreeUI checkout. Search the catalog, inspect a component, then copy it into a new folder.</p>
+        <Snippet text={"npm exec --offline -- freeui search animated background\nnpm exec --offline -- freeui info koi-pond\nnpm exec --offline -- freeui add koi-pond"} label="CLI commands" />
+        <h3>Use the packages in another project</h3>
+        <p>Pack the local builds in the FreeUI repository.</p>
+        <Snippet text={pack} label="pack command" />
+        <p>Switch to your app and replace <code>/path/to/freeui</code> with your checkout path.</p>
+        <Snippet text={installTarballs} label="npm install command" />
+      </> : tab === "MCP" ? <>
+        <h2>Connect an MCP client</h2>
+        <p>Start the server in your FreeUI checkout and keep this terminal open.</p>
+        <Snippet text="npm exec --offline -- freeui-mcp --http" label="server command" />
+        <h3>Set the server URL</h3>
+        <p>Choose <strong>Streamable HTTP</strong> in your client and enter the local endpoint.</p>
+        <div className="agent-url"><code>http://127.0.0.1:4340/mcp</code><CopyButton text="http://127.0.0.1:4340/mcp" label="Copy server URL" iconOnly /></div>
+      </> : <>
+        <h2>Connect {clients[tab]}</h2>
+        <p>Run this from your FreeUI checkout. {clients[tab]} will start the local MCP server when you open a session.</p>
+        <Snippet text={register[tab] + ' node "$PWD/packages/mcp/bin/freeui-mcp.mjs"'} label={"connect " + tab.toLowerCase()} />
+        <h3>Try it in a conversation</h3>
+        <p>Open a new session and ask {clients[tab]} to find something in the library.</p>
+        <Snippet text={ask} label="example prompt" prompt />
+      </>}
+    </section>
+  </article>;
 }
