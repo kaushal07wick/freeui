@@ -14,25 +14,62 @@
       <stop offset=".96" stop-color="#5178ce"/>
       <stop offset="1" stop-color="#162f75"/>
     </linearGradient>
-    <pattern id="pixels" width="12" height="12" patternUnits="userSpaceOnUse">
-      <g fill="white" shape-rendering="crispEdges">
-        <path d="M0 0h2v2H0z M6 6h2v2H6z"/>
-        <path opacity=".65" d="M6 0h1v1H6z M0 6h1v1H0z M3 3h1v1H3z M9 9h1v1H9z"/>
-      </g>
+    <!-- Offset the cyan and ivory plates, then graduate dot size across the shutter. -->
+    <g id="dot">
+      <circle cx=".22" cy=".15" r="1" fill="#173b76"/>
+      <circle cx="-.25" cy=".12" r="1" fill="#8aceda"/>
+      <circle r=".92" fill="#f2f5ee"/>
+    </g>
+    <pattern id="pinpoints" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-26.565)">
+      <use href="#dot" transform="translate(2.5 2.5) scale(.35)"/>
     </pattern>
-    <linearGradient id="ink" x2="0" y2=".2" spreadMethod="repeat">
-      <stop stop-color="white" stop-opacity=".06"/>
-      <stop offset=".16" stop-color="white" stop-opacity=".36"/>
-      <stop offset=".32" stop-color="white" stop-opacity=".48"/>
-      <stop offset=".7" stop-color="white" stop-opacity=".15"/>
-      <stop offset=".89" stop-color="white" stop-opacity=".05"/>
-      <stop offset=".95" stop-color="white" stop-opacity=".22"/>
-      <stop offset="1" stop-color="white" stop-opacity=".06"/>
+    <pattern id="midtones" href="#pinpoints">
+      <use href="#dot" transform="translate(2.5 2.5) scale(.72)"/>
+    </pattern>
+    <pattern id="highlights" href="#pinpoints">
+      <use href="#dot" transform="translate(2.5 2.5) scale(1.08)"/>
+    </pattern>
+    <linearGradient id="mid-coverage">
+      <stop stop-color="white"/>
+      <stop offset=".26" stop-color="white" stop-opacity=".86"/>
+      <stop offset=".61" stop-color="white" stop-opacity=".08"/>
+      <stop offset=".82" stop-color="white" stop-opacity=".32"/>
+      <stop offset="1" stop-color="white" stop-opacity=".8"/>
     </linearGradient>
-    <mask id="slat-light">
-      <rect width="100%" height="100%" fill="url(#ink)"/>
+    <linearGradient id="high-coverage">
+      <stop stop-color="white" stop-opacity=".98"/>
+      <stop offset=".26" stop-color="white" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="white" stop-opacity="0"/>
+      <stop offset=".8" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity=".43"/>
+    </linearGradient>
+    <mask id="mid-plate" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+      <rect width="1" height="1" fill="url(#mid-coverage)"/>
+    </mask>
+    <mask id="high-plate" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+      <rect width="1" height="1" fill="url(#high-coverage)"/>
+    </mask>
+    <pattern id="dither" width="16" height="16" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+      <path fill="#f6f6ee" d="M1 2h1v1H1z M8 4h1v1H8z M4 11h1v1H4z M13 13h2v1h-2z M9 9h1v1H9z"/>
+      <path fill="#0e285b" d="M5 1h1v1H5z M2 8h2v1H2z M11 7h1v1h-1z M7 14h1v2H7z M15 3h1v1h-1z M11 12h1v1h-1z"/>
+    </pattern>
+    <linearGradient id="slat-light" x2="0" y2=".2" spreadMethod="repeat">
+      <stop stop-color="white" stop-opacity=".24"/>
+      <stop offset=".15" stop-color="white" stop-opacity=".7"/>
+      <stop offset=".4" stop-color="white" stop-opacity=".82"/>
+      <stop offset=".83" stop-color="white" stop-opacity=".31"/>
+      <stop offset=".95" stop-color="white" stop-opacity=".57"/>
+      <stop offset="1" stop-color="white" stop-opacity=".24"/>
+    </linearGradient>
+    <mask id="folds" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+      <rect width="1" height="1" fill="url(#slat-light)"/>
     </mask>
   </defs>
   <rect width="100%" height="100%" fill="url(#enamel)"/>
-  <rect width="100%" height="100%" fill="url(#pixels)" mask="url(#slat-light)"/>
+  <g mask="url(#folds)">
+    <rect width="100%" height="100%" fill="url(#pinpoints)" opacity=".09"/>
+    <rect width="100%" height="100%" fill="url(#midtones)" mask="url(#mid-plate)" opacity=".18"/>
+    <rect width="100%" height="100%" fill="url(#highlights)" mask="url(#high-plate)" opacity=".18"/>
+    <rect width="100%" height="100%" fill="url(#dither)" opacity=".09"/>
+  </g>
 </svg>

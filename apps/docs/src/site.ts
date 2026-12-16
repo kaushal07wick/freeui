@@ -2,7 +2,7 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const wordmark = base + "/wordmark.svg?v=chisel";
 // The first finish is the default on the storefront and in the component catalog.
 export const shutterFinishes = {
-  Halftone: base + "/shutter-halftone.svg",
+  Halftone: base + "/shutter-halftone.svg?v=fine",
   Oracle: base + "/shutter-enamel.svg",
 };
 export const repo = "https://github.com/kaushal07wick/freeui";
