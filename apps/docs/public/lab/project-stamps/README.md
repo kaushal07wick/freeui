@@ -1,7 +1,5 @@
 # Project stamps
 
-Seven portfolio projects retain their original illustrated covers, perforations, and print colors. Hover or focus a stamp to reveal its summary. Activate Details or press Enter on a focused stamp to open the project notes. Escape closes the notes and restores focus.
+Seven illustrated film stamps bring together Marvel, Transformers, Fight Club, and Gangs of Wasseypur. Focus a stamp and press Enter to read its scene notes. Escape closes the dialog and returns focus.
 
-To reuse a stamp, replace its image, alt text, project name, summary, links, and technology list in the HTML. Give each new title a unique ID and reference it with the card’s `aria-labelledby`. The example links point to the original projects.
-
-[Original project gallery](https://github.com/kaushal07wick/kaushal07wick.github.io/blob/c49792c/index.html#L259)
+Each card keeps its artwork, alt text, caption, film link, and tags together in the HTML. Use a unique title ID for each card when adding to the collection.

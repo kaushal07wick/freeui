@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRightEndOnRectangleIcon, RectangleGroupIcon, ViewColumnsIcon, SquaresPlusIcon,
   AdjustmentsHorizontalIcon, ArrowTrendingDownIcon, Bars3BottomLeftIcon, Battery50Icon,
-  BuildingOffice2Icon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
+  CubeIcon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
   CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
   InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon, PaperAirplaneIcon,
   PowerIcon, PresentationChartBarIcon, PrinterIcon, QrCodeIcon, SignalIcon, Squares2X2Icon,
@@ -17,7 +17,7 @@ const index = new Fuse(alphabetical, { keys: ["name", "navName", "symbol", "keyw
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
-  "activity-skyline": BuildingOffice2Icon,
+  "activity-skyline": CubeIcon,
   "aviation-stamps": PaperAirplaneIcon,
   "connection-badge": CheckBadgeIcon,
   "conversion-columns": ChartBarIcon,
@@ -32,7 +32,7 @@ const componentIcons = {
   "product-segmented-bars": Bars3BottomLeftIcon,
   "cobalt-glass-sign-in": ArrowRightEndOnRectangleIcon,
   "liquid-glass-sidebar": ViewColumnsIcon,
-  "orion-footers": RectangleGroupIcon,
+  "cinema-footers": RectangleGroupIcon,
   "pixel-story-card": SquaresPlusIcon,
   "project-stamps": TicketIcon,
   "rain-window": CloudIcon,

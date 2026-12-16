@@ -1,7 +1,7 @@
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const T = [
   {
-    n: "Development",
+    n: "Picture edit",
     p: 87,
     c: 205,
     c1: "#ff4a8f",
@@ -14,7 +14,7 @@ const T = [
     r: "8px",
   },
   {
-    n: "Design",
+    n: "Sound mix",
     p: 36,
     c: 106,
     c1: "#3d74ff",
@@ -27,7 +27,7 @@ const T = [
     r: "50%",
   },
   {
-    n: "Testing",
+    n: "Color grade",
     p: 78,
     c: 168,
     c1: "#2bcc5a",
@@ -109,7 +109,7 @@ function highlightTask(i) {
     ttp.classList.add("show");
   } else {
     count(avg, 70, "%", 450);
-    avgL.textContent = "Average task progress";
+    avgL.textContent = "Average cut progress";
     ttp.classList.remove("show");
   }
 }

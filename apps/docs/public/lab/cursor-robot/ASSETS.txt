@@ -1,4 +1,4 @@
-The robot.splinecode scene comes from the IRIS Mangalore landing page. The poster is a render of that scene.
+The bundled robot.splinecode is the original interactive scene. The poster is a render of that scene.
 Spline runtime and modelling WebAssembly 1.12.97 are distributed by Spline, Inc. The FreeUI MIT notice covers the integration code.
 
 In the downloaded ZIP, serve this directory with any local static server to run the scene offline.

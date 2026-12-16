@@ -15,19 +15,19 @@ const C = {
 
 const pp = document.querySelector("#prod .pp");
 const PR = [
-  ["Revenue", "Y", [14, 18], 46, (v) => "$" + (v / 1000).toFixed(3), 8450, 1],
+  ["Gross", "Y", [14, 18], 46, (v) => "$" + (v / 1000).toFixed(3), 8450, 1],
   [
-    "Orders",
+    "Seats",
     "R",
     [6, 8],
     37,
-    (v) => Math.round(v).toLocaleString("en-US") + " orders",
+    (v) => Math.round(v).toLocaleString("en-US") + " seats",
     2250,
   ],
-  ["Conversion", "G", [20, 32], 48, (v) => "+" + v.toFixed(1) + "%", 56.7],
-  ["AOV", "P", [16, 22], 74, (v) => "$" + Math.round(v) + " AOV", 57],
+  ["Occupancy", "G", [20, 32], 48, (v) => "+" + v.toFixed(1) + "%", 56.7],
+  ["Avg. ticket", "P", [16, 22], 74, (v) => "$" + Math.round(v) + " / seat", 57],
   [
-    "Profit",
+    "Concessions",
     "B",
     [18],
     41,

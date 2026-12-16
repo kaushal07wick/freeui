@@ -10,7 +10,6 @@ export default defineConfig({
   base,
   redirects: {
     "/components/glass-folder": folders,
-    "/components/skynet-folders": folders,
   },
   integrations: [react()],
   devToolbar: { enabled: false },

@@ -6,7 +6,7 @@ export default function Example() {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap", gap: 12, padding: 16 }}>
       <RecessedInset aria-pressed={pinned} onClick={() => setPinned(!pinned)}>
-        {pinned ? "Pinned to toolbar" : "Pin to toolbar"}
+        {pinned ? "Added to watchlist" : "Save Fight Club"}
       </RecessedInset>
       <RecessedInset disabled>Disabled</RecessedInset>
     </div>

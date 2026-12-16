@@ -24,20 +24,26 @@
     O: [14, 17, 17, 17, 17, 17, 14],
     P: [30, 17, 17, 30, 16, 16, 16],
     R: [30, 17, 17, 30, 20, 18, 17],
+    D: [30,17,17,17,17,17,30],
+    H: [17,17,17,31,17,17,17],
+    K: [17,18,20,24,20,18,17],
+    N: [17,25,25,21,19,19,17],
+    S: [15,16,16,14,1,1,30],
+    W: [17,17,17,21,21,21,10],
     T: [31, 4, 4, 4, 4, 4, 4],
   };
   const services = [
     [
-      { time: "08:45", city: "PORTO", platform: "5" },
-      { time: "09:12", city: "COIMBRA", platform: "3" },
+      { time: "08:45", city: "ASGARD", platform: "5" },
+      { time: "09:12", city: "WAKANDA", platform: "3" },
     ],
     [
-      { time: "08:52", city: "COIMBRA", platform: "6" },
-      { time: "09:20", city: "BRAGA", platform: "2" },
+      { time: "08:52", city: "WAKANDA", platform: "6" },
+      { time: "09:20", city: "DHANBAD", platform: "2" },
     ],
     [
-      { time: "09:05", city: "BRAGA", platform: "4" },
-      { time: "09:31", city: "PORTO", platform: "1" },
+      { time: "09:05", city: "DHANBAD", platform: "4" },
+      { time: "09:31", city: "ASGARD", platform: "1" },
     ],
   ];
   let boardIndex = 0;

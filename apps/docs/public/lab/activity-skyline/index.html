@@ -8,7 +8,7 @@
     <script src="script.js" defer></script>
   </head>
   <body class="skyline-demo">
-    <main>
+    <main aria-label="Wakanda film archive">
       <freeui-activity-skyline></freeui-activity-skyline>
       <button type="button">Replay skyline</button>
     </main>
@@ -17,7 +17,7 @@
       customElements.whenDefined('freeui-activity-skyline').then(() => {
         const chart = document.querySelector('freeui-activity-skyline');
         const records = [];
-        const formats = ['pt', 'onnx', 'pth', 'safetensors', 'weights'];
+        const formats = ['mov', 'wav', 'srt', 'jpg', 'pdf'];
         for (let i = 0; i < 76; i++) {
           const day = (i * 101 + i * i * 7) % 365;
           const date = new Date(Date.UTC(2026, 0, 1 + day)).toISOString().slice(0, 10);

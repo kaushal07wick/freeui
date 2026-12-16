@@ -10,7 +10,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let selected, opener, flight;
 
-  const cards = [...document.querySelectorAll("#work .project-card")];
+  const cards = [...document.querySelectorAll("#film-stamps .project-card")];
   function open(card, trigger) {
     if (dialog.open) return;
     dialog.dataset.stamp = card.dataset.stamp;

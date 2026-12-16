@@ -11,7 +11,7 @@ const componentNames = [
   "Aviation stamps", "Folders", "Pixel story card", "Project stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
   "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "Transaction dot matrix", "User activity column chart",
-  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Cobalt glass sign-in", "Liquid glass sidebar", "OrionEdge footers", "Paper textures", "Sand footer", "Shop shutter",
+  "Recessed inset", "Rocker switch", "User chip", "Connection badge", "Level meter", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Liquid glass sidebar", "Paper textures", "Sand footer", "Shop shutter",
   "Cursor robot", "Departures board", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
 ];
 
@@ -212,9 +212,9 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
       await expect(preview.locator("[data-compact]")).toHaveCount(6);
       await expect(badges.first()).toHaveAttribute("title", "Online");
     } else {
-      const pin = preview.getByRole("button", { name: "Pin to toolbar" });
+      const pin = preview.getByRole("button", { name: "Save Fight Club" });
       await pin.press("Space");
-      await expect(preview.getByRole("button", { name: "Pinned to toolbar" })).toHaveAttribute("aria-pressed", "true");
+      await expect(preview.getByRole("button", { name: "Added to watchlist" })).toHaveAttribute("aria-pressed", "true");
       await expect(preview.getByRole("button", { name: "Disabled" })).toBeDisabled();
     }
     await page.getByRole("tab", { name: "Code" }).click();
@@ -226,7 +226,7 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
     const compiled = ts.transpileModule(app, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } });
     const standalone = {} as { default: ComponentType };
     new Function("exports", "require", compiled.outputText)(standalone, createRequire(import.meta.url));
-    expect(renderToStaticMarkup(createElement(standalone.default))).toContain(slug === "connection-badge" ? "Unverified" : "Pin to toolbar");
+    expect(renderToStaticMarkup(createElement(standalone.default))).toContain(slug === "connection-badge" ? "Unverified" : "Save Fight Club");
     if (slug === "connection-badge") expect(app).toContain("Copyright (c) 2020 Phosphor Icons");
     await page.getByRole("button", { name: "Copy prompt" }).click();
     await expect.poll(copied).toContain("collections/network-overview/controls");
@@ -261,16 +261,16 @@ async function checkDownload(page: Page, slug: string) {
 }
 
 const standaloneImports = [
-  ["payments-funnel", "Payments", "#heads > *", 5],
-  ["retention-step", "Retention", "#rsvg path", 1],
-  ["transaction-dot-matrix", "Transactions", ".dots .col", 15],
-  ["customer-dot-matrix", "Customers", ".dots .col", 15],
-  ["conversion-columns", "Conversion", ".cbars .cb", 4],
-  ["product-segmented-bars", "Product Performance", ".pp .pr", 5],
-  ["support-ticket-bubbles", "Support Tickets", ".bub .bb", 5],
-  ["user-activity-columns", "User activity", ".cols .uc", 5],
-  ["task-progress-fill", "Task Progress", "#tp .blk", 3],
-  ["portfolio-range", "Portfolio Performance", "#tabs button", 6],
+  ["payments-funnel", "Marvel premiere reservations", "#heads > *", 5],
+  ["retention-step", "Fight Club return screenings", "#rsvg path", 1],
+  ["transaction-dot-matrix", "Wasseypur ticket sales", ".dots .col", 15],
+  ["customer-dot-matrix", "Paper Street attendance", ".dots .col", 15],
+  ["conversion-columns", "Autobot auditions", ".cbars .cb", 4],
+  ["product-segmented-bars", "Wakanda box office", ".pp .pr", 5],
+  ["support-ticket-bubbles", "Autobot radio calls", ".bub .bb", 5],
+  ["user-activity-columns", "Wasseypur audiences", ".cols .uc", 5],
+  ["task-progress-fill", "Cybertron final cut", "#tp .blk", 3],
+  ["portfolio-range", "Marvel box office", "#tabs button", 6],
   ["user-chip", "User chip", ".user-chip", 1],
 ] as const;
 
@@ -318,7 +318,7 @@ for (const [slug, heading, marks, count] of standaloneImports) {
       await expect(offline.locator(".card, .tp")).toHaveCSS("opacity", "1");
       if (slug === "payments-funnel") {
         await offline.locator("#plot").press("ArrowRight");
-        await expect(offline.locator("#inp")).toContainText("payouts");
+        await expect(offline.locator("#inp")).toContainText("tickets reserved");
         await offline.getByLabel("Chart options").click();
         await offline.getByRole("menuitem", { name: /Show as %/ }).click();
         await expect(offline.locator("#heads b").first()).toHaveText("100%");
@@ -332,7 +332,7 @@ for (const [slug, heading, marks, count] of standaloneImports) {
         await expect(pill).not.toHaveText(before!);
       } else if (slug === "task-progress-fill") {
         await offline.locator(".li").first().focus();
-        await expect(offline.locator("#avgL")).toHaveText("Development progress");
+        await expect(offline.locator("#avgL")).toHaveText("Picture edit progress");
       } else if (slug === "portfolio-range") {
         await offline.getByRole("button", { name: "1M" }).click();
         await expect(offline.locator("#chg")).toHaveText("3.8%");
@@ -345,10 +345,10 @@ for (const [slug, heading, marks, count] of standaloneImports) {
         await select.selectOption({ index: 1 });
         await expect(select).toHaveValue((await select.locator("option").nth(1).textContent())!);
         if (slug === "support-ticket-bubbles") {
-          const tile = offline.locator('.tl[data-status="In Progress"]');
+          const tile = offline.locator('.tl[data-status="Relaying"]');
           await tile.focus();
           const bubble = offline.locator(".bb.hot");
-          await expect(bubble).toHaveAttribute("data-status", "In Progress");
+          await expect(bubble).toHaveAttribute("data-status", "Relaying");
           await expect(bubble).toHaveText((await tile.locator("span").first().textContent())!);
         }
       }
@@ -360,7 +360,7 @@ for (const [slug, heading, marks, count] of standaloneImports) {
 
 const widgetInteractions = [
   { slug: "turntable", control: "#record-speed", output: "#record-speed", before: "33", after: "45" },
-  { slug: "departures-board", control: "#next-trains", output: "#next-station", before: "Next: Coimbra · boarding in 19 min", after: "Next: Braga · boarding in 19 min" },
+  { slug: "departures-board", control: "#next-trains", output: "#next-station", before: "Next: Wakanda · boarding in 19 min", after: "Next: Dhanbad · boarding in 19 min" },
   { slug: "rain-window", control: "#weather-toggle", output: "#degrees", before: "6", after: "12" },
   { slug: "tea-timer", control: "#tea-start", output: "#tea-start", before: "Start timer", after: "Pause timer" },
   { slug: "receipt-printer", control: "#tear-receipt", output: "#print-status", before: "", after: "Receipt torn off." },
@@ -486,14 +486,12 @@ test("the default folder gallery keeps all four styles reachable on a narrow scr
   await expect(last).toBeInViewport();
 });
 
-test("previous folder bookmarks lead to the combined collection", async ({ page }) => {
-  for (const slug of ["glass-folder", "skynet-folders"]) {
-    await page.goto("components/" + slug + "/");
-    await expect(page).toHaveURL(/\/freeui\/components\/folders\/$/);
-    await expect(page.getByRole("heading", { name: "Folders", exact: true })).toBeVisible();
-  }
+test("the glass folder bookmark leads to the combined collection", async ({ page }) => {
+  await page.goto("components/glass-folder/");
+  await expect(page).toHaveURL(/\/freeui\/components\/folders\/$/);
+  await expect(page.getByRole("heading", { name: "Folders", exact: true })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Component navigation" });
-  for (const name of ["Glass folder", "Skynet folder cards", "Folded pocket"]) {
+  for (const name of ["Glass folder", "Film folders", "Folded pocket"]) {
     await nav.getByRole("searchbox").fill(name);
     await expect(nav.getByRole("link", { name: "Folders", exact: true })).toBeVisible();
   }

@@ -1,14 +1,14 @@
 (() => {
   const DAY = 86_400_000;
   const colors = {
-    pt: '#e29462',
-    onnx: '#b2552f',
-    engine: '#763820',
-    pth: '#d9b48c',
-    safetensors: '#ee5a1c',
-    ckpt: '#4f2618',
-    trt: '#c98257',
-    weights: '#9b6a55',
+    mov: '#e29462',
+    wav: '#b2552f',
+    srt: '#763820',
+    jpg: '#d9b48c',
+    pdf: '#ee5a1c',
+    mkv: '#4f2618',
+    mp4: '#c98257',
+    png: '#9b6a55',
   };
   const otherColors = ['#a85a38', '#f0b48a', '#7d3c24', '#d06a3c'];
   function formatColor(ext) {

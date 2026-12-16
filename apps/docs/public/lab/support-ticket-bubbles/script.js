@@ -30,11 +30,11 @@ const sup = document.getElementById("sup"),
   bub = sup.querySelector(".bub"),
   tiles = sup.querySelector(".tiles");
 const statuses = [
-  ["Y", 549, 140, 134, 72, "Open", 102, 62],
-  ["G", 187, 229, 92, 47, "Resolved", 272, 42],
-  ["B", 72, 217, 176, 33, "In Progress", 265, 212],
-  ["R", 163, 95, 206, 49, "Closed", 48, 166, 1],
-  ["P", 89, 164, 225, 31, "Pending", 201, 262, 1],
+  ["Y", 549, 140, 134, 72, "Incoming", 102, 62],
+  ["G", 187, 229, 92, 47, "Answered", 272, 42],
+  ["B", 72, 217, 176, 33, "Relaying", 265, 212],
+  ["R", 163, 95, 206, 49, "Logged", 48, 166, 1],
+  ["P", 89, 164, 225, 31, "On hold", 201, 262, 1],
 ];
 bub.innerHTML =
   statuses

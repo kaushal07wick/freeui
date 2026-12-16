@@ -147,7 +147,7 @@
   function tick() {
     if (musicPlaying)
       byId("record-description").textContent =
-        `Analog session · ${formatDuration(134 - ((recordElapsed + (performance.now() - recordStart) / 1000) % 134))}`;
+        `Autobot radio · ${formatDuration(134 - ((recordElapsed + (performance.now() - recordStart) / 1000) % 134))}`;
   }
   updateActivity();
 })();

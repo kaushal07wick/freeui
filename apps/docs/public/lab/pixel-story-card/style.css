@@ -54,52 +54,52 @@
   overflow: hidden;
 }
 .board-cell[data-ink="a"] {
-  --tile-top: #ff9408;
-  --tile-bottom: #f58b00;
+  --tile-top: #edaa45;
+  --tile-bottom: #da9c3f;
 }
 .board-cell[data-ink="b"] {
-  --tile-top: #ca3f16;
-  --tile-bottom: #be3712;
+  --tile-top: #ac6047;
+  --tile-bottom: #9e5841;
 }
 .board-cell[data-ink="c"] {
-  --tile-top: #95122c;
-  --tile-bottom: #861127;
+  --tile-top: #7f344b;
+  --tile-bottom: #753045;
 }
 .board-cell[data-ink="d"] {
-  --tile-top: #30262a;
-  --tile-bottom: #292125;
+  --tile-top: #2c3644;
+  --tile-bottom: #28323f;
 }
 .board-cell[data-ink="e"] {
-  --tile-top: #100c08;
-  --tile-bottom: #100c08;
+  --tile-top: #142b2c;
+  --tile-bottom: #122828;
 }
 .board-cell[data-ink="f"] {
-  --tile-top: #f4f4f5;
-  --tile-bottom: #dbe0e1;
+  --tile-top: #f4e2c1;
+  --tile-bottom: #e0d0b2;
 }
 .board-cell[data-ink="g"] {
-  --tile-top: #e8bc82;
-  --tile-bottom: #dbac73;
+  --tile-top: #e0bd82;
+  --tile-bottom: #ceae78;
 }
 .board-cell[data-ink="h"] {
-  --tile-top: #b7714e;
-  --tile-bottom: #aa6645;
+  --tile-top: #ac8670;
+  --tile-bottom: #9e7b67;
 }
 .board-cell[data-ink="i"] {
-  --tile-top: #79505c;
-  --tile-bottom: #6d4652;
+  --tile-top: #758d99;
+  --tile-bottom: #6c828d;
 }
 .board-cell[data-ink="j"] {
-  --tile-top: #4e3745;
-  --tile-bottom: #432e3b;
+  --tile-top: #495b6b;
+  --tile-bottom: #435462;
 }
 .board-cell[data-ink="k"] {
-  --tile-top: #b98762;
-  --tile-bottom: #aa7956;
+  --tile-top: #78917f;
+  --tile-bottom: #6e8575;
 }
 .board-cell[data-ink="l"] {
-  --tile-top: #d9bfa7;
-  --tile-bottom: #cdb099;
+  --tile-top: #c7a6a7;
+  --tile-bottom: #b7999a;
 }
 .board-grid[data-detailed="true"] {
   gap: 2px;

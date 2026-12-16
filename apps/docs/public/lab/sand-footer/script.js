@@ -1,4 +1,4 @@
-/* Terrain renderer and sand simulation from the portfolio footer. */
+/* Terrain renderer and sand simulation for the dusk landscape. */
 (() => {
   function createSandBed(width, height, mask) {
     const levels = new Float32Array(width * height);

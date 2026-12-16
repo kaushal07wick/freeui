@@ -61,7 +61,7 @@ for (const [slug, search] of [['activity-skyline', '3D chart'], ['upload-hud', '
       await expect(progress).toHaveAttribute('value','100');
       await expect(hud.locator('.upload-check')).toBeVisible();
       await expect(hud.locator('[data-upload="receipt"]')).toBeVisible();
-      await expect(offline.locator('freeui-upload-hud').first()).toContainText('terrain-encoder');
+      await expect(offline.locator('freeui-upload-hud').first()).toContainText('cybertron-night-reel');
     }
     expect(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(failures).toEqual([]);

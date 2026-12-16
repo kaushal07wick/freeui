@@ -18,7 +18,7 @@ h3,
 p {
   margin: 0;
 }
-#work {
+#film-stamps {
   max-width: 980px;
   margin: auto;
   padding: clamp(12px, 3vw, 32px);
@@ -88,7 +88,7 @@ p {
   flex: 1;
   aspect-ratio: auto;
 }
-[data-stamp="folio"] {
+[data-stamp="sunset"] {
   --card-paper: #211c18;
   --card-ink: #fff5e3;
 }
@@ -154,11 +154,11 @@ p {
   max-width: 28ch;
 }
 [data-stamp="starfield"] .stamp-heading,
-[data-stamp="folio"] .stamp-heading {
+[data-stamp="sunset"] .stamp-heading {
   inset: auto 28px 26px;
 }
 [data-stamp="starfield"] .stamp-heading strong,
-[data-stamp="folio"] .stamp-heading strong {
+[data-stamp="sunset"] .stamp-heading strong {
   font-size: clamp(28px, 3vw, 38px);
 }
 .stamp-issue {
@@ -200,7 +200,7 @@ p {
 .project-card .project-info :is(h3, p, .ptag, a, span) {
   color: #fff;
 }
-.project-card:is([data-stamp="starfield"], [data-stamp="folio"]) .project-info {
+.project-card:is([data-stamp="starfield"], [data-stamp="sunset"]) .project-info {
   left: 28px;
   right: 28px;
 }
@@ -314,7 +314,7 @@ html:has(.stamp-dialog[open]) {
   scrollbar-width: thin;
   font-family: ProfileMono, monospace;
 }
-.stamp-dialog[data-stamp="folio"] {
+.stamp-dialog[data-stamp="sunset"] {
   --detail-accent: #9a541f;
   --detail-tint: #f2e6d6;
 }
@@ -496,77 +496,23 @@ html:has(.stamp-dialog[open]) {
   margin: 0;
   padding: 0;
 }
-.tech-badge {
-  --tech-ink: #435443;
-  --tech-paper: #eaf0e5;
+.film-tag {
+  --tag-ink: #435443;
+  --tag-paper: #eaf0e5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   min-height: 31px;
   padding: 6px 10px;
-  border: 1px solid color-mix(in srgb, var(--tech-ink) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tag-ink) 15%, transparent);
   border-radius: 7px;
-  background: var(--tech-paper);
-  color: var(--tech-ink);
+  background: var(--tag-paper);
+  color: var(--tag-ink);
   font:
     500 10px/1.4 ProfileMono,
     monospace;
   white-space: nowrap;
-}
-.tech-rust {
-  --tech-ink: #954326;
-  --tech-paper: #f6e7dd;
-}
-.tech-nextjs {
-  --tech-ink: #303039;
-  --tech-paper: #ecebf0;
-}
-.tech-e2b {
-  --tech-ink: #67532b;
-  --tech-paper: #f5eacd;
-  min-width: 53px;
-}
-.tech-tauri {
-  --tech-ink: #30616c;
-  --tech-paper: #e4eef0;
-}
-.tech-svelte {
-  --tech-ink: #a34c2a;
-  --tech-paper: #fae9dd;
-}
-.tech-swift {
-  --tech-ink: #a13f23;
-  --tech-paper: #fce7de;
-}
-.tech-apple {
-  --tech-ink: #56506a;
-  --tech-paper: #eeebf4;
-}
-.tech-ghostty {
-  --tech-ink: #365f99;
-  --tech-paper: #e7edf7;
-}
-.tech-python,
-.tech-postgresql {
-  --tech-ink: #2c5d85;
-  --tech-paper: #e3edf5;
-}
-.tech-fastapi {
-  --tech-ink: #106b5e;
-  --tech-paper: #e1f0e9;
-}
-.tech-whisper {
-  --tech-ink: #52663b;
-  --tech-paper: #ecf0e1;
-}
-.tech-ffmpeg {
-  --tech-ink: #386c2a;
-  --tech-paper: #e5efde;
-}
-.tech-prometheus {
-  --tech-ink: #9a462b;
-  --tech-paper: #f9e8df;
 }
 .stamp-dialog[data-stamp="edition"] .stamp-dialog-content {
   align-self: stretch;
@@ -609,7 +555,7 @@ html:has(.stamp-dialog[open]) {
     left: 16px;
     right: 16px;
   }
-  .project-card:is([data-stamp="starfield"], [data-stamp="folio"])
+  .project-card:is([data-stamp="starfield"], [data-stamp="sunset"])
     .project-info {
     left: 24px;
     right: 24px;
@@ -693,7 +639,7 @@ html:has(.stamp-dialog[open]) {
   font-size: clamp(23px, 2.4vw, 31px);
 }
 .project-column
-  .project-card:is([data-stamp="starfield"], [data-stamp="folio"])
+  .project-card:is([data-stamp="starfield"], [data-stamp="sunset"])
   .prow-head
   h3 {
   font-size: clamp(28px, 3vw, 38px);

@@ -1,9 +1,9 @@
 const D = [
-  ["Initiated Payments", 65.2],
-  ["Authorized Payments", 54.8],
-  ["Successful Payments", 48.6],
-  ["Payouts to Merchants", 38.3],
-  ["Completed Transactions", 32.9],
+  ["Film listings viewed", 65.2],
+  ["Showtimes chosen", 54.8],
+  ["Seats selected", 48.6],
+  ["Tickets reserved", 38.3],
+  ["Tickets scanned", 32.9],
 ];
 const H = 426,
   Y70 = 62,
@@ -136,7 +136,7 @@ function tipHTML(i) {
   const v = D[i][1],
     p = i ? D[i - 1][1] : v;
   const c = Math.round((v / p) * 100);
-  return `<span><b>${fmt(v)}</b> transactions</span><i></i><span>Conversion: <b>${c}%</b></span><i></i><span>Drop-off: <b>${c === 100 ? "0" : "-" + (100 - c)}%</b></span>`;
+  return `<span><b>${fmt(v)}</b> reservations</span><i></i><span>Conversion: <b>${c}%</b></span><i></i><span>Drop-off: <b>${c === 100 ? "0" : "-" + (100 - c)}%</b></span>`;
 }
 
 const low = (s) => s.split(" ")[0].toLowerCase();
@@ -371,7 +371,7 @@ inp.addEventListener("keydown", (e) => {
     v = D[i][1],
     p = i ? D[i - 1][1] : v;
   q.textContent = i
-    ? `Exploring ${D[i - 1][0].split(" ")[0]} → ${D[i][0].split(" ")[0]}: −${(p - v).toFixed(1)}k payments (−${100 - Math.round((v / p) * 100)}%)…`
+    ? `Exploring ${D[i - 1][0].split(" ")[0]} → ${D[i][0].split(" ")[0]}: −${(p - v).toFixed(1)}k reservations (−${100 - Math.round((v / p) * 100)}%)…`
     : `Exploring ${D[0][0].toLowerCase()}: ${fmt(v)} started this period…`;
   q.classList.add("busy");
   clearTimeout(qT);

@@ -1,4 +1,4 @@
-/* From the Skynet project-card preview, revision 8fd47ab. Font licenses are in assets/FONT-LICENSES.txt. */
+/* Font licenses are in assets/FONT-LICENSES.txt. */
 body {
   margin: 0;
   min-height: 100svh;
@@ -49,9 +49,9 @@ body {
 
 .folder-preview,
 .folder-gallery {
-  --skynet-font: "Jura", sans-serif;
-  --skynet-display: var(--skynet-font);
-  font-family: var(--skynet-font);
+  --folder-font: "Jura", sans-serif;
+  --folder-display: var(--folder-font);
+  font-family: var(--folder-font);
   font-weight: 700;
   font-synthesis: none;
 }
@@ -89,11 +89,11 @@ button.project-folder-card {
   clip-path: polygon(0 0, 76% 0, 76% 8%, 100% 8%, 100% 100%, 0 100%);
   background: #393536;
 }
-.project-folder-card__back[data-format="pt"],
-.project-folder-card__back[data-format="pth"] {
+.project-folder-card__back[data-format="wav"],
+.project-folder-card__back[data-format="flac"] {
   background: #633927;
 }
-.project-folder-card__back[data-format="onnx"] {
+.project-folder-card__back[data-format="srt"] {
   background: #394044;
 }
 .project-folder-card__back::after {
@@ -110,7 +110,7 @@ button.project-folder-card {
   display: grid;
   place-items: center;
   color: #e7ded0;
-  font: 500 clamp(16px, 8cqw, 36px)/1 var(--skynet-display);
+  font: 500 clamp(16px, 8cqw, 36px)/1 var(--folder-display);
   text-transform: uppercase;
 }
 .project-folder-card__cover-mark img {
@@ -147,7 +147,7 @@ button.project-folder-card {
   background: #f5f1e9;
   color: #36251d;
   box-shadow: 0 3px 10px #3c251940;
-  font: 500 clamp(8px, 3.7cqw, 13px)/1.25 var(--skynet-font);
+  font: 500 clamp(8px, 3.7cqw, 13px)/1.25 var(--folder-font);
   transform: translateY(calc(var(--file-step) * 2px));
 }
 .project-folder-card__file:nth-child(2) {
@@ -171,7 +171,7 @@ button.project-folder-card {
   height: clamp(11px, 5cqw, 19px);
   object-fit: contain;
 }
-.project-folder-card__file[data-format="onnx"] .project-folder-card__file-logo {
+.project-folder-card__file[data-format="srt"] .project-folder-card__file-logo {
   filter: brightness(0);
 }
 .project-folder-card__file-format {
@@ -217,7 +217,7 @@ button.project-folder-card {
   position: relative;
 }
 .project-folder-card__tab {
-  font-family: var(--skynet-font);
+  font-family: var(--folder-font);
 }
 .project-folder-card__name,
 .project-folder-card__description {
@@ -236,7 +236,7 @@ button.project-folder-card {
       var(--label-accent, #f58a4a)
     )
     left center / 0% 100% no-repeat;
-  font: 600 clamp(17px, 8.5cqw, 34px)/1.05 var(--skynet-display);
+  font: 600 clamp(17px, 8.5cqw, 34px)/1.05 var(--folder-display);
 }
 .project-folder-card:is(:hover, :focus-within, [data-replay])
   .project-folder-card__name {
@@ -245,7 +245,7 @@ button.project-folder-card {
 .project-folder-card__description {
   margin-top: 3px;
   color: #4c453e;
-  font: 500 clamp(12px, 4.5cqw, 18px)/1.15 var(--skynet-display);
+  font: 500 clamp(12px, 4.5cqw, 18px)/1.15 var(--folder-display);
 }
 .project-folder-card__footer {
   display: flex;
@@ -253,7 +253,7 @@ button.project-folder-card {
   justify-content: space-between;
   gap: 8px;
   padding-top: 2cqw;
-  font: 500 clamp(9px, 3.35cqw, 13px)/1.2 var(--skynet-font);
+  font: 500 clamp(9px, 3.35cqw, 13px)/1.2 var(--folder-font);
   font-variant-numeric: tabular-nums slashed-zero;
   text-transform: uppercase;
 }
@@ -307,7 +307,7 @@ button.project-folder-card {
 }
 
 .clean-folder-card[data-color="orange"] {
-  --skynet-font: "Hack Nerd Font Mono", ui-monospace, monospace;
+  --folder-font: "Hack Nerd Font Mono", ui-monospace, monospace;
   font-weight: 400;
 }
 
@@ -395,7 +395,7 @@ button.clean-folder-card {
   background: linear-gradient(145deg, #fffaf2 14%, #e6d8c9);
   color: #36251d;
   box-shadow: 0 3px 10px #3c251940;
-  font: 500 clamp(8px, 3.7cqw, 13px)/1.25 var(--skynet-font);
+  font: 500 clamp(8px, 3.7cqw, 13px)/1.25 var(--folder-font);
   transform: translateY(calc(var(--file-step) * 2px));
 }
 .clean-folder-card__file:nth-child(2) {
@@ -433,7 +433,7 @@ button.clean-folder-card {
   height: clamp(11px, 5cqw, 19px);
   object-fit: contain;
 }
-.clean-folder-card__file[data-format="onnx"] .clean-folder-card__file-logo {
+.clean-folder-card__file[data-format="srt"] .clean-folder-card__file-logo {
   filter: brightness(0);
 }
 .clean-folder-card__file-format {
@@ -504,7 +504,7 @@ button.clean-folder-card {
   position: relative;
 }
 .clean-folder-card__tab {
-  font-family: var(--skynet-font);
+  font-family: var(--folder-font);
 }
 .clean-folder-card__name,
 .clean-folder-card__description {
@@ -531,7 +531,7 @@ button.clean-folder-card {
   justify-content: space-between;
   gap: 8px;
   color: #ffecd8;
-  font: 500 clamp(9px, 3.35cqw, 13px)/1.2 var(--skynet-font);
+  font: 500 clamp(9px, 3.35cqw, 13px)/1.2 var(--folder-font);
   font-variant-numeric: tabular-nums slashed-zero;
   text-transform: uppercase;
 }
@@ -586,7 +586,7 @@ button.clean-folder-card {
 }
 
 .folded-folder .clean-folder-card__files {
-  --skynet-font: "Hack Nerd Font Mono", ui-monospace, monospace;
+  --folder-font: "Hack Nerd Font Mono", ui-monospace, monospace;
   --folder-corner: 0px;
   /* Align the sheets with this pocket's lower opening. */
   transform: translateY(6%);

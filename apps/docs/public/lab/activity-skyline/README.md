@@ -6,8 +6,8 @@ Open `index.html` for a replayable example. To embed the chart, include `style.c
 await customElements.whenDefined('freeui-activity-skyline');
 const skyline = document.querySelector('freeui-activity-skyline');
 skyline.setData([
-  { date: '2026-04-21', format: 'onnx', size: 12582912, count: 3 },
-  { date: '2026-04-21', format: 'pt', size: 8388608 },
+  { date: '2026-04-21', format: 'mov', size: 12582912, count: 3 },
+  { date: '2026-04-21', format: 'wav', size: 8388608 },
 ], 2026);
 skyline.replay();
 ```

@@ -5,13 +5,13 @@ Open `index.html` for the simulated transfer. To display your own transfer, incl
 ```js
 await customElements.whenDefined('freeui-upload-hud');
 const hud = document.querySelector('freeui-upload-hud');
-hud.setProgress({ name: 'terrain.bin', loaded: 4800000, total: 8000000, rate: 1200000 });
+hud.setProgress({ name: 'cybertron-reel.mov', loaded: 4800000, total: 8000000, rate: 1200000 });
 
 // Once the request body has been sent
-hud.setProgress({ name: 'terrain.bin', loaded: 8000000, total: 8000000, phase: 'Verifying file' });
+hud.setProgress({ name: 'cybertron-reel.mov', loaded: 8000000, total: 8000000, phase: 'Verifying file' });
 
 // Once the server confirms success
-hud.setProgress({ name: 'terrain.bin', total: 8000000, approved: true, receipt: 'Stored and verified.' });
+hud.setProgress({ name: 'cybertron-reel.mov', total: 8000000, approved: true, receipt: 'Stored and verified.' });
 ```
 
 Pass byte counts and a measured rate in bytes per second from your uploader. The display converts the rate to Mbps and estimates the remaining time. Omit total for indeterminate progress. Each instance tracks its own display. The example timer only drives the demo.
