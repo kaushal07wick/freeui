@@ -8,3 +8,4 @@ playwright-report/
 .DS_Store
 apps/docs/public/lab/cursor-robot/assets/spline.mjs
 apps/docs/public/lab/cursor-robot/assets/process.wasm
+apps/docs/public/lab/*/freeui-picker.js

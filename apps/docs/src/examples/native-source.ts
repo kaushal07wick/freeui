@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +9,7 @@ import { highlight, type FileSet } from "./source";
 const lab = fileURLToPath(new URL("public/lab/", import.meta.resolve("@freeui/docs/package.json")));
 
 export function nativeSourceNames(item: NativeEntry) {
-  return [...Object.values(item.variants), "style.css", ...(item.scripted ? ["script.js"] : [])];
+  return [...Object.values(item.variants), "style.css", ...(item.scripted ? ["script.js"] : []), ...(existsSync(join(lab, item.slug, "freeui-picker.js")) ? ["freeui-picker.js"] : [])];
 }
 
 export async function nativeSourceFile(item: NativeEntry, name: string) {

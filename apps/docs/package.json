@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node scripts/prepare-robot.mjs",
+    "predev": "node scripts/prepare-assets.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/prepare-robot.mjs",
+    "prebuild": "node scripts/prepare-assets.mjs",
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview"

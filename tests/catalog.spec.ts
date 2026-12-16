@@ -1,3 +1,4 @@
+import { pickOption } from "./pick-option";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { createRequire } from "node:module";
@@ -175,13 +176,13 @@ test("the shutter shows its package files and the selected usage example", async
   await expect(page.getByRole("tab", { name: "Code" })).toBeFocused();
   const file = page.getByRole("combobox", { name: "Source file" });
   const source = page.locator(".source-view");
-  for (const extension of ["tsx", "css"]) {
-    await file.selectOption(extension);
-    const filename = await file.locator("option:checked").innerText();
+  for (const filename of ["ShopShutter.tsx", "ShopShutter.css"]) {
+    await pickOption(page, "Source file", filename);
+    await expect(file).toHaveText(filename);
     const original = readFileSync("packages/react/src/components/" + filename, "utf8");
     await expect(source).toHaveText(original);
   }
-  await file.selectOption("usage");
+  await pickOption(page, "Source file", "Usage.tsx");
   const example = page.getByRole("group", { name: "Example" });
   const initial = await source.innerText();
   await example.getByRole("button").nth(1).click();
@@ -226,8 +227,8 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
   });
 }
 
-async function checkNativeSource(page: Page, slug: string, kind: string, filename: string) {
-  await page.getByLabel("Source file").selectOption(kind);
+async function checkNativeSource(page: Page, slug: string, filename: string) {
+  await pickOption(page, "Source file", filename);
   const source = page.locator(".source-view");
   await expect(source).toHaveAttribute("aria-label", filename);
   const original = readFileSync(join("apps/docs/public/lab", slug, filename), "utf8");
@@ -282,8 +283,8 @@ for (const [slug, heading, marks, count] of standaloneImports) {
     await page.getByRole("button", { name: "Copy prompt" }).click();
     await expect.poll(clipboard).toContain("/lab/" + slug);
     await page.getByRole("tab", { name: "Code" }).click();
-    for (const [kind, file] of [["html", "index.html"], ["css", "style.css"], ["js", "script.js"]]) {
-      await checkNativeSource(page, slug, kind, file);
+    for (const file of ["index.html", "style.css", "script.js"]) {
+      await checkNativeSource(page, slug, file);
     }
     await checkDownload(page, slug);
     await page.getByRole("button", { name: "Copy component" }).click();
@@ -334,8 +335,11 @@ for (const [slug, heading, marks, count] of standaloneImports) {
         await expect(start).toHaveAttribute("aria-valuenow", String(value + 1));
       } else {
         const select = offline.getByRole("combobox", { name: "Reporting period" });
-        await select.selectOption({ index: 1 });
-        await expect(select).toHaveValue((await select.locator("option").nth(1).textContent())!);
+        await select.click();
+        const second = offline.getByRole("option").nth(1);
+        const label = await second.innerText();
+        await second.click();
+        await expect(select).toHaveText(label);
         if (slug === "support-ticket-bubbles") {
           const tile = offline.locator('.tl[data-status="Relaying"]');
           await tile.focus();
@@ -374,9 +378,9 @@ for (const { slug, control, output, before, after } of widgetInteractions) {
 
     await page.getByRole("tab", { name: "Code" }).click();
     await expect(iframe).toHaveCount(0);
-    await checkNativeSource(page, slug, "html", "index.html");
-    await checkNativeSource(page, slug, "css", "style.css");
-    await checkNativeSource(page, slug, "js", "script.js");
+    await checkNativeSource(page, slug, "index.html");
+    await checkNativeSource(page, slug, "style.css");
+    await checkNativeSource(page, slug, "script.js");
     await checkDownload(page, slug);
   });
 }
@@ -396,10 +400,10 @@ test("Glass opens from the keyboard and Replay inside the Folders collection", a
   await expect(folder).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("tab", { name: "Code" }).click();
-  await checkNativeSource(page, slug, "glass.html", "glass.html");
-  await checkNativeSource(page, slug, "css", "style.css");
-  await checkNativeSource(page, slug, "js", "script.js");
-  await checkNativeSource(page, slug, "material-texture.html", "material-texture.html");
+  await checkNativeSource(page, slug, "glass.html");
+  await checkNativeSource(page, slug, "style.css");
+  await checkNativeSource(page, slug, "script.js");
+  await checkNativeSource(page, slug, "material-texture.html");
 });
 
 const artFamilies = [
@@ -430,11 +434,11 @@ for (const { slug, files, art } of artFamilies) {
       images.every(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
     )).toBe(true);
     await page.getByRole("tab", { name: "Code" }).click();
-    await checkNativeSource(page, slug, "html", "index.html");
-    for (const file of files) await checkNativeSource(page, slug, file, file);
+    await checkNativeSource(page, slug, "index.html");
+    for (const file of files) await checkNativeSource(page, slug, file);
     const html = readdirSync(join("apps/docs/public/lab", slug)).filter(name => name.endsWith(".html"));
     expect(html.sort()).toEqual(["index.html", ...files].sort());
-    await checkNativeSource(page, slug, "css", "style.css");
+    await checkNativeSource(page, slug, "style.css");
     await checkDownload(page, slug);
   });
 }
@@ -483,7 +487,7 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
   await options.press("Escape");
   await expect(page.getByRole("link", { name: "Download source ZIP" })).toBeHidden();
   await page.getByRole("tab", { name: "Code" }).click();
-  await page.getByLabel("Source file").selectOption("sr71-full.html");
+  await pickOption(page, "Source file", "sr71-full.html");
   await page.getByRole("button", { name: "Copy prompt" }).click();
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toContain("sr71-full.html");
   const expand = page.getByRole("button", { name: "Open full screen" });
@@ -610,7 +614,7 @@ test("the clipboard action writes the requested text and reports failure", async
 
   await page.goto("components/tea-timer/");
   await page.getByRole("tab", { name: "Code" }).click();
-  await page.getByLabel("Source file").selectOption("js");
+  await pickOption(page, "Source file", "script.js");
   await page.getByRole("button", { name: "Copy file" }).click();
   const script = readFileSync("apps/docs/public/lab/tea-timer/script.js", "utf8");
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(script);
@@ -638,8 +642,8 @@ test("Copy component produces runnable HTML with scripts and embedded artwork", 
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
     if (slug === "folders") {
-      await page.getByLabel("Source file").selectOption("glass.html");
-      await page.getByLabel("Source file").selectOption("css");
+      await pickOption(page, "Source file", "glass.html");
+      await pickOption(page, "Source file", /\.css$/);
     }
     await page.getByRole("button", { name: "Copy component" }).click();
     await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
@@ -710,13 +714,13 @@ test("long source files scroll inside the light code card with the file controls
   for (const slug of ["shop-shutter", "folders"]) {
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
-    await page.getByLabel("Source file").selectOption("css");
+    await pickOption(page, "Source file", /\.css$/);
     const code = page.getByRole("region", { name: /\.css$/ });
     await expect(code.locator("pre")).toHaveCSS("background-color", "rgb(255, 255, 255)");
     await code.focus();
     await page.keyboard.press("End");
     await expect.poll(() => code.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
-    await expect(page.getByLabel("Source file")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("combobox", { name: "Source file" })).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole("button", { name: "Copy component" })).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }

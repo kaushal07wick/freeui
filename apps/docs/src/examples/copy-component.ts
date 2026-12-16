@@ -19,13 +19,14 @@ function dataUrl(bytes: Uint8Array, type: string) {
   return "data:" + type + ";base64," + btoa(strFromU8(bytes, true));
 }
 
-function completeHtml(html: string, css: string, notices: string, script?: string) {
+function completeHtml(html: string, css: string, notices: string, files: Record<string, Uint8Array>) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const style = doc.createElement("style");
   style.textContent = "\n" + css + "\n";
   doc.querySelector('link[rel="stylesheet"]')!.replaceWith(style);
-  const externalScript = doc.querySelector("script[src]");
-  if (externalScript) {
+  for (const externalScript of doc.querySelectorAll("script[src]")) {
+    const bytes = files[externalScript.getAttribute("src")!];
+    const script = bytes && strFromU8(bytes);
     if (!script) throw new Error("Component script is missing.");
     externalScript.remove();
     const inline = doc.createElement("script");
@@ -49,7 +50,7 @@ export async function nativeCopy(slug: string, filename: string) {
     html = html.replaceAll(path, url);
     css = css.replaceAll(path, url);
   }
-  return completeHtml(html, css, notices.join("\n\n"), files["script.js"] && strFromU8(files["script.js"]));
+  return completeHtml(html, css, notices.join("\n\n"), files);
 }
 
 export async function reactCopy(shared: FileSet, example: FileSet) {

@@ -1,3 +1,4 @@
+import { pickOption } from "./pick-option";
 import { expect, test } from "@playwright/test";
 import { strFromU8, unzipSync } from "fflate";
 
@@ -33,7 +34,7 @@ test("both former stamp pages open the same album, with the original tiger in it
   await expect.poll(() => tiger.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(900);
   expect(await tiger.evaluate(img => img.ownerDocument.documentElement.scrollWidth <= img.ownerDocument.documentElement.clientWidth)).toBe(true);
   await page.getByRole("tab", { name: "Code" }).click();
-  await page.getByRole("combobox", { name: "Source file" }).selectOption("tiger.html");
+  await pickOption(page, "Source file", "tiger.html");
   await expect(page.locator(".source-view")).toContainText("images/tiger-peonies.webp");
 });
 

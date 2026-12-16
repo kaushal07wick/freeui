@@ -1,3 +1,4 @@
+import { pickOption } from "./pick-option";
 import { expect, test } from '@playwright/test';
 
 test('Film sidebar filters titles and changes the glass appearance', async ({ page }) => {
@@ -7,7 +8,7 @@ test('Film sidebar filters titles and changes the glass appearance', async ({ pa
   await page.getByRole('button', { name: 'Archived' }).click();
   await expect(page.getByRole('listitem')).toHaveText(['Fight Club']);
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('combobox', { name: 'Appearance' }).selectOption('dark');
+  await pickOption(page, 'Appearance', 'Dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
@@ -75,7 +76,9 @@ test('Cinema design picker previews the selected footer and loads its source on 
   page.on('request', request => { if (request.url().includes('/source/cinema-footers/')) requests.push(request.url()); });
   await page.goto('components/cinema-footers/');
   const design = page.getByRole('combobox', {name:'Design'});
-  await expect(design.locator('option')).toHaveCount(27);
+  await design.click();
+  await expect(page.getByRole('option')).toHaveCount(27);
+  await design.press('Escape');
   const filmDirectory = page.locator('.detail-stage iframe').contentFrame();
   for (const name of ['Marvel', 'Transformers', 'Fight Club', 'Gangs of Wasseypur']) {
     await expect(filmDirectory.getByRole('heading', { name, exact: true })).toBeVisible();
@@ -84,14 +87,14 @@ test('Cinema design picker previews the selected footer and loads its source on 
   await page.getByRole('tab', {name:'Preview'}).press('Tab');
   await expect(design).toBeFocused();
   await design.pressSequentially('pearl');
-  await expect(design.locator('option:checked')).toHaveText('Pearl directory');
+  await expect(design).toHaveText('Pearl directory');
   await expect(filmDirectory.locator('body')).toHaveAttribute('data-design','published');
   expect(requests).toEqual([]);
   await page.getByRole('tab', {name:'Code'}).click();
-  await expect(page.getByRole('combobox', {name:'Source file'})).toHaveValue('published.html');
+  await expect(page.getByRole('combobox', {name:'Source file'})).toHaveText('published.html');
   await page.getByRole('tab', {name:'Preview'}).click();
-  await expect(design).toHaveValue('published.html');
-  await design.selectOption('grid.html');
+  await expect(design).toHaveText('Pearl directory');
+  await pickOption(page, 'Design', 'Orange grid');
   const preview = page.locator('.detail-stage iframe').contentFrame();
   await preview.getByRole('button', {name:'Hide grid'}).click();
   await expect(preview.locator('#footer-print-grid')).toBeHidden();
@@ -99,7 +102,7 @@ test('Cinema design picker previews the selected footer and loads its source on 
   await page.getByRole('tab', {name:'Code'}).click();
   await expect(page.locator('.source-view')).toContainText('footer-print-grid');
   expect(requests.some(url => url.endsWith('/grid.html.json'))).toBe(true);
-  await page.getByRole('combobox', {name:'Source file'}).selectOption('js');
+  await pickOption(page, 'Source file', 'script.js');
   await expect(page.locator('.source-view')).toContainText('pointermove');
 });
 
@@ -110,7 +113,7 @@ test('every cinema edition renders within a mobile viewport', async ({page}) => 
   await page.goto('components/cinema-footers/');
   const design = page.getByRole('combobox', {name:'Design'});
   expect((await design.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  const editions = await design.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value));
+  const editions = await page.locator('freeui-picker select option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value));
   const failures: string[] = [];
   page.on('pageerror', error => failures.push(error.message));
   page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });

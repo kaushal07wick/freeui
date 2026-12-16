@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { ChevronDownIcon, DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon, VersionsIcon } from "@primer/octicons-react";
+import { DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon, VersionsIcon } from "@primer/octicons-react";
 import { CopyButton } from "./CopyButton";
 import { InstallOptions } from "./InstallOptions";
 import { references } from "../examples";
@@ -114,8 +114,8 @@ export function Playground({ slug, native, shared, examples }: Props) {
           {name === "Preview" ? <DeviceDesktopIcon size={14} /> : <TerminalIcon size={14} />} {name}
         </button>)}
       </div>
-      {picker && view === "Preview" && <div className="design-picker">
-        <VersionsIcon size={16} aria-hidden="true" />
+      {picker && view === "Preview" && <freeui-picker class="design-picker" data-value={htmlFilename}>
+        <span slot="icon"><VersionsIcon size={16} aria-hidden="true" /></span>
         <select aria-label="Design" value={htmlFilename} onChange={event => {
           const filename = event.target.value;
           setHtmlFilename(filename);
@@ -125,8 +125,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
           {Object.entries(native.variants).map(([name, filename]) =>
             <option key={filename} value={filename}>{name}</option>)}
         </select>
-        <ChevronDownIcon size={14} aria-hidden="true" />
-      </div>}
+      </freeui-picker>}
       <div className="viewer-actions">
         {names.length > 1 && <div className="example-options" role="group" aria-label="Example">
           {names.map(name => <button key={name} type="button" aria-pressed={choice === name}
@@ -168,8 +167,8 @@ export function Playground({ slug, native, shared, examples }: Props) {
     <div className="source-panel" id={id + "Code-panel"} role="tabpanel" aria-labelledby={id + "Code"} hidden={view !== "Code"}>
       {view === "Code" && <>
         <div className="source-tools">
-          <label className="source-file">
-            <FileCodeIcon size={16} aria-hidden="true" />
+          <freeui-picker class="source-file" data-value={selectedFile}>
+            <span slot="icon"><FileCodeIcon size={16} aria-hidden="true" /></span>
             <select aria-label="Source file" value={selectedFile} onChange={event => {
               const key = event.target.value;
               setFile(key);
@@ -177,7 +176,7 @@ export function Playground({ slug, native, shared, examples }: Props) {
             }}>
               {Object.entries(files).map(([key, data]) => <option key={key} value={key}>{data.name}</option>)}
             </select>
-          </label>
+          </freeui-picker>
           <div className="source-actions">
             {native && <a className="source-download" href={base + "/downloads/" + slug + ".zip"} download aria-label="Download ZIP" title="Download ZIP"><DownloadIcon size={16} aria-hidden="true" /></a>}
             {source.highlighted && <CopyButton key={"file-" + file + choice} text={source.text} label="Copy file" iconOnly />}

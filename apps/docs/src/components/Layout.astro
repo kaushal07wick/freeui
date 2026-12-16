@@ -16,6 +16,7 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
 <html lang="en" data-type="software" transition:animate="none">
   <head>
     <ClientRouter fallback="swap" />
+    <script is:inline src={base + "/freeui-picker.js"} defer></script>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · FreeUI</title><meta name="description" content={description} />
     <meta name="page-type" content="software" /><meta name="site-kind" content="software" />

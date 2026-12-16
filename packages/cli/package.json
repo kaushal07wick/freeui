@@ -12,5 +12,5 @@
   "homepage": "https://freeui.frommybalcony.com/components/",
   "repository": { "type": "git", "url": "git+https://github.com/kaushal07wick/freeui.git", "directory": "packages/cli" },
   "publishConfig": { "access": "public" },
-  "scripts": { "prepack": "node ../../apps/docs/scripts/prepare-robot.mjs && node build.mjs" }
+  "scripts": { "prepack": "node ../../apps/docs/scripts/prepare-assets.mjs && node build.mjs" }
 }

@@ -1,4 +1,4 @@
-import { copyFile, mkdir } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { rolldown } from "rolldown";
 
@@ -12,3 +12,12 @@ try {
   await bundle.close();
 }
 await copyFile(new URL("process.wasm", import.meta.resolve("@splinetool/modelling-wasm")), new URL("process.wasm", assets));
+
+const lab = new URL("../public/lab/", import.meta.url);
+for (const folder of await readdir(lab, { withFileTypes: true })) {
+  if (!folder.isDirectory()) continue;
+  const index = new URL(folder.name + "/index.html", lab);
+  if ((await readFile(index, "utf8")).includes('src="freeui-picker.js"')) {
+    await copyFile(new URL("../freeui-picker.js", lab), new URL("freeui-picker.js", index));
+  }
+}

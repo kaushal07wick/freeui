@@ -19,6 +19,7 @@ function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   theme.setAttribute("aria-pressed", String(dark));
   select.value = document.documentElement.dataset.theme;
+  select.parentElement.dataset.value = select.value;
 }
 setTheme(matchMedia("(prefers-color-scheme: dark)").matches);
 theme.addEventListener("click", () => setTheme(select.value !== "dark"));

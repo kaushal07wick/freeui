@@ -6,6 +6,7 @@
     <title>Liquid glass sidebar</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="script.js"></script>
+    <script src="freeui-picker.js" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" hidden>
@@ -102,10 +103,10 @@
         </ul>
         <label class="settings" hidden
           >Appearance
-          <select aria-label="Appearance">
+          <freeui-picker><select aria-label="Appearance">
             <option value="light">Light</option>
             <option value="dark">Dark</option>
-          </select></label
+          </select></freeui-picker></label
         >
       </section>
     </main>
