@@ -1,0 +1,131 @@
+@font-face {
+  font-family: "Geist";
+  src: url("assets/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("assets/GeistMono.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Silkscreen";
+  src: url("assets/Silkscreen-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+body {
+  margin: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.side {
+  width: 248px;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.col .side {
+  width: 68px;
+}
+.main {
+  left: 264px;
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.col .main {
+  left: 84px;
+}
+.lbl {
+  white-space: nowrap;
+  transition:
+    opacity 0.3s ease 0.15s,
+    transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0.1s;
+}
+.col .lbl {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.3s ease;
+}
+.secT {
+  transition: opacity 0.25s;
+}
+.col .secT {
+  opacity: 0;
+}
+.secL {
+  opacity: 0;
+  transition: opacity 0.3s 0.2s;
+}
+.col .secL {
+  opacity: 1;
+}
+.it {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  margin: 0 8px;
+  padding-left: 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: rgba(240, 250, 248, 0.78);
+  overflow: hidden;
+}
+.it svg {
+  flex: none;
+}
+.tip {
+  opacity: 0;
+  transform: translateX(-8px) scale(0.96);
+  transition:
+    opacity 0.25s,
+    transform 0.4s cubic-bezier(0.22, 1.3, 0.32, 1);
+}
+.col.tipOn .tip {
+  opacity: 1;
+  transform: none;
+}
+.hov {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.col.tipOn .hov {
+  opacity: 1;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #0c1016;
+}
+[hidden] {
+  display: none !important;
+}
+[data-on]:focus-visible {
+  outline: 2px solid #d7defc;
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .main {
+    overflow: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

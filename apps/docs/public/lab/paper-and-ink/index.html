@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper &amp; Ink</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg
+      class="wallpaper"
+      role="img"
+      aria-label="Paper &amp; Ink background"
+      viewBox="0 0 1280 800"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <foreignObject width="1280" height="800">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="artwork">
+          <div class="paper"></div>
+          <div class="indigo"></div>
+          <div class="vermilion"></div>
+          <div class="light"></div>
+          <svg width="1280" height="800" class="grain" aria-hidden="true"
+            ><filter id="paper-and-ink-grain"
+              ><feTurbulence
+                type="fractalNoise"
+                baseFrequency=".85"
+                numOctaves="2"
+                stitchTiles="stitch" /><feColorMatrix
+                type="saturate"
+                values="0" /></filter
+            ><rect width="1280" height="800" filter="url(#paper-and-ink-grain)"
+          /></svg>
+        </div>
+      </foreignObject>
+    </svg>
+  </body>
+</html>

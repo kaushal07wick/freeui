@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crimson Noir</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg
+      class="wallpaper"
+      role="img"
+      aria-label="Crimson Noir background"
+      viewBox="0 0 1280 800"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <foreignObject width="1280" height="800">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="artwork">
+          <div class="black"></div>
+          <div class="wine"></div>
+          <div class="rose"></div>
+          <div class="plum"></div>
+          <svg width="1280" height="800" class="grain" aria-hidden="true"
+            ><filter id="crimson-noir-grain"
+              ><feTurbulence
+                type="fractalNoise"
+                baseFrequency=".85"
+                numOctaves="2"
+                stitchTiles="stitch" /><feColorMatrix
+                type="saturate"
+                values="0" /></filter
+            ><rect width="1280" height="800" filter="url(#crimson-noir-grain)"
+          /></svg>
+        </div>
+      </foreignObject>
+    </svg>
+  </body>
+</html>

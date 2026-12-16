@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+}
+.wallpaper {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+.artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.artwork :is(div, svg) {
+  position: absolute;
+}
+
+.indigo {
+  inset: 0;
+  background: #0b0a1f;
+}
+
+.violet {
+  left: -260px;
+  top: -300px;
+  width: 1080px;
+  height: 1080px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(124, 77, 255, 0.42),
+    transparent 68%
+  );
+  filter: blur(30px);
+}
+
+.blue {
+  left: 520px;
+  top: -320px;
+  width: 1000px;
+  height: 1000px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 120, 255, 0.32),
+    transparent 68%
+  );
+  filter: blur(30px);
+}
+
+.pink {
+  left: 280px;
+  top: 280px;
+  width: 1080px;
+  height: 1080px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(236, 72, 153, 0.24),
+    transparent 68%
+  );
+  filter: blur(30px);
+}
+
+.grain {
+  left: 0;
+  top: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}

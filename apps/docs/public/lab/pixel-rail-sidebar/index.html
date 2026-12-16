@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel Rail sidebar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div
+      style="
+        width: 100%;
+        height: max(100svh, 640px);
+        position: relative;
+        overflow: hidden;
+        font-family: Geist, system-ui, sans-serif;
+        color: #eceef5;
+        background: linear-gradient(
+          115deg,
+          #0b1222 0%,
+          #14213d 24%,
+          #3d5576 40%,
+          #8a5a2b 53%,
+          #7a2a1e 62%,
+          #2a1412 74%,
+          #0c0b0f 100%
+        );
+      "
+    >
+      <div
+        style="
+          height: 48px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 0 20px;
+        "
+        aria-hidden="true"
+      >
+        <span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f57;
+          "
+        ></span>
+        <span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #febc2e;
+          "
+        ></span>
+        <span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #28c840;
+          "
+        ></span>
+      </div>
+
+      <!-- RAIL -->
+      <nav
+        aria-label="Tools"
+        style="
+          position: absolute;
+          left: 12px;
+          top: 48px;
+          bottom: 12px;
+          width: 64px;
+          box-sizing: border-box;
+          border-radius: 20px;
+          background: rgba(10, 12, 20, 0.55);
+          backdrop-filter: blur(30px) saturate(170%);
+          -webkit-backdrop-filter: blur(30px) saturate(170%);
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          padding: 12px 0;
+        "
+      >
+        <!-- pixel logo -->
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 8 8"
+          shape-rendering="crispEdges"
+          role="img"
+          aria-label="antimatter"
+          style="margin-bottom: 10px"
+        >
+          <path
+            fill="#FF8A3D"
+            d="M3 0h2v1H3zM1 1h2v1H1zM5 1h2v1H5zM0 2h1v4H0zM7 2h1v4H7zM1 6h2v1H1zM5 6h2v1H5zM3 7h2v1H3z"
+          />
+          <path fill="#9DB4FF" d="M3 3h2v2H3z" />
+        </svg>
+
+        <button
+          class="ri"
+          aria-label="Terminal"
+          style="
+            position: relative;
+            color: #ff8a3d;
+            background: rgba(255, 138, 61, 0.14);
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 6px;
+              height: 2px;
+              background: #ff8a3d;
+            "
+          ></span
+          ><span
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 2px;
+              height: 6px;
+              background: #ff8a3d;
+            "
+          ></span>
+          <span
+            style="
+              position: absolute;
+              right: 0;
+              bottom: 0;
+              width: 6px;
+              height: 2px;
+              background: #ff8a3d;
+            "
+          ></span
+          ><span
+            style="
+              position: absolute;
+              right: 0;
+              bottom: 0;
+              width: 2px;
+              height: 6px;
+              background: #ff8a3d;
+            "
+          ></span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M0 1h8v6H0zM1 2v4h6V2zM2 3h1v1H2zM3 4h1v1H3zM2 5h1v1H2zM4 5h2v1H4z"
+            />
+          </svg>
+        </button>
+        <button class="ri" aria-label="Files">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M0 1h3v1h5v5H0zM1 3v3h6V3z"
+            />
+          </svg>
+        </button>
+        <button class="ri" aria-label="System">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M0 4h2v1H0zM2 2h1v2H2zM3 5h1v2H3zM4 1h1v4H4zM5 4h1v1H5zM6 4h2v1H6z"
+            />
+          </svg>
+        </button>
+        <button class="ri" aria-label="Connections">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M0 0h3v3H0zM5 5h3v3H5zM1 3h1v2H1zM1 4h4v1H1zM5 0h3v3H5zM6 3h1v2H6z"
+            />
+          </svg>
+        </button>
+        <button class="ri" aria-label="Browser">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2zM3 1h2v6H3zM1 3h6v2H1z"
+              opacity=".95"
+            />
+          </svg>
+        </button>
+        <button
+          class="ri"
+          aria-label="Messages, 3 unread"
+          style="position: relative"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M0 0h8v5H3v1H2v1H1V5H0zM1 1v3h6V1z"
+            /></svg
+          ><span
+            style="
+              position: absolute;
+              top: 8px;
+              right: 8px;
+              width: 6px;
+              height: 6px;
+              background: #ff8a3d;
+            "
+          ></span>
+        </button>
+        <button class="ri" aria-label="Repo Radar">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M3 0h2v2H3zM0 6h2v2H0zM6 6h2v2H6zM3.5 2h1v2h-1zM1 4h6v1H1zM1 5h1v1H1zM6 5h1v1H6z"
+            />
+          </svg>
+        </button>
+
+        <div style="flex: 1"></div>
+        <button class="ri" aria-label="Settings">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 8 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M3 0h2v1h1v1h1v1h1v2H7v1H6v1H5v1H3V7H2V6H1V5H0V3h1V2h1V1h1zM3 3v2h2V3z"
+            />
+          </svg>
+        </button>
+        <!-- pixel avatar -->
+        <span
+          style="
+            width: 36px;
+            height: 36px;
+            margin-top: 6px;
+            border-radius: 10px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+          "
+          aria-hidden="true"
+        >
+          <span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span>
+          <span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span>
+          <span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span>
+          <span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span>
+          <span style="background: #14213d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #14213d"></span>
+          <span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #14213d"></span
+          ><span style="background: #ff8a3d"></span
+          ><span style="background: #14213d"></span>
+        </span>
+      </nav>
+
+      <!-- DRAWER -->
+      <aside
+        aria-label="Workspace"
+        style="
+          position: absolute;
+          left: 84px;
+          top: 48px;
+          bottom: 12px;
+          width: 248px;
+          box-sizing: border-box;
+          border-radius: 20px;
+          background: rgba(12, 15, 24, 0.42);
+          backdrop-filter: blur(30px) saturate(170%);
+          -webkit-backdrop-filter: blur(30px) saturate(170%);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        "
+      >
+        <!-- dither hero -->
+        <div
+          style="
+            position: relative;
+            height: 118px;
+            margin: 8px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0d1120;
+          "
+        >
+          <span
+            style="
+              position: absolute;
+              inset: 0;
+              background: radial-gradient(
+                circle at 78% 30%,
+                #ff8a3d 0%,
+                #a33a22 28%,
+                #2b3d66 55%,
+                transparent 75%
+              );
+            "
+            aria-hidden="true"
+          ></span>
+          <span
+            style="
+              position: absolute;
+              inset: 0;
+              background-image: repeating-conic-gradient(
+                #0d1120 0 25%,
+                transparent 0 50%
+              );
+              background-size: 4px 4px;
+              -webkit-mask-image: linear-gradient(
+                90deg,
+                #000 10%,
+                transparent 90%
+              );
+              mask-image: linear-gradient(90deg, #000 10%, transparent 90%);
+            "
+            aria-hidden="true"
+          ></span>
+          <span
+            style="
+              position: absolute;
+              inset: 0;
+              background-image: repeating-conic-gradient(
+                rgba(13, 17, 32, 0.8) 0 25%,
+                transparent 0 50%
+              );
+              background-size: 2px 2px;
+            "
+            aria-hidden="true"
+          ></span>
+          <div
+            style="
+              position: absolute;
+              left: 14px;
+              bottom: 12px;
+              right: 14px;
+              display: flex;
+              align-items: flex-end;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <div
+                style="
+                  font-family: Silkscreen, monospace;
+                  font-size: 9px;
+                  letter-spacing: 0.1em;
+                  color: rgba(236, 238, 245, 0.75);
+                "
+              >
+                WORKSPACE
+              </div>
+              <div
+                style="
+                  font-size: 20px;
+                  font-weight: 600;
+                  letter-spacing: -0.02em;
+                  margin-top: 2px;
+                "
+              >
+                Home
+                <span
+                  style="
+                    font-family: &quot;Geist Mono&quot;, monospace;
+                    font-weight: 400;
+                    font-size: 14px;
+                    color: rgba(236, 238, 245, 0.7);
+                  "
+                  >~</span
+                >
+              </div>
+            </div>
+            <button
+              aria-label="Switch workspace"
+              style="
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: rgba(0, 0, 0, 0.35);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 12px;
+              "
+            >
+              ⇅
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin: 4px 10px 0;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 10px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 12px;
+            color: rgba(236, 238, 245, 0.6);
+          "
+        >
+          <span style="flex: 1">Quick open</span
+          ><span
+            style="
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 10px;
+            "
+            >⌘K</span
+          >
+        </div>
+
+        <div
+          style="
+            padding: 16px 18px 6px;
+            font-family: Silkscreen, monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: rgba(236, 238, 245, 0.6);
+          "
+        >
+          TABS · 3
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 0 8px;
+            font-size: 13px;
+          "
+        >
+          <button
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 36px;
+              padding: 0 10px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.09);
+              box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            "
+          >
+            <span
+              style="width: 6px; height: 6px; background: #ff8a3d"
+              aria-hidden="true"
+            ></span
+            ><span style="flex: 1; font-weight: 500">Terminal</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 10px;
+                color: rgba(236, 238, 245, 0.6);
+              "
+              >zsh</span
+            >
+          </button>
+          <button
+            class="it"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 36px;
+              padding: 0 10px;
+              border-radius: 10px;
+            "
+          >
+            <span
+              style="width: 6px; height: 6px; background: #5be49b"
+              aria-hidden="true"
+            ></span
+            ><span style="flex: 1">prod-db</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 10px;
+                color: rgba(236, 238, 245, 0.6);
+              "
+              >ssh</span
+            >
+          </button>
+          <button
+            class="it"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 36px;
+              padding: 0 10px;
+              border-radius: 10px;
+            "
+          >
+            <span
+              style="
+                width: 6px;
+                height: 6px;
+                background: rgba(236, 238, 245, 0.35);
+              "
+              aria-hidden="true"
+            ></span
+            ><span style="flex: 1">Repo Radar</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 10px;
+                color: rgba(236, 238, 245, 0.6);
+              "
+              >tool</span
+            >
+          </button>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 18px 8px;
+            font-family: Silkscreen, monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: rgba(236, 238, 245, 0.6);
+          "
+        >
+          <span>PINNED</span><span>⌘P</span>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            padding: 0 10px;
+          "
+        >
+          <button
+            style="
+              padding: 10px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+            "
+          >
+            <div
+              style="
+                font-family: Silkscreen, monospace;
+                font-size: 14px;
+                color: #9db4ff;
+              "
+            >
+              ~/
+            </div>
+            <div style="margin-top: 8px; font-size: 12px; font-weight: 500">
+              antimatter
+            </div>
+            <div
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 9px;
+                color: rgba(236, 238, 245, 0.6);
+                margin-top: 2px;
+              "
+            >
+              main ✱
+            </div>
+          </button>
+          <button
+            style="
+              padding: 10px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+            "
+          >
+            <div
+              style="
+                font-family: Silkscreen, monospace;
+                font-size: 14px;
+                color: #ff8a3d;
+              "
+            >
+              {}
+            </div>
+            <div style="margin-top: 8px; font-size: 12px; font-weight: 500">
+              dotfiles
+            </div>
+            <div
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 9px;
+                color: rgba(236, 238, 245, 0.6);
+                margin-top: 2px;
+              "
+            >
+              clean
+            </div>
+          </button>
+          <button
+            style="
+              padding: 10px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+            "
+          >
+            <div
+              style="
+                font-family: Silkscreen, monospace;
+                font-size: 14px;
+                color: #5be49b;
+              "
+            >
+              #!
+            </div>
+            <div style="margin-top: 8px; font-size: 12px; font-weight: 500">
+              scripts
+            </div>
+            <div
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 9px;
+                color: rgba(236, 238, 245, 0.6);
+                margin-top: 2px;
+              "
+            >
+              12 files
+            </div>
+          </button>
+          <button
+            style="
+              padding: 10px;
+              border-radius: 10px;
+              border: 1px dashed rgba(255, 255, 255, 0.16);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-family: Silkscreen, monospace;
+              font-size: 10px;
+              color: rgba(236, 238, 245, 0.6);
+            "
+          >
+            + PIN
+          </button>
+        </div>
+
+        <div style="flex: 1"></div>
+
+        <!-- ascii load graph -->
+        <div
+          style="
+            margin: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            font-family: &quot;Geist Mono&quot;, monospace;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-size: 10px;
+              color: rgba(236, 238, 245, 0.65);
+            "
+          >
+            <span>studio · load</span><span style="color: #5be49b">1.42</span>
+          </div>
+          <div
+            style="
+              margin-top: 6px;
+              font-size: 16px;
+              line-height: 1;
+              letter-spacing: -1px;
+              color: #ff8a3d;
+              white-space: nowrap;
+              overflow: hidden;
+            "
+          >
+            ▂▃▃▅▄▆▇▅▃▄▅▆▇█▆▅▄▃▄▅▇
+          </div>
+        </div>
+      </aside>
+
+      <!-- context + terminal -->
+      <button
+        style="
+          position: absolute;
+          top: 9px;
+          right: 16px;
+          height: 30px;
+          padding: 0 14px;
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.07);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          font-size: 13px;
+        "
+      >
+        Context
+      </button>
+      <div
+        style="
+          position: absolute;
+          left: 350px;
+          right: 14px;
+          top: 48px;
+          bottom: 12px;
+          padding: 16px 20px;
+          font-family: &quot;Geist Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        <div style="display: inline-flex; align-items: center; height: 30px">
+          <span style="background: rgba(10, 12, 20, 0.7); padding: 6px 12px"
+            >projectionist@studio</span
+          >
+          <span style="background: #9db4ff; color: #0b1222; padding: 6px 12px"
+            >~</span
+          >
+          <span
+            style="
+              margin-left: 6px;
+              width: 8px;
+              height: 18px;
+              background: #eceef5;
+            "
+          ></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

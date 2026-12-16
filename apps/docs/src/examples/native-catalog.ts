@@ -1,3 +1,5 @@
+import { designCollections } from "./design-collections.ts";
+
 const single = { Default: "index.html" };
 
 export const chartCatalog = [
@@ -14,6 +16,9 @@ export const chartCatalog = [
 ] as const;
 
 export const nativeCatalog = [
+  ...designCollections,
+  { slug: "mac-mini-hand", name: "Mac mini hand", category: "Widgets", keywords: ["halftone", "spring", "landing", "parallax", "computer"],
+    description: "A halftone hand rises to catch a Mac mini. Move the pointer to tilt it or replay the spring landing.", scripted: true, variants: single },
   ...chartCatalog.map(chart => ({ ...chart, category: "Charts", scripted: true, variants: single } as const)),
   { slug: "koi-pond", name: "Koi pond", category: "Backgrounds", keywords: ["fish", "water", "Natural", "Ink", "Violet", "dither", "pond bed"],
     description: "Koi swim beneath rippling water. Switch between three looks and choose the image beneath the surface.", scripted: true, variants: single },

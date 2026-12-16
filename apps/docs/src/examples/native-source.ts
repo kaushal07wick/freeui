@@ -13,11 +13,17 @@ export function nativeSourceNames(item: NativeEntry) {
     const dependencies = readdirSync(join(lab, item.slug)).filter(name => /\.(css|js)$/.test(name) && !name.startsWith("gallery.")).sort();
     return [...Object.values(item.variants), ...dependencies];
   }
-  return [...Object.values(item.variants), "style.css", ...(item.scripted ? ["script.js"] : []), ...(item.slug === "koi-pond" ? ["pond.js"] : []), ...(existsSync(join(lab, item.slug, "freeui-picker.js")) ? ["freeui-picker.js"] : [])];
+  const files: string[] = [...Object.values(item.variants), "style.css"];
+  if (item.scripted) files.push("script.js");
+  if (item.slug === "koi-pond") files.push("pond.js");
+  if (item.category === "Marks") files.push("mark-renderer.js");
+  if (item.slug === "mac-mini-hand") files.push("assets/mac-mini.svg");
+  if (existsSync(join(lab, item.slug, "freeui-picker.js"))) files.push("freeui-picker.js");
+  return files;
 }
 
 export async function nativeSourceFile(item: NativeEntry, name: string) {
-  const language = name.endsWith(".html") ? "html" : name.endsWith(".css") ? "css" : "js";
+  const language = /\.(html|svg)$/.test(name) ? "html" : name.endsWith(".css") ? "css" : "js";
   return highlight(name, await readFile(join(lab, item.slug, name), "utf8"), language);
 }
 

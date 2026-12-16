@@ -9,12 +9,23 @@ import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const componentNames = [
-  "Koi pond",
+  "Aurora", "Bone", "Crimson Noir", "Deep Teal Mist", "Dithered Halo", "Fluted Smoke", "Graphite Dusk", "Koi pond",
+  "Midnight Iris", "Obsidian Ember", "Paper & Ink", "Pure Graphite",
   "Folders", "Pixel story card", "Stamps",
-  "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart", "Portfolio range chart", "Product segmented bar chart",
-  "Retention step chart", "Support ticket bubble chart", "Task progress fill chart", "User activity column chart",
-  "Recessed inset", "User chip", "Connection badge", "Upload HUD", "Cinema footers", "Cobalt glass sign-in", "Control sidebar", "Edge toggle sidebar", "Glyph scramble links", "Grain gradient sign-in", "Liquid glass sidebar", "Paper textures", "Shop shutter",
-  "Cursor robot", "Departures board", "Device blueprint", "Rain window", "Receipt printer", "Tea timer", "Turntable", "VU recorder",
+  "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart",
+  "Portfolio range chart", "Product segmented bar chart", "Retention step chart", "Support ticket bubble chart",
+  "Task progress fill chart", "User activity column chart",
+  "Recessed inset", "User chip",
+  "Connection badge", "Upload HUD",
+  "ASCII Monolith sidebar", "Blocks Command", "Cinema footers", "Cobalt glass sign-in", "Control sidebar",
+  "Edge toggle sidebar", "Frosted Phosphor sidebar", "Glyph scramble links", "Grain gradient sign-in",
+  "Liquid Edge sidebar", "Liquid glass sidebar", "Paper textures", "Pixel Rail sidebar", "Rail Morph", "Shop shutter",
+  "Signal workspace", "Spaces workspace", "Tahoe Float",
+  "Cat mark", "Comet mark", "Eye mark", "Hourglass mark", "Jellyfish mark", "Keyhole mark", "Lantern mark",
+  "Lighthouse mark", "Moon mark", "Moth mark", "Mushroom mark", "Octopus mark", "Orbit mark", "Owl mark",
+  "Paper plane mark", "Planchette mark", "Prompt mark", "Radar mark", "Slime mark", "Tide mark", "Vortex mark",
+  "Cursor robot", "Departures board", "Device blueprint", "Mac mini hand", "Rain window", "Receipt printer",
+  "Tea timer", "Turntable", "VU recorder",
 ];
 
 const sidebarChartNames: Record<string, string> = {
@@ -42,7 +53,7 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   const links = index.getByRole("list").getByRole("link");
   await expect(links).toHaveText(sidebarNames);
   const sections = index.getByRole("list");
-  await expect(sections).toHaveCount(7);
+  await expect(sections).toHaveCount(8);
   for (const section of await sections.all()) {
     const names = await section.getByRole("link").allTextContents();
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));

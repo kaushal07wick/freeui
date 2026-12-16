@@ -1,0 +1,94 @@
+body {
+  margin: 0;
+}
+.wallpaper {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+.artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.artwork :is(div, svg) {
+  position: absolute;
+}
+
+.base {
+  inset: 0;
+  background: #070608;
+}
+
+.amber {
+  left: 500px;
+  top: 40px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 165, 90, 0.32),
+    transparent 68%
+  );
+  filter: blur(30px);
+}
+
+.inner-ring {
+  left: 480px;
+  top: 20px;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background-image: repeating-conic-gradient(
+    rgba(255, 180, 110, 0.3) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 4px 4px;
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 30%,
+    #000 44%,
+    transparent 60%
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 30%,
+    #000 44%,
+    transparent 60%
+  );
+}
+
+.outer-ring {
+  left: 330px;
+  top: -130px;
+  width: 1060px;
+  height: 1060px;
+  border-radius: 50%;
+  background-image: repeating-conic-gradient(
+    rgba(255, 180, 110, 0.12) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 4px 4px;
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 30%,
+    #000 44%,
+    transparent 60%
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 30%,
+    #000 44%,
+    transparent 60%
+  );
+}
+
+.grain {
+  left: 0;
+  top: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frosted Phosphor sidebar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div
+      style="
+        width: 100%;
+        height: max(100svh, 640px);
+        position: relative;
+        overflow: hidden;
+        font-family: Geist, system-ui, sans-serif;
+        color: #e8eaf0;
+        background: linear-gradient(
+          115deg,
+          #0b1222 0%,
+          #14213d 24%,
+          #3d5576 40%,
+          #8a5a2b 53%,
+          #7a2a1e 62%,
+          #2a1412 74%,
+          #0c0b0f 100%
+        );
+      "
+    >
+      <!-- titlebar -->
+      <div
+        style="
+          height: 52px;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          padding: 0 20px;
+        "
+      >
+        <div style="display: flex; gap: 8px" aria-hidden="true">
+          <span
+            style="
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              background: #ff5f57;
+            "
+          ></span>
+          <span
+            style="
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              background: #febc2e;
+            "
+          ></span>
+          <span
+            style="
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              background: #28c840;
+            "
+          ></span>
+        </div>
+        <div style="flex: 1"></div>
+        <button
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 32px;
+            padding: 0 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 13px;
+          "
+        >
+          Context
+        </button>
+      </div>
+
+      <!-- SIDEBAR -->
+      <nav
+        aria-label="Workspace"
+        style="
+          position: absolute;
+          left: 14px;
+          top: 52px;
+          bottom: 14px;
+          width: 276px;
+          box-sizing: border-box;
+          border-radius: 18px;
+          background: rgba(12, 15, 24, 0.58);
+          backdrop-filter: blur(30px) saturate(170%);
+          -webkit-backdrop-filter: blur(30px) saturate(170%);
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.09),
+            0 30px 60px rgba(0, 0, 0, 0.35);
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        "
+      >
+        <!-- workspace switcher -->
+        <button
+          style="
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 16px 12px;
+          "
+        >
+          <span
+            style="
+              position: relative;
+              width: 34px;
+              height: 34px;
+              border-radius: 9px;
+              overflow: hidden;
+              background: #ff8a3d;
+              flex: none;
+            "
+            aria-hidden="true"
+          >
+            <span
+              style="
+                position: absolute;
+                inset: 0;
+                background-image: repeating-conic-gradient(
+                  #14213d 0 25%,
+                  transparent 0 50%
+                );
+                background-size: 4px 4px;
+                -webkit-mask-image: linear-gradient(
+                  135deg,
+                  transparent 20%,
+                  #000 85%
+                );
+                mask-image: linear-gradient(135deg, transparent 20%, #000 85%);
+              "
+            ></span>
+          </span>
+          <span
+            style="display: flex; flex-direction: column; gap: 2px; flex: 1"
+          >
+            <span
+              style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em"
+              >antimatter</span
+            >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 11px;
+                color: rgba(232, 234, 240, 0.6);
+              "
+              >studio:~/home</span
+            >
+          </span>
+          <span
+            style="
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 11px;
+              color: rgba(232, 234, 240, 0.6);
+            "
+            >⌄</span
+          >
+        </button>
+
+        <!-- search -->
+        <div
+          style="
+            margin: 0 12px 6px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 10px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-family: &quot;Geist Mono&quot;, monospace;
+            font-size: 12px;
+            color: rgba(232, 234, 240, 0.6);
+          "
+        >
+          <span style="color: #ff8a3d">›</span
+          ><span style="flex: 1">quick open_</span>
+          <span
+            style="
+              font-size: 10px;
+              padding: 2px 5px;
+              border-radius: 4px;
+              border: 1px solid rgba(255, 255, 255, 0.12);
+            "
+            >⌘K</span
+          >
+        </div>
+
+        <!-- SESSIONS -->
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 16px 6px;
+          "
+        >
+          <span
+            style="
+              font-family: Silkscreen, monospace;
+              font-size: 9px;
+              letter-spacing: 0.08em;
+              color: rgba(232, 234, 240, 0.6);
+            "
+            >SESSIONS</span
+          >
+          <span
+            class="dith"
+            style="
+              flex: 1;
+              height: 4px;
+              -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+              mask-image: linear-gradient(90deg, #000, transparent);
+            "
+          ></span>
+          <span
+            style="
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 10px;
+              color: rgba(232, 234, 240, 0.6);
+            "
+            >3</span
+          >
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 0 8px;
+          "
+        >
+          <button
+            style="
+              position: relative;
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 40px;
+              padding: 0 10px;
+              border-radius: 10px;
+              overflow: hidden;
+              background: linear-gradient(
+                90deg,
+                rgba(255, 138, 61, 0.22),
+                rgba(255, 138, 61, 0.03)
+              );
+              box-shadow: inset 0 0 0 1px rgba(255, 138, 61, 0.25);
+            "
+          >
+            <span
+              class="dith"
+              style="
+                position: absolute;
+                inset: 0;
+                opacity: 0.6;
+                -webkit-mask-image: linear-gradient(
+                  90deg,
+                  #000,
+                  transparent 70%
+                );
+                mask-image: linear-gradient(90deg, #000, transparent 70%);
+              "
+              aria-hidden="true"
+            ></span>
+            <span
+              style="
+                position: absolute;
+                left: 0;
+                top: 10px;
+                bottom: 10px;
+                width: 3px;
+                background: #ff8a3d;
+              "
+              aria-hidden="true"
+            ></span>
+            <span
+              style="
+                position: relative;
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 13px;
+                color: #ff8a3d;
+              "
+              >&gt;_</span
+            >
+            <span
+              style="
+                position: relative;
+                flex: 1;
+                font-size: 13px;
+                font-weight: 500;
+              "
+              >Terminal</span
+            >
+            <span
+              style="
+                position: relative;
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 10px;
+                color: rgba(232, 234, 240, 0.7);
+              "
+              >zsh · ⌘1</span
+            >
+          </button>
+          <button
+            class="nav"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 34px;
+              padding: 0 10px;
+              border-radius: 10px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 13px;
+                color: rgba(232, 234, 240, 0.6);
+              "
+              >&gt;_</span
+            >
+            <span style="flex: 1; font-size: 13px">ssh prod-db</span>
+            <span
+              style="width: 6px; height: 6px; background: #5be49b"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            class="nav"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 34px;
+              padding: 0 10px;
+              border-radius: 10px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 13px;
+                color: rgba(232, 234, 240, 0.6);
+              "
+              >&gt;_</span
+            >
+            <span style="flex: 1; font-size: 13px">npm run dev</span>
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 10px;
+                color: #febc2e;
+              "
+              >:3000</span
+            >
+          </button>
+        </div>
+
+        <!-- TOOLS -->
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 16px 6px;
+          "
+        >
+          <span
+            style="
+              font-family: Silkscreen, monospace;
+              font-size: 9px;
+              letter-spacing: 0.08em;
+              color: rgba(232, 234, 240, 0.6);
+            "
+            >TOOLS</span
+          >
+          <span
+            class="dith"
+            style="
+              flex: 1;
+              height: 4px;
+              -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+              mask-image: linear-gradient(90deg, #000, transparent);
+            "
+          ></span>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            padding: 0 12px;
+          "
+        >
+          <button
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 6px;
+              padding: 10px 0;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              font-size: 11px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 14px;
+                color: #9db4ff;
+              "
+              >[ ]</span
+            >Files
+          </button>
+          <button
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 6px;
+              padding: 10px 0;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              font-size: 11px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 12px;
+                color: #5be49b;
+                letter-spacing: -1px;
+              "
+              >▁▃▂▆▅▇</span
+            >System
+          </button>
+          <button
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 6px;
+              padding: 10px 0;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              font-size: 11px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 14px;
+                color: #9db4ff;
+              "
+              >⇄</span
+            >Connect
+          </button>
+          <button
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 6px;
+              padding: 10px 0;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              font-size: 11px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 14px;
+                color: #9db4ff;
+              "
+              >◍</span
+            >Browser
+          </button>
+          <button
+            style="
+              position: relative;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 6px;
+              padding: 10px 0;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              font-size: 11px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 14px;
+                color: #9db4ff;
+              "
+              >✉</span
+            >Messages<span
+              style="
+                position: absolute;
+                top: 6px;
+                right: 8px;
+                font-family: Silkscreen, monospace;
+                font-size: 8px;
+                background: #ff8a3d;
+                color: #14100c;
+                padding: 1px 3px;
+              "
+              >3</span
+            >
+          </button>
+          <button
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 6px;
+              padding: 10px 0;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              font-size: 11px;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 14px;
+                color: #9db4ff;
+              "
+              >⑂</span
+            >Radar
+          </button>
+        </div>
+
+        <!-- RECENT DIRS as ascii tree -->
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 16px 6px;
+          "
+        >
+          <span
+            style="
+              font-family: Silkscreen, monospace;
+              font-size: 9px;
+              letter-spacing: 0.08em;
+              color: rgba(232, 234, 240, 0.6);
+            "
+            >RECENT</span
+          >
+          <span
+            class="dith"
+            style="
+              flex: 1;
+              height: 4px;
+              -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+              mask-image: linear-gradient(90deg, #000, transparent);
+            "
+          ></span>
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            padding: 0 16px;
+            font-family: &quot;Geist Mono&quot;, monospace;
+            font-size: 12px;
+          "
+        >
+          <div
+            style="display: flex; align-items: center; gap: 8px; height: 26px"
+          >
+            <span style="color: rgba(232, 234, 240, 0.35)">├─</span
+            ><span style="flex: 1">~/code/antimatter</span
+            ><span style="color: #5be49b; font-size: 10px">main</span>
+          </div>
+          <div
+            style="display: flex; align-items: center; gap: 8px; height: 26px"
+          >
+            <span style="color: rgba(232, 234, 240, 0.35)">├─</span
+            ><span style="flex: 1">~/dotfiles</span
+            ><span style="color: rgba(232, 234, 240, 0.55); font-size: 10px"
+              >2h</span
+            >
+          </div>
+          <div
+            style="display: flex; align-items: center; gap: 8px; height: 26px"
+          >
+            <span style="color: rgba(232, 234, 240, 0.35)">└─</span
+            ><span style="flex: 1">~/Downloads</span
+            ><span style="color: rgba(232, 234, 240, 0.55); font-size: 10px"
+              >1d</span
+            >
+          </div>
+        </div>
+
+        <div style="flex: 1"></div>
+
+        <!-- footer machine card -->
+        <div
+          style="
+            position: relative;
+            margin: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+          "
+        >
+          <span
+            class="dith"
+            style="
+              position: absolute;
+              inset: 0;
+              opacity: 0.5;
+              -webkit-mask-image: radial-gradient(
+                circle at 100% 0%,
+                #000,
+                transparent 60%
+              );
+              mask-image: radial-gradient(
+                circle at 100% 0%,
+                #000,
+                transparent 60%
+              );
+            "
+            aria-hidden="true"
+          ></span>
+          <div
+            style="
+              position: relative;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 11px;
+            "
+          >
+            <span><span style="color: #5be49b">●</span> studio</span>
+            <span style="color: rgba(232, 234, 240, 0.6)">up 4d 2h</span>
+          </div>
+          <div
+            style="
+              position: relative;
+              margin-top: 8px;
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 11px;
+              display: grid;
+              grid-template-columns: 32px minmax(0, 1fr) 32px;
+              row-gap: 4px;
+              color: rgba(232, 234, 240, 0.75);
+            "
+          >
+            <span>cpu</span
+            ><span style="color: #ff8a3d; letter-spacing: 1px">▮▮▮▮▮▮▯▯▯▯</span
+            ><span style="text-align: right">61%</span> <span>mem</span
+            ><span style="color: #9db4ff; letter-spacing: 1px">▮▮▮▮▯▯▯▯▯▯</span
+            ><span style="text-align: right">38%</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- terminal pane -->
+      <div
+        style="
+          position: absolute;
+          left: 306px;
+          right: 14px;
+          top: 52px;
+          bottom: 14px;
+          padding: 18px 22px;
+          font-family: &quot;Geist Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        <div style="display: inline-flex; align-items: center; height: 30px">
+          <span style="background: rgba(10, 12, 20, 0.7); padding: 6px 12px"
+            >projectionist@studio</span
+          >
+          <span style="background: #9db4ff; color: #0b1222; padding: 6px 12px"
+            >~</span
+          >
+          <span
+            style="
+              margin-left: 6px;
+              width: 8px;
+              height: 18px;
+              background: #e8eaf0;
+            "
+          ></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

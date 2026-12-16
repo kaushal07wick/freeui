@@ -65,8 +65,9 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const reactItem = reactCatalog.find(item => item.slug === slug);
   const componentName = native?.name ?? reactItem!.name;
   const sourceUrl = reactItem && "sourceDir" in reactItem ? repo + "/tree/main/" + reactItem.sourceDir : undefined;
+  const docsRoot = (typeof location === "undefined" ? "" : location.origin) + base;
   const prompt = native
-    ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${gallery || view === "Code" ? htmlFilename : previewFile} and its linked stylesheet and scripts.`
+    ? `Integrate the FreeUI ${componentName} component into my project. ${native.description} Preserve its styling, assets, and keyboard interactions. Download the complete source from ${docsRoot}/downloads/${slug}.zip. Use ${docsRoot}/lab/${slug}/${gallery || view === "Code" ? htmlFilename : previewFile} as the working reference.`
     : sourceUrl ? `Integrate FreeUI’s ${componentName} in my React project. Use ${slug}.tsx and ${slug}.css from ${sourceUrl} and retain their license notices.\n\n${example.usage.text}`
     : `Integrate FreeUI’s ${componentName} into my React project using the ${choice} example. Install the React package with:\n${install}\n\n${example.usage.text}`;
 

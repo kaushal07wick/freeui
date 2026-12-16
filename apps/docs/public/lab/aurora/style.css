@@ -1,0 +1,25 @@
+/* Antimatter's WorkspaceAurora, adapted from Govi. See Govi-LICENSE.txt. */
+body {
+  margin: 0;
+}
+
+.aurora {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #080c10;
+}
+
+.aurora-band {
+  transform-origin: center;
+  transform: scale(1.08);
+  filter: blur(4.67px);
+  /* The terminal overlays 45% of the same canvas color. */
+  opacity: .55;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .aurora-band { opacity: 0; }
+}

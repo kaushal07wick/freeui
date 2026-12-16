@@ -1,0 +1,64 @@
+body {
+  margin: 0;
+}
+.wallpaper {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+.artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.artwork :is(div, svg) {
+  position: absolute;
+}
+
+.charcoal {
+  inset: 0;
+  background: #0a0807;
+}
+
+.ember {
+  left: 520px;
+  top: 200px;
+  width: 1200px;
+  height: 1200px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 106, 43, 0.55),
+    transparent 68%
+  );
+  filter: blur(30px);
+}
+
+.rose {
+  left: 940px;
+  top: 280px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 60, 80, 0.32), transparent 68%);
+  filter: blur(30px);
+}
+
+.violet {
+  left: -340px;
+  top: -520px;
+  width: 1040px;
+  height: 1040px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 70, 160, 0.16), transparent 68%);
+  filter: blur(30px);
+}
+
+.grain {
+  left: 0;
+  top: 0;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+}

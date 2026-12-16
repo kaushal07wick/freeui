@@ -9,3 +9,6 @@ playwright-report/
 apps/docs/public/lab/cursor-robot/assets/spline.mjs
 apps/docs/public/lab/cursor-robot/assets/process.wasm
 apps/docs/public/lab/*/freeui-picker.js
+apps/docs/public/lab/mark-*/mark-renderer.js
+apps/docs/public/lab/mark-*/style.css
+apps/docs/public/lab/mark-*/fonts/

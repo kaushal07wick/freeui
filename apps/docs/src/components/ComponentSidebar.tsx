@@ -16,7 +16,8 @@ const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "e
 const index = new Fuse(alphabetical, { keys: ["name", "navName", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
-const componentIcons = {
+const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
+  "mac-mini-hand": CpuChipIcon,
   "activity-skyline": CubeIcon,
   "koi-pond": SwatchIcon,
   "connection-badge": CheckBadgeIcon,
@@ -52,7 +53,12 @@ const componentIcons = {
   "user-activity-columns": PresentationChartBarIcon,
   "user-chip": UserCircleIcon,
   "vu-recorder": MicrophoneIcon,
-} satisfies Record<Slug, typeof FolderIcon>;
+};
+
+const categoryIcons = {
+  Backgrounds: SwatchIcon, Cards: TicketIcon, Charts: ChartBarIcon, Controls: AdjustmentsHorizontalIcon,
+  Feedback: CheckBadgeIcon, Layout: ViewColumnsIcon, Marks: Squares2X2Icon, Widgets: CubeIcon,
+} satisfies Record<typeof catalog[number]["category"], typeof FolderIcon>;
 
 export function ComponentSidebar({ current }: { current?: Slug }) {
   const [query, setQuery] = useState("");
@@ -87,7 +93,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
         <div key={title} className="index-group">
           <h2>{title}<span aria-hidden="true">{items.length}</span></h2>
           <ul className="index-links" aria-label={title}>{items.map(item => {
-            const Icon = componentIcons[item.slug];
+            const Icon = componentIcons[item.slug] ?? categoryIcons[item.category];
             const label = "navName" in item ? item.navName : item.name;
             return <li key={item.slug}>
               <a href={base + "/components/" + item.slug + "/"} title={label !== item.name ? item.name : undefined} aria-current={item.slug === current ? "page" : undefined}>

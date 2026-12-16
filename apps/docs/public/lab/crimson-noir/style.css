@@ -1,0 +1,60 @@
+body {
+  margin: 0;
+}
+.wallpaper {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+.artwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.artwork :is(div, svg) {
+  position: absolute;
+}
+
+.black {
+  inset: 0;
+  background: #0b0507;
+}
+
+.wine {
+  left: 430px;
+  top: -280px;
+  width: 1040px;
+  height: 1040px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 24, 93, 0.38), transparent 68%);
+  filter: blur(30px);
+}
+
+.rose {
+  left: 820px;
+  top: 320px;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.26), transparent 68%);
+  filter: blur(30px);
+}
+
+.plum {
+  left: -240px;
+  top: 320px;
+  width: 880px;
+  height: 880px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(88, 28, 135, 0.24), transparent 68%);
+  filter: blur(30px);
+}
+
+.grain {
+  left: 0;
+  top: 0;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+}

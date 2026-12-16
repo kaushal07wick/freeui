@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blocks command</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="app"
+      style="
+        width: 100%;
+        height: max(100svh, 640px);
+        position: relative;
+        overflow: hidden;
+        font-family: Geist, system-ui, sans-serif;
+        color: #f0f0f2;
+      "
+    >
+      <div style="position: absolute; inset: 0" aria-hidden="true">
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+              ellipse at 18% 0%,
+              #26262a,
+              #0c0c0d 62%
+            );
+          "
+        ></div>
+        <div
+          style="
+            position: absolute;
+            left: 670px;
+            top: 340px;
+            width: 960px;
+            height: 960px;
+            border-radius: 50%;
+            background: radial-gradient(
+              circle,
+              rgba(255, 255, 255, 0.05),
+              transparent 68%
+            );
+            filter: blur(30px);
+            opacity: 1;
+          "
+        ></div>
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(
+              circle,
+              rgba(255, 255, 255, 0.11) 1px,
+              transparent 1.6px
+            );
+            background-size: 18px 18px;
+            -webkit-mask-image: radial-gradient(
+              ellipse 70% 70% at 65% 45%,
+              #000,
+              transparent 75%
+            );
+            mask-image: radial-gradient(
+              ellipse 70% 70% at 65% 45%,
+              #000,
+              transparent 75%
+            );
+          "
+        ></div>
+        <svg
+          width="1280"
+          height="800"
+          style="
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0.22;
+            mix-blend-mode: overlay;
+          "
+          aria-hidden="true"
+        >
+          <filter id="g">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".85"
+              numOctaves="2"
+              stitchTiles="stitch"
+            />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="1280" height="800" filter="url(#g)" />
+        </svg>
+      </div>
+      <div
+        style="
+          position: absolute;
+          left: 20px;
+          top: 18px;
+          display: flex;
+          gap: 8px;
+        "
+        aria-hidden="true"
+      >
+        <span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f57;
+          "
+        ></span
+        ><span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #febc2e;
+          "
+        ></span
+        ><span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #28c840;
+          "
+        ></span>
+      </div>
+
+      <nav
+        aria-label="Sessions"
+        style="
+          position: absolute;
+          left: 8px;
+          top: 52px;
+          bottom: 8px;
+          width: 220px;
+          box-sizing: border-box;
+          border-radius: 20px;
+          background: rgba(255, 255, 255, 0.045);
+          backdrop-filter: blur(36px);
+          -webkit-backdrop-filter: blur(36px);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.14),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+            0 20px 50px rgba(0, 0, 0, 0.35);
+          padding: 12px 8px;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        "
+      >
+        <button
+          data-on="openPal"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 34px;
+            padding: 0 10px;
+            margin-bottom: 12px;
+            border-radius: 11px;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+            font-size: 12.5px;
+            color: rgba(240, 240, 242, 0.55);
+          "
+        >
+          <span style="flex: 1">Command</span
+          ><span style="font-family: Silkscreen, monospace; font-size: 8px"
+            >⌘K</span
+          >
+        </button>
+        <div
+          style="
+            padding: 2px 10px 6px;
+            font-family: Silkscreen, monospace;
+            font-size: 8px;
+            letter-spacing: 0.14em;
+            color: rgba(240, 240, 242, 0.5);
+          "
+        >
+          SESSIONS
+        </div>
+        <button
+          class="it"
+          style="
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+          "
+        >
+          <span
+            style="
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: #fbbf24;
+            "
+          ></span
+          ><span style="flex: 1">antimatter</span
+          ><span
+            style="
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 10px;
+              opacity: 0.6;
+            "
+            >⌘1</span
+          >
+        </button>
+        <button class="it">
+          <span
+            style="
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: #6ee7c8;
+            "
+          ></span
+          ><span style="flex: 1">dev server</span
+          ><span
+            style="
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 10px;
+              opacity: 0.6;
+            "
+            >:3000</span
+          >
+        </button>
+        <button class="it">
+          <span
+            style="
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: rgba(240, 240, 242, 0.3);
+            "
+          ></span
+          ><span style="flex: 1">infra</span>
+        </button>
+        <div style="flex: 1"></div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 10px;
+            font-family: &quot;Geist Mono&quot;, monospace;
+            font-size: 10.5px;
+            color: rgba(240, 240, 242, 0.5);
+          "
+        >
+          <span>studio</span><span>cpu 61%</span>
+        </div>
+      </nav>
+
+      <!-- blocks -->
+      <main
+        style="
+          position: absolute;
+          left: 244px;
+          right: 16px;
+          top: 52px;
+          bottom: 8px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          gap: 10px;
+          padding-bottom: 64px;
+          font-family: &quot;Geist Mono&quot;, monospace;
+          font-size: 12.5px;
+          line-height: 1.7;
+        "
+      >
+        <div class="blk">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              font-size: 12.5px;
+            "
+          >
+            <span style="color: #fbbf24">❯</span
+            ><span style="flex: 1; color: #fff">git status</span
+            ><span style="color: rgba(240, 240, 242, 0.45); font-size: 11px"
+              >0.1s</span
+            ><span style="color: #6ee7c8">✓</span>
+          </div>
+          <div style="margin-top: 6px; color: rgba(240, 240, 242, 0.6)">
+            On branch main · 2 modified · 0 untracked
+          </div>
+        </div>
+        <div
+          class="blk"
+          style="
+            box-shadow:
+              inset 0 0 0 1px rgba(251, 191, 36, 0.45),
+              0 0 0 4px rgba(251, 191, 36, 0.07);
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="color: #fbbf24">❯</span
+            ><span style="flex: 1; color: #fff">npm test</span
+            ><span style="color: rgba(240, 240, 242, 0.45); font-size: 11px"
+              >4.8s</span
+            ><span style="color: #6ee7c8">✓</span>
+          </div>
+          <div style="margin-top: 6px; color: rgba(240, 240, 242, 0.6)">
+            Test Files 12 passed (12)
+          </div>
+          <div style="color: rgba(240, 240, 242, 0.6)">
+            Tests 148 passed (148)
+          </div>
+        </div>
+        <div data-if="newBlock" style="display: contents">
+          <div class="blk newb">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span style="color: #fbbf24">❯</span
+              ><span style="flex: 1; color: #fff"
+                >npm run deploy -- --env staging</span
+              ><span style="color: rgba(240, 240, 242, 0.45); font-size: 11px"
+                >running</span
+              ><span
+                style="
+                  width: 6px;
+                  height: 6px;
+                  border-radius: 50%;
+                  background: #fbbf24;
+                "
+              ></span>
+            </div>
+            <div style="margin-top: 6px; color: rgba(240, 240, 242, 0.6)">
+              ▸ uploading build (48.2 kB) to staging.antimatter.sh
+            </div>
+          </div>
+        </div>
+      </main>
+      <div
+        style="
+          position: absolute;
+          left: 244px;
+          right: 16px;
+          bottom: 16px;
+          height: 44px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 0 16px;
+          border-radius: 14px;
+          background: rgba(255, 255, 255, 0.06);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.12),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+          font-family: &quot;Geist Mono&quot;, monospace;
+          font-size: 13px;
+        "
+      >
+        <span style="color: #fbbf24">❯</span
+        ><span
+          class="caret"
+          style="width: 8px; height: 16px; background: #f0f0f2"
+        ></span
+        ><span style="flex: 1"></span
+        ><span
+          style="
+            font-family: Geist, sans-serif;
+            font-size: 11.5px;
+            color: rgba(240, 240, 242, 0.45);
+          "
+          >~/code/antimatter · main</span
+        >
+      </div>
+
+      <!-- command palette -->
+      <div
+        class="dim"
+        style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35)"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="palette"
+        role="dialog"
+        aria-label="Command palette"
+        style="
+          position: absolute;
+          left: 50%;
+          top: 150px;
+          width: 580px;
+          border-radius: 22px;
+          overflow: hidden;
+          background: rgba(28, 28, 32, 0.62);
+          backdrop-filter: blur(40px) saturate(180%);
+          -webkit-backdrop-filter: blur(40px) saturate(180%);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.22),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+            0 40px 90px rgba(0, 0, 0, 0.55);
+        "
+      >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 58px;
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 17px;
+          "
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="rgba(240,240,242,.6)"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <span style="flex: 1; display: flex; align-items: center; gap: 1px"
+            ><span><span data-t="typed"></span></span
+            ><span
+              class="caret"
+              style="width: 2px; height: 20px; background: #fbbf24"
+            ></span
+          ></span>
+          <span
+            style="
+              font-family: Silkscreen, monospace;
+              font-size: 8px;
+              padding: 4px 7px;
+              border-radius: 6px;
+              background: rgba(255, 255, 255, 0.08);
+              color: rgba(240, 240, 242, 0.6);
+            "
+            >ESC</span
+          >
+        </div>
+        <div style="position: relative; padding: 8px">
+          <span
+            class="sel res"
+            style="
+              position: absolute;
+              left: 8px;
+              right: 8px;
+              top: 8px;
+              height: 48px;
+              border-radius: 12px;
+              background: rgba(255, 255, 255, 0.09);
+              box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            "
+            data-s="transform=selY"
+            aria-hidden="true"
+          ></span>
+          <div
+            class="res r1"
+            style="
+              position: relative;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              height: 48px;
+              padding: 0 12px;
+            "
+          >
+            <span
+              style="
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: linear-gradient(140deg, #fde68a, #f59e0b);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #1c1406;
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 12px;
+                font-weight: 600;
+              "
+              aria-hidden="true"
+              >❯</span
+            ><span style="flex: 1; display: flex; flex-direction: column"
+              ><span style="font-size: 13.5px"
+                >Run
+                <span style="font-family: &quot;Geist Mono&quot;, monospace"
+                  >npm run deploy -- --env staging</span
+                ></span
+              ><span style="font-size: 11px; color: rgba(240, 240, 242, 0.5)"
+                >antimatter · package.json script</span
+              ></span
+            ><span style="font-size: 11px; color: rgba(240, 240, 242, 0.5)"
+              >↵</span
+            >
+          </div>
+          <div
+            class="res r2"
+            style="
+              position: relative;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              height: 48px;
+              padding: 0 12px;
+            "
+          >
+            <span
+              style="
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.08);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              aria-hidden="true"
+              ><svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg></span
+            ><span style="flex: 1; display: flex; flex-direction: column"
+              ><span style="font-size: 13.5px">Open session: staging logs</span
+              ><span style="font-size: 11px; color: rgba(240, 240, 242, 0.5)"
+                >ssh deploy@staging · tail -f</span
+              ></span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 11px;
+                color: rgba(240, 240, 242, 0.5);
+              "
+              >⌘O</span
+            >
+          </div>
+          <div
+            class="res r3"
+            style="
+              position: relative;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              height: 48px;
+              padding: 0 12px;
+            "
+          >
+            <span
+              style="
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: linear-gradient(140deg, #c4b5fd, #7c3aed);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-size: 13px;
+              "
+              aria-hidden="true"
+              >✦</span
+            ><span style="flex: 1; display: flex; flex-direction: column"
+              ><span style="font-size: 13.5px"
+                >Ask AI: “deploy to staging and watch errors”</span
+              ><span style="font-size: 11px; color: rgba(240, 240, 242, 0.5)"
+                >agent · runs in a new block</span
+              ></span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 11px;
+                color: rgba(240, 240, 242, 0.5);
+              "
+              >⌘↵</span
+            >
+          </div>
+          <div
+            class="res r4"
+            style="
+              position: relative;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              height: 48px;
+              padding: 0 12px;
+            "
+          >
+            <span
+              style="
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.08);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 12px;
+              "
+              aria-hidden="true"
+              >#</span
+            ><span style="flex: 1; display: flex; flex-direction: column"
+              ><span style="font-size: 13.5px"
+                >History: deploy --env staging</span
+              ><span style="font-size: 11px; color: rgba(240, 240, 242, 0.5)"
+                >ran 2 days ago · 38s</span
+              ></span
+            >
+          </div>
+        </div>
+        <div
+          style="
+            display: flex;
+            gap: 16px;
+            padding: 10px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 11px;
+            color: rgba(240, 240, 242, 0.5);
+          "
+        >
+          <span>↑↓ navigate</span><span>↵ run</span><span>⌘↵ ask AI</span
+          ><span style="flex: 1"></span
+          ><span
+            style="
+              font-family: Silkscreen, monospace;
+              font-size: 8px;
+              letter-spacing: 0.12em;
+            "
+            >ANTIMATTER</span
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

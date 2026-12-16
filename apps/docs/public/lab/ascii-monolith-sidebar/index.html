@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ASCII Monolith sidebar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div
+      style="
+        width: 100%;
+        height: max(100svh, 640px);
+        position: relative;
+        overflow: hidden;
+        font-family: &quot;Geist Mono&quot;, monospace;
+        color: #e6e4de;
+        background: linear-gradient(
+          115deg,
+          #0b1222 0%,
+          #14213d 24%,
+          #3d5576 40%,
+          #8a5a2b 53%,
+          #7a2a1e 62%,
+          #2a1412 74%,
+          #0c0b0f 100%
+        );
+      "
+    >
+      <!-- SIDEBAR: full-height monolith -->
+      <nav
+        aria-label="Workspace"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 300px;
+          box-sizing: border-box;
+          background: rgba(6, 7, 10, 0.78);
+          backdrop-filter: blur(40px) saturate(140%);
+          -webkit-backdrop-filter: blur(40px) saturate(140%);
+          border-right: 1px solid rgba(255, 255, 255, 0.08);
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        "
+      >
+        <span
+          style="
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: repeating-linear-gradient(
+              0deg,
+              rgba(255, 255, 255, 0.025) 0 1px,
+              transparent 1px 3px
+            );
+          "
+          aria-hidden="true"
+        ></span>
+
+        <!-- traffic lights -->
+        <div
+          style="display: flex; gap: 8px; padding: 18px 20px 0"
+          aria-hidden="true"
+        >
+          <span
+            style="
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              background: #ff5f57;
+            "
+          ></span>
+          <span
+            style="
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              background: #febc2e;
+            "
+          ></span>
+          <span
+            style="
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              background: #28c840;
+            "
+          ></span>
+        </div>
+
+        <!-- dithered wordmark -->
+        <div style="position: relative; padding: 22px 20px 6px">
+          <div
+            style="
+              font-family: Silkscreen, monospace;
+              font-weight: 700;
+              font-size: 30px;
+              line-height: 1;
+              letter-spacing: 0.02em;
+              background-image: repeating-conic-gradient(
+                #ffb47a 0 25%,
+                #e2502e 0 50%
+              );
+              background-size: 2px 2px;
+              -webkit-background-clip: text;
+              background-clip: text;
+              color: transparent;
+            "
+          >
+            ANTIMATTER
+          </div>
+          <div
+            style="
+              margin-top: 10px;
+              font-size: 11px;
+              color: rgba(230, 228, 222, 0.6);
+            "
+          >
+            v0.9.4 · studio · zsh
+          </div>
+        </div>
+
+        <!-- command line search -->
+        <div
+          style="
+            position: relative;
+            margin: 14px 16px 4px;
+            display: flex;
+            align-items: center;
+            height: 34px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 12px;
+          "
+        >
+          <span
+            style="
+              height: 100%;
+              display: flex;
+              align-items: center;
+              padding: 0 9px;
+              background: #e6e4de;
+              color: #0a0a0c;
+              font-weight: 600;
+            "
+            >:</span
+          >
+          <span
+            style="flex: 1; padding: 0 10px; color: rgba(230, 228, 222, 0.6)"
+            >open file, host, tool…</span
+          >
+          <span style="padding: 0 10px; color: rgba(230, 228, 222, 0.6)"
+            >⌘K</span
+          >
+        </div>
+
+        <!-- section -->
+        <div
+          style="
+            position: relative;
+            display: flex;
+            gap: 6px;
+            padding: 18px 20px 8px;
+            font-size: 11px;
+            color: rgba(230, 228, 222, 0.6);
+            white-space: nowrap;
+            overflow: hidden;
+          "
+        >
+          <span>┌─</span><span style="color: #e6e4de">WORKSPACE</span
+          ><span style="flex: 1; overflow: hidden">──────────────────────</span
+          ><span>~</span>
+        </div>
+        <div
+          style="
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 0 12px;
+            font-size: 13px;
+          "
+        >
+          <button
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 32px;
+              padding: 0 8px;
+              background: #e6e4de;
+              color: #0a0a0c;
+              font-weight: 600;
+            "
+          >
+            <span style="opacity: 0.6">01</span
+            ><span style="flex: 1">terminal</span
+            ><span style="font-size: 10px">● zsh</span>
+          </button>
+          <button
+            class="row"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 32px;
+              padding: 0 8px;
+            "
+          >
+            <span style="color: rgba(230, 228, 222, 0.45)">02</span
+            ><span style="flex: 1">ssh prod-db</span
+            ><span style="font-size: 10px; color: #7ee2a8">live</span>
+          </button>
+        </div>
+
+        <div
+          style="
+            position: relative;
+            display: flex;
+            gap: 6px;
+            padding: 18px 20px 8px;
+            font-size: 11px;
+            color: rgba(230, 228, 222, 0.6);
+            white-space: nowrap;
+            overflow: hidden;
+          "
+        >
+          <span>├─</span><span style="color: #e6e4de">TOOLS</span
+          ><span style="flex: 1; overflow: hidden"
+            >──────────────────────────</span
+          ><span>06</span>
+        </div>
+        <div
+          style="
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 0 12px;
+            font-size: 13px;
+          "
+        >
+          <button
+            class="row"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 30px;
+              padding: 0 8px;
+            "
+          >
+            <span style="color: rgba(230, 228, 222, 0.45)">03</span
+            ><span style="flex: 1">files</span
+            ><span style="font-size: 11px; color: rgba(230, 228, 222, 0.45)"
+              >⌘3</span
+            >
+          </button>
+          <button
+            class="row"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 30px;
+              padding: 0 8px;
+            "
+          >
+            <span style="color: rgba(230, 228, 222, 0.45)">04</span
+            ><span style="flex: 1">system</span
+            ><span style="font-size: 11px; color: #ff9a5a; letter-spacing: -1px"
+              >░▒▓█▓▒▓█</span
+            >
+          </button>
+          <button
+            class="row"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 30px;
+              padding: 0 8px;
+            "
+          >
+            <span style="color: rgba(230, 228, 222, 0.45)">05</span
+            ><span style="flex: 1">connections</span
+            ><span style="font-size: 11px; color: rgba(230, 228, 222, 0.45)"
+              >⌘5</span
+            >
+          </button>
+          <button
+            class="row"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 30px;
+              padding: 0 8px;
+            "
+          >
+            <span style="color: rgba(230, 228, 222, 0.45)">06</span
+            ><span style="flex: 1">browser</span
+            ><span style="font-size: 11px; color: rgba(230, 228, 222, 0.45)"
+              >⌘6</span
+            >
+          </button>
+          <button
+            class="row"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 30px;
+              padding: 0 8px;
+            "
+          >
+            <span style="color: rgba(230, 228, 222, 0.45)">07</span
+            ><span style="flex: 1">messages</span
+            ><span
+              style="
+                font-size: 10px;
+                padding: 1px 5px;
+                background: #ff9a5a;
+                color: #0a0a0c;
+                font-weight: 600;
+              "
+              >3 NEW</span
+            >
+          </button>
+          <button
+            class="row"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              height: 30px;
+              padding: 0 8px;
+            "
+          >
+            <span style="color: rgba(230, 228, 222, 0.45)">08</span
+            ><span style="flex: 1">repo radar</span
+            ><span style="font-size: 11px; color: rgba(230, 228, 222, 0.45)"
+              >⌘8</span
+            >
+          </button>
+        </div>
+
+        <div
+          style="
+            position: relative;
+            display: flex;
+            gap: 6px;
+            padding: 18px 20px 8px;
+            font-size: 11px;
+            color: rgba(230, 228, 222, 0.6);
+            white-space: nowrap;
+            overflow: hidden;
+          "
+        >
+          <span>└─</span><span style="color: #e6e4de">MACHINE</span
+          ><span style="flex: 1; overflow: hidden"
+            >─────────────────────────</span
+          ><span>4d</span>
+        </div>
+        <div
+          style="
+            position: relative;
+            display: grid;
+            grid-template-columns: 40px minmax(0, 1fr) 40px;
+            row-gap: 2px;
+            padding: 0 20px;
+            font-size: 12px;
+            align-items: center;
+          "
+        >
+          <span
+            style="
+              height: 26px;
+              display: flex;
+              align-items: center;
+              color: rgba(230, 228, 222, 0.6);
+            "
+            >cpu</span
+          ><span style="color: #ff9a5a; letter-spacing: -1px"
+            >██████▓▒░░░░░</span
+          ><span style="text-align: right">61%</span>
+          <span
+            style="
+              height: 26px;
+              display: flex;
+              align-items: center;
+              color: rgba(230, 228, 222, 0.6);
+            "
+            >mem</span
+          ><span style="color: #9db4ff; letter-spacing: -1px"
+            >████▓▒░░░░░░░</span
+          ><span style="text-align: right">38%</span>
+          <span
+            style="
+              height: 26px;
+              display: flex;
+              align-items: center;
+              color: rgba(230, 228, 222, 0.6);
+            "
+            >disk</span
+          ><span style="color: #7ee2a8; letter-spacing: -1px"
+            >████████▓▒░░░</span
+          ><span style="text-align: right">72%</span>
+        </div>
+
+        <div style="flex: 1"></div>
+
+        <!-- tmux-style status line -->
+        <div
+          style="
+            position: relative;
+            display: flex;
+            align-items: stretch;
+            height: 26px;
+            font-size: 11px;
+            font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+          "
+        >
+          <span
+            style="
+              display: flex;
+              align-items: center;
+              padding: 0 10px;
+              background: #ff9a5a;
+              color: #0a0a0c;
+            "
+            >NORMAL</span
+          >
+          <span
+            style="
+              display: flex;
+              align-items: center;
+              padding: 0 10px;
+              background: rgba(255, 255, 255, 0.1);
+            "
+            >studio</span
+          >
+          <span style="flex: 1"></span>
+          <span
+            style="
+              display: flex;
+              align-items: center;
+              padding: 0 10px;
+              color: rgba(230, 228, 222, 0.7);
+              font-weight: 400;
+            "
+            >cpu 61%</span
+          >
+          <span
+            style="
+              display: flex;
+              align-items: center;
+              padding: 0 10px;
+              background: #e6e4de;
+              color: #0a0a0c;
+            "
+            >22:32</span
+          >
+        </div>
+      </nav>
+
+      <!-- right area -->
+      <div
+        style="
+          position: absolute;
+          left: 300px;
+          right: 0;
+          top: 0;
+          height: 52px;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          padding: 0 18px;
+        "
+      >
+        <button
+          style="
+            height: 30px;
+            padding: 0 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.25);
+          "
+        >
+          [ context ]
+        </button>
+      </div>
+      <div
+        style="
+          position: absolute;
+          left: 300px;
+          right: 0;
+          top: 52px;
+          bottom: 0;
+          padding: 16px 24px;
+          font-size: 14px;
+        "
+      >
+        <div style="display: inline-flex; align-items: center; height: 30px">
+          <span style="background: rgba(10, 12, 20, 0.7); padding: 6px 12px"
+            >projectionist@studio</span
+          >
+          <span style="background: #9db4ff; color: #0b1222; padding: 6px 12px"
+            >~</span
+          >
+          <span
+            style="
+              margin-left: 6px;
+              width: 8px;
+              height: 18px;
+              background: #e6e4de;
+            "
+          ></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fluted Smoke</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg
+      class="wallpaper"
+      role="img"
+      aria-label="Fluted Smoke background"
+      viewBox="0 0 1280 800"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <foreignObject width="1280" height="800">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="artwork">
+          <div class="base"></div>
+          <div class="glass">
+            <div class="smoke"></div>
+            <div class="graphite"></div>
+            <div class="ember"></div>
+            <div class="light"></div>
+          </div>
+          <div class="flutes">
+            <div class="refraction">
+              <div class="smoke"></div>
+              <div class="graphite"></div>
+              <div class="ember"></div>
+              <div class="light"></div>
+            </div>
+          </div>
+          <div class="ridges"></div>
+          <svg width="1280" height="800" class="grain" aria-hidden="true"
+            ><filter id="fluted-smoke-grain"
+              ><feTurbulence
+                type="fractalNoise"
+                baseFrequency=".85"
+                numOctaves="2"
+                stitchTiles="stitch" /><feColorMatrix
+                type="saturate"
+                values="0" /></filter
+            ><rect width="1280" height="800" filter="url(#fluted-smoke-grain)"
+          /></svg>
+          <div class="tint"></div>
+        </div>
+      </foreignObject>
+    </svg>
+  </body>
+</html>

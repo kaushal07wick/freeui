@@ -2,6 +2,7 @@ import { copyFile, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { nativeCatalog } from "../../apps/docs/src/examples/native-catalog.ts";
+import { prepareGhostboardMarks } from "../../collections/ghostboard-marks/prepare.mjs";
 import { reactCatalog } from "../../apps/docs/src/examples/react-catalog.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -12,6 +13,7 @@ await mkdir(output);
 for (const item of nativeCatalog) {
   await cp(join(publicDir, "lab", item.slug), join(output, item.slug), { recursive: true });
 }
+await prepareGhostboardMarks(output);
 for (const item of reactCatalog) {
   const target = join(output, item.slug);
   const source = join(root, item.sourceDir ?? "packages/react/src/components");

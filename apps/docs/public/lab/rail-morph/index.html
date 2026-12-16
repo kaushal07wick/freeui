@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rail morph</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="app"
+      style="
+        width: 100%;
+        height: max(100svh, 640px);
+        position: relative;
+        overflow: hidden;
+        font-family: Geist, system-ui, sans-serif;
+        color: #f0faf8;
+      "
+    >
+      <div style="position: absolute; inset: 0" aria-hidden="true">
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #030c0c, #061716);
+          "
+        ></div>
+        <div
+          style="
+            position: absolute;
+            left: -80px;
+            top: 200px;
+            width: 1440px;
+            height: 1440px;
+            border-radius: 50%;
+            background: radial-gradient(
+              circle,
+              rgba(20, 184, 166, 0.42),
+              transparent 68%
+            );
+            filter: blur(30px);
+            opacity: 1;
+          "
+        ></div>
+        <div
+          style="
+            position: absolute;
+            left: 780px;
+            top: 280px;
+            width: 840px;
+            height: 840px;
+            border-radius: 50%;
+            background: radial-gradient(
+              circle,
+              rgba(110, 231, 200, 0.22),
+              transparent 68%
+            );
+            filter: blur(30px);
+            opacity: 1;
+          "
+        ></div>
+        <div
+          style="
+            position: absolute;
+            left: -320px;
+            top: -340px;
+            width: 840px;
+            height: 840px;
+            border-radius: 50%;
+            background: radial-gradient(
+              circle,
+              rgba(30, 64, 175, 0.18),
+              transparent 68%
+            );
+            filter: blur(30px);
+            opacity: 1;
+          "
+        ></div>
+        <svg
+          width="1280"
+          height="800"
+          style="
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0.16;
+            mix-blend-mode: overlay;
+          "
+          aria-hidden="true"
+        >
+          <filter id="g">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".85"
+              numOctaves="2"
+              stitchTiles="stitch"
+            />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="1280" height="800" filter="url(#g)" />
+        </svg>
+      </div>
+      <div
+        style="
+          position: absolute;
+          left: 20px;
+          top: 18px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          z-index: 3;
+        "
+      >
+        <span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f57;
+          "
+          aria-hidden="true"
+        ></span
+        ><span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #febc2e;
+          "
+          aria-hidden="true"
+        ></span
+        ><span
+          style="
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #28c840;
+          "
+          aria-hidden="true"
+        ></span>
+        <button
+          aria-label="Collapse sidebar"
+          data-on="toggle"
+          style="
+            margin-left: 14px;
+            width: 30px;
+            height: 26px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+          "
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4.5" width="18" height="15" rx="3.5" />
+            <path d="M9 4.5v15" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- edge-to-edge sidebar, below traffic lights -->
+      <nav
+        aria-label="Workspace"
+        class="side"
+        style="
+          position: absolute;
+          left: 0;
+          top: 52px;
+          bottom: 0;
+          box-sizing: border-box;
+          border-radius: 0 22px 0 0;
+          overflow: hidden;
+          background: linear-gradient(
+            90deg,
+            rgba(6, 22, 22, 0.6),
+            rgba(6, 22, 22, 0.42)
+          );
+          backdrop-filter: blur(40px) saturate(180%);
+          -webkit-backdrop-filter: blur(40px) saturate(180%);
+          box-shadow:
+            inset -1px 0 0 rgba(255, 255, 255, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.14);
+          padding: 12px 0;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        "
+      >
+        <div class="it" style="height: 44px; margin-bottom: 6px">
+          <span
+            style="
+              width: 22px;
+              height: 22px;
+              flex: none;
+              margin-left: -1px;
+              border-radius: 50%;
+              background: radial-gradient(
+                circle at 32% 28%,
+                #fff 0 6%,
+                #b5f5e6 14%,
+                #2dd4bf 50%,
+                #0f5f59
+              );
+            "
+            aria-hidden="true"
+          ></span>
+          <span
+            class="lbl"
+            style="
+              font-size: 14.5px;
+              font-weight: 600;
+              letter-spacing: -0.02em;
+              color: #fff;
+            "
+            >antimatter</span
+          >
+        </div>
+
+        <div style="position: relative; height: 24px; margin: 4px 0">
+          <span
+            class="secT"
+            style="
+              position: absolute;
+              left: 24px;
+              top: 6px;
+              font-family: Silkscreen, monospace;
+              font-size: 8px;
+              letter-spacing: 0.14em;
+              color: rgba(240, 250, 248, 0.5);
+              white-space: nowrap;
+            "
+            >SESSIONS</span
+          >
+          <span
+            class="secL"
+            style="
+              position: absolute;
+              left: 22px;
+              right: 22px;
+              top: 12px;
+              height: 1px;
+              background: rgba(255, 255, 255, 0.14);
+            "
+          ></span>
+        </div>
+        <button
+          class="it"
+          style="
+            color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+          "
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#FF9A7A"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 17l5-5-5-5M13 18h6" /></svg
+          ><span class="lbl" style="flex: 1">zsh</span
+          ><span
+            class="lbl"
+            style="
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 10px;
+              opacity: 0.6;
+              padding-right: 12px;
+            "
+            >⌘1</span
+          >
+        </button>
+        <button class="it">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#6EE7C8"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 17l5-5-5-5M13 18h6" /></svg
+          ><span class="lbl" style="flex: 1">npm run dev</span
+          ><span
+            class="lbl"
+            style="
+              font-family: &quot;Geist Mono&quot;, monospace;
+              font-size: 10px;
+              opacity: 0.6;
+              padding-right: 12px;
+            "
+            >:3000</span
+          >
+        </button>
+
+        <div style="position: relative; height: 24px; margin: 8px 0 4px">
+          <span
+            class="secT"
+            style="
+              position: absolute;
+              left: 24px;
+              top: 6px;
+              font-family: Silkscreen, monospace;
+              font-size: 8px;
+              letter-spacing: 0.14em;
+              color: rgba(240, 250, 248, 0.5);
+              white-space: nowrap;
+            "
+            >TOOLS</span
+          >
+          <span
+            class="secL"
+            style="
+              position: absolute;
+              left: 22px;
+              right: 22px;
+              top: 12px;
+              height: 1px;
+              background: rgba(255, 255, 255, 0.14);
+            "
+          ></span>
+        </div>
+        <button class="it">
+          <span
+            class="hov"
+            style="
+              position: absolute;
+              inset: 0;
+              border-radius: 12px;
+              background: rgba(255, 255, 255, 0.08);
+            "
+            aria-hidden="true"
+          ></span
+          ><svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#7CB6FF"
+            stroke-width="1.9"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            style="position: relative"
+          >
+            <path
+              d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"
+            /></svg
+          ><span class="lbl" style="position: relative">Files</span>
+        </button>
+        <button class="it">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#4ADE80"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12h4l3-7 4 14 3-7h4" /></svg
+          ><span class="lbl">System</span>
+        </button>
+        <button class="it">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#B9A4FF"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 15l6-6M10.5 6.5l1-1a4 4 0 0 1 5.7 5.7l-1 1M13.5 17.5l-1 1a4 4 0 0 1-5.7-5.7l1-1"
+            /></svg
+          ><span class="lbl">Connections</span>
+        </button>
+        <button class="it">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#5EE3F5"
+            stroke-width="1.9"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="8.5" />
+            <path
+              d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5S9.7 5.9 12 3.5z"
+            /></svg
+          ><span class="lbl">Browser</span>
+        </button>
+        <button class="it">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#F99AC8"
+            stroke-width="1.9"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.4A8 8 0 1 1 20 12z"
+            /></svg
+          ><span
+            style="
+              position: absolute;
+              left: 32px;
+              top: 9px;
+              width: 7px;
+              height: 7px;
+              border-radius: 50%;
+              background: #ff7a6a;
+              box-shadow: 0 0 0 2px rgba(6, 22, 22, 0.9);
+            "
+            aria-hidden="true"
+          ></span
+          ><span class="lbl" style="flex: 1">Messages</span
+          ><span
+            class="lbl"
+            style="
+              font-size: 11px;
+              padding: 1px 7px;
+              margin-right: 12px;
+              border-radius: 9px;
+              background: rgba(255, 255, 255, 0.14);
+            "
+            >3</span
+          >
+        </button>
+        <button class="it">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#FCD34D"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="6" cy="6" r="2" />
+            <circle cx="18" cy="6" r="2" />
+            <circle cx="12" cy="18" r="2" />
+            <path d="M6 8v1a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 12v4" /></svg
+          ><span class="lbl">Repo Radar</span>
+        </button>
+
+        <div style="flex: 1"></div>
+        <div class="it" style="height: 48px">
+          <span
+            style="
+              width: 24px;
+              height: 24px;
+              flex: none;
+              margin-left: -2px;
+              border-radius: 8px;
+              background: linear-gradient(140deg, #2dd4bf, #0ea5e9);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 11px;
+              font-weight: 600;
+              color: #04201f;
+            "
+            aria-hidden="true"
+            >K</span
+          >
+          <span
+            class="lbl"
+            style="display: flex; flex-direction: column; gap: 1px"
+            ><span style="font-size: 12.5px; font-weight: 500; color: #fff"
+              >studio</span
+            ><span
+              style="
+                font-family: &quot;Geist Mono&quot;, monospace;
+                font-size: 10px;
+                color: rgba(240, 250, 248, 0.55);
+              "
+              >cpu 61% · up 4d</span
+            ></span
+          >
+        </div>
+      </nav>
+
+      <!-- tooltip shown on collapsed hover -->
+      <div
+        class="tip"
+        style="
+          position: absolute;
+          left: 78px;
+          top: 280px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          height: 32px;
+          padding: 0 12px;
+          border-radius: 10px;
+          background: rgba(10, 30, 30, 0.75);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            0 10px 24px rgba(0, 0, 0, 0.35);
+          font-size: 12.5px;
+          z-index: 4;
+        "
+      >
+        Files<span
+          style="
+            font-family: &quot;Geist Mono&quot;, monospace;
+            font-size: 10.5px;
+            color: rgba(240, 250, 248, 0.55);
+          "
+          >⌘3</span
+        >
+      </div>
+
+      <div
+        class="main"
+        style="
+          position: absolute;
+          right: 18px;
+          top: 60px;
+          bottom: 16px;
+          font-family: &quot;Geist Mono&quot;, monospace;
+          font-size: 13.5px;
+          line-height: 1.8;
+          color: rgba(240, 250, 248, 0.86);
+        "
+      >
+        <div><span style="color: #ff9a7a">❯</span> docker compose up -d</div>
+        <div style="color: rgba(240, 250, 248, 0.6)">[+] Running 3/3</div>
+        <div>
+          <span style="color: #6ee7c8">✔</span> Container antimatter-db
+          <span style="color: rgba(240, 250, 248, 0.5)">Started</span>
+        </div>
+        <div>
+          <span style="color: #6ee7c8">✔</span> Container antimatter-cache
+          <span style="color: rgba(240, 250, 248, 0.5)">Started</span>
+        </div>
+        <div>
+          <span style="color: #6ee7c8">✔</span> Container antimatter-api
+          <span style="color: rgba(240, 250, 248, 0.5)">Started</span>
+        </div>
+        <div>
+          <span style="color: #ff9a7a">❯</span>
+          <span
+            style="
+              display: inline-block;
+              width: 8px;
+              height: 16px;
+              vertical-align: -3px;
+              background: #f0faf8;
+            "
+          ></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
