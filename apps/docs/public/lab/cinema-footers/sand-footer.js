@@ -88,6 +88,7 @@
   const footer = document.querySelector("[data-footer-interactive]");
   if (!footer) return;
   const canvas = footer.querySelector(".footer-sand-canvas");
+  const rakeControl = footer.querySelector(".sand-rake");
   const day =
     footer.querySelector(".footer-art .hero-day") ||
     footer.querySelector(".footer-art img");
@@ -564,8 +565,10 @@
   function sync() {
     running = visible && !document.hidden && !reduce.matches;
     footer.dataset.sceneRunning = String(running);
+    const interactive = running && initialize();
+    if (rakeControl) rakeControl.hidden = !interactive;
     if (!running) stop();
-    else if (initialize()) {
+    else if (interactive) {
       dirty = true;
       schedule();
     }
@@ -573,11 +576,11 @@
   function rake(event) {
     if (!running || event.target?.closest("a,button") || !initialize()) return;
     const rect = footer.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const u = (event.clientX - rect.left) / rect.width,
-      screenY =
-        ((0.5 - (event.clientY - rect.top) / rect.height) * 2 * rect.height) /
-        rect.width;
+    if (rect.width && rect.height)
+      rakeAt((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height, rect);
+  }
+  function rakeAt(u, yFraction, rect) {
+    const screenY = (0.5 - yFraction) * 2 * rect.height / rect.width;
     const depth = (3 * rect.height) / rect.width;
     let z = -screenY / 0.65,
       v = (0.7 - z / depth) / 0.82;
@@ -639,6 +642,30 @@
       schedule();
     }
   }
+  if (rakeControl) {
+    let x = 0.5, y = 0.7;
+    rakeControl.addEventListener("focus", () => { lastStroke = null; });
+    rakeControl.addEventListener("blur", () => { lastStroke = null; });
+    rakeControl.addEventListener("click", () => {
+      if (!running || !ready) return;
+      lastStroke = null;
+      rakeAt(x, y, footer.getBoundingClientRect());
+    });
+    rakeControl.addEventListener("keydown", event => {
+      if (!running || !ready) return;
+      switch (event.key) {
+        case "ArrowLeft": x = Math.max(0.08, x - 0.03); break;
+        case "ArrowRight": x = Math.min(0.92, x + 0.03); break;
+        case "ArrowUp": y = Math.max(0.08, y - 0.03); break;
+        case "ArrowDown": y = Math.min(0.92, y + 0.03); break;
+        default: return;
+      }
+      event.preventDefault();
+      rakeControl.style.left = x * 100 + "%";
+      rakeControl.style.top = y * 100 + "%";
+      rakeAt(x, y, footer.getBoundingClientRect());
+    });
+  }
   footer.addEventListener("pointermove", rake, { passive: true });
   footer.addEventListener("pointerdown", rake, { passive: true });
   footer.addEventListener("pointerup", () => (lastStroke = null));
@@ -661,6 +688,7 @@
   });
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
+    if (rakeControl) rakeControl.hidden = true;
     ready = false;
     stop();
     program = buffer = indices = grainBuffer = null;

@@ -116,3 +116,20 @@ test('film mosaic opens on the Shibuya artwork and can change under reduced moti
   await board.press('ArrowLeft');
   await expect(board.getByRole('heading')).toHaveText('After dark in Shibuya.');
 });
+test("the illuminated wordmark can replay from the keyboard", async ({page}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("lab/illuminated-wordmark/index.html");
+  const wordmark = page.getByRole("button", { name: "Illuminate the Reel Index wordmark" });
+  await expect(wordmark).toBeDisabled();
+  await wordmark.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.fonts.ready);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(wordmark).toBeEnabled();
+  await page.getByRole("link").last().focus();
+  await page.keyboard.press("Tab");
+  await expect(wordmark).toBeFocused();
+  const image = () => wordmark.locator("canvas").evaluate(el => el.toDataURL());
+  const resting = await image();
+  await page.keyboard.press("Enter");
+  await expect.poll(image).not.toBe(resting);
+});

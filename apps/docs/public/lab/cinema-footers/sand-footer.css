@@ -22,6 +22,21 @@ body { margin: 0; }
   text-underline-offset: .3em;
 }
 .sand-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sand-rake {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  color: white;
+  background: #24170f;
+  border: 1px solid #fff5df;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+.sand-rake:focus-visible { opacity: 1; outline: 2px solid white; outline-offset: 2px; }
 .footer-art .hero-night { opacity: 0; }
 @media (prefers-color-scheme: dark) { .footer-art .hero-night { opacity: 1; } }
 .footer-art {

@@ -171,7 +171,6 @@ h2 {
   margin-top: 20px;
   min-height: 300px;
   cursor: crosshair;
-  outline: 0;
 }
 .rfig svg {
   position: absolute;

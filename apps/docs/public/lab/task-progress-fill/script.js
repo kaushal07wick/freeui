@@ -123,4 +123,5 @@ lgd.addEventListener("focusin", (e) =>
 );
 lgd.addEventListener("focusout", () => highlightTask(null));
 tp.addEventListener("dblclick", intro);
+tp.querySelector(".replay").addEventListener("click", intro);
 intro();

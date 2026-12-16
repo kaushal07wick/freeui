@@ -156,7 +156,6 @@ h1 {
   margin-top: 10px;
   touch-action: none;
   cursor: crosshair;
-  outline: 0;
 }
 .fig svg {
   position: absolute;

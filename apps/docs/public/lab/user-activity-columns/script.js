@@ -32,7 +32,7 @@ cols.insertAdjacentHTML(
   "beforeend",
   UA.map(
     ([m, c, s], i) =>
-      `<div class="uc" data-s="${s}" style="--c:${C[c]}"><i class="cap" style="bottom:calc(100% - 138px)"></i><i class="up gloss${c === "P" ? " str" : ""}"></i><i class="gh${c === "P" ? " str" : ""}"></i><em>${m}</em></div>`,
+      `<div class="uc" tabindex="0" role="img" data-s="${s}" style="--c:${C[c]}"><i class="cap" style="bottom:calc(100% - 138px)"></i><i class="up gloss${c === "P" ? " str" : ""}"></i><i class="gh${c === "P" ? " str" : ""}"></i><em>${m}</em></div>`,
   ).join(""),
 );
 lg.innerHTML = [
@@ -53,6 +53,7 @@ function drawAct(seed) {
     Math.min(10.4, +vary(v, seed, i, 0.18).toFixed(1)),
   );
   [...cols.querySelectorAll(".uc")].forEach((u, i) => {
+    u.setAttribute("aria-label", `${UA[i][0]} · ${UA[i][2]} · ${uaVals[i].toFixed(1)}k`);
     const h = 138 - yOf(uaVals[i]);
     setTimeout(
       () => {
@@ -65,8 +66,7 @@ function drawAct(seed) {
     );
   });
 }
-cols.addEventListener("pointerover", (e) => {
-  const u = e.target.closest(".uc");
+function showColumn(u) {
   if (!u) {
     tip.classList.remove("show");
     return;
@@ -74,12 +74,18 @@ cols.addEventListener("pointerover", (e) => {
   const i = [...cols.querySelectorAll(".uc")].indexOf(u);
   const r = u.getBoundingClientRect(),
     br = ua.getBoundingClientRect();
-  tip.textContent = `${UA[i][0]} · ${UA[i][2]} · ${uaVals[i].toFixed(1)}k`;
+  tip.textContent = u.getAttribute("aria-label");
   tip.style.left = r.left - br.left + r.width / 2 + "px";
   tip.style.top = yOf(uaVals[i]) - 22 + "px";
   tip.classList.add("show");
+}
+cols.addEventListener("pointerover", e => showColumn(e.target.closest(".uc")));
+cols.addEventListener("pointerleave", () => showColumn(cols.querySelector(".uc:focus")));
+cols.addEventListener("focusin", e => showColumn(e.target.closest(".uc")));
+cols.addEventListener("focusout", () => showColumn(null));
+cols.addEventListener("keydown", e => {
+  if (e.key === "Escape") showColumn(null);
 });
-cols.addEventListener("pointerleave", () => tip.classList.remove("show"));
 lg.addEventListener("pointerover", (e) => {
   const s = e.target.closest("span");
   ua.classList.toggle("f", !!s);

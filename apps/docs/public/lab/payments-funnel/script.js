@@ -360,6 +360,7 @@ const panel = $("panel"),
   q = $("q");
 chev.addEventListener("click", () => {
   const c = panel.classList.toggle("closed");
+  panel.querySelector(".iw").inert = c;
   chev.setAttribute("aria-expanded", !c);
   chev.setAttribute("aria-label", c ? "Expand prompt" : "Collapse prompt");
 });

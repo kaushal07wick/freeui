@@ -4,7 +4,7 @@ const designs = [
   ["animated-directory", "Animated directory", "An animated reel and large type frame a film directory."],
   ["folder-index", "Folder index", "A film archive arranged as folders with a large closing wordmark."],
   ["marquee-reveal", "Marquee reveal", "A scrolling film marquee reveals the directory below."],
-  ["illuminated-wordmark", "Illuminated wordmark", "Move the pointer across a wordmark to light up its letters."],
+  ["illuminated-wordmark", "Illuminated wordmark", "Sweep across the wordmark or press it to illuminate its letters."],
   ["blue-timeline", "Blue timeline", "Browse illustrated film and anime cards on a cobalt timeline."],
   ["orange-grid", "Orange grid", "An orange print grid frames the credits. Toggle the grid to see the layout beneath."],
   ["night-horizon", "Night horizon", "A dark horizon closes the page with film credits and a luminous wordmark."],

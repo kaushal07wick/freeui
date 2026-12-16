@@ -4,6 +4,8 @@ import Layout from "../../components/Layout.astro";
 import { AgentSetup } from "../../components/AgentSetup";
 import "../../styles/agent-guide.css";
 ---
-<Layout title="CLI & MCP" description="Connect FreeUI to Claude, Codex or Gemini, run the CLI with npm, or configure a local MCP client." active="agents" parents={[{ label: "Docs", href: base + "/guides/installation/" }]}>
+<Layout title="CLI & MCP" searchTitle="CLI and MCP setup for Claude Code, Codex, and Gemini"
+  description="Run the FreeUI CLI with npx or connect its local MCP server to Claude Code, Codex, or Gemini CLI to find components and read their source."
+  active="agents" parents={[{ label: "Docs", href: base + "/guides/installation/" }]}>
   <AgentSetup client:load />
 </Layout>

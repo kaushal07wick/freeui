@@ -17,7 +17,9 @@ const viewer = "variants" in item
   ? { slug: item.slug, native: item, ...await nativeFiles(item) }
   : { slug: item.slug, ...await componentFiles(item) };
 ---
-<Layout title={item.name} description={item.description} active="library" parents={parents}>
+<Layout title={item.name} searchTitle={item.name + ("variants" in item ? " – HTML component" : " – React component")}
+  description={item.description} component topics={[item.category, ...("keywords" in item ? item.keywords ?? [] : [])]}
+  previewSlug={"variants" in item ? item.slug : undefined} active="library" parents={parents}>
   <Collection slug={item.slug}>
     <header class="component-intro">
       {item.category === "Marks" && <a href={browseHref(item)} class="mark-return">← All marks</a>}

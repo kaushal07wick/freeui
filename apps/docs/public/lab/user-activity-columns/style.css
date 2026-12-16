@@ -227,14 +227,14 @@ h2 {
 .gh.str {
   --c: light-dark(#e9e9ee, #2a2d37);
 }
-.uc:hover .up,
-.uc:hover .cap {
+.uc:is(:hover, :focus-visible) .up,
+.uc:is(:hover, :focus-visible) .cap {
   transform: translateY(-6px);
 }
-.uc:hover .gh {
+.uc:is(:hover, :focus-visible) .gh {
   background: light-dark(#e7e8ee, #2a2d37);
 }
-.cols:hover .uc:not(:hover) .up {
+.cols:is(:hover, :focus-within) .uc:not(:hover, :focus-visible) .up {
   opacity: 0.55;
 }
 .up {

@@ -4,7 +4,7 @@ import ExampleGallery from "../../components/ExampleGallery.astro";
 import Layout from "../../components/Layout.astro";
 import { base, markGallery, marks } from "../../site";
 ---
-<Layout title={markGallery.name} description={markGallery.description} active="library" parents={[{ label: "Components", href: base + "/components/" }]}>
+<Layout title={markGallery.name} searchTitle="Animated ASCII and Braille marks" previewSlug={marks[0].slug} description={markGallery.description} active="library" parents={[{ label: "Components", href: base + "/components/" }]}>
   <Collection slug={markGallery.slug}>
     <header class="component-heading">
       <h1 id="library-title" tabindex="-1">{markGallery.name}</h1>

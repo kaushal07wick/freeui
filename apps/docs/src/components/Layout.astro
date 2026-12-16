@@ -9,11 +9,33 @@ import "@kaushal1234/freeui/styles.css";
 import { base, coffeeUrl, repo, tabIcon, wordmark } from "../site";
 interface Props {
   title: string;
+  searchTitle?: string;
   description: string;
+  canonicalPath?: string;
+  topics?: readonly string[];
+  previewSlug?: string;
+  component?: boolean;
   active: "library" | "guides" | "agents";
   parents?: { label: string; href: string }[];
 }
-const { title, description, active, parents = [] } = Astro.props;
+const { title, searchTitle = title, description, active, parents = [], canonicalPath,
+  topics = [], previewSlug, component = false } = Astro.props;
+const pageTitle = `${searchTitle} · FreeUI`;
+const pageUrl = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
+const home = new URL(base + "/", Astro.site).href;
+const shareImage = new URL(base + (previewSlug ? `/previews/${previewSlug}.webp` : "/freeui-social.jpg"), Astro.site);
+const shareImageAlt = previewSlug ? `Preview of ${title} from FreeUI` : "FreeUI wordmark on a blue shop shutter, with the caption “Open-source UI components”.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": home + "#website", url: home, name: "FreeUI", inLanguage: "en" },
+    { "@type": active === "library" && !component ? "CollectionPage" : "WebPage",
+      url: pageUrl.href, name: searchTitle, description, image: shareImage.href, inLanguage: "en",
+      isPartOf: { "@id": home + "#website" },
+      ...(component && { mainEntity: { "@type": "SoftwareSourceCode", name: title, description,
+        codeRepository: repo, keywords: topics, url: pageUrl.href + "#code" } }) },
+  ],
+};
 const currentPage = active === "library" && parents.length === 0 ? "Components" : title;
 // Development pages contain inline CSS that can change after a link was prefetched.
 if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache");
@@ -24,7 +46,26 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
     <ClientRouter fallback="swap" />
     <script is:inline src={base + "/freeui-picker.js"} defer></script>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · FreeUI</title><meta name="description" content={description} />
+    <title>{pageTitle}</title><meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="describedby" type="text/plain" href={base + "/llms.txt"} />
+    <meta name="robots" content="max-image-preview:large" />
+    {topics.length > 0 && <meta name="keywords" content={topics.join(", ")} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FreeUI" />
+    <meta property="og:url" content={pageUrl.href} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage.href} />
+    <meta property="og:image:type" content={previewSlug ? "image/webp" : "image/jpeg"} />
+    {!previewSlug && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage.href} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
     <meta name="page-type" content="software" /><meta name="site-kind" content="software" />
     <link rel="icon" href={tabIcon} type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href={base + "/apple-touch-icon.png"} sizes="180x180" />
@@ -32,7 +73,7 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
   <body data-section={active}>
     <slot name="entrance" />
     <noscript><style is:inline>.shop-entrance[open] { display: none; } body:has(.shop-entrance[open]) { overflow: auto; }</style></noscript>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href={active === "library" ? "#library-title" : "#main"}>Skip to content</a>
     <header class="bar"><nav class="mast" aria-label="Main navigation">
       <div class="mast-brand">
         <a class="brand" data-astro-reload href={base + "/components/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="94" height="26" /></a>
@@ -56,7 +97,7 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
         </a>
       </div>
     </nav></header>
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     {active !== "library" && <SiteFooter />}
   </body>
 </html>

@@ -80,7 +80,7 @@ test("the sand bookmark opens the standalone background", async ({ page }) => {
   await expect(page.frameLocator(".detail-stage iframe").locator("footer")).toBeVisible();
 });
 
-test("sand throws grains on pointer movement and respects reduced motion", async ({ page }) => {
+test("sand can be raked with keys and pointer movement and respects reduced motion", async ({ page }) => {
   await page.addInitScript(() => {
     if (typeof WebGLRenderingContext === "undefined") return;
     const draw = WebGLRenderingContext.prototype.drawArrays;
@@ -106,6 +106,15 @@ test("sand throws grains on pointer movement and respects reduced motion", async
   const canvas = footer.locator("canvas");
   await expect(footer).toHaveAttribute("data-sand-effect", /ready|static/);
   if (await footer.getAttribute("data-sand-effect") === "ready") {
+    for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+    const rake = footer.getByRole("button", { name: /Rake sand/ });
+    await expect(rake).toBeFocused();
+    await page.keyboard.press("Space");
+    for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
+    for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+    await expect(page.locator("html")).toHaveAttribute("data-grains", /^[1-9]\d*$/);
+    await page.reload();
+    await expect(footer).toHaveAttribute("data-sand-effect", "ready");
     const bounds = (await canvas.boundingBox())!;
     await page.mouse.move(bounds.x + bounds.width * .54, bounds.y + bounds.height * .8);
     await page.mouse.move(bounds.x + bounds.width * .68, bounds.y + bounds.height * .8, { steps: 12 });
@@ -116,6 +125,7 @@ test("sand throws grains on pointer movement and respects reduced motion", async
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   await expect(footer).toHaveAttribute("data-scene-running", "false");
   await expect(canvas).toBeHidden();
+  await expect(footer.locator(".sand-rake")).toBeHidden();
   await expect(footer.locator(".hero-night")).toHaveCSS("opacity", "1");
   expect(await footer.locator(".hero-night").evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 });

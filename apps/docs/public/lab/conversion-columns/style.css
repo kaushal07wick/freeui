@@ -188,13 +188,13 @@ h2 {
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.85);
 }
-.cbars:hover .cb:not(:hover) {
+.cbars:is(:hover, :focus-within) .cb:not(:hover, :focus-visible) {
   opacity: 0.45;
 }
-.cb:hover i {
+.cb:is(:hover, :focus-visible) i {
   transform: translateY(-5px);
 }
-.cb:hover em {
+.cb:is(:hover, :focus-visible) em {
   background: var(--ink);
   color: var(--card);
 }

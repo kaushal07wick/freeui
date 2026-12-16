@@ -2,7 +2,7 @@
 import Layout from "../components/Layout.astro";
 import { ShopEntrance } from "../components/ShopEntrance";
 import Collection from "../components/Collection.astro";
-import { shutterFinishes } from "../site";
+import { base, shutterFinishes } from "../site";
 
 export function getStaticPaths() {
   return [
@@ -12,6 +12,8 @@ export function getStaticPaths() {
 }
 const { texture } = Astro.props;
 ---
-<Layout title="Open-source interface parts" description="Try, customize, and copy tactile React components for the web." active="library">
+<Layout title="Open-source React and HTML components" canonicalPath={base + "/"}
+  description="Explore interactive UI components, animated backgrounds, and footers for the web. Preview each design, copy its source, or install it with the FreeUI CLI."
+  topics={["open-source UI components", "React components", "HTML and CSS", "animated backgrounds", "interactive footers"]} active="library">
   <ShopEntrance slot="entrance" client:load texture={texture} oracle={Astro.params.finish === "oracle"} /><Collection />
 </Layout>

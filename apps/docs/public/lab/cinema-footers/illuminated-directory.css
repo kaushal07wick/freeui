@@ -243,3 +243,16 @@
     margin-top: 22px;
   }
 }
+
+button.reel-signature-band {
+  display: block;
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+
+button.reel-signature-band:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}

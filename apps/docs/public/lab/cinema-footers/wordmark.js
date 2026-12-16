@@ -231,10 +231,17 @@
       pointer = null;
       pulse = null;
       introStart = null;
+      if (stage instanceof HTMLButtonElement) stage.disabled = motion.matches;
       build();
     }
 
-    build();
+    function replay() {
+      if (motion.matches) return;
+      introStart = performance.now();
+      requestDraw();
+    }
+
+    reset();
     document.fonts.ready.then(build);
     const observer = new ResizeObserver(resize);
     observer.observe(stage);
@@ -242,14 +249,12 @@
       ([visible]) => {
         if (visible.intersectionRatio < 0.25) return;
         entry.disconnect();
-        if (!motion.matches) {
-          introStart = performance.now();
-          requestDraw();
-        }
+        replay();
       },
       { threshold: 0.25 },
     );
     entry.observe(stage);
+    if (stage instanceof HTMLButtonElement) stage.addEventListener("click", replay);
     stage.addEventListener("pointermove", track);
     stage.addEventListener("pointerdown", track);
     stage.addEventListener("pointerleave", leave);
@@ -261,6 +266,7 @@
       observer.disconnect();
       entry.disconnect();
       cancelAnimationFrame(frame);
+      stage.removeEventListener("click", replay);
       stage.removeEventListener("pointermove", track);
       stage.removeEventListener("pointerdown", track);
       stage.removeEventListener("pointerleave", leave);

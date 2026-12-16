@@ -42,7 +42,7 @@ const CB = [
   ];
 cbars.innerHTML = CB.map(
   ([c], i) =>
-    `<div class="cb" style="--c:${C[c]}" data-i="${i}"><em>0%</em><i class="gloss${c === "P" ? " str" : ""}"></i></div>`,
+    `<div class="cb" tabindex="0" role="img" style="--c:${C[c]}" data-i="${i}"><em>0%</em><i class="gloss${c === "P" ? " str" : ""}"></i></div>`,
 ).join("");
 kp.innerHTML = KP.map(
   ([, u]) =>
@@ -53,6 +53,7 @@ function drawConv(seed) {
   const vals = CB.map(([, v], i) => +vary(v, seed, i).toFixed(1)),
     mx = Math.max(...vals, 8.2);
   [...cbars.children].forEach((b, i) => {
+    b.setAttribute("aria-label", `${stg[i].textContent}: ${fmtC(vals[i])}%`);
     b.querySelector("i").style.height = (vals[i] / mx) * 168 + "px";
     count(
       b.querySelector("em"),
@@ -66,13 +67,13 @@ function drawConv(seed) {
     count(d.querySelector("span"), v, fmtC);
   });
 }
-cbars.addEventListener("pointerover", (e) => {
-  const b = e.target.closest(".cb");
-  stg.forEach((s, j) => s.classList.toggle("on", b && +b.dataset.i === j));
-});
-cbars.addEventListener("pointerleave", () =>
-  stg.forEach((s) => s.classList.remove("on")),
-);
+function highlightStage(bar) {
+  stg.forEach((stage, i) => stage.classList.toggle("on", Boolean(bar && +bar.dataset.i === i)));
+}
+cbars.addEventListener("pointerover", e => highlightStage(e.target.closest(".cb")));
+cbars.addEventListener("pointerleave", () => highlightStage(cbars.querySelector(".cb:focus")));
+cbars.addEventListener("focusin", e => highlightStage(e.target.closest(".cb")));
+cbars.addEventListener("focusout", () => highlightStage(null));
 
 const period = document.querySelector(".period select");
 period.addEventListener("change", () => drawConv(period.selectedIndex));
