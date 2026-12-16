@@ -3,7 +3,7 @@ import Layout from "../../components/Layout.astro";
 import CodeFile from "../../components/CodeFile.astro";
 import { Playground } from "../../components/Playground";
 import { references } from "../../examples";
-import { base, catalog, repo, shutterFinishes, shutterLogo } from "../../site";
+import { base, catalog, repo, shutterFinishes, wordmark } from "../../site";
 
 export function getStaticPaths() {
   return catalog.map(item => ({ params: { slug: item.slug }, props: { item } }));
@@ -20,7 +20,7 @@ const file = (extension: string) => source[`../../../../../packages/react/src/co
       <Playground slug={item.slug} client:load />
       {item.slug === "shop-shutter" && <p>Open the <a href={base + "/"}>storefront</a> or <a href={base + "/oracle/"}>Oracle</a> shutter full screen.</p>}
       <h2>Source files</h2><p>Save both files together and import <code>./{item.symbol}.css</code> alongside the component. Keep the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> with your copy.</p>
-      {item.slug === "shop-shutter" && <p>Use the <a href={shutterLogo} download="freeui-f.svg">FreeUI F mark</a> for <code>sign</code>. For <code>texture</code>, download the <a href={shutterFinishes.Halftone} download>white halftone</a> or the <a href={shutterFinishes.Oracle} download>original Oracle enamel</a>.</p>}
+      {item.slug === "shop-shutter" && <p>Use the <a href={wordmark} download="freeui-wordmark.svg">FreeUI wordmark</a> for <code>sign</code>. For <code>texture</code>, download the <a href={shutterFinishes.Halftone} download>white halftone</a> or the <a href={shutterFinishes.Oracle} download>original Oracle enamel</a>.</p>}
       <CodeFile name={item.symbol + ".tsx"} content={file("tsx")} /><CodeFile name={item.symbol + ".css"} content={file("css")} />
       <h2>Props</h2><div class="table-scroll"><table><thead><tr><th>Prop</th><th>Type</th><th>Behavior</th></tr></thead><tbody>{reference.props.map(([name, type, desc]) => <tr><th scope="row"><code>{name}</code></th><td><code>{type}</code></td><td>{desc}</td></tr>)}</tbody></table></div>
       <h2>Keyboard and accessibility</h2><p>{reference.keyboard}</p>

@@ -57,7 +57,7 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
   .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 650px) {
-  .wrap { width: calc(100% - 36px); } .mast { min-height: 60px; gap: 12px; } .brand { font-size: 22px; gap: 6px; } .brand img { width: 30px; height: 30px; }
+  .wrap { width: calc(100% - 36px); } .mast { min-height: 60px; gap: 12px; } .brand { font-size: 22px; gap: 6px; } .brand img { width: 70px; height: auto; }
   .navlinks { gap: 15px; } .navlinks a, .github { font-size: 13px; } .github { gap: 3px; }
   .catalog-head { align-items: flex-start; flex-direction: column; }
   .search, .search input { width: 100%; } .filters { margin: 15px 0; gap: 1px; } .filters button { padding: 8px 9px; font-size: 12px; }
@@ -130,18 +130,18 @@ body:has(.shop-entrance[open]) { overflow: hidden; }
   border-radius: 2px;
   background: linear-gradient(#e0ebfa, #a8bfdc 44%, #7997bb 86%, #58789f);
 }
-.stage-shop-shutter .fu-shop-slat::before { background-size: auto min(42cqh, 56cqw), cover; }
-.shop-entrance .fu-shop-slat::before { background-size: auto min(46cqw, 35cqh, 270px), cover; }
+.shop-entrance .fu-shop-slat::before { background-size: min(74cqw, 77cqh, 780px) auto, cover; }
 
 .shop-entrance--welcome .fu-shop-door {
-  --mark-size: min(46cqw, 32cqh, 250px);
-  --mark-top: max(8px, calc(50cqh - var(--mark-size) / 2 - 100px));
+  --mark-width: min(74cqw, 73cqh, 750px);
+  --mark-height: calc(var(--mark-width) * 112 / 402);
+  --mark-top: max(8px, calc(50cqh - var(--mark-height) / 2 - 100px));
   display: flex; flex-direction: column; align-items: center;
-  padding-top: calc(var(--mark-top) + var(--mark-size) + clamp(14px, 2.8cqh, 30px));
+  padding-top: calc(var(--mark-top) + var(--mark-height) + clamp(14px, 2.8cqh, 30px));
   gap: clamp(14px, 2.8cqh, 30px);
 }
 .shop-entrance--welcome .fu-shop-slat::before {
-  background-size: var(--mark-size) auto, cover;
+  background-size: var(--mark-width) auto, cover;
   background-position: 50% var(--mark-top), center;
 }
 .shop-entrance--welcome .fu-shop-caption,

@@ -1,6 +1,6 @@
 import { ShopShutter } from "@kaushal07wick/freeui";
 import { useEffect, useRef } from "react";
-import { shutterLogo } from "../site";
+import { wordmark } from "../site";
 
 export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -17,7 +17,7 @@ export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boo
   return (
     <dialog ref={dialog} className={oracle ? "shop-entrance" : "shop-entrance shop-entrance--welcome"} open aria-label="FreeUI shop entrance" onCancel={enter}>
       <h1 className="sr-only" tabIndex={-1}>FreeUI component shop</h1>
-      <ShopShutter sign={shutterLogo} texture={texture} label={oracle ? "Lift to enter" : "Show components"} onOpen={enter}
+      <ShopShutter sign={wordmark} texture={texture} label={oracle ? "Lift to enter" : "Show components"} onOpen={enter}
         caption={oracle ? undefined : <>
           <h2>This shutter is a component, too.</h2>
           <p>Every piece is custom-built, ready to use, and yours to change.<br />
