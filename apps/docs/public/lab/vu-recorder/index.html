@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VU recorder</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="widget recorder" aria-labelledby="recorder-title">
+        <div class="meter-face">
+          <svg viewBox="0 0 400 300" aria-hidden="true" id="vu-scale">
+            <g id="vu-ticks"></g>
+            <text x="200" y="195" text-anchor="middle" class="vu-title">
+              VU
+            </text>
+            <text x="25" y="273" class="vu-label">LEVEL · dB</text>
+            <g id="vu-needle">
+              <line x1="200" y1="270" x2="200" y2="70"></line>
+              <circle cx="200" cy="270" r="4"></circle>
+            </g>
+          </svg>
+        </div>
+        <div class="recorder-controls">
+          <div>
+            <span class="rec-state" id="rec-state"
+              ><i></i><span>READY</span></span
+            >
+            <h2 class="recording-time" id="recorder-title">00:00:00</h2>
+            <p id="recorder-note">Playback demo · Take 3</p>
+          </div>
+          <button
+            class="record-button"
+            id="recorder-toggle"
+            aria-label="Pause recorder animation"
+            aria-pressed="true"
+          >
+            <span></span></button
+          ><button
+            class="rewind"
+            id="recorder-reset"
+            aria-label="Rewind recorder animation"
+          >
+            Rewind ↺
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color-scheme: light;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 12px;
+  font:
+    14px/1.4 Arial,
+    Helvetica,
+    sans-serif;
+  color: #111210;
+  --muted: #777b76;
+  --orange: #f87856;
+  --paper: white;
+}
+main {
+  width: min(100%, 300px);
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 5px;
+}
+button:active {
+  transform: translateY(1px);
+}
+.widget {
+  height: 270px;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 21px;
+  background: var(--paper);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 30px #20262212,
+    0 1px 4px #2026220f;
+}
+.widget > header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.widget > header button {
+  pointer-events: auto;
+}
+.widget h2 {
+  font:
+    500 12px/1.4 Arial,
+    Helvetica,
+    sans-serif;
+  margin: 0;
+}
+.widget header p {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 1px 0 0;
+}
+.weather {
+  isolation: isolate;
+}
+.city-lights {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 87% 76%, #f7ba9c54, transparent 24%),
+    radial-gradient(ellipse at 46% 34%, #ededdf88, transparent 25%),
+    linear-gradient(145deg, #fff, #f6f8f7 70%, #f9d9cc66);
+  transition: opacity 1s;
+}
+.weather[data-rain="false"] .city-lights {
+  background: linear-gradient(145deg, #f4f7ec, #e1ecf5);
+}
+#rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.weather > header,
+.temperature,
+.weather-toggle {
+  position: relative;
+  z-index: 2;
+}
+.temperature {
+  font-size: 62px;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  font-weight: 500;
+  margin: 13px 0 0;
+}
+.weather-toggle {
+  position: absolute;
+  bottom: 17px;
+  left: 21px;
+  right: 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  min-height: 44px;
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.weather-toggle small {
+  font-size: 9px;
+  color: #969b96;
+}
+@media (max-width: 500px) {
+  .widget {
+    height: 280px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

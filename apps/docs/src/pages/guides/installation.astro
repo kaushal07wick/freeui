@@ -10,7 +10,7 @@ const example = 'import { RockerSwitch } from "@kaushal07wick/freeui";\nimport "
       <h2>Install the package</h2><p>Install the release tarball in a project that supports CSS imports.</p>
       <div class="code-head"><strong>Terminal</strong><CopyButton text={install} label="Copy command" client:visible /></div><pre><code>{install}</code></pre>
       <h2>Use a component</h2><p>Import the stylesheet once in your app entry point.</p><div class="code-head"><strong>App.tsx</strong><CopyButton text={example} label="Copy example" client:visible /></div><pre><code>{example}</code></pre>
-      <h2 id="source">Copy the source</h2><p>Choose a component from the <a href={base + "/components/"}>catalog</a>. Each page has the complete TSX and CSS files. Save both, import the CSS file, and import the component from its local path. Include the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> when redistributing the code.</p>
+      <h2 id="source">Copy the source</h2><p>Choose a component from the <a href={base + "/components/"}>catalog</a>. For a React component, save the TSX and CSS files, import the stylesheet, and import the component from its local path. For a Design Labs component, use <strong>Code → Download ZIP</strong>, extract the archive, and open <code>index.html</code>. The ZIP includes its variants and any artwork or fonts. Include the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> when redistributing the code.</p>
       <h2 id="theme">Theming</h2><p>Override the accent and keyboard focus colors on a container or your application root.</p><pre><code>{":root {\n  --fu-accent: #f3ac28;\n  --fu-focus: #346cc2;\n}"}</code></pre>
     </article>
   </div>

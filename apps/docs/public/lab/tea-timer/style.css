@@ -1,0 +1,227 @@
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color-scheme: light;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 12px;
+  font:
+    14px/1.4 Arial,
+    Helvetica,
+    sans-serif;
+  color: #111210;
+  --muted: #777b76;
+  --orange: #f87856;
+  --paper: white;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+main {
+  width: min(100%, 300px);
+}
+button,
+[role="slider"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+[role="slider"]:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 5px;
+}
+button:active {
+  transform: translateY(1px);
+}
+.widget {
+  height: 285px;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 21px;
+  background: var(--paper);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 30px #20262212,
+    0 1px 4px #2026220f;
+}
+.widget > header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.widget > header button {
+  pointer-events: auto;
+}
+.widget h2 {
+  font:
+    500 12px/1.4 Arial,
+    Helvetica,
+    sans-serif;
+  margin: 0;
+}
+.widget header p {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 1px 0 0;
+}
+.pill {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f4f4f2;
+  font-size: 10px;
+  line-height: 1;
+  min-height: 25px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.tea {
+  padding-bottom: 10px;
+}
+.tea-wheel {
+  position: absolute;
+  left: 50%;
+  top: 42px;
+  transform: translateX(-50%);
+  width: 211px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f4f4f2 0 64%, transparent 65%);
+  touch-action: none;
+  cursor: grab;
+}
+.tea-wheel:active {
+  cursor: grabbing;
+}
+.tea-wheel svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.tea-wheel circle,
+.tea-wheel text {
+  transition: fill 0.2s;
+}
+.tea-wheel text {
+  font: 500 12px var(--mono);
+  fill: #34352e;
+}
+.dial-pointer {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 8px solid #111;
+}
+.tea-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  margin: -38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #171914, #0b0d09);
+  box-shadow: 0 6px 11px #0003;
+  transform: rotate(var(--angle, 180deg));
+  pointer-events: none;
+}
+.tea-knob i {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.tea-start {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 32px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  font-size: 9px;
+  color: #8c9187;
+}
+.tea-start:active {
+  transform: translateX(-50%) translateY(1px);
+}
+.tea[data-ready="true"] .tea-knob {
+  animation: tea-ready 0.2s linear 6;
+}
+@keyframes tea-ready {
+  25% {
+    translate: -2px 0;
+  }
+  75% {
+    translate: 2px 0;
+  }
+}
+.pill {
+  position: relative;
+}
+.pill::after {
+  content: "";
+  position: absolute;
+  inset: -10px -3px;
+}
+@media (max-width: 500px) {
+  .widget {
+    height: 285px;
+  }
+  .tea-wheel {
+    width: 225px;
+    top: 40px;
+  }
+  .tea-start {
+    bottom: 4px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.is-asleep * {
+  animation-play-state: paused !important;
+}

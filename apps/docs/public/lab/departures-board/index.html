@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Departures board</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="widget departures" aria-labelledby="departures-title">
+        <header>
+          <h2 id="departures-title"><i class="status-dot"></i>Departures</h2>
+          <button
+            class="clock pill"
+            id="next-trains"
+            aria-label="Show next departures"
+          >
+            07:43
+          </button>
+        </header>
+        <div class="board-labels" aria-hidden="true">
+          <span>Time</span><span>Destination</span><span>Pl</span>
+        </div>
+        <div
+          class="departure-board"
+          id="departure-board"
+          aria-live="polite"
+        ></div>
+        <footer>
+          <span id="next-station">Next: Coimbra · boarding in 19 min</span
+          ><span>Line 3</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

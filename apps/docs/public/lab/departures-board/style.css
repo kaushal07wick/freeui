@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color-scheme: light;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 12px;
+  font:
+    14px/1.4 Arial,
+    Helvetica,
+    sans-serif;
+  color: #111210;
+  --muted: #777b76;
+  --orange: #f87856;
+  --paper: white;
+}
+main {
+  width: min(100%, 600px);
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 5px;
+}
+button:active {
+  transform: translateY(1px);
+}
+.widget {
+  height: 270px;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 21px;
+  background: var(--paper);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 30px #20262212,
+    0 1px 4px #2026220f;
+}
+.widget > header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.widget > header button {
+  pointer-events: auto;
+}
+.widget h2 {
+  font:
+    500 12px/1.4 Arial,
+    Helvetica,
+    sans-serif;
+  margin: 0;
+}
+.widget header p {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 1px 0 0;
+}
+.pill {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f4f4f2;
+  font-size: 10px;
+  line-height: 1;
+  min-height: 25px;
+}
+.departures {
+  padding: 21px 23px;
+}
+.departures h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--orange);
+  border-radius: 50%;
+}
+.clock {
+  font-variant-numeric: tabular-nums;
+}
+.board-labels {
+  display: grid;
+  grid-template-columns: 35% 1fr 23px;
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.departure-board {
+  margin-top: 10px;
+  display: grid;
+  gap: 12px;
+}
+.departure-row {
+  display: grid;
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr)) 9px repeat(7, minmax(0, 1fr))
+    9px minmax(0, 1fr);
+  gap: 3px;
+}
+.flap {
+  position: relative;
+  aspect-ratio: 5/8;
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(#f5f5f3, #f1f1ef);
+  overflow: hidden;
+  perspective: 200px;
+}
+.flap canvas {
+  position: absolute;
+  inset: 4px 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 8px);
+}
+.flap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #11100009;
+  box-shadow: 0 1px #fff8;
+}
+.flap.platform {
+  background: #191a17;
+}
+.flap.flipping canvas {
+  animation: flip-letter 0.34s ease both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes flip-letter {
+  0% {
+    transform: rotateX(80deg);
+    opacity: 0.1;
+  }
+  65% {
+    transform: rotateX(-15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+.departures footer {
+  position: absolute;
+  bottom: 25px;
+  left: 23px;
+  right: 23px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pill {
+  position: relative;
+}
+.pill::after {
+  content: "";
+  position: absolute;
+  inset: -10px -3px;
+}
+@media (max-width: 500px) {
+  .widget {
+    height: 220px;
+  }
+  .departures {
+    padding: 20px 17px;
+  }
+  .departures footer {
+    left: 17px;
+    right: 17px;
+    bottom: 20px;
+    font-size: 8px;
+  }
+  .board-labels {
+    font-size: 8px;
+  }
+  .departure-board {
+    gap: 10px;
+  }
+  .departure-row {
+    gap: 2px;
+    grid-template-columns:
+      repeat(5, minmax(0, 1fr)) 3px repeat(7, minmax(0, 1fr))
+      3px minmax(0, 1fr);
+  }
+  .flap canvas {
+    inset: 3px 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.is-asleep * {
+  animation-play-state: paused !important;
+}

@@ -3,18 +3,23 @@ import Layout from "../../components/Layout.astro";
 import Collection from "../../components/Collection.astro";
 import { Playground } from "../../components/Playground";
 import { componentFiles } from "../../examples/source";
-import { catalog, repo } from "../../site";
+import { nativeFiles } from "../../examples/native-source";
+import { base, catalog, repo } from "../../site";
 
 export function getStaticPaths() {
   return catalog.map(item => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
-const files = await componentFiles(item);
+const viewer = "variants" in item
+  ? { slug: item.slug, native: item, ...await nativeFiles(item) }
+  : { slug: item.slug, ...await componentFiles(item) };
 ---
 <Layout title={item.name} description={item.description} active="library">
   <Collection slug={item.slug}>
     <h1 id="library-title" tabindex="-1">{item.name}</h1>
-    <Playground slug={item.slug} {...files} client:load />
-    <noscript><a href={repo + "/tree/main/packages/react/src/components"}>View component source on GitHub</a></noscript>
+    <Playground {...viewer} client:load />
+    <noscript>{"variants" in item
+      ? <a href={base + "/lab/" + item.slug + "/index.html"}>Open the standalone component</a>
+      : <a href={repo + "/tree/main/packages/react/src/components"}>View component source on GitHub</a>}</noscript>
   </Collection>
 </Layout>

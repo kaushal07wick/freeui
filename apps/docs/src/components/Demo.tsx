@@ -1,6 +1,6 @@
 import { references } from "../examples";
-import type { Slug } from "../site";
+import type { ReactSlug } from "../site";
 
-export function Demo({ slug, choice }: { slug: Slug; choice: string }) {
+export function Demo({ slug, choice }: { slug: ReactSlug; choice: string }) {
   return references[slug].variants[choice];
 }

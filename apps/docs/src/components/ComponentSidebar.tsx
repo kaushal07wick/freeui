@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BooleanOnIcon, GraphBarVerticalIcon, RowsIcon, SearchIcon } from "@primer/octicons-react";
+import { BooleanOnIcon, BroadcastIcon, CloudIcon, FileDirectoryIcon, GraphBarVerticalIcon, HourglassIcon, ImageIcon, NoteIcon, PulseIcon, RowsIcon, SearchIcon, TableIcon } from "@primer/octicons-react";
 import Fuse from "fuse.js/basic";
 import { base, catalog, type Slug } from "../site";
 
@@ -8,6 +8,15 @@ const index = new Fuse(alphabetical, { keys: ["name", "symbol"], threshold: 0.5,
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
 
 const componentIcons = {
+  "aviation-stamps": ImageIcon,
+  "departures-board": TableIcon,
+  "glass-folder": FileDirectoryIcon,
+  "rain-window": CloudIcon,
+  "receipt-printer": NoteIcon,
+  "skynet-folders": FileDirectoryIcon,
+  "tea-timer": HourglassIcon,
+  "turntable": BroadcastIcon,
+  "vu-recorder": PulseIcon,
   "level-meter": GraphBarVerticalIcon,
   "rocker-switch": BooleanOnIcon,
   "shop-shutter": RowsIcon,

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Receipt printer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="widget printer" aria-labelledby="spent-title">
+        <header>
+          <div>
+            <h2 class="muted" id="spent-title">Spent today</h2>
+            <p class="spend"><span>$42</span><span class="cents">.70</span></p>
+          </div>
+          <button class="pill print-control" id="print-receipt">
+            <i></i><span>Print</span>
+          </button>
+        </header>
+        <div class="printer-mouth" aria-hidden="true"></div>
+        <div class="receipt-track">
+          <article class="receipt" id="receipt" aria-label="Bakery receipt">
+            <header>
+              <b>Quince Lane</b><span>51, Almaty</span
+              ><span id="receipt-date">03.11.2026 · 07:42 · #0041</span>
+            </header>
+            <dl class="receipt-items">
+              <div>
+                <dt>Sourdough loaf</dt>
+                <dd>4.20</dd>
+              </div>
+              <div>
+                <dt>Croissant ×2</dt>
+                <dd>6.80</dd>
+              </div>
+              <div>
+                <dt>Flat white</dt>
+                <dd>4.80</dd>
+              </div>
+              <div>
+                <dt>Cardamom bun</dt>
+                <dd>2.60</dd>
+              </div>
+            </dl>
+            <div class="receipt-total">
+              <strong>Total</strong><strong>$18.40</strong>
+            </div>
+            <div class="paid"><span>Card ···· 4417</span><span>Paid</span></div>
+            <canvas
+              id="barcode"
+              width="360"
+              height="70"
+              aria-hidden="true"
+            ></canvas>
+            <p class="thank-you">Thank you · see you soon</p>
+            <button id="tear-receipt" aria-label="Tear off receipt">
+              Tear receipt <span aria-hidden="true">↘</span>
+            </button>
+          </article>
+        </div>
+        <p class="sr-only" id="print-status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

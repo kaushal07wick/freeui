@@ -2,21 +2,21 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { format } from "prettier";
 import { codeToHtml } from "shiki";
 import { references } from "./index";
-import { catalog } from "../site";
+import type { ReactEntry } from "../site";
 
 export type SourceFile = { name: string; text: string; highlighted: string };
-export type ExampleFiles = { usage: SourceFile; html?: SourceFile };
+export type FileSet = Record<string, SourceFile>;
 
 const source = import.meta.glob<string>("../../../../packages/react/src/components/*", { query: "?raw", import: "default", eager: true });
 const artwork = "https://raw.githubusercontent.com/kaushal07wick/freeui/v0.2.0/apps/docs/public/";
 
-async function highlight(name: string, text: string, lang: "tsx" | "css" | "html"): Promise<SourceFile> {
+export async function highlight(name: string, text: string, lang: "tsx" | "css" | "html" | "js"): Promise<SourceFile> {
   return { name, text, highlighted: await codeToHtml(text, { lang, theme: "github-dark" }) };
 }
 
-export async function componentFiles({ slug, symbol }: (typeof catalog)[number]) {
+export async function componentFiles({ slug, symbol }: ReactEntry) {
   const reference = references[slug];
-  const examples: Record<string, ExampleFiles> = {};
+  const examples: Record<string, FileSet> = {};
   for (const [name, element] of Object.entries(reference.variants)) {
     const { children, ...props } = element.props;
     const attrs = Object.entries(props).map(([key, value]) => {
@@ -40,8 +40,10 @@ export default function Example() {
   }
   const path = "../../../../packages/react/src/components/" + symbol;
   return {
-    tsx: await highlight(symbol + ".tsx", source[path + ".tsx"], "tsx"),
-    css: await highlight(symbol + ".css", source[path + ".css"], "css"),
+    shared: {
+      tsx: await highlight(symbol + ".tsx", source[path + ".tsx"], "tsx"),
+      css: await highlight(symbol + ".css", source[path + ".css"], "css"),
+    },
     examples,
   };
 }

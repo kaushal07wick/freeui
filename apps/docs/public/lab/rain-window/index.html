@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rain window</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="widget weather" aria-labelledby="weather-title">
+        <div class="city-lights" aria-hidden="true"></div>
+        <canvas id="rain" aria-hidden="true"></canvas>
+        <header><h2 id="weather-title">Almaty</h2></header>
+        <p class="temperature"><span id="degrees">6</span>°</p>
+        <button
+          class="weather-toggle"
+          id="weather-toggle"
+          aria-pressed="true"
+          aria-label="Rain is on. Switch weather"
+        >
+          <span id="weather-summary">Rain until 14:00</span
+          ><small id="weather-range">H 8° · L 2°</small>
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

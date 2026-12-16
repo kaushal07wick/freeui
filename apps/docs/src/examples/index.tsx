@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { LevelMeter, RockerSwitch, ShopShutter } from "@kaushal07wick/freeui";
-import { shutterFinishes, wordmark, type Slug } from "../site";
+import { shutterFinishes, wordmark, type ReactSlug } from "../site";
 
 type Example = ReactElement<Record<string, string | number | boolean>>;
 type Reference = {
@@ -9,7 +9,7 @@ type Reference = {
   html?: boolean;
 };
 
-export const references: Record<Slug, Reference> = {
+export const references: Record<ReactSlug, Reference> = {
   "shop-shutter": {
     replayControl: ".fu-shop-pull",
     variants: {

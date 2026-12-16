@@ -1,0 +1,662 @@
+/* From the Skynet project-card preview, revision 8fd47ab. Font licenses are in assets/FONT-LICENSES.txt. */
+body {
+  margin: 0;
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 36px);
+}
+.folder-preview {
+  width: min(100%, 18rem, 80svh);
+}
+.folder-gallery {
+  width: min(100%, 54rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 40px);
+}
+.folder-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+.folder-gallery figcaption {
+  margin-top: 12px;
+  color: #383632;
+  font:
+    550 13px/1.4 system-ui,
+    sans-serif;
+}
+@media (max-width: 720px) {
+  .folder-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 410px) {
+  .folder-gallery {
+    max-width: 19rem;
+    grid-template-columns: 1fr;
+  }
+}
+@font-face {
+  font-family: "Jura";
+  src: url("assets/jura-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.folder-preview,
+.folder-gallery {
+  --skynet-font: "Jura", sans-serif;
+  --skynet-display: var(--skynet-font);
+  font-family: var(--skynet-font);
+  font-weight: 700;
+  font-synthesis: none;
+}
+
+.project-folder-card,
+.project-folder-card * {
+  box-sizing: border-box;
+}
+
+.project-folder-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 0.97;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff4eb;
+  text-align: left;
+}
+button.project-folder-card {
+  cursor: pointer;
+}
+.project-folder-card:focus-visible {
+  outline: 2px solid #c4662e;
+  outline-offset: 5px;
+}
+
+.project-folder-card__back {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 76% 0, 76% 8%, 100% 8%, 100% 100%, 0 100%);
+  background: #393536;
+}
+.project-folder-card__back[data-format="pt"],
+.project-folder-card__back[data-format="pth"] {
+  background: #633927;
+}
+.project-folder-card__back[data-format="onnx"] {
+  background: #394044;
+}
+.project-folder-card__back::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 10%;
+  height: 3px;
+  background: #e85002;
+}
+.project-folder-card__cover-mark {
+  position: absolute;
+  inset: 0 5% 47%;
+  display: grid;
+  place-items: center;
+  color: #e7ded0;
+  font: 500 clamp(16px, 8cqw, 36px)/1 var(--skynet-display);
+  text-transform: uppercase;
+}
+.project-folder-card__cover-mark img {
+  width: 32%;
+  height: 55%;
+  object-fit: contain;
+  filter: brightness(0) invert(0.94);
+}
+.project-folder-card:is(:hover, :focus-within, [data-replay]):has(
+    .project-folder-card__file
+  )
+  .project-folder-card__cover-mark {
+  opacity: 0;
+}
+
+.project-folder-card__files {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.project-folder-card__file {
+  --file-step: 0;
+  position: absolute;
+  top: 54%;
+  left: calc(8% + var(--file-step) * 4%);
+  display: block;
+  width: 64%;
+  height: 35cqw;
+  padding: clamp(4px, 2cqw, 8px) clamp(8px, 3.5cqw, 16px);
+  overflow: hidden;
+  border-radius: 2px;
+  background: #f5f1e9;
+  color: #36251d;
+  box-shadow: 0 3px 10px #3c251940;
+  font: 500 clamp(8px, 3.7cqw, 13px)/1.25 var(--skynet-font);
+  transform: translateY(calc(var(--file-step) * 2px));
+}
+.project-folder-card__file:nth-child(2) {
+  --file-step: 1;
+}
+.project-folder-card__file:nth-child(3) {
+  --file-step: 2;
+}
+.project-folder-card__file-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.project-folder-card__file-logo {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 40px;
+  height: clamp(11px, 5cqw, 19px);
+  object-fit: contain;
+}
+.project-folder-card__file[data-format="onnx"] .project-folder-card__file-logo {
+  filter: brightness(0);
+}
+.project-folder-card__file-format {
+  flex: 0 0 auto;
+  padding: 2px 3px;
+  border-radius: 2px;
+  background: #dfccb9;
+  color: #493426;
+  font-size: clamp(7px, 2.8cqw, 11px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.project-folder-card__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-folder-card:is(:hover, :focus-within, [data-replay])
+  .project-folder-card__file {
+  transform: translateY(calc(-33cqw + var(--file-step) * 8cqw));
+}
+.project-folder-card:is(:hover, :focus-within, [data-replay])
+  .project-folder-card__file-heading {
+  visibility: visible;
+  opacity: 1;
+}
+
+.project-folder-card__face {
+  position: absolute;
+  z-index: 2;
+  inset: 53% 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: clamp(8px, 4.5cqw, 20px);
+  overflow: hidden;
+  background: #d9d6cc;
+  color: #231e19;
+}
+.project-folder-card__tab,
+.project-folder-card__footer {
+  position: relative;
+}
+.project-folder-card__tab {
+  font-family: var(--skynet-font);
+}
+.project-folder-card__name,
+.project-folder-card__description {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-folder-card__name {
+  width: fit-content;
+  max-width: 100%;
+  padding-inline: 0.12em;
+  margin-inline-start: -0.12em;
+  background: linear-gradient(
+      var(--label-accent, #f58a4a),
+      var(--label-accent, #f58a4a)
+    )
+    left center / 0% 100% no-repeat;
+  font: 600 clamp(17px, 8.5cqw, 34px)/1.05 var(--skynet-display);
+}
+.project-folder-card:is(:hover, :focus-within, [data-replay])
+  .project-folder-card__name {
+  background-size: 100% 100%;
+}
+.project-folder-card__description {
+  margin-top: 3px;
+  color: #4c453e;
+  font: 500 clamp(12px, 4.5cqw, 18px)/1.15 var(--skynet-display);
+}
+.project-folder-card__footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2cqw;
+  font: 500 clamp(9px, 3.35cqw, 13px)/1.2 var(--skynet-font);
+  font-variant-numeric: tabular-nums slashed-zero;
+  text-transform: uppercase;
+}
+.project-folder-card__volume {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.project-folder-card__volume strong {
+  font-size: clamp(15px, 6.5cqw, 27px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-folder-card__file {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project-folder-card__file-heading {
+    transition:
+      opacity 0.2s,
+      visibility 0s linear 0.2s;
+  }
+  .project-folder-card:is(:hover, :focus-within, [data-replay])
+    .project-folder-card__file {
+    transition-delay: calc(var(--file-step) * 0.075s);
+  }
+  .project-folder-card:is(:hover, :focus-within, [data-replay])
+    .project-folder-card__file-heading {
+    transition-delay: calc(var(--file-step) * 0.075s + 0.09s), 0s;
+  }
+  .project-folder-card__name {
+    transition: background-size 0.18s ease-out;
+  }
+  .project-folder-card__cover-mark {
+    transition: opacity 0.18s ease-out;
+  }
+}
+
+@font-face {
+  font-family: "Hack Nerd Font Mono";
+  src: url("assets/hack-regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hack Nerd Font Mono";
+  src: url("assets/hack-bold.ttf") format("truetype");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+.clean-folder-card[data-color="orange"] {
+  --skynet-font: "Hack Nerd Font Mono", ui-monospace, monospace;
+  font-weight: 400;
+}
+
+.clean-folder-card,
+.clean-folder-card * {
+  box-sizing: border-box;
+}
+
+.clean-folder-card {
+  --folder-back: #e8731d;
+  --folder-corner: clamp(10px, 5.4cqw, 20px);
+  --folder-label-inset: clamp(12px, 5cqw, 22px);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 0.97;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: #fff4eb;
+  text-align: left;
+}
+button.clean-folder-card {
+  cursor: pointer;
+}
+.clean-folder-card:focus-visible {
+  outline: 2px solid #ff9b67;
+  outline-offset: 5px;
+}
+
+.clean-folder-card__back {
+  --folder-tab-width: 35%;
+  position: absolute;
+  inset: 21% 1% 3%;
+  border-radius: 0 var(--folder-corner) var(--folder-corner)
+    var(--folder-corner);
+  background: linear-gradient(var(--folder-back) 16%, #82360e 85%);
+}
+.clean-folder-card__back::before,
+.clean-folder-card__back::after {
+  position: absolute;
+  bottom: 100%;
+  content: "";
+}
+.clean-folder-card__back::before {
+  left: 0;
+  width: var(--folder-tab-width);
+  height: clamp(19px, 10cqw, 36px);
+  border-radius: var(--folder-corner) var(--folder-corner) 0 0;
+  background: var(--folder-back);
+}
+.clean-folder-card__back::after {
+  left: var(--folder-tab-width);
+  width: var(--folder-corner);
+  height: var(--folder-corner);
+  background: radial-gradient(
+    circle at top right,
+    transparent calc(var(--folder-corner) - 0.5px),
+    var(--folder-back) var(--folder-corner)
+  );
+}
+
+.clean-folder-card__files {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  clip-path: inset(-28% -10% var(--folder-corner));
+  pointer-events: none;
+}
+.clean-folder-card__file {
+  --file-step: 0;
+  position: absolute;
+  top: 41%;
+  left: calc(8% + var(--file-step) * 4%);
+  display: block;
+  width: 64%;
+  height: 35cqw;
+  padding: clamp(4px, 2cqw, 8px) clamp(8px, 3.5cqw, 16px);
+  overflow: hidden;
+  border-radius: clamp(7px, 3.6cqw, 12px);
+  background: linear-gradient(145deg, #fffaf2 14%, #e6d8c9);
+  color: #36251d;
+  box-shadow: 0 3px 10px #3c251940;
+  font: 500 clamp(8px, 3.7cqw, 13px)/1.25 var(--skynet-font);
+  transform: translateY(calc(var(--file-step) * 2px));
+}
+.clean-folder-card__file:nth-child(2) {
+  --file-step: 1;
+}
+.clean-folder-card__file:nth-child(3) {
+  --file-step: 2;
+}
+.clean-folder-card__file::after {
+  display: block;
+  width: 85%;
+  height: 27cqw;
+  margin-top: 7px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #b8a597 0 3px,
+    transparent 3px 9px
+  );
+  mask-image: linear-gradient(125deg, #000 45%, transparent 96%);
+  opacity: 0.55;
+  content: "";
+}
+.clean-folder-card__file-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.clean-folder-card__file-logo {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 40px;
+  height: clamp(11px, 5cqw, 19px);
+  object-fit: contain;
+}
+.clean-folder-card__file[data-format="onnx"] .clean-folder-card__file-logo {
+  filter: brightness(0);
+}
+.clean-folder-card__file-format {
+  flex: 0 0 auto;
+  padding: 2px 3px;
+  border-radius: 2px;
+  background: #dfccb9;
+  color: #493426;
+  font-size: clamp(7px, 2.8cqw, 11px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.clean-folder-card__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(.clean-folder-card, .project-folder-card):is(
+    :hover,
+    :focus-within,
+    [data-replay]
+  )
+  .clean-folder-card__file {
+  transform: translateY(calc(-24cqw + var(--file-step) * 7.5cqw));
+}
+:is(.clean-folder-card, .project-folder-card):is(
+    :hover,
+    :focus-within,
+    [data-replay]
+  )
+  .clean-folder-card__file-heading {
+  visibility: visible;
+  opacity: 1;
+}
+
+.clean-folder-card__face {
+  position: absolute;
+  z-index: 2;
+  inset: 47% 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(10px, 4.5cqw, 22px);
+  padding: var(--folder-label-inset);
+  overflow: hidden;
+  border-radius: var(--folder-corner);
+  background:
+    linear-gradient(to top, #541e0bb3, transparent 72%),
+    radial-gradient(ellipse at 24% -12%, #ffc180, transparent 74%),
+    linear-gradient(135deg, #ef8735, #db5912 80%);
+  box-shadow:
+    inset 0 1px 2px #fff5df70,
+    inset 0 -5px 11px #6a270f40,
+    0 -3px 8px #5a2a122b;
+}
+.clean-folder-card__face::before {
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(circle, #fff2d5a3 0.6px, transparent 1px) 0 0 /
+    4px 4px;
+  mask-image: radial-gradient(ellipse at 30% 30%, #000, transparent 56%);
+  opacity: 0.3;
+  pointer-events: none;
+  content: "";
+}
+.clean-folder-card__tab,
+.clean-folder-card__footer {
+  position: relative;
+}
+.clean-folder-card__tab {
+  font-family: var(--skynet-font);
+}
+.clean-folder-card__name,
+.clean-folder-card__description {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clean-folder-card__name {
+  font-size: clamp(13px, 6cqw, 21px);
+  font-weight: 500;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.clean-folder-card__description {
+  margin-top: 3px;
+  color: #ffdfc7;
+  font-size: clamp(8px, 2.65cqw, 11px);
+  text-transform: uppercase;
+}
+.clean-folder-card__footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: #ffecd8;
+  font: 500 clamp(9px, 3.35cqw, 13px)/1.2 var(--skynet-font);
+  font-variant-numeric: tabular-nums slashed-zero;
+  text-transform: uppercase;
+}
+.clean-folder-card__volume {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.clean-folder-card__volume strong {
+  font-size: clamp(15px, 6.5cqw, 27px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clean-folder-card__file {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .clean-folder-card__file-heading {
+    transition:
+      opacity 0.2s,
+      visibility 0s linear 0.2s;
+  }
+  :is(.clean-folder-card, .project-folder-card):is(
+      :hover,
+      :focus-within,
+      [data-replay]
+    )
+    .clean-folder-card__file {
+    transition-delay: calc(var(--file-step) * 0.075s);
+  }
+  :is(.clean-folder-card, .project-folder-card):is(
+      :hover,
+      :focus-within,
+      [data-replay]
+    )
+    .clean-folder-card__file-heading {
+    transition-delay: calc(var(--file-step) * 0.075s + 0.09s), 0s;
+  }
+  .clean-folder-card__face::before {
+    transition: transform 0.66s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .clean-folder-card:is(:hover, :focus-within, [data-replay])
+    .clean-folder-card__face::before {
+    transform: translate(17%, -7%);
+  }
+}
+
+.clean-folder-card .clean-folder-card__info {
+  background: transparent;
+  color: inherit;
+}
+.clean-folder-card .project-folder-card__description {
+  color: inherit;
+}
+.clean-folder-card[data-color="white"] {
+  --folder-back: #d9d6cc;
+  --label-accent: #f58a4a;
+  color: #292521;
+}
+.clean-folder-card[data-color="white"] .clean-folder-card__back {
+  background: linear-gradient(var(--folder-back) 16%, #b6b0a5 85%);
+}
+.clean-folder-card[data-color="white"] .clean-folder-card__face {
+  background: var(--folder-back);
+  box-shadow: 0 -2px 8px #3c352a16;
+}
+.clean-folder-card[data-color="white"] .clean-folder-card__face::before {
+  background-image: radial-gradient(circle, #8f887b80 0.6px, transparent 1px);
+}
+.clean-folder-card:is(:hover, :focus-within, [data-replay])
+  .project-folder-card__name {
+  background-size: 100% 100%;
+}
+
+.hybrid-folder .project-folder-card__back {
+  --tab-height: clamp(19px, 10cqw, 36px);
+  inset: calc(21% - var(--tab-height)) 1% 3%;
+  clip-path: polygon(
+    0 0,
+    39% 0,
+    39% var(--tab-height),
+    100% var(--tab-height),
+    100% 100%,
+    0 100%
+  );
+  background: #e85002;
+}
+.hybrid-folder .project-folder-card__back::after {
+  content: none;
+}
+.hybrid-folder .project-folder-card__cover-mark {
+  display: none;
+}
+.hybrid-folder .project-folder-card__file,
+.hybrid-folder .project-folder-card__file-format {
+  border-radius: 0;
+}
+.hybrid-folder
+  .project-folder-card:not(:hover, :focus-within, [data-replay])
+  .project-folder-card__file {
+  transform: translateY(calc(-6cqw + var(--file-step) * 2px));
+}
+.hybrid-folder .project-folder-card__face {
+  background: #f9f9f9;
+}
+
+.folded-folder .project-folder-card__back {
+  inset: 3% 1% 2%;
+  clip-path: polygon(0 0, 32% 0, 39% 8%, 95% 8%, 100% 13%, 100% 100%, 0 100%);
+}
+
+.folded-folder .clean-folder-card__files {
+  --skynet-font: "Hack Nerd Font Mono", ui-monospace, monospace;
+  --folder-corner: 0px;
+  /* Align the sheets with this pocket's lower opening. */
+  transform: translateY(6%);
+}
+.folded-folder .clean-folder-card__file {
+  border-radius: 0;
+}
+
+.folded-folder .project-folder-card__face {
+  inset-inline: -1px;
+  box-shadow:
+    inset 0 1px #f5f2e9,
+    inset 0 -2px #bdb8ac,
+    0 -3px 6px #281f1940;
+}

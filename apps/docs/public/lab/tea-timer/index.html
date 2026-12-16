@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tea timer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="widget tea" aria-labelledby="tea-title">
+        <header>
+          <h2 id="tea-title">Tea · Sencha</h2>
+          <button
+            class="pill tea-time"
+            id="tea-time"
+            aria-label="Start tea timer"
+          >
+            3:00
+          </button>
+        </header>
+        <div
+          class="tea-wheel"
+          id="tea-wheel"
+          role="slider"
+          tabindex="0"
+          aria-label="Tea timer duration"
+          aria-valuemin="0"
+          aria-valuemax="600"
+          aria-valuenow="180"
+          aria-valuetext="3 minutes"
+        >
+          <svg viewBox="0 0 240 240" aria-hidden="true" id="tea-scale"></svg
+          ><span class="dial-pointer" aria-hidden="true"></span
+          ><span class="tea-knob" aria-hidden="true"><i></i></span>
+        </div>
+        <button class="tea-start" id="tea-start">Start timer</button>
+        <p class="sr-only" id="tea-status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

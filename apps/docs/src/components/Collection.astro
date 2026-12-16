@@ -26,7 +26,9 @@ const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
       <ul class="overview-links">
         {items.map(item => <li>
           <div class="overview-sample" data-category={item.category} inert aria-hidden="true">
-            {item.slug === "shop-shutter"
+            {"variants" in item
+              ? <img class="lab-thumbnail" src={base + "/previews/" + item.slug + ".webp"} alt="" loading="lazy" decoding="async" />
+              : item.slug === "shop-shutter"
               ? <div class="shutter-swatch" style={{ backgroundImage: `url(${shutterFinishes.Halftone})` }}><img src={wordmark} alt="" width="144" height="40" /></div>
               : <Demo slug={item.slug} choice={Object.keys(references[item.slug].variants)[0]} />}
           </div>

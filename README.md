@@ -1,8 +1,8 @@
 # <img src="apps/docs/public/wordmark.svg#brand" width="144" height="40" alt="FreeUI">
 
-FreeUI is an MIT-licensed collection of React 19 components. Try a component in the interactive catalog, choose a variant, and copy the matching usage example. Each component also ships as an independent TSX file and stylesheet.
+FreeUI is a collection of React 19 and standalone web components. Try a component in the catalog, choose a variant, and open its Code tab to copy the source. Standalone components also have an offline ZIP with their assets.
 
-## Install
+## Install the React components
 
 In a React 19 project with CSS imports, install the versioned GitHub release.
 
@@ -21,11 +21,19 @@ export default function Notifications() {
 
 For individual components, copy the matching TSX and CSS files from [the source directory](packages/react/src/components). Import that stylesheet in your application and import the component from the local TSX file. Keep the [MIT notice](LICENSE) with redistributed copies.
 
-## Components
+## React components
 
 | Controls | Feedback | Layout |
 | --- | --- | --- |
 | RockerSwitch | LevelMeter | ShopShutter |
+
+## Design Labs components
+
+The [standalone collection](apps/docs/public/lab) includes the blue Glass folder, all five Skynet folder cards, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). Open the Skynet preview to see the five styles together or select a style to inspect it individually.
+
+In the Code tab, choose **Download ZIP**, extract it, and open `index.html`. Each archive includes the component's variants and assets. Keep the included license notices when redistributing the files.
+
+The six tactile widgets come from the Dots & Dials study, an independent implementation inspired by [Tactile Widgets](https://uberdesigner.ai/t/tactile-widgets/dots).
 
 ## Run the catalog
 

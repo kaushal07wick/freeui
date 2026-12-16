@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turntable</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="widget turntable" aria-labelledby="record-title">
+        <header>
+          <div>
+            <h2 id="record-title">Night Drive</h2>
+            <p id="record-description">Analog session · 2:14</p>
+          </div>
+          <span class="power-light" id="record-light"></span>
+        </header>
+        <button
+          class="record"
+          id="record-toggle"
+          aria-label="Pause turntable animation"
+          aria-pressed="true"
+        >
+          <span class="platter"
+            ><canvas
+              id="vinyl-dots"
+              width="520"
+              height="520"
+              aria-hidden="true"
+            ></canvas
+            ><span class="record-label"
+              ><span>ANALOG SESSION</span><b>SIDE A</b><i></i
+              ><span>NIGHT DRIVE</span></span
+            ></span
+          ><span class="record-sheen"></span>
+        </button>
+        <div class="tonearm" aria-hidden="true">
+          <span class="pivot"></span><span class="arm-shaft"></span
+          ><span class="cartridge"></span>
+        </div>
+        <button
+          class="speed"
+          id="record-speed"
+          aria-label="Turntable speed: 33 RPM. Switch to 45 RPM"
+        >
+          33
+        </button>
+        <div
+          class="volume-pot"
+          id="volume-pot"
+          role="slider"
+          tabindex="0"
+          aria-label="Record volume"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="35"
+        >
+          <span class="pot-marker"></span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
