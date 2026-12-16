@@ -26,7 +26,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps firefox
       - run: npm run test:e2e
-      - run: npm pack --workspace @kaushal07wick/freeui --dry-run
+      - run: npm pack --workspace @kaushal1234/freeui --dry-run
       - name: Upload verified site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

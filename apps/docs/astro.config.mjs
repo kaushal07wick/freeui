@@ -15,7 +15,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     resolve: {
-      alias: [{ find: /^@kaushal07wick\/freeui$/, replacement: fileURLToPath(new URL("../../packages/react/src/index.ts", import.meta.url)) }],
+      alias: [{ find: /^@kaushal1234\/freeui$/, replacement: fileURLToPath(new URL("../../packages/react/src/index.ts", import.meta.url)) }],
     },
   },
   trailingSlash: "always",

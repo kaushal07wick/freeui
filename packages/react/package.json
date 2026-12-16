@@ -1,15 +1,20 @@
 {
-  "name": "@kaushal07wick/freeui",
+  "name": "@kaushal1234/freeui",
   "version": "0.3.0",
   "description": "Tactile, copy-friendly React components for the web.",
   "license": "MIT",
+  "homepage": "https://freeui.frommybalcony.com/components/shop-shutter/",
+  "keywords": ["freeui", "react", "components", "shop-shutter"],
+  "publishConfig": { "access": "public" },
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
     "./styles.css": "./src/styles.css"
   },
-  "files": ["dist", "src", "LICENSE"],
+  "files": ["bin", "dist", "src", "LICENSE"],
+  "bin": { "freeui": "./bin/freeui.mjs" },
+  "dependencies": { "@kaushal1234/freeui-cli": "0.3.0" },
   "sideEffects": ["**/*.css"],
   "repository": { "type": "git", "url": "git+https://github.com/kaushal07wick/freeui.git", "directory": "packages/react" },
   "scripts": { "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json", "prepack": "npm run build" },

@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
-import * as components from "@kaushal07wick/freeui";
+import * as components from "@kaushal1234/freeui";
 
 test("each component ships types, an export, standalone source and its stylesheet", async () => {
   const directory = new URL("../packages/react/src/components/", import.meta.url);
   const sourceFiles = await readdir(directory);
-  const styles = await readFile(new URL(import.meta.resolve("@kaushal07wick/freeui/styles.css")), "utf8");
+  const styles = await readFile(new URL(import.meta.resolve("@kaushal1234/freeui/styles.css")), "utf8");
   const names = sourceFiles.filter(name => name.endsWith(".tsx")).map(name => name.slice(0, -4)).sort();
   assert.deepEqual(names, ["ShopShutter"]);
   assert.deepEqual(Object.keys(components).sort(), names);

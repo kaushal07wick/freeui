@@ -1,0 +1,33 @@
+import { copyFile, cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { nativeCatalog } from "../../apps/docs/src/examples/native-catalog.ts";
+import { reactCatalog } from "../../apps/docs/src/examples/react-catalog.ts";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const output = fileURLToPath(new URL("./dist/", import.meta.url));
+const publicDir = join(root, "apps/docs/public");
+await rm(output, { recursive: true, force: true });
+await mkdir(output);
+for (const item of nativeCatalog) {
+  await cp(join(publicDir, "lab", item.slug), join(output, item.slug), { recursive: true });
+}
+for (const item of reactCatalog) {
+  const target = join(output, item.slug);
+  const source = join(root, item.sourceDir ?? "packages/react/src/components");
+  const name = item.sourceDir ? item.slug : item.symbol;
+  await mkdir(target);
+  await copyFile(join(source, name + ".tsx"), join(target, name + ".tsx"));
+  await writeFile(join(target, "index.ts"), `import "./${name}.css";\nexport * from "./${name}";\n`);
+  await copyFile(join(source, name + ".css"), join(target, name + ".css"));
+  if (item.slug === "connection-badge") await copyFile(join(source, "Phosphor-LICENSE"), join(target, "Phosphor-LICENSE"));
+  if (item.slug === "shop-shutter") {
+    for (const file of ["wordmark.svg", "shutter-halftone.svg", "shutter-enamel.svg"])
+      await copyFile(join(publicDir, file), join(target, file));
+  }
+}
+const catalog = [...reactCatalog, ...nativeCatalog].map(({slug, name, category, keywords}) => ({slug, name, category, keywords}));
+for (const { slug } of catalog) {
+  await copyFile(join(root, "LICENSE"), join(output, slug, "FreeUI-LICENSE.txt"));
+}
+await writeFile(join(output, "catalog.json"), JSON.stringify(catalog.sort((a, b) => a.slug.localeCompare(b.slug))));

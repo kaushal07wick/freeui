@@ -1,15 +1,17 @@
 ---
 import { CopyButton } from "../../components/CopyButton";
 import Layout from "../../components/Layout.astro";
-import { base, install, repo } from "../../site";
-const example = 'import { ShopShutter } from "@kaushal07wick/freeui";\nimport "@kaushal07wick/freeui/styles.css";\n\nexport default function Gallery() {\n  return <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>;\n}';
+import { base, cli, install, repo } from "../../site";
+const example = 'import { ShopShutter } from "@kaushal1234/freeui";\nimport "@kaushal1234/freeui/styles.css";\n\nexport default function Gallery() {\n  return <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>;\n}';
 ---
 <Layout title="Installation" description="Install FreeUI for React 19 or copy individual components into your application." active="guides">
   <div class="docs-grid"><aside class="doc-nav" aria-label="Guide navigation"><a href={base + "/components/"}>← Component library</a><a href="#install" aria-current="page">Installation</a><a href="#source">Copy the source</a><a href="#theme">Theming</a></aside>
     <article class="doc-body" id="install"><span class="micro">DOCUMENTATION</span><h1>Installation</h1><p class="lede">Use the versioned package in a React 19 app, or bring a single component into your project.</p>
-      <h2>Install the package</h2><p>Install the release tarball in a project that supports CSS imports.</p>
+      <h2>Install the package</h2><p>Install the React package in a project that supports CSS imports.</p>
       <div class="code-head"><strong>Terminal</strong><CopyButton text={install} label="Copy command" client:visible /></div><pre><code>{install}</code></pre>
       <h2>Use a component</h2><p>Import the stylesheet once in your app entry point.</p><div class="code-head"><strong>App.tsx</strong><CopyButton text={example} label="Copy example" client:visible /></div><pre><code>{example}</code></pre>
+      <h2>Find and add a component</h2><p>Use Node.js 22 or later. Search the catalog, then copy a component and its assets into a new folder.</p>
+      <pre><code>{`npx ${cli}@latest list\nnpx ${cli}@latest add liquid-glass-sidebar`}</code></pre>
       <h2 id="source">Copy the source</h2><p>Choose a component from the <a href={base + "/components/"}>catalog</a>. In <strong>Code</strong>, choose <strong>Copy component</strong> and paste into an HTML file or a React project’s <code>App.tsx</code>. Styles, interactions, and artwork travel with the component. Use <strong>Copy file</strong> for the file on screen, or <strong>Download ZIP</strong> for all standalone variants and their original assets. Keep the <a href={repo + "/blob/main/LICENSE"}>MIT notice</a> with redistributed code.</p>
       <h2 id="theme">Theming</h2><p>Set the visible height of the open shutter on its container.</p><pre><code>{".fu-shop {\n  --fu-open-hem: 32px;\n}"}</code></pre>
     </article>

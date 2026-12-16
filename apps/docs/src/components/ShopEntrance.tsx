@@ -1,4 +1,4 @@
-import { ShopShutter } from "@kaushal07wick/freeui";
+import { ShopShutter } from "@kaushal1234/freeui";
 import { useEffect, useRef } from "react";
 import { wordmark } from "../site";
 

@@ -39,8 +39,8 @@ export async function componentFiles(item: ReactEntry) {
       return `${key}=${JSON.stringify(src)}`;
     });
     const tag = [symbol, ...attrs].join(" ");
-    const usage = `import { ${symbol} } from "@kaushal07wick/freeui";
-import "@kaushal07wick/freeui/styles.css";
+    const usage = `import { ${symbol} } from "@kaushal1234/freeui";
+import "@kaushal1234/freeui/styles.css";
 
 export default function Example() {
   return ${children == null ? `<${tag} />` : `<${tag}>${children}</${symbol}>`};

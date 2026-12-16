@@ -1,7 +1,7 @@
 import BadgeExample from "./controls/connection-badge";
 import InsetExample from "./controls/recessed-inset";
 import type { ReactElement } from "react";
-import { ShopShutter } from "@kaushal07wick/freeui";
+import { ShopShutter } from "@kaushal1234/freeui";
 import { shutterFinishes, wordmark, type ReactSlug } from "../site";
 
 type Example = ReactElement<Record<string, string | number | boolean>>;

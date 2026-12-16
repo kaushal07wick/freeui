@@ -29,20 +29,23 @@ npm run test:e2e
 
 The browser tests serve the production build on loopback. CI runs the same checks. New source contributions use the project's MIT license.
 
-## Publish the React package
+## Publish the npm packages
 
-From the repository root, preview the public release. The workspace's `prepack` script builds the JavaScript and TypeScript declarations.
+Use Node.js 24 or later in a clean checkout. Each publication needs an unused version. Build and test the workspaces, then inspect the tarballs.
 
 ```sh
-npm publish --workspace @kaushal07wick/freeui --access public --dry-run
+npm ci
+npm test
+npm pack --workspace @kaushal1234/freeui --dry-run
+npm pack --workspace @kaushal1234/freeui-cli --dry-run
 ```
 
-For a release, sign in with an npm account that can publish under `@kaushal07wick` and complete the two-factor prompt. Each release needs a version that is available on the registry.
+Sign in to an npm account with publish rights for `@kaushal1234` and approve the publication prompts.
 
 ```sh
 npm login
-npm publish --workspace @kaushal07wick/freeui --access public
-npm view @kaushal07wick/freeui version
+npm publish --workspace @kaushal1234/freeui-cli --access public
+npm publish --workspace @kaushal1234/freeui --access public
 ```
 
-After publication, users can install it with `npm install @kaushal07wick/freeui`. The package currently exports React components and CSS. To also support `npx`, ship an executable with a Node shebang, list it in the package's `bin` and `files` fields, and publish the version containing it. Then `npx @kaushal07wick/freeui@latest` can run that executable. [npm publishing guide](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/) · [npm executable resolution](https://docs.npmjs.com/cli/v11/commands/npm-exec/)
+Verify the registry release with `npm view @kaushal1234/freeui version` and `npx @kaushal1234/freeui-cli@latest list`. The CLI builds its offline payload from the website catalog and source files.

@@ -10,10 +10,10 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "npm run build -w @kaushal07wick/freeui && npm run dev -w @freeui/docs",
-    "typecheck": "npm run build -w @kaushal07wick/freeui && npm run check -w @freeui/docs",
-    "build": "npm run build -w @kaushal07wick/freeui && npm run build -w @freeui/docs",
-    "test": "npm run build -w @kaushal07wick/freeui && node --test tests/package.test.mjs",
+    "dev": "npm run build -w @kaushal1234/freeui && npm run dev -w @freeui/docs",
+    "typecheck": "npm run build -w @kaushal1234/freeui && npm run check -w @freeui/docs",
+    "build": "npm run build -w @kaushal1234/freeui && npm run build -w @freeui/docs",
+    "test": "npm run build -w @kaushal1234/freeui && node --test tests/package.test.mjs tests/cli.test.mjs",
     "test:e2e": "playwright test"
   },
   "devDependencies": {

@@ -18,17 +18,29 @@ Find a component in the catalog, try it in **Preview**, then open **Code**.
 | **Copy file** | The source file currently on screen. |
 | **Download ZIP** | Every variant of a standalone component, its assets, and license notices. Open `index.html` locally to try it offline. |
 
-## Use the React package
+## Find and add components with npx
 
-The [v0.3.0 release](https://github.com/kaushal07wick/freeui/releases/tag/v0.3.0) includes `ShopShutter` for React 19. Install the release tarball with npm and import the stylesheet once.
+The [FreeUI CLI](https://www.npmjs.com/package/@kaushal1234/freeui-cli) includes the catalog's React and standalone source files. Use Node.js 22 or later.
 
 ```sh
-npm install https://github.com/kaushal07wick/freeui/releases/download/v0.3.0/freeui-0.3.0.tgz
+npx @kaushal1234/freeui-cli@latest list
+npx @kaushal1234/freeui-cli@latest list charts
+npx @kaushal1234/freeui-cli@latest add liquid-glass-sidebar
+```
+
+The last command creates `./liquid-glass-sidebar/` with the demo, styles, scripts, assets, and license notices. Each component's **Install** menu copies its own command. Installing `@kaushal1234/freeui` also includes this CLI and the full offline catalog. In that project, run `npm exec -- freeui list` or `npm exec -- freeui add <slug>`.
+
+## Use the React package
+
+Install the [FreeUI React package](https://www.npmjs.com/package/@kaushal1234/freeui) in a React 19 project and import its stylesheet once.
+
+```sh
+npm install @kaushal1234/freeui
 ```
 
 ```tsx
-import { ShopShutter } from "@kaushal07wick/freeui";
-import "@kaushal07wick/freeui/styles.css";
+import { ShopShutter } from "@kaushal1234/freeui";
+import "@kaushal1234/freeui/styles.css";
 
 export default function Gallery() {
   return <ShopShutter label="Open gallery">Welcome to the gallery.</ShopShutter>;

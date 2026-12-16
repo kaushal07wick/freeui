@@ -449,9 +449,12 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
   const options = page.getByLabel("Installation options");
   await options.click();
   await expect(page.getByRole("link", { name: "Download source ZIP" })).toHaveJSProperty("href", new URL("downloads/aviation-stamps.zip", baseURL).href);
-  await expect(page.getByLabel("Upcoming package options").getByRole("listitem")).toHaveText(["npm registry Coming soon", "npx CLI Coming soon"]);
+  await page.getByRole("button", { name: "Copy npm install" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npm install @kaushal1234/freeui && npm exec -- freeui add aviation-stamps");
+  await page.getByRole("button", { name: "Copy npx command" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx @kaushal1234/freeui-cli@latest add aviation-stamps");
   await options.press("Escape");
-  await expect(page.getByLabel("Upcoming package options")).toBeHidden();
+  await expect(page.getByRole("link", { name: "Download source ZIP" })).toBeHidden();
   await page.getByRole("tab", { name: "Code" }).click();
   await page.getByLabel("Source file").selectOption("sr71-full.html");
   await page.getByRole("button", { name: "Copy prompt" }).click();
@@ -463,8 +466,8 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
   await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
   await page.goto("components/shop-shutter/");
   await options.click();
-  await page.getByRole("button", { name: "Copy GitHub release install" }).click();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toContain("npm install https://github.com/kaushal07wick/freeui/releases/");
+  await page.getByRole("button", { name: "Copy npm install" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npm install @kaushal1234/freeui");
 });
 
 test("the default folder gallery keeps all four styles reachable on a narrow screen", async ({ page }) => {
@@ -651,7 +654,7 @@ test("Copy component includes React implementation, selected example, styles and
   expect(app).toContain(readFileSync("packages/react/src/components/ShopShutter.tsx", "utf8").trim());
   expect(app).toContain("<style>{styles}</style>");
   expect(app).toContain("export default function App()");
-  expect(app).not.toContain('from "@kaushal07wick/freeui"');
+  expect(app).not.toContain('from "@kaushal1234/freeui"');
   expect(app).toContain("data:image/svg+xml;base64,");
   const result = ts.transpileModule(app, { fileName: "App.tsx", reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.ReactJSX } });
   expect(result.diagnostics).toEqual([]);

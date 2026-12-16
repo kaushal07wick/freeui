@@ -1,0 +1,16 @@
+{
+  "name": "@kaushal1234/freeui-cli",
+  "version": "0.3.0",
+  "description": "Find and copy FreeUI components with their source, styles, artwork, and examples.",
+  "keywords": ["freeui", "components", "react", "html", "css", "cli"],
+  "license": "MIT",
+  "type": "module",
+  "exports": { "./run": "./bin/freeui.mjs", "./catalog.json": "./dist/catalog.json" },
+  "bin": { "freeui": "./bin/freeui.mjs" },
+  "files": ["bin", "dist", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "homepage": "https://freeui.frommybalcony.com/components/",
+  "repository": { "type": "git", "url": "git+https://github.com/kaushal07wick/freeui.git", "directory": "packages/cli" },
+  "publishConfig": { "access": "public" },
+  "scripts": { "prepack": "node ../../apps/docs/scripts/prepare-robot.mjs && node build.mjs" }
+}
