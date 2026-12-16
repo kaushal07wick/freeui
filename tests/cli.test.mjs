@@ -20,6 +20,14 @@ test("published CLI lists and installs every catalog entry from its tarball", as
   const entries = [...nativeCatalog, ...reactCatalog];
   assert.deepEqual(listing.trim().split("\n").map(line => line.split(/\s+/)[0]), entries.map(item => item.slug).sort());
   assert.match(run("list", "3D", "chart"), /activity-skyline/);
+  const matches = run("list", "animated", "background");
+  assert.equal(run("search", "animated", "background"), matches);
+  assert.match(matches, /sand-footer/);
+  const info = JSON.parse(run("info", "orange-grid"));
+  assert.equal(info.category, "Footers");
+  assert.equal(info.install, "freeui add orange-grid");
+  assert.ok(info.files.includes("orange-grid.js"));
+  assert.ok(!info.files.includes("charged-bars.js"));
   for (const item of entries) {
     run("add", item.slug);
     const folder = join(project, item.slug);

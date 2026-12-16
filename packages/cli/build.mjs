@@ -34,7 +34,7 @@ for (const item of reactCatalog) {
       await copyFile(join(publicDir, file), join(target, file));
   }
 }
-const catalog = [...reactCatalog, ...nativeCatalog].map(({slug, name, category, keywords}) => ({slug, name, category, keywords}));
+const catalog = [...reactCatalog, ...nativeCatalog].map(({slug, name, category, keywords, description}) => ({slug, name, category, keywords, description}));
 for (const { slug } of catalog) {
   await copyFile(join(root, "LICENSE"), join(output, slug, "FreeUI-LICENSE.txt"));
 }

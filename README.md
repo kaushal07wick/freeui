@@ -29,7 +29,22 @@ A component library for interfaces you can play with. Lift a steel shutter, asse
 | [![A year of activity plotted as isometric towers](apps/docs/public/previews/activity-skyline.webp)](https://freeui.frommybalcony.com/components/activity-skyline/) | [![Printed cinema receipt emerging from a desktop printer](apps/docs/public/previews/receipt-printer.webp)](https://freeui.frommybalcony.com/components/receipt-printer/) |
 | Explore a year of activity in 3D. Focus a tower to inspect the day behind it. | Print an itemized receipt, tear off the paper, and start another print. |
 
-The catalog also includes a [liquid-glass sidebar](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/), [interactive folders](https://freeui.frommybalcony.com/components/folders/), and [cinema footer layouts](https://freeui.frommybalcony.com/components/cinema-footers/). Open **Code** to copy a complete example or download the standalone variants and their assets in a ZIP.
+The catalog also includes a [liquid-glass sidebar](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/), [interactive folders](https://freeui.frommybalcony.com/components/folders/), and the [Charged bars footer](https://freeui.frommybalcony.com/components/cinema-footers/#charged-bars). Open **Code** to copy a complete example or download the standalone variants and their assets in a ZIP.
+
+## Use FreeUI in your agent
+
+The development CLI and MCP server share the catalog used by the website. With Node.js 24 or later, run these commands from the repository root.
+
+```sh
+npm ci
+npm run build:catalog
+npm exec --offline -- freeui search animated background
+npm exec --offline -- freeui info koi-pond
+```
+
+Run `npm exec --offline -- freeui add koi-pond` to copy the complete component into a new folder. For an MCP client, launch `freeui-mcp` over stdio or run `npm exec --offline -- freeui-mcp --http` and connect to `http://127.0.0.1:4340/mcp`. The server exposes `search_components`, `get_component`, and `read_source`.
+
+Open **CLI & MCP** in the local site for client setup and tarball installation. Package details live in the [CLI guide](packages/cli/README.md) and [MCP guide](packages/mcp/README.md).
 
 ## Find and add components with npx
 

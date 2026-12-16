@@ -10,13 +10,15 @@
     "node": ">=24"
   },
   "scripts": {
+    "build:catalog": "npm run build -w @kaushal1234/freeui-cli",
     "dev": "npm run build -w @kaushal1234/freeui && npm run dev -w @freeui/docs",
     "typecheck": "npm run build -w @kaushal1234/freeui && npm run check -w @freeui/docs",
     "build": "npm run build -w @kaushal1234/freeui && npm run build -w @freeui/docs",
-    "test": "npm run build -w @kaushal1234/freeui && node --test tests/package.test.mjs tests/cli.test.mjs",
+    "test": "npm run build -w @kaushal1234/freeui && node --test tests/package.test.mjs tests/cli.test.mjs && node --test tests/mcp.test.mjs",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
     "@playwright/test": "1.66.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
