@@ -8,44 +8,43 @@ Give a coding agent access to the same React components, backgrounds and footers
 | `get_component` | Get a description, the complete file list and the CLI install command for a slug. |
 | `read_source` | Read a bundled text file. Pass the returned `nextOffset` to continue until it is `null`. |
 
-Use `freeui add <slug>` to copy a whole component with its fonts, images, other assets and license notices.
+Once you have a slug, run `npx @kaushal1234/freeui-cli@latest add <slug>` in your project to copy the component with its fonts, images, other assets and license notices.
 
-## Prepare the development checkout
+## Connect over stdio
+
+Install Node.js 22 or later. In a client that reads an `mcpServers` configuration, add this entry. The client starts the FreeUI MCP package with npx and manages its lifetime.
+
+```json
+{
+  "mcpServers": {
+    "freeui": {
+      "command": "npx",
+      "args": ["-y", "@kaushal1234/freeui-mcp@latest"]
+    }
+  }
+}
+```
+
+Try asking your agent to find an animated background, list its files, and explain how its animation works. [Setup for Claude Code, Codex, and Gemini CLI](https://freeui.frommybalcony.com/guides/cli-mcp/)
+
+## Connect over local HTTP
+
+Start the server and keep this terminal open.
+
+```sh
+npx -y @kaushal1234/freeui-mcp@latest --http
+```
+
+Choose Streamable HTTP in a client on the same computer and enter `http://127.0.0.1:4340/mcp`. The server binds to loopback. To select a different port, pass it after `--http` and update the client URL to match.
+
+## Develop from a checkout
 
 From the FreeUI repository root with Node.js 24 or later, run
 
 ```sh
 npm ci
 npm run build:catalog
-```
-
-Rebuild the catalog after changing a component. The packaged server requires Node.js 22 or later.
-
-## Connect over stdio
-
-Give your MCP client the executable `node` and the absolute path to `packages/mcp/bin/freeui-mcp.mjs` as its single argument. A client using the `mcpServers` configuration format accepts
-
-```json
-{
-  "mcpServers": {
-    "freeui": {
-      "command": "node",
-      "args": ["/absolute/path/to/freeui/packages/mcp/bin/freeui-mcp.mjs"]
-    }
-  }
-}
-```
-
-Replace the example path with your checkout path. The client starts and stops the server.
-
-## Connect over local HTTP
-
-Start the server from the checkout and keep this terminal open.
-
-```sh
 npm exec --offline -- freeui-mcp --http
 ```
 
-Choose Streamable HTTP in your client and enter `http://127.0.0.1:4340/mcp`. To use another port, pass it after `--http`. This development endpoint accepts connections from the same computer.
-
-Try asking your agent to find the sand background, list its files and explain how its animation works.
+For stdio, set the executable to `node` and pass the absolute path to `packages/mcp/bin/freeui-mcp.mjs` as its argument. Rebuild the catalog after changing a component.

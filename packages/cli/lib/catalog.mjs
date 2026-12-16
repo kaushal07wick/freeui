@@ -2,6 +2,8 @@ import { readFile, readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import manifest from "../package.json" with { type: "json" };
+
 export const sourceRoot = fileURLToPath(new URL("../dist/", import.meta.url));
 export async function loadCatalog() {
   return JSON.parse(await readFile(join(sourceRoot, "catalog.json"), "utf8"));
@@ -26,7 +28,10 @@ export async function componentInfo(item) {
   const entries = await readdir(root, {recursive: true, withFileTypes: true});
   const files = entries.filter(entry => entry.isFile())
     .map(entry => relative(root, join(entry.parentPath, entry.name)).split("\\").join("/")).sort();
-  return {...item, files, install: "freeui add " + item.slug};
+  return {
+    ...item, files, install: "freeui add " + item.slug,
+    installWithNpx: `npx ${manifest.name}@${manifest.version} add ${item.slug}`,
+  };
 }
 
 export async function readSource(item, file, offset = 0) {

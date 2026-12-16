@@ -23,7 +23,7 @@ function createFreeUIServer() {
     inputSchema: z.object({query: z.string().optional()}), annotations,
   }, ({query}) => result(searchCatalog(catalog, query).map(({slug, name, category}) => ({slug, name, category}))));
   server.registerTool("get_component", {
-    description: "Get a component description, bundled files and the CLI command for installing its complete source and assets.",
+    description: "Get a component description, bundled files and installation commands. Use installWithNpx in a project that does not have the FreeUI CLI installed.",
     inputSchema: z.object({slug: z.string()}), annotations,
   }, async ({slug}) => result(await componentInfo(findComponent(catalog, slug))));
   server.registerTool("read_source", {

@@ -38,14 +38,17 @@ npm ci
 npm test
 npm pack --workspace @kaushal1234/freeui --dry-run
 npm pack --workspace @kaushal1234/freeui-cli --dry-run
+npm pack --workspace @kaushal1234/freeui-mcp --dry-run
 ```
 
-Sign in to an npm account with publish rights for `@kaushal1234` and approve the publication prompts.
+Sign in to an npm account with publish rights for `@kaushal1234`. Both the React and MCP packages depend on the exact CLI version in their manifests. Publish that CLI version first and verify it is available before publishing the other two.
 
 ```sh
 npm login
 npm publish --workspace @kaushal1234/freeui-cli --access public
+npm view @kaushal1234/freeui-cli dist-tags.latest
 npm publish --workspace @kaushal1234/freeui --access public
+npm publish --workspace @kaushal1234/freeui-mcp --access public
 ```
 
-Verify the registry release with `npm view @kaushal1234/freeui version` and `npx @kaushal1234/freeui-cli@latest list`. The CLI builds its offline payload from the website catalog and source files.
+From outside the checkout, run `npm view @kaushal1234/freeui version`, `npx @kaushal1234/freeui-cli@latest list`, and `npx -y @kaushal1234/freeui-mcp@latest --help` to check the registry packages. The CLI builds its offline payload from the website catalog and source files.
