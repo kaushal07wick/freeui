@@ -160,25 +160,29 @@ body:has(.shop-entrance[open]) { overflow: hidden; }
   margin: .55em 0 0; font-size: clamp(14px, 1.25cqw, 17px); line-height: 1.5;
 }
 .shop-entrance--welcome .fu-shop-pull {
-  flex: none; padding: 3px 4px 5px; border-radius: 9px; background: #163674;
-  box-shadow: inset 0 1px 2px #0b2259, 0 1px 0 #8baee3;
+  flex: none; gap: 7px; padding: 7px 14px; border-radius: 5px;
 }
-.shop-entrance--welcome .fu-shop-grip { display: none; }
+.shop-entrance--welcome .fu-shop-grip {
+  --foot: radial-gradient(ellipse closest-side, #273f66 54%, #7896b7 80%, transparent);
+  position: relative; width: 100px; height: 16px; padding: 0; box-shadow: none;
+  background: var(--foot) left bottom / 14px 7px no-repeat, var(--foot) right bottom / 14px 7px no-repeat;
+}
+.shop-entrance--welcome .fu-shop-grip::before {
+  position: absolute; inset: 1px 5px 3px; border: solid #acc4e0; border-width: 4px 3px 0;
+  border-radius: 7px 7px 2px 2px; background: transparent;
+  box-shadow: inset 0 1px 0 #426189;
+  filter: drop-shadow(0 -1px 0 #e4effa) drop-shadow(0 2px 1px #132e62);
+  transform-origin: center bottom;
+}
 .shop-entrance--welcome .fu-shop-action {
-  display: flex; align-items: center; gap: .65em; padding: 10px 21px; border-radius: 6px;
-  color: #193763; background: linear-gradient(#f4f8ff, #d7e5f8);
-  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #7993b9;
-  font: 650 15px/1.4 "DM Sans", system-ui, sans-serif;
-  transition: transform 150ms ease-out;
+  font: 600 14px/1.35 "DM Sans", system-ui, sans-serif; color: #f5f8ff;
+  text-shadow: 0 1px 2px #17396f;
 }
-.shop-entrance--welcome .fu-shop-action span { margin: 0; transition: transform 150ms ease-out; }
-@media (hover: hover) {
-  .shop-entrance--welcome .fu-shop-pull:hover .fu-shop-action { transform: translateY(-1px); }
-  .shop-entrance--welcome .fu-shop-pull:hover .fu-shop-action span { transform: translateY(-2px); }
-}
-.shop-entrance--welcome .fu-shop-pull:active .fu-shop-action { transform: translateY(2px); }
 .shop-entrance--welcome .fu-shop-pull:focus-visible { outline: 2px solid white; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-  .shop-entrance--welcome .fu-shop-pull .fu-shop-action,
-  .shop-entrance--welcome .fu-shop-pull .fu-shop-action span { transform: none; transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .shop-entrance--welcome .fu-shop-grip::before { transition: transform 160ms ease-out; }
+  @media (hover: hover) {
+    .shop-entrance--welcome .fu-shop-pull:hover .fu-shop-grip::before { transform: scaleY(1.2); }
+  }
+  .shop-entrance--welcome .fu-shop-pull:is(:active, :focus-visible) .fu-shop-grip::before { transform: scaleY(1.3); }
 }
