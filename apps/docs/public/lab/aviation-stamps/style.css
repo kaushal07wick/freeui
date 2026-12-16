@@ -11,6 +11,28 @@ body {
 .stamp-preview {
   width: min(100%, 27rem, 90svh);
 }
+.stamp-album {
+  width: min(100%, clamp(38rem, 102svh, 68rem));
+  display: grid;
+  gap: clamp(12px, 2svh, 24px);
+}
+.stamp-album section {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.stamp-album h1 {
+  margin: 0;
+  color: #41413c;
+  font: 550 14px/1.5 system-ui, sans-serif;
+}
+.stamp-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.5vw, 24px);
+}
 .stamp {
   margin: 0;
   min-width: 0;
@@ -237,4 +259,27 @@ body {
   .classic-copy {
     padding-top: 22px;
   }
+}
+
+.stamp-album .stamp { container-type: inline-size; }
+.stamp-album .edition { padding: clamp(9px, 1.5svh, 16px); }
+.stamp-album .classic-copy { padding: 6cqw 1cqw 1cqw; }
+.stamp-album .classic-title h2 { font-size: 8cqw; }
+.stamp-album .classic-number { font-size: 12cqw; }
+.stamp-album .classic-subtitle { margin-top: 4cqw; }
+.stamp-album .edition-title { padding-block: 3cqw; }
+.stamp-album .edition-title h2 { font-size: 12cqw; }
+.stamp-album .edition-title .model { font-size: 5cqw; }
+.stamp-album .edition-meta { margin: 0; padding: 2cqw 0; }
+.stamp-album .edition-meta, .stamp-album .subtitle, .stamp-album .classic-subtitle { font-size: max(6px, 2.7cqw); }
+.stamp-album .postmark { width: 15cqw; height: 15cqw; top: 2cqw; font-size: 5cqw; }
+.stamp-album .vertical { top: 5cqw; left: 2.5cqw; font-size: 3cqw; }
+.stamp-album .edition-blackbird .edition-image { margin-left: 6cqw; width: calc(100% - 6cqw); }
+.stamp-album .edition-meta .issue { font-size: 8cqw; }
+@media (max-width: 650px) {
+  .stamp-album section { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 500px) {
+  .stamp-album { max-width: 24rem; gap: 28px; }
+  .stamp-row { grid-template-columns: 1fr; gap: 14px; }
 }

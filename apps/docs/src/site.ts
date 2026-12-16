@@ -9,6 +9,7 @@ export const shutterFinishes = {
   Oracle: base + "/shutter-enamel.svg",
 };
 export const repo = "https://github.com/kaushal07wick/freeui";
+export const releaseArtwork = "https://raw.githubusercontent.com/kaushal07wick/freeui/v0.2.0/apps/docs/public/";
 export const install = `npm install ${repo}/releases/download/v0.2.0/freeui-0.2.0.tgz`;
 export const reactCatalog = [
   { slug: "shop-shutter", name: "Shop shutter", symbol: "ShopShutter", category: "Layout", description: "A steel rolling shutter you can lift by its handle to reveal content." },

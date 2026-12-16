@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { unzipSync } from "fflate";
+import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const sidebarNames = [
@@ -142,9 +143,9 @@ test("each React component shows its package files and the selected usage exampl
       await expect(source).toHaveText(original);
     }
     await file.selectOption("usage");
-    const example = page.getByRole("combobox", { name: "Example" });
+    const example = page.getByRole("group", { name: "Example" });
     const initial = await source.innerText();
-    await example.selectOption({ index: 1 });
+    await example.getByRole("button").nth(1).click();
     await expect(source).toContainText("export default function Example()");
     await expect(source).not.toHaveText(initial);
   }
@@ -211,9 +212,8 @@ for (const { slug, control, output, before, after } of widgetInteractions) {
 test("Glass opens from the keyboard and Replay inside the Folders collection", async ({ page }) => {
   const slug = "folders";
   await page.goto("components/" + slug + "/");
-  await page.getByLabel("Example").selectOption("Glass");
   const iframe = page.locator(".detail-stage iframe");
-  await expect(iframe).toHaveAttribute("src", "/freeui/lab/folders/glass.html");
+  await expect(iframe).toHaveAttribute("src", "/freeui/lab/folders/index.html");
   const folder = iframe.contentFrame().getByRole("button", { name: "Files", exact: true });
   await expect(folder).toHaveAttribute("aria-pressed", "false");
   await folder.press("Space");
@@ -224,69 +224,80 @@ test("Glass opens from the keyboard and Replay inside the Folders collection", a
   await expect(folder).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("tab", { name: "Code" }).click();
-  await checkNativeSource(page, slug, "html", "glass.html");
+  await checkNativeSource(page, slug, "glass.html", "glass.html");
   await checkNativeSource(page, slug, "css", "style.css");
   await checkNativeSource(page, slug, "js", "script.js");
-  await page.getByLabel("Example").selectOption("Clean");
-  await expect(page.getByLabel("Source file")).toHaveValue("html");
-  await expect(page.getByLabel("Source file").locator("option")).toHaveText(["clean.html", "style.css"]);
+  await checkNativeSource(page, slug, "clean.html", "clean.html");
 });
 
 const artFamilies = [
-  { slug: "aviation-stamps", art: "figure", variants: {
-    "F-22 · Classic": "index.html", "SR-71 · Classic": "sr71-classic.html", "B-2 · Classic": "b2-classic.html",
-    "F-22 · Experimental": "f22-experimental.html", "SR-71 · Experimental": "sr71-experimental.html", "B-2 · Experimental": "b2-experimental.html",
-    "F-22 · Full bleed": "f22-full.html", "SR-71 · Full bleed": "sr71-full.html", "B-2 · Full bleed": "b2-full.html",
-  } },
-  { slug: "folders", art: "article, button.glass-folder", variants: {
-    "All folders": "index.html", Glass: "glass.html", Original: "original.html", "Folded pocket": "folded-pocket.html",
-    Clean: "clean.html", "Clean white": "clean-white.html",
-  } },
-] as const;
+  { slug: "aviation-stamps", art: "figure.stamp", files: [
+    "f22-classic.html", "sr71-classic.html", "b2-classic.html",
+    "f22-experimental.html", "sr71-experimental.html", "b2-experimental.html",
+    "f22-full.html", "sr71-full.html", "b2-full.html",
+  ] },
+  { slug: "folders", art: "article, button.glass-folder", files: [
+    "glass.html", "original.html", "folded-pocket.html", "clean.html",
+  ] },
+];
 
-for (const { slug, variants, art } of artFamilies) {
-  test(slug + " previews each edition and exposes its matching source", async ({ page }) => {
+for (const { slug, files, art } of artFamilies) {
+  test(slug + " opens with every design and offers each source file", async ({ page }) => {
     await page.goto("components/" + slug + "/");
-    const selector = page.getByRole("combobox", { name: "Example" });
-    await expect(selector.locator("option")).toHaveText(Object.keys(variants));
-    await expect(selector).toHaveValue(Object.keys(variants)[0]);
-    const files = readdirSync(join("apps/docs/public/lab", slug)).filter(name => name.endsWith(".html"));
-    expect(Object.values(variants).sort()).toEqual(files.sort());
-    for (const [choice, filename] of Object.entries(variants)) {
-      await selector.selectOption({ label: choice });
-      const iframe = page.locator(".detail-stage iframe");
-      await expect(iframe).toHaveAttribute("src", "/freeui/lab/" + slug + "/" + filename);
-      const frame = iframe.contentFrame();
-      const count = choice === "All folders" ? 5 : 1;
-      await expect(frame.locator(art)).toHaveCount(count);
-      for (const card of await frame.locator(art).all()) await expect(card).toBeVisible();
-      const replay = page.getByRole("button", { name: "Replay" });
-      if (slug === "folders") {
-        await replay.click();
-        await expect(frame.locator("article[data-replay], .glass-folder[aria-pressed=true]")).toHaveCount(count);
-      } else {
-        await expect(replay).toHaveCount(0);
-      }
-      const pictures = frame.locator("img");
-      if (choice !== "Glass") expect(await pictures.count()).toBeGreaterThan(0);
-      await expect.poll(() => pictures.evaluateAll(images =>
-        images.every(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
-      )).toBe(true);
-      await page.getByRole("tab", { name: "Code" }).click();
-      await checkNativeSource(page, slug, "html", filename);
-      await page.getByRole("tab", { name: "Preview" }).click();
+    await expect(page.getByLabel("Example")).toHaveCount(0);
+    const frame = page.frameLocator(".detail-stage iframe");
+    await expect(frame.locator(art)).toHaveCount(files.length);
+    if (slug === "aviation-stamps") {
+      await expect(frame.locator("section h1")).toHaveText(["Classic", "Experimental", "Full bleed"]);
+      for (const stamp of await frame.locator(art).all()) await expect(stamp).toBeInViewport({ ratio: 1 });
+    } else {
+      await page.getByRole("button", { name: "Replay" }).click();
+      await expect(frame.locator("article[data-replay], .glass-folder[aria-pressed=true]")).toHaveCount(files.length);
     }
+    await expect.poll(() => frame.locator("img").evaluateAll(images =>
+      images.every(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
+    )).toBe(true);
     await page.getByRole("tab", { name: "Code" }).click();
+    await checkNativeSource(page, slug, "html", "index.html");
+    for (const file of files) await checkNativeSource(page, slug, file, file);
+    const html = readdirSync(join("apps/docs/public/lab", slug)).filter(name => name.endsWith(".html"));
+    expect(html.sort()).toEqual(["index.html", ...files].sort());
     await checkNativeSource(page, slug, "css", "style.css");
     await checkDownload(page, slug);
   });
 }
 
-test("the default folder gallery keeps all five styles reachable on a narrow screen", async ({ page }) => {
+test("the toolbar exposes available installs, copies a component prompt, and enters fullscreen", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => sessionStorage.setItem("copied", text) } });
+  });
+  await page.goto("components/aviation-stamps/");
+  const options = page.getByLabel("Installation options");
+  await options.click();
+  await expect(page.getByRole("link", { name: "Download source ZIP" })).toHaveAttribute("href", "/freeui/downloads/aviation-stamps.zip");
+  await expect(page.getByLabel("Upcoming package options").getByRole("listitem")).toHaveText(["npm registry Coming soon", "npx CLI Coming soon"]);
+  await options.press("Escape");
+  await expect(page.getByLabel("Upcoming package options")).toBeHidden();
+  await page.getByRole("tab", { name: "Code" }).click();
+  await page.getByLabel("Source file").selectOption("sr71-full.html");
+  await page.getByRole("button", { name: "Copy prompt" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toContain("sr71-full.html");
+  const expand = page.getByRole("button", { name: "Open full screen" });
+  await expand.click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement?.className)).toBe("playground");
+  await page.getByRole("button", { name: "Exit full screen" }).click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
+  await page.goto("components/rocker-switch/");
+  await options.click();
+  await page.getByRole("button", { name: "Copy GitHub release install" }).click();
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toContain("npm install https://github.com/kaushal07wick/freeui/releases/");
+});
+
+test("the default folder gallery keeps all four styles reachable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
   await page.goto("components/folders/");
   const frame = page.frameLocator(".detail-stage iframe");
-  await expect(frame.locator("figcaption")).toHaveText(["Glass", "Original", "Folded pocket", "Clean", "Clean white"]);
+  await expect(frame.locator("figcaption")).toHaveText(["Glass", "Original", "Folded pocket", "Clean"]);
   const html = frame.locator("html");
   expect(await html.evaluate(el => el.scrollWidth)).toBe(await html.evaluate(el => el.clientWidth));
   const last = frame.locator("article").last();
@@ -347,7 +358,7 @@ test("HTML examples work with their stylesheet outside React", async ({ page, co
     await page.goto("components/" + slug + "/");
     await page.getByRole("tab", { name: "Code" }).click();
     await page.getByLabel("Source file").selectOption("html");
-    await page.getByLabel("Example").selectOption(choice);
+    await page.getByRole("group", { name: "Example" }).getByRole("button", { name: choice, exact: true }).click();
     const html = await page.locator(".source-view code").textContent();
     const css = readFileSync("packages/react/src/components/" + symbol + ".css", "utf8");
     await plain.route("https://example.test/" + symbol + ".css", route => route.fulfill({ contentType: "text/css", body: css }));
@@ -381,10 +392,10 @@ test("Replay restarts animated examples and respects the selected variant", asyn
   await index.getByRole("link", { name: "Rocker switch" }).click();
   await replay.click();
   await expect(page.getByRole("switch")).not.toBeChecked();
-  await page.getByLabel("Example").selectOption("Off");
+  await page.getByRole("group", { name: "Example" }).getByRole("button", { name: "Off", exact: true }).click();
   await replay.click();
   await expect(page.getByRole("switch")).toBeChecked();
-  await page.getByLabel("Example").selectOption("Disabled");
+  await page.getByRole("group", { name: "Example" }).getByRole("button", { name: "Disabled", exact: true }).click();
   await expect(replay).toHaveCount(0);
   await index.getByRole("link", { name: "Level meter", exact: true }).click();
   await expect(replay).toHaveCount(0);
@@ -421,7 +432,7 @@ test("the clipboard action writes the requested text and reports failure", async
   });
   await page.goto("components/level-meter/");
   await page.getByRole("tab", { name: "Code" }).click();
-  const copy = page.locator(".source-tools").getByRole("button");
+  const copy = page.locator(".source-actions").getByRole("button").first();
   await copy.click();
   await expect(copy).toHaveText("Copied");
   expect(await page.evaluate(() => sessionStorage.getItem("copied"))).toBe(readFileSync("packages/react/src/components/LevelMeter.tsx", "utf8"));
@@ -433,7 +444,7 @@ test("the clipboard action writes the requested text and reports failure", async
   await page.goto("components/tea-timer/");
   await page.getByRole("tab", { name: "Code" }).click();
   await page.getByLabel("Source file").selectOption("js");
-  await page.getByRole("button", { name: "Copy code" }).click();
+  await page.getByRole("button", { name: "Copy file" }).click();
   const script = readFileSync("apps/docs/public/lab/tea-timer/script.js", "utf8");
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(script);
 
@@ -444,6 +455,72 @@ test("the clipboard action writes the requested text and reports failure", async
   await page.evaluate(() => sessionStorage.setItem("blocked", "1"));
   await page.getByRole("button", { name: "Copy example" }).click();
   await expect(page.getByRole("button", { name: "Copy unavailable" })).toBeVisible();
+});
+
+test("Copy component produces runnable HTML with scripts and embedded artwork", async ({ page, context }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: {
+      write: async ([item]: ClipboardItem[]) => { Object.assign(window, { copied: await (await item.getType("text/plain")).text() }); },
+      writeText: async (value: string) => { Object.assign(window, { copied: value }); },
+    } });
+  });
+  const paste = await context.newPage();
+  await paste.emulateMedia({ reducedMotion: "reduce" });
+  await paste.route(/^https?:/, route => route.abort());
+  for (const slug of ["folders", "aviation-stamps", "tea-timer", "rocker-switch"]) {
+    await page.goto("components/" + slug + "/");
+    await page.getByRole("tab", { name: "Code" }).click();
+    if (slug === "folders") {
+      await page.getByLabel("Source file").selectOption("glass.html");
+      await page.getByLabel("Source file").selectOption("css");
+    }
+    if (slug === "rocker-switch") await page.getByLabel("Source file").selectOption("html");
+    await page.getByRole("button", { name: "Copy component" }).click();
+    await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
+    const html = await page.evaluate(() => (window as Window & { copied: string }).copied);
+    expect(html).toContain("MIT License");
+    await paste.goto("about:blank");
+    await paste.setContent(html);
+    await expect(paste.locator('link[rel="stylesheet"], script[src], img:not([src^="data:"])')).toHaveCount(0);
+    await expect(paste.locator("style")).toHaveCount(1);
+    if (slug === "folders") {
+      await paste.getByRole("button", { name: "Files" }).press("Space");
+      await expect(paste.getByRole("button", { name: "Files" })).toHaveAttribute("aria-pressed", "true");
+    } else if (slug === "aviation-stamps") {
+      await expect(paste.locator(".stamp img")).toHaveCount(9);
+      expect(await paste.locator("img").evaluateAll(images => images.every(i => i.complete && i.naturalWidth > 0))).toBe(true);
+      expect(html).toContain("data:font/ttf;base64,");
+    } else if (slug === "tea-timer") {
+      await paste.locator("#tea-start").click();
+      await expect(paste.locator("#tea-start")).toHaveText("Pause timer");
+    } else {
+      await expect(paste.getByRole("switch")).toBeChecked();
+      await paste.getByRole("switch").press("Space");
+      await expect(paste.getByRole("switch")).not.toBeChecked();
+    }
+  }
+  await paste.close();
+});
+
+test("Copy component includes React implementation, selected example, styles and shutter artwork", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => sessionStorage.setItem("copied", text) } });
+  });
+  for (const [slug, symbol, choice] of [["rocker-switch", "RockerSwitch", "Off"], ["level-meter", "LevelMeter", "Low"], ["shop-shutter", "ShopShutter", "Oracle"]]) {
+    await page.goto("components/" + slug + "/");
+    await page.getByRole("group", { name: "Example" }).getByRole("button", { name: choice }).click();
+    await page.getByRole("tab", { name: "Code" }).click();
+    await page.getByRole("button", { name: "Copy component" }).click();
+    await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
+    const app = await page.evaluate(() => sessionStorage.getItem("copied")!);
+    expect(app).toContain(readFileSync("packages/react/src/components/" + symbol + ".tsx", "utf8").trim());
+    expect(app).toContain("<style>{styles}</style>");
+    expect(app).toContain("export default function App()");
+    expect(app).not.toContain('from "@kaushal07wick/freeui"');
+    if (slug === "shop-shutter") expect(app).toContain("data:image/svg+xml;base64,");
+    const result = ts.transpileModule(app, { fileName: "App.tsx", reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.ReactJSX } });
+    expect(result.diagnostics).toEqual([]);
+  }
 });
 
 test("mobile navigation and source keep the viewport width", async ({ page }) => {
@@ -480,7 +557,7 @@ test("long source files scroll inside the light code card with the file controls
     await page.keyboard.press("End");
     await expect.poll(() => code.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
     await expect(page.getByLabel("Source file")).toBeInViewport({ ratio: 1 });
-    await expect(page.getByRole("button", { name: "Copy code" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Copy component" })).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
 });
@@ -556,11 +633,11 @@ test("reduced motion opens the entrance immediately and direct catalog links byp
 
 test("Oracle preserves the original enamel in the playground and full-screen entrance", async ({ page }) => {
   await page.goto("components/shop-shutter/");
-  const example = page.getByRole("combobox", { name: "Example" });
+  const example = page.getByRole("group", { name: "Example" });
   const slat = page.locator(".detail-stage .fu-shop-slat").first();
-  await example.selectOption("Halftone");
+  await example.getByRole("button", { name: "Halftone", exact: true }).click();
   await expect(slat).toHaveCSS("background-image", /shutter-halftone\.svg/);
-  await example.selectOption("Oracle");
+  await example.getByRole("button", { name: "Oracle", exact: true }).click();
   await expect(slat).toHaveCSS("background-image", /shutter-enamel\.svg/);
   await page.getByRole("link", { name: "Open Oracle full screen" }).click();
   const entrance = page.getByRole("dialog", { name: "FreeUI shop entrance" });

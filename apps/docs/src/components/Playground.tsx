@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { DownloadIcon, FileCodeIcon } from "@primer/octicons-react";
+import { DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon } from "@primer/octicons-react";
 import { CopyButton } from "./CopyButton";
+import { InstallOptions } from "./InstallOptions";
 import { references } from "../examples";
-import { base, type ReactSlug } from "../site";
+import { base, install, reactCatalog, repo, type ReactSlug } from "../site";
 import { Demo } from "./Demo";
 import type { FileSet } from "../examples/source";
 import type { NativeEntry } from "../examples/native-catalog";
@@ -18,17 +19,48 @@ export function Playground({ slug, native, shared, examples }: Props) {
   const [choice, setChoice] = useState(names[0]);
   const [view, setView] = useState<typeof views[number]>("Preview");
   const [file, setFile] = useState(native ? "html" : "tsx");
+  const [htmlFilename, setHtmlFilename] = useState("index.html");
   const [replay, setReplay] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState("");
+  const viewer = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const id = useId();
   const example = examples[choice];
-  const files: FileSet = native ? { html: example.html, ...shared, ...example } : { ...shared, ...example };
+  const files: FileSet = native ? shared : { ...shared, ...example };
   const selectedFile = file in files ? file : "html";
   const source = files[selectedFile];
   const trigger = reference?.variants[choice].props.disabled ? undefined : reference?.replayControl;
   const canReplay = trigger || native?.scripted;
   const fullScreen = slug === "shop-shutter" && (choice === "Halftone" || choice === "Oracle");
-  const preview = native && base + "/lab/" + slug + "/" + examples[choice].html.name;
+  const preview = native && base + "/lab/" + slug + "/index.html";
+  const componentName = native?.name ?? reactCatalog.find(item => item.slug === slug)!.name;
+  const prompt = native
+    ? `Integrate the FreeUI ${componentName} component into my project. Preserve its styling, assets, and keyboard interactions. Use the standalone files at ${repo}/tree/main/apps/docs/public/lab/${slug}. Start with ${view === "Code" && source.name.endsWith(".html") ? source.name : "index.html"} and its linked stylesheet and scripts.`
+    : `Integrate FreeUI’s ${componentName} into my React project using the ${choice} example. Install the GitHub release with:\n${install}\n\n${example.usage.text}`;
+
+  async function copyComponent() {
+    const { nativeCopy, reactCopy } = await import("../examples/copy-component");
+    return native ? nativeCopy(slug, htmlFilename) : reactCopy(shared, example, selectedFile === "html");
+  }
+
+  useEffect(() => {
+    setFullscreenAvailable(document.fullscreenEnabled);
+    const sync = () => setExpanded(document.fullscreenElement === viewer.current);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+
+  async function toggleFullscreen() {
+    setFullscreenError("");
+    try {
+      if (document.fullscreenElement === viewer.current) await document.exitFullscreen();
+      else await viewer.current?.requestFullscreen();
+    } catch {
+      setFullscreenError("Fullscreen is unavailable in this browser.");
+    }
+  }
 
   useEffect(() => {
     if (!trigger || !replay) return;
@@ -52,28 +84,37 @@ export function Playground({ slug, native, shared, examples }: Props) {
     document.getElementById(id + next)?.focus();
   }
 
-  return <section className="playground" aria-label="Component playground">
+  return <section ref={viewer} className="playground" aria-label="Component playground">
     <div className="viewer-toolbar">
       <div className="viewer-tabs" role="tablist" aria-label="Component view">
         {views.map(name => <button type="button" key={name} id={id + name} role="tab" aria-controls={id + name + "-panel"}
           aria-selected={view === name} tabIndex={view === name ? 0 : -1} onKeyDown={switchTab} onClick={() => setView(name)}>
-          {name}
+          {name === "Preview" ? <DeviceDesktopIcon size={14} /> : <TerminalIcon size={14} />} {name}
         </button>)}
       </div>
       <div className="viewer-actions">
-        {names.length > 1 && <select aria-label="Example" value={choice} onChange={event => { setChoice(event.target.value); setReplay(0); }}>
-          {names.map(name => <option key={name}>{name}</option>)}
-        </select>}
+        {names.length > 1 && <div className="example-options" role="group" aria-label="Example">
+          {names.map(name => <button key={name} type="button" aria-pressed={choice === name}
+            onClick={() => { setChoice(name); setReplay(0); }}>{name}</button>)}
+        </div>}
         {view === "Preview" && canReplay && <button type="button" className="replay" aria-label="Replay" title="Replay" onClick={() => setReplay(n => n + 1)}>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v5l4-3-4-3M12 5a8 8 0 1 0 7.6 5.5" /></svg>
           <span>Replay</span>
         </button>}
-        {view === "Preview" && fullScreen && <a className="full-screen" href={base + (choice === "Oracle" ? "/oracle/" : "/")}
+        <InstallOptions slug={slug} standalone={!!native} />
+        <CopyButton text={prompt} label="Copy prompt" />
+        {view === "Preview" && fullScreen && !expanded ? <a className="full-screen" href={base + (choice === "Oracle" ? "/oracle/" : "/")}
           aria-label={`Open ${choice} full screen`} title={`Open ${choice} full screen`}>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg>
-        </a>}
+          <ScreenFullIcon size={16} />
+        </a> : !fullscreenAvailable && preview && view === "Preview"
+          ? <a className="full-screen" href={preview} aria-label="Open full screen" title="Open full screen"><ScreenFullIcon size={16} /></a>
+          : <button type="button" className="full-screen" disabled={!fullscreenAvailable} onClick={toggleFullscreen}
+            aria-label={expanded ? "Exit full screen" : "Open full screen"} title={expanded ? "Exit full screen" : "Open full screen"}>
+            {expanded ? <ScreenNormalIcon size={16} /> : <ScreenFullIcon size={16} />}
+          </button>}
       </div>
     </div>
+    {fullscreenError && <span role="status">{fullscreenError}</span>}
     <div id={id + "Preview-panel"} role="tabpanel" aria-labelledby={id + "Preview"} hidden={view !== "Preview"}>
       <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
         {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name}
@@ -94,13 +135,19 @@ export function Playground({ slug, native, shared, examples }: Props) {
         <div className="source-tools">
           <label className="source-file">
             <FileCodeIcon size={16} aria-hidden="true" />
-            <select aria-label="Source file" value={selectedFile} onChange={event => setFile(event.target.value)}>
+            <select aria-label="Source file" value={selectedFile} onChange={event => {
+              const key = event.target.value;
+              setFile(key);
+              if (native && files[key].name.endsWith(".html")) setHtmlFilename(files[key].name);
+            }}>
               {Object.entries(files).map(([key, data]) => <option key={key} value={key}>{data.name}</option>)}
             </select>
           </label>
           <div className="source-actions">
             {native && <a className="source-download" href={base + "/downloads/" + slug + ".zip"} download aria-label="Download ZIP" title="Download ZIP"><DownloadIcon size={16} aria-hidden="true" /></a>}
-            <CopyButton key={file + choice} text={source.text} label="Copy code" iconOnly />
+            <CopyButton key={"file-" + file + choice} text={source.text} label="Copy file" iconOnly />
+            <CopyButton key={"component-" + htmlFilename + choice + selectedFile} text={copyComponent} label="Copy component"
+              title={native ? `Copy self-contained ${htmlFilename}` : selectedFile === "html" ? "Copy standalone HTML" : "Copy a complete App.tsx"} />
           </div>
         </div>
         <div className="source-view" key={file + choice} role="region" tabIndex={0} aria-label={source.name} dangerouslySetInnerHTML={{ __html: source.highlighted }} />

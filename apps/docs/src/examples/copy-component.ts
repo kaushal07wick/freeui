@@ -1,0 +1,75 @@
+import { strFromU8, unzipSync } from "fflate";
+import license from "../../../../LICENSE?raw";
+import { base, releaseArtwork } from "../site";
+import type { FileSet } from "./source";
+
+const assetTypes: Record<string, string> = {
+  png: "image/png", webp: "image/webp", svg: "image/svg+xml",
+  ttf: "font/ttf", woff2: "font/woff2",
+};
+
+async function fetchBytes(url: string) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Could not load component source.");
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+function dataUrl(bytes: Uint8Array, type: string) {
+  return "data:" + type + ";base64," + btoa(strFromU8(bytes, true));
+}
+
+function completeHtml(html: string, css: string, notices: string, script?: string) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const style = doc.createElement("style");
+  style.textContent = "\n" + css + "\n";
+  doc.querySelector('link[rel="stylesheet"]')!.replaceWith(style);
+  const externalScript = doc.querySelector("script[src]");
+  if (externalScript) {
+    if (!script) throw new Error("Component script is missing.");
+    externalScript.remove();
+    const inline = doc.createElement("script");
+    inline.textContent = "\n" + script.replace(/<\/script/gi, "<\\/script") + "\n";
+    doc.body.append(inline);
+  }
+  doc.head.append(doc.createComment("\n" + notices + "\n"));
+  return "<!doctype html>\n" + doc.documentElement.outerHTML + "\n";
+}
+
+export async function nativeCopy(slug: string, filename: string) {
+  const files = unzipSync(await fetchBytes(base + "/downloads/" + slug + ".zip"));
+  let html = strFromU8(files[filename]);
+  let css = strFromU8(files["style.css"]);
+  const notices: string[] = [];
+  for (const [path, bytes] of Object.entries(files)) {
+    if (path.endsWith(".txt")) notices.push(strFromU8(bytes));
+    const type = assetTypes[path.split(".").pop()!];
+    if (!type || (!html.includes(path) && !css.includes(path))) continue;
+    const url = dataUrl(bytes, type);
+    html = html.replaceAll(path, url);
+    css = css.replaceAll(path, url);
+  }
+  return completeHtml(html, css, notices.join("\n\n"), files["script.js"] && strFromU8(files["script.js"]));
+}
+
+export async function reactCopy(shared: FileSet, example: FileSet, asHtml: boolean) {
+  if (asHtml) {
+    const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
+      example.html.name + "</title></head><body>\n" + example.html.text + "\n</body></html>";
+    return completeHtml(html, shared.css.text, license);
+  }
+
+  let usage = example.usage.text.slice(example.usage.text.indexOf("export default function Example"));
+  usage = usage.replace("export default function Example", "function Example");
+  const artUrls = new Set(usage.match(/https:\/\/[^"\s]+/g));
+  for (const url of artUrls) {
+    if (!url.startsWith(releaseArtwork)) continue;
+    const bytes = await fetchBytes(base + "/" + url.slice(releaseArtwork.length));
+    usage = usage.replaceAll(url, dataUrl(bytes, "image/svg+xml"));
+  }
+  const cssLiteral = shared.css.text.replaceAll("\\", "\\\\").replaceAll("`", "\\`").replaceAll("${", "\\${");
+  return [
+    "/*\n" + license.trim() + "\n*/", shared.tsx.text.trimEnd(),
+    "const styles = `\n" + cssLiteral + "`;", usage.trimEnd(),
+    "export default function App() {\n  return (\n    <>\n      <style>{styles}</style>\n      <Example />\n    </>\n  );\n}\n",
+  ].join("\n\n");
+}

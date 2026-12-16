@@ -29,9 +29,9 @@ For individual components, copy the matching TSX and CSS files from [the source 
 
 ## Design Labs components
 
-The [standalone collection](apps/docs/public/lab) includes Folders, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). The [Folders gallery](apps/docs/public/lab/folders) shows Glass, Original, Folded pocket, Clean, and Clean white together. Choose a style to inspect its preview and source individually.
+The [standalone collection](apps/docs/public/lab) includes Folders, nine Aviation stamps, and six interactive widgets (Turntable, Departures board, Rain window, Tea timer, Receipt printer, and VU recorder). The [Folders gallery](apps/docs/public/lab/folders) shows Glass, Original, Folded pocket, and Clean together. The [stamp album](apps/docs/public/lab/aviation-stamps) opens with all nine prints. The Code tab includes each design’s standalone file.
 
-In the Code tab, choose **Download ZIP**, extract it, and open `index.html`. Each archive includes the component's variants and assets. Keep the included license notices when redistributing the files.
+In the Code tab, **Copy component** copies the selected standalone design as a single HTML document with its styles, scripts, images, fonts, and license notices. For React it copies a complete `App.tsx` with the selected example and its styles. Choosing a React component's HTML example copies standalone HTML instead. **Copy file** copies just the file on screen. **Download ZIP** includes every standalone variant and its original assets.
 
 The six tactile widgets come from the Dots & Dials study, an independent implementation inspired by [Tactile Widgets](https://uberdesigner.ai/t/tactile-widgets/dots).
 
