@@ -1,4 +1,5 @@
 import { designCollections } from "./design-collections.ts";
+import { wallpapers } from "./wallpapers.ts";
 
 const single = { Default: "index.html" };
 
@@ -17,6 +18,7 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...designCollections,
+  ...wallpapers,
   { slug: "mac-mini-hand", name: "Mac mini hand", category: "Widgets", keywords: ["halftone", "spring", "landing", "parallax", "computer"],
     description: "A halftone hand rises to catch a Mac mini. Move the pointer to tilt it or replay the spring landing.", scripted: true, variants: single },
   ...chartCatalog.map(chart => ({ ...chart, category: "Charts", scripted: true, variants: single } as const)),

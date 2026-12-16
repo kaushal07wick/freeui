@@ -9,8 +9,9 @@ import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const componentNames = [
-  "Aurora", "Bone", "Crimson Noir", "Deep Teal Mist", "Dithered Halo", "Fluted Smoke", "Graphite Dusk", "Koi pond",
-  "Midnight Iris", "Obsidian Ember", "Paper & Ink", "Pure Graphite",
+  "Amber Fluted Glass", "Aurora", "Bone", "Cobalt Prism Glass", "Copper Ripple Glass", "Coral Prism Glass", "Crimson Noir",
+  "Deep Teal Mist", "Dithered Halo", "Fluted Smoke", "Graphite Dusk", "Koi pond", "Midnight Iris", "Neon Corrugated Wave",
+  "Obsidian Ember", "Paper & Ink", "Peach Ember", "Pure Graphite", "Sage Ripple Glass", "Teal & Amber Lightscape",
   "Folders", "Pixel story card", "Stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart",
   "Portfolio range chart", "Product segmented bar chart", "Retention step chart", "Support ticket bubble chart",
