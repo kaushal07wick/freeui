@@ -8,6 +8,8 @@ button, input, select { font: inherit; }
 button, select { cursor: pointer; }
 :focus-visible { outline: 3px solid #3264a8; outline-offset: 3px; }
 [hidden] { display: none !important; }
+/* Keep keyboard controls out of the tab order until their React handlers are attached. */
+astro-island[ssr] :is(.viewer-tabs, .agent-tabs, .fu-copy) { visibility: hidden; }
 :root { --page-gutter: clamp(16px, 1.5vw, 32px); --rail-width: clamp(208px, 17vw, 240px); --mast-height: 48px; }
 .bar { position: sticky; z-index: 3; top: 0; background: #fff; border-bottom: 1px solid #e2e5e9; }
 .mast, .mast-brand, .mast-actions, .mast-action, .brand, .foot { display: flex; align-items: center; }

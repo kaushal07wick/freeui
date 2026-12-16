@@ -30,14 +30,15 @@ test("keyboard visitors can pass the shutter, search, and use the entire source 
   await tabTo(page, page.getByRole("link", { name: "Paper textures", exact: true }).first());
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1, name: "Paper textures" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: "Preview" })).toBeVisible();
   await tab(page);
   await expect(page.getByRole("tab", { name: "Preview" })).toBeFocused();
-  await page.locator('astro-island[component-export="Playground"]:not([ssr])').waitFor({ state: "attached" });
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Code", exact: true })).toBeFocused();
 
   await tabTo(page, page.getByRole("button", { name: "Installation options" }));
   await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Copy npx command" })).toBeVisible();
   await tabTo(page, page.getByRole("button", { name: "Copy npx command" }));
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveAttribute("data-copied", /add paper-textures$/);
@@ -71,6 +72,7 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+    await expect(page.getByRole("tab", { name: "Preview" })).toBeVisible();
     await tab(page);
     await expect(page.getByRole("tab", { name: "Preview" })).toBeFocused();
   });
@@ -101,8 +103,26 @@ test("a compact sidebar hands focus to search and closes when tabbing into conte
   await tabTo(page, page.getByRole("link", { name: "CLI & MCP", exact: true }));
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/guides\/cli-mcp\/$/);
-  await page.locator('astro-island[component-export="AgentSetup"]:not([ssr])').waitFor({ state: "attached" });
+  await expect(page.getByRole("tab", { name: "Claude" })).toBeVisible();
   await tabTo(page, page.getByRole("tab", { name: "Claude" }));
   await page.keyboard.press("End");
   await expect(page.getByRole("tab", { name: "MCP", exact: true })).toBeFocused();
+});
+
+test("agent instructions remain readable while their keyboard controls hydrate", async ({ page }) => {
+  let release!: () => void;
+  const ready = new Promise<void>(resolve => { release = resolve; });
+  await page.route(url => url.pathname.includes("AgentSetup"), async route => {
+    await ready;
+    await route.continue();
+  });
+  try {
+    await page.goto("guides/cli-mcp/", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1, name: "CLI & MCP" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Connect Claude Code" })).toBeVisible();
+    await expect(page.locator(".agent-tabs")).toBeHidden();
+  } finally {
+    release();
+  }
+  await expect(page.getByRole("tab", { name: "Claude" })).toBeVisible();
 });
