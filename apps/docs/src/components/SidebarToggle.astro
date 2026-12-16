@@ -27,7 +27,7 @@
     if (!button || !(event.target instanceof Element)) return;
     if (button.contains(event.target)) {
       setOpen(button, button.getAttribute("aria-expanded") !== "true");
-    } else if (compact.matches && button.getAttribute("aria-expanded") === "true" && !event.target.closest("#component-rail")) {
+    } else if (compact.matches && button.getAttribute("aria-expanded") === "true" && !event.composedPath().some(node => node instanceof Element && node.id === "component-rail")) {
       setOpen(button, false);
     }
   });

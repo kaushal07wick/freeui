@@ -3,7 +3,7 @@ import {
   ArrowRightEndOnRectangleIcon, RectangleGroupIcon, ViewColumnsIcon, SquaresPlusIcon,
   AdjustmentsHorizontalIcon, ArrowTrendingDownIcon, Bars3BottomLeftIcon, Battery50Icon,
   CubeIcon, BuildingStorefrontIcon, CalendarDaysIcon, ChartBarIcon, ChatBubbleLeftRightIcon,
-  CheckBadgeIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
+  CheckBadgeIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, CloudArrowUpIcon, CloudIcon, CpuChipIcon, FolderIcon, FunnelIcon,
   InboxArrowDownIcon, MagnifyingGlassIcon, MicrophoneIcon, MusicalNoteIcon,
   PresentationChartBarIcon, PrinterIcon, Squares2X2Icon,
   Square3Stack3DIcon, CommandLineIcon, SwatchIcon, TicketIcon, UserCircleIcon,
@@ -15,6 +15,17 @@ import { base, catalog, type Slug } from "../site";
 const alphabetical = [...catalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 const index = new Fuse(alphabetical, { keys: ["name", "navName", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
+const sections = ["Components", "Backgrounds", "Footers"] as const;
+type Section = typeof sections[number];
+type Category = typeof catalog[number]["category"];
+
+function sectionFor(category: Category): Section {
+  return category === "Backgrounds" || category === "Footers" ? category : "Components";
+}
+
+const groups = categories.map(title => ({
+  title, section: sectionFor(title), items: alphabetical.filter(item => item.category === title),
+}));
 
 const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
   "mac-mini-hand": CpuChipIcon,
@@ -61,18 +72,33 @@ const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
 
 const categoryIcons = {
   Backgrounds: SwatchIcon, Cards: TicketIcon, Charts: ChartBarIcon, Controls: AdjustmentsHorizontalIcon,
-  Feedback: CheckBadgeIcon, Layout: ViewColumnsIcon, Marks: Squares2X2Icon, Widgets: CubeIcon,
-} satisfies Record<typeof catalog[number]["category"], typeof FolderIcon>;
+  Feedback: CheckBadgeIcon, Footers: RectangleGroupIcon, Layout: ViewColumnsIcon, Marks: Squares2X2Icon, Widgets: CubeIcon,
+} satisfies Record<Category, typeof FolderIcon>;
+const sectionIcons = { Components: Square3Stack3DIcon, Backgrounds: categoryIcons.Backgrounds, Footers: categoryIcons.Footers };
 
 export function ComponentSidebar({ current }: { current?: Slug }) {
+  const item = catalog.find(entry => entry.slug === current);
+  const currentSection = item && sectionFor(item.category);
+  const [section, setSection] = useState<Section | undefined>(currentSection);
   const [query, setQuery] = useState("");
   const search = useRef<HTMLInputElement>(null);
   const term = query.trim();
-  const matches = term ? index.search(term).map(hit => hit.item) : alphabetical;
+  const results = term ? index.search(term).map(hit => hit.item) : [];
+  const visibleGroups = term ? [{ title: "Search results", items: results }] : groups.filter(group => group.section === section);
+  const atRoot = !section && !term;
+  const title = term ? "Search results" : section ?? "Library";
 
-  const groups = term
-    ? [{ title: "Search results", items: matches }]
-    : categories.map(title => ({ title, items: matches.filter(item => item.category === title) }));
+  useEffect(() => {
+    setSection(currentSection);
+    if (!current) setQuery("");
+  }, [current, currentSection]);
+
+  function browse(next?: Section) {
+    const focusId = next ? "index-back" : "index-" + (section ?? "Components");
+    setSection(next);
+    setQuery("");
+    requestAnimationFrame(() => document.getElementById(focusId)?.focus());
+  }
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -87,16 +113,32 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
   }, []);
 
   return <nav className="component-index" aria-label="Component navigation">
-    <label className="index-search">
-      <MagnifyingGlassIcon width={14} height={14} />
-      <input ref={search} type="search" aria-label="Find a component" placeholder="Search components" value={query} onChange={event => setQuery(event.target.value)} />
-      <kbd aria-hidden="true">/</kbd>
-    </label>
-    <div id="component-directory">
-      <div className="index-groups">{groups.filter(group => group.items.length > 0).map(({ title, items }) =>
-        <div key={title} className="index-group">
-          <h2>{title}<span aria-hidden="true">{items.length}</span></h2>
-          <ul className="index-links" aria-label={title}>{items.map(item => {
+    <noscript><a href={base + "/components/"}>Browse the component library</a></noscript>
+    <div className="index-toolbar">
+      <div className="index-heading">
+        {!atRoot && <button id="index-back" className="index-back" type="button" aria-label="Back to categories" title="Back to categories" onClick={() => browse()}>
+          <ChevronLeftIcon width={16} height={16} />
+        </button>}
+        <h2>{title}</h2>
+      </div>
+      <label className="index-search">
+        <MagnifyingGlassIcon width={14} height={14} />
+        <input ref={search} type="search" aria-label="Find a component" placeholder="Search components" value={query} onChange={event => setQuery(event.target.value)} />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+    <div id="component-directory" key={term ? "results" : section ?? "root"}>
+      {atRoot ? <ul className="index-links index-sections" aria-label="Catalog categories">
+        {sections.map(name => {
+          const Icon = sectionIcons[name];
+          return <li key={name}><button type="button" id={"index-" + name} onClick={() => browse(name)}>
+            <Icon width={14} height={14} /> {name} <ChevronRightIcon width={14} height={14} />
+          </button></li>;
+        })}
+      </ul> : <div className="index-groups">{visibleGroups.filter(group => group.items.length > 0).map(group =>
+        <div key={group.title} className="index-group">
+          {group.title !== title && <h3>{group.title}<span aria-hidden="true">{group.items.length}</span></h3>}
+          <ul className="index-links" aria-label={group.title}>{group.items.map(item => {
             const Icon = componentIcons[item.slug] ?? categoryIcons[item.category];
             const label = "navName" in item ? item.navName : item.name;
             return <li key={item.slug}>
@@ -106,9 +148,9 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
             </li>;
           })}</ul>
         </div>
-      )}</div>
-      {!matches.length && <div className="index-empty"><p>No matching components.</p><RecessedInset onClick={() => { setQuery(""); search.current?.focus(); }}>Clear search</RecessedInset></div>}
-      <span className="sr-only" role="status">{matches.length} components found</span>
+      )}</div>}
+      {term && !results.length && <div className="index-empty"><p>No matching components.</p><RecessedInset onClick={() => { setQuery(""); search.current?.focus(); }}>Clear search</RecessedInset></div>}
+      <span className="sr-only" role="status">{term && results.length + " components found"}</span>
     </div>
   </nav>;
 }

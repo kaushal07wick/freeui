@@ -52,24 +52,34 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
 
   const index = page.getByRole("navigation", { name: "Component navigation" });
   const links = index.getByRole("list").getByRole("link");
-  await expect(links).toHaveText(sidebarNames);
-  const sections = index.getByRole("list");
-  await expect(sections).toHaveCount(8);
-  for (const section of await sections.all()) {
-    const names = await section.getByRole("link").allTextContents();
-    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+  const parents = index.getByRole("list", { name: "Catalog categories" }).getByRole("button");
+  await expect(parents).toHaveText(["Components", "Backgrounds", "Footers"]);
+  const names: string[] = [];
+  for (const parent of ["Components", "Backgrounds", "Footers"]) {
+    const button = index.getByRole("button", { name: parent, exact: true });
+    await button.click();
+    const back = index.getByRole("button", { name: "Back to categories" });
+    await expect(back).toBeFocused();
+    const lists = index.getByRole("list");
+    await expect(lists).toHaveCount(parent === "Components" ? 7 : 1);
+    for (const list of await lists.all()) {
+      const group = (await list.getByRole("link").allTextContents()).map(name => name.trim());
+      expect(group).toEqual([...group].sort((a, b) => a.localeCompare(b, "en")));
+      names.push(...group);
+    }
+    if (parent === "Footers") await expect(links).toHaveText(["Cinema footers", "Glyph scramble links", "Halftone wordmark footer"]);
+    if (parent === "Backgrounds") await expect(index.getByRole("link", { name: "Paper textures" })).toBeVisible();
+    await back.press("Enter");
+    await expect(button).toBeFocused();
   }
-  await expect(index.getByRole("combobox")).toHaveCount(0);
-  await expect(index.getByRole("link", { name: "Back to component overview" })).toHaveCount(0);
-  await expect(index.getByRole("heading", { name: "Components", exact: true })).toHaveCount(0);
-  await links.first().focus();
+  expect(names.sort()).toEqual([...sidebarNames].sort());
   await page.keyboard.press("/");
   const search = index.getByRole("searchbox");
   await expect(search).toBeFocused();
   await search.fill("unknown");
   await expect(index.getByText("No matching components.")).toBeVisible();
   await index.getByRole("button", { name: "Clear search" }).click();
-  await expect(links).toHaveText(sidebarNames);
+  await expect(parents).toHaveText(["Components", "Backgrounds", "Footers"]);
   for (const query of ["Product bar segments", "Product segmented bar chart"]) {
     await search.fill(query);
     await expect(links.first()).toHaveText("Product bar segments");
@@ -89,6 +99,7 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
 test("the sidebar marks the current component on navigation and Back", async ({ page }) => {
   await page.goto("components/");
   const index = page.getByRole("navigation", { name: "Component navigation" });
+  await index.getByRole("button", { name: "Components", exact: true }).click();
   const badge = index.getByRole("link", { name: "Connection badge" });
   const inset = index.getByRole("link", { name: "Recessed inset" });
   await badge.click();
@@ -102,7 +113,7 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   await expect(badge).toHaveAttribute("aria-current", "page");
   await expect(badge).toHaveCSS("background-color", "rgb(237, 237, 238)");
   expect(await badge.evaluate(el => getComputedStyle(el, "::after").content)).toBe("none");
-  await expect(index.locator('a svg[fill="currentColor"][aria-hidden="true"]')).toHaveCount(sidebarNames.length);
+  await expect(index.locator('a svg[fill="currentColor"][aria-hidden="true"]')).toHaveCount(await index.getByRole("link").count());
   const chartGlyphs = await index.getByRole("list", { name: "Charts" }).locator("svg").evaluateAll(icons => icons.map(icon => icon.innerHTML));
   expect(new Set(chartGlyphs).size).toBe(chartGlyphs.length);
   const footer = page.locator("#component-rail footer");
@@ -115,10 +126,37 @@ test("the sidebar marks the current component on navigation and Back", async ({ 
   expect((await footer.boundingBox())!.height).toBeLessThanOrEqual(44);
 });
 
+test("browsing sidebar categories keeps the open preview until a component is selected", async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("components/aurora/");
+    const toggle = page.getByRole("button", { name: "Open sidebar" });
+    if (width === 390) await toggle.click();
+    const rail = page.getByRole("navigation", { name: "Component navigation" });
+    await expect(rail.getByRole("link", { name: "Aurora", exact: true })).toHaveAttribute("aria-current", "page");
+    const title = await rail.getByRole("heading", { name: "Backgrounds", exact: true }).boundingBox();
+    const field = await rail.getByRole("searchbox").locator("..").boundingBox();
+    expect(Math.abs(title!.x + title!.width / 2 - field!.x - field!.width / 2)).toBeLessThan(1);
+    expect(title!.y + title!.height).toBeLessThan(field!.y);
+    const preview = await page.locator(".detail-stage iframe").elementHandle();
+    await rail.getByRole("button", { name: "Back to categories" }).click();
+    await rail.getByRole("button", { name: "Footers", exact: true }).click();
+    await expect(page).toHaveURL("components/aurora/");
+    expect(await preview!.evaluate(frame => frame.isConnected)).toBe(true);
+    await rail.getByRole("link", { name: "Cinema footers" }).click();
+    await expect(page).toHaveURL("components/cinema-footers/");
+    if (width === 390) await toggle.click();
+    await expect(rail.getByRole("link", { name: "Cinema footers" })).toHaveAttribute("aria-current", "page");
+    await page.goBack();
+    if (width === 390) await toggle.click();
+    await expect(rail.getByRole("link", { name: "Aurora", exact: true })).toHaveAttribute("aria-current", "page");
+  }
+});
+
 test("the component list scrolls without extending the page below the preview", async ({ page }) => {
   for (const viewport of [{ width: 1920, height: 1000 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
-    await page.goto("components/paper-textures/");
+    await page.goto("components/user-chip/");
     if (viewport.width === 390) await page.locator("#sidebar-toggle").click();
     const directory = page.locator("#component-directory");
     await directory.getByRole("link").last().scrollIntoViewIfNeeded();
