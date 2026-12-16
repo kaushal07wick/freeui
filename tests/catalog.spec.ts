@@ -224,6 +224,35 @@ test("the directory uses the viewport and expands when the sidebar closes", asyn
   await expect(rail).toBeHidden();
 });
 
+test("catalog filters support arrow keys, report visible counts and include Sand in both collections", async ({ page }) => {
+  await page.goto("components/");
+  const filters = page.getByRole("group", { name: "Filter the collection" });
+  const entries = page.getByRole("list", { name: "Catalog entries" });
+  const links = entries.getByRole("link");
+  const sand = entries.getByRole("link", { name: "Sand footer", exact: true });
+  const all = filters.getByRole("radio", { name: /^All\b/ });
+  const fullCount = await links.count();
+  await expect(all).toBeChecked();
+  await expect(all).toHaveAccessibleName(new RegExp("^All\\s*" + fullCount + "$"));
+  await all.focus();
+
+  for (const section of ["Components", "Backgrounds", "Footers"]) {
+    await page.keyboard.press("ArrowRight");
+    const selected = filters.getByRole("radio", { name: new RegExp("^" + section + "\\b") });
+    await expect(selected).toBeChecked();
+    await expect(selected).toBeFocused();
+    const count = await links.count();
+    expect(count).toBeGreaterThan(0);
+    expect(count).toBeLessThan(fullCount);
+    await expect(selected).toHaveAccessibleName(new RegExp("^" + section + "\\s*" + count + "$"));
+    await expect(sand).toHaveCount(section === "Components" ? 0 : 1);
+  }
+
+  await all.locator("..").click();
+  await expect(all).toBeChecked();
+  await expect(links).toHaveCount(fullCount);
+});
+
 test("the shutter shows its package files and the selected usage example", async ({ page }) => {
   await page.goto("components/shop-shutter/");
   await page.getByRole("tab", { name: "Preview" }).press("ArrowRight");
@@ -731,9 +760,14 @@ test("clicking the header logo opens the overview without either shutter", async
     await expect(page.locator(".fu-shop, .shop-entrance")).toHaveCount(0);
     await expect(page.getByRole("searchbox")).toHaveValue("");
   }
-  const overview = page.getByRole("article");
-  await expect(overview.getByRole("link")).toHaveText([...componentNames].sort((a, b) => a.localeCompare(b, "en")));
-  await overview.getByRole("link", { name: /Shop shutter/ }).click();
+  const entries = page.getByRole("list", { name: "Catalog entries" });
+  await expect(entries.getByRole("link")).toHaveText([...componentNames].sort((a, b) => a.localeCompare(b, "en")));
+  const featured = page.getByRole("region", { name: "Featured previews" });
+  for (const name of ["Sand footer", "Vinyl player"]) {
+    const destination = await entries.getByRole("link", { name, exact: true }).getAttribute("href");
+    await expect(featured.getByRole("link", { name: "Preview " + name })).toHaveAttribute("href", destination!);
+  }
+  await entries.getByRole("link", { name: "Shop shutter", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shop shutter");
   await expect(page.getByRole("button", { name: "Lift shutter" })).toBeVisible();
   await page.goBack();

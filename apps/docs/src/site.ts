@@ -27,6 +27,17 @@ export const markGallery = {
 export const browseCatalog = [...catalog.filter(item => item.category !== "Marks"), markGallery];
 export type BrowseSlug = Slug | typeof markGallery.slug;
 
+export const catalogSections = ["Components", "Backgrounds", "Footers"] as const;
+export type CatalogSection = typeof catalogSections[number];
+
+export function sectionFor(category: string): CatalogSection {
+  return category === "Backgrounds" || category === "Footers" ? category : "Components";
+}
+
+export function inCatalogSection(item: { category: string; slug: string }, section: CatalogSection) {
+  return sectionFor(item.category) === section || (section === "Footers" && item.slug === "sand-footer");
+}
+
 export function browseHref(item: { category: string; slug: string }) {
   if (item.category === "Marks" && item.slug !== markGallery.slug) return base + "/components/marks/#" + item.slug;
   return base + "/components/" + item.slug + "/";

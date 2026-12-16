@@ -10,20 +10,14 @@ import {
 } from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
-import { base, browseCatalog, browseHref, markGallery, marks, type BrowseSlug } from "../site";
+import { base, browseCatalog, browseHref, catalogSections, inCatalogSection, markGallery, marks, sectionFor, type BrowseSlug, type CatalogSection } from "../site";
 
 const alphabetical = [...browseCatalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 const index = new Fuse([...alphabetical, ...marks], { keys: ["name", "navName", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
 const categories = [...new Set(alphabetical.map(item => item.category))].sort();
-const sections = ["Components", "Backgrounds", "Footers"] as const;
-type Section = typeof sections[number];
 type Category = typeof browseCatalog[number]["category"];
 
-function sectionFor(category: Category): Section {
-  return category === "Backgrounds" || category === "Footers" ? category : "Components";
-}
-
-const groups = categories.flatMap<{ title: string; section: Section; items: typeof alphabetical }>(title => {
+const groups = categories.flatMap<{ title: string; section: CatalogSection; items: typeof alphabetical }>(title => {
   const items = alphabetical.filter(item => item.category === title);
   if (title === "Backgrounds") {
     const animated = (item: typeof browseCatalog[number]) => item.slug === "koi-pond" || item.slug === "sand-footer";
@@ -33,7 +27,7 @@ const groups = categories.flatMap<{ title: string; section: Section; items: type
     ];
   }
   return [{ title, section: sectionFor(title), items: title === "Footers"
-    ? alphabetical.filter(item => item.category === "Footers" || item.slug === "sand-footer") : items }];
+    ? alphabetical.filter(item => inCatalogSection(item, "Footers")) : items }];
 });
 
 const componentIcons: Partial<Record<BrowseSlug, typeof FolderIcon>> = {
@@ -90,7 +84,7 @@ const sectionIcons = { Components: Square3Stack3DIcon, Backgrounds: categoryIcon
 export function ComponentSidebar({ current }: { current?: BrowseSlug }) {
   const item = browseCatalog.find(entry => entry.slug === current) ?? marks.find(entry => entry.slug === current);
   const currentSection = item && sectionFor(item.category);
-  const [section, setSection] = useState<Section | undefined>(currentSection);
+  const [section, setSection] = useState<CatalogSection | undefined>(currentSection);
   const [query, setQuery] = useState("");
   const search = useRef<HTMLInputElement>(null);
   const term = query.trim();
@@ -104,7 +98,7 @@ export function ComponentSidebar({ current }: { current?: BrowseSlug }) {
     if (!current) setQuery("");
   }, [current, currentSection]);
 
-  function browse(next?: Section) {
+  function browse(next?: CatalogSection) {
     const focusId = next ? "index-back" : "index-" + (section ?? "Components");
     setSection(next);
     setQuery("");
@@ -140,7 +134,7 @@ export function ComponentSidebar({ current }: { current?: BrowseSlug }) {
     <div id="component-directory" key={term ? "results" : section ?? "root"}>
       {atRoot ? <>
         <ul className="index-links index-sections" aria-label="Catalog categories">
-          {sections.map(name => {
+          {catalogSections.map(name => {
             const Icon = sectionIcons[name];
             return <li key={name}><button type="button" id={"index-" + name} onClick={() => browse(name)}>
               <Icon width={14} height={14} /> {name} <ChevronRightIcon width={14} height={14} />
