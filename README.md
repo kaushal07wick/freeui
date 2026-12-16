@@ -5,8 +5,10 @@
 <p align="center">
   <a href="https://kaushal07wick.github.io/freeui/"><img alt="Live storefront" src="https://img.shields.io/badge/Storefront-Open-244eb8?style=flat-square"></a>
   <a href="https://www.npmjs.com/package/@kaushal1234/freeui"><img alt="FreeUI on npm" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui?style=flat-square&amp;label=npm&amp;logo=npm&amp;color=cb3837"></a>
+  <a href="https://www.npmjs.com/package/@kaushal1234/freeui-cli"><img alt="Install with the FreeUI npx CLI" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui-cli?style=flat-square&amp;label=npx%20CLI&amp;color=335bb7"></a>
   <a href="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml"><img alt="Build and browser checks" src="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-455462?style=flat-square"></a>
+  <a href="https://buymeacoffee.com/kaushalc64h"><img alt="Buy Kaushal a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=flat-square&amp;logo=buymeacoffee&amp;logoColor=242424"></a>
 </p>
 
 # FreeUI
@@ -69,7 +71,7 @@ npm ci
 npm run dev
 ```
 
-Open the address Astro prints. The shutter entrance is at `/freeui/` and the catalog is at `/freeui/components/`. The production site runs at the root of the custom domain. GitHub Actions builds, tests, and publishes `apps/docs/dist/` from `main`. The storefront and catalog link to the [project’s coffee page](https://buymeacoffee.com/kaushalc64h).
+Open the address Astro prints. The shutter entrance is at `/freeui/` and the catalog is at `/freeui/components/`. The production site runs at the root of the custom domain. GitHub Actions builds, tests, and publishes `apps/docs/dist/` from `main`.
 
 ## Contribute
 
