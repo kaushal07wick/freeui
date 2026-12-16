@@ -160,8 +160,17 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .detail-stage > * { max-width: 100%; }
 .stage-shop-shutter, .stage-native { padding: 0; }
 .stage-shop-shutter .fu-shop { width: 100%; height: 100%; background: #edf3f8; }
-.native-variant { display: flex; align-items: center; gap: .65rem; padding: .5rem .8rem; font-size: .85rem; }
-.native-variant select { max-width: 75%; color: inherit; }
+.design-picker { position: relative; display: flex; align-items: center; max-width: 100%; color: #62656a; }
+.design-picker svg { position: absolute; pointer-events: none; }
+.design-picker svg:first-child { inset-inline-start: 11px; }
+.design-picker svg:last-child { inset-inline-end: 10px; }
+.design-picker select {
+  appearance: none; max-width: 100%; min-height: 40px; padding: 0 32px 0 35px;
+  border: 1px solid var(--browser-line); border-radius: 8px; background: #fff; color: #24262a;
+  font-size: 13px; font-weight: 550; text-overflow: ellipsis;
+}
+.design-picker select:hover { border-color: #b8bdc4; background: #f7f8f9; }
+.design-picker select:focus-visible { outline: 2px solid var(--browser-accent); outline-offset: 2px; }
 .stage-native iframe { display: block; width: 100%; height: 100%; border: 0; }
 .playground .source-panel { flex: 0 1 auto; border: 1px solid var(--browser-line); border-radius: 12px; background: #fff; }
 .source-tools { flex: none; flex-wrap: nowrap; padding: 3px 8px 3px 14px; border-bottom: 1px solid var(--browser-line); color: #62656a; }
@@ -201,12 +210,16 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
   .browser-document { padding: 24px 16px 48px; }
   .browser-document.component-detail { gap: 10px; padding: 12px 10px 10px; }
   .source-tools { padding: 4px 6px; }
+  .design-picker select { min-height: 44px; }
   .viewer-toolbar :is(button, summary, .full-screen), .source-tools select, .source-tools .fu-copy, .source-tools .source-download { min-height: 38px; }
   .full-screen { width: 36px; }
   .overview-sample { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 480px) {
+  .viewer-toolbar { column-gap: 8px; }
+  .design-picker { flex: 1 1 9.5rem; min-width: 0; }
+  .design-picker select { width: 100%; }
   .source-tools { flex-wrap: wrap; gap: 2px 6px; }
   .source-file { flex: 1 1 11rem; }
   .source-file select { flex: 1; max-width: 100%; }

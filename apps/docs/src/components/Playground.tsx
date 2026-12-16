@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon } from "@primer/octicons-react";
+import { ChevronDownIcon, DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon, VersionsIcon } from "@primer/octicons-react";
 import { CopyButton } from "./CopyButton";
 import { InstallOptions } from "./InstallOptions";
 import { references } from "../examples";
@@ -114,6 +114,19 @@ export function Playground({ slug, native, shared, examples }: Props) {
           {name === "Preview" ? <DeviceDesktopIcon size={14} /> : <TerminalIcon size={14} />} {name}
         </button>)}
       </div>
+      {picker && view === "Preview" && <div className="design-picker">
+        <VersionsIcon size={16} aria-hidden="true" />
+        <select aria-label="Design" value={htmlFilename} onChange={event => {
+          const filename = event.target.value;
+          setHtmlFilename(filename);
+          setFile(filename === "index.html" ? "html" : filename);
+          setReplay(0);
+        }}>
+          {Object.entries(native.variants).map(([name, filename]) =>
+            <option key={filename} value={filename}>{name}</option>)}
+        </select>
+        <ChevronDownIcon size={14} aria-hidden="true" />
+      </div>}
       <div className="viewer-actions">
         {names.length > 1 && <div className="example-options" role="group" aria-label="Example">
           {names.map(name => <button key={name} type="button" aria-pressed={choice === name}
@@ -138,17 +151,6 @@ export function Playground({ slug, native, shared, examples }: Props) {
     </div>
     {fullscreenError && <span role="status">{fullscreenError}</span>}
     <div id={id + "Preview-panel"} role="tabpanel" aria-labelledby={id + "Preview"} hidden={view !== "Preview"}>
-      {picker && <label className="native-variant">Design
-        <select value={htmlFilename} onChange={event => {
-          const filename = event.target.value;
-          setHtmlFilename(filename);
-          setFile(filename === "index.html" ? "html" : filename);
-          setReplay(0);
-        }}>
-          {Object.entries(native.variants).map(([name, filename]) =>
-            <option key={filename} value={filename}>{name}</option>)}
-        </select>
-      </label>}
       <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
         {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name}
           onLoad={replay > 0 && slug === "folders" ? event => {

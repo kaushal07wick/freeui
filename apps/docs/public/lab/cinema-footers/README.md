@@ -24,7 +24,7 @@ Choose a footer in the FreeUI preview or open the corresponding HTML document. E
 - [Illuminated wordmark](illuminated.html)
 - [Silver directory](metal-directory.html)
 - [Marquee reveal](marquee.html)
-- [Published · pearl directory](published.html)
+- [Pearl directory](published.html)
 - [Folder index](index-folders.html)
 - [Compact navigation](compact.html)
 - [Bumblebee feature](bumblebee.html)

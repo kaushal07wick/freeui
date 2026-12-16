@@ -81,11 +81,21 @@ test('Cinema design picker previews the selected footer and loads its source on 
     await expect(filmDirectory.getByRole('heading', { name, exact: true })).toBeVisible();
   }
   await expect(filmDirectory.getByRole('link', { name: 'Optimus Prime' })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Optimus_Prime');
+  await page.getByRole('tab', {name:'Preview'}).press('Tab');
+  await expect(design).toBeFocused();
+  await design.pressSequentially('pearl');
+  await expect(design.locator('option:checked')).toHaveText('Pearl directory');
+  await expect(filmDirectory.locator('body')).toHaveAttribute('data-design','published');
+  expect(requests).toEqual([]);
+  await page.getByRole('tab', {name:'Code'}).click();
+  await expect(page.getByRole('combobox', {name:'Source file'})).toHaveValue('published.html');
+  await page.getByRole('tab', {name:'Preview'}).click();
+  await expect(design).toHaveValue('published.html');
   await design.selectOption('grid.html');
   const preview = page.locator('.detail-stage iframe').contentFrame();
   await preview.getByRole('button', {name:'Hide grid'}).click();
   await expect(preview.locator('#footer-print-grid')).toBeHidden();
-  expect(requests).toEqual([]);
+  expect(requests.some(url => url.endsWith('/grid.html.json'))).toBe(false);
   await page.getByRole('tab', {name:'Code'}).click();
   await expect(page.locator('.source-view')).toContainText('footer-print-grid');
   expect(requests.some(url => url.endsWith('/grid.html.json'))).toBe(true);
@@ -98,7 +108,9 @@ test('every cinema edition renders within a mobile viewport', async ({page}) => 
   await page.setViewportSize({ width:360, height:640 });
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('components/cinema-footers/');
-  const editions = await page.getByRole('combobox', {name:'Design'}).locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value));
+  const design = page.getByRole('combobox', {name:'Design'});
+  expect((await design.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const editions = await design.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value));
   const failures: string[] = [];
   page.on('pageerror', error => failures.push(error.message));
   page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
