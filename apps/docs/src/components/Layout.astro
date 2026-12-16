@@ -1,15 +1,14 @@
 ---
 import { ArrowUpRightIcon, MarkGithubIcon } from "@primer/octicons-react";
+import { CoffeeIcon } from "./CoffeeIcon";
 import SiteFooter from "./SiteFooter.astro";
 import SidebarToggle from "./SidebarToggle.astro";
 import { ClientRouter } from "astro:transitions";
 import "../styles/site.css";
 import "@kaushal1234/freeui/styles.css";
-import { base, repo, tabIcon, wordmark } from "../site";
+import { base, coffeeUrl, repo, tabIcon, wordmark } from "../site";
 interface Props { title: string; description: string; active?: string; }
 const { title, description, active } = Astro.props;
-const coffeeUrl = import.meta.env.PUBLIC_BUY_ME_A_COFFEE_URL;
-const CoffeeAction = coffeeUrl ? "a" : "button";
 // Development pages contain inline CSS that can change after a link was prefetched.
 if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache");
 ---
@@ -39,13 +38,10 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
           <span>Star<span class="action-long"> on GitHub</span></span>
           <span class="star-arrow" aria-hidden="true"><ArrowUpRightIcon size={14} /></span>
         </a>
-        <CoffeeAction class="mast-action coffee-action" href={coffeeUrl || undefined} disabled={!coffeeUrl}
-          aria-label="Buy me a coffee" title={coffeeUrl ? undefined : "Coffee support is coming soon"}>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h2a2.5 2.5 0 0 1 0 5h-2M7 3v2m4-3v3m4-2v2"/>
-          </svg>
+        <a class="mast-action coffee-action" href={coffeeUrl} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee">
+          <CoffeeIcon />
           <span class="action-long">Buy me a coffee</span><span class="action-short">Coffee</span>
-        </CoffeeAction>
+        </a>
       </div>
     </nav></header>
     <main id="main"><slot /></main>

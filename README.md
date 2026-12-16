@@ -69,7 +69,7 @@ npm ci
 npm run dev
 ```
 
-Open the address Astro prints. The shutter entrance is at `/freeui/` and the catalog is at `/freeui/components/`. The production site runs at the root of the custom domain. GitHub Actions builds, tests, and publishes `apps/docs/dist/` from `main`. The optional coffee link reads `PUBLIC_BUY_ME_A_COFFEE_URL` at build time.
+Open the address Astro prints. The shutter entrance is at `/freeui/` and the catalog is at `/freeui/components/`. The production site runs at the root of the custom domain. GitHub Actions builds, tests, and publishes `apps/docs/dist/` from `main`. The storefront and catalog link to the [project’s coffee page](https://buymeacoffee.com/kaushalc64h).
 
 ## Contribute
 

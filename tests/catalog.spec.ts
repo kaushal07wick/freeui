@@ -441,6 +441,26 @@ for (const { slug, files, art } of artFamilies) {
   });
 }
 
+test("the storefront switches and copies both package commands before lifting the shutter", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: {
+    writeText: (value: string) => sessionStorage.setItem("copied", value)
+  } }));
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("./");
+  const door = page.getByRole("dialog");
+  const install = door.getByRole("group", { name: "FreeUI installation" });
+  for (const [name, command] of [["npx", "npx @kaushal1234/freeui-cli@latest list"], ["npm", "npm install @kaushal1234/freeui"]]) {
+    await install.getByRole("button", { name, exact: true }).click();
+    await expect(install.locator("code")).toHaveText(command);
+    await install.getByRole("button", { name: "Copy " + name + " command" }).click();
+    await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(command);
+    await expect(door).toBeVisible();
+  }
+  await expect(install.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL || "https://buymeacoffee.com/kaushalc64h");
+  await door.getByRole("button", { name: "Show components" }).click();
+  await expect(door).toBeHidden();
+});
+
 test("install commands copy when the asynchronous clipboard is unavailable", async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
   await page.goto("components/aviation-stamps/");
@@ -518,11 +538,7 @@ test("the shutter fills its preview and the header has both support actions", as
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(arrow).toHaveCSS("transform", "none");
   await expect(arrow).toHaveCSS("animation-name", "none");
-  if (process.env.PUBLIC_BUY_ME_A_COFFEE_URL) {
-    await expect(actions.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL);
-  } else {
-    await expect(actions.getByRole("button", { name: "Buy me a coffee" })).toBeDisabled();
-  }
+  await expect(actions.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL || "https://buymeacoffee.com/kaushalc64h");
   for (const [width, height] of [[320, 720], [844, 390], [1920, 995]]) {
     await page.setViewportSize({ width, height });
     const stage = page.locator(".detail-stage");
