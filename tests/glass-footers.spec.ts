@@ -1,47 +1,5 @@
 import { unzipSync } from "fflate";
-import { pickOption } from "./pick-option";
 import { expect, test } from '@playwright/test';
-
-test('Film sidebar filters titles and changes the glass appearance', async ({ page }) => {
-  await page.goto('lab/liquid-glass-sidebar/');
-  await page.getByRole('button', { name: 'Favorites' }).click();
-  await expect(page.getByRole('listitem')).toHaveText(['Black Panther']);
-  await page.getByRole('button', { name: 'Archived' }).click();
-  await expect(page.getByRole('listitem')).toHaveText(['Jujutsu Kaisen']);
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await pickOption(page, 'Appearance', 'Dark');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-});
-
-test('copied sidebar refracts its artwork offline and respects forced colors', async ({ page, context }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'clipboard', { value: {
-      writeText: (html: string) => { Object.assign(window, { copiedSidebar: html }); }
-    } });
-  });
-  await page.goto('components/liquid-glass-sidebar/');
-  await page.getByRole('tab', { name: 'Code' }).click();
-  await page.getByRole('button', { name: 'Copy component' }).click();
-  const copy = await page.waitForFunction(() => (window as Window & { copiedSidebar?: string }).copiedSidebar);
-  const offline = await context.newPage();
-  const requests: string[] = [];
-  await offline.route(/^https?:/, route => { requests.push(route.request().url()); return route.abort(); });
-  await offline.setViewportSize({ width: 390, height: 844 });
-  await offline.setContent(await copy.jsonValue() as string);
-  await offline.locator('.wallpaper').evaluate(el => (el as HTMLImageElement).decode());
-  await expect(offline.locator('.lens[data-ready] image')).toHaveAttribute('href', /^data:image\/webp/);
-  await expect(offline.locator('feImage')).toHaveAttribute('href', /^data:image\/png/);
-
-  const rail = offline.locator('.sidebar');
-  const refracted = await rail.screenshot();
-  await offline.locator('feDisplacementMap').evaluate(el => el.setAttribute('scale', '0'));
-  await expect.poll(() => rail.screenshot().then(plain => plain.equals(refracted))).toBe(false);
-  await offline.emulateMedia({ forcedColors: 'active' });
-  await expect(offline.locator('.lens')).toBeHidden();
-  await offline.getByRole('button', { name: 'Archived' }).click();
-  await expect(offline.getByRole('listitem')).toHaveText(['Jujutsu Kaisen']);
-  expect(requests).toEqual([]);
-});
 
 test('Cobalt glass has an offline still and a working local sign-in demo', async ({ page, context }) => {
   await page.addInitScript(() => {

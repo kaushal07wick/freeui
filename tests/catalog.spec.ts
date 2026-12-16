@@ -9,10 +9,15 @@ import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
 const cinemaFooterNames = ["Animated directory", "Blue timeline", "Charged bars", "Folder index", "Illuminated wordmark", "Line study", "Marquee reveal", "Night horizon", "Orange grid", "Sand footer", "Silver screen"];
+const layoutNames = [
+  "Cobalt glass sign-in", "Control sidebar", "Frosted Phosphor sidebar", "Glass ticket CTA",
+  "Grain gradient sign-in", "Pixel Rail sidebar", "Screening marquee", "Shop shutter",
+];
 const componentNames = [
+  ...layoutNames,
   ...cinemaFooterNames,
   "Fluted glass rectangle",
-  "Screening marquee", "Glass feature grid", "Glass ticket CTA", "Editorial directory footer",
+  "Glass feature grid", "Editorial directory footer",
   "Amber Fluted Glass", "Aurora", "Cobalt Prism Glass", "Copper Ripple Glass", "Coral Prism Glass", "Crimson Noir",
   "Deep Teal Mist", "Dithered Halo", "Fluted Smoke", "Graphite Dusk", "Koi pond", "Midnight Iris", "Neon Corrugated Wave",
   "Obsidian Ember", "Paper & Ink", "Peach Ember", "Pure Graphite", "Sage Ripple Glass", "Teal & Amber Lightscape",
@@ -22,10 +27,7 @@ const componentNames = [
   "Task progress fill chart", "User activity column chart",
   "Bi-search modal with detail", "Search modal", "Recessed inset", "User chip",
   "Assistant orb", "Connection badge", "IRIS Buddy", "Upload HUD",
-  "ASCII Monolith sidebar", "Blocks Command", "Cobalt glass sign-in", "Control sidebar",
-  "Edge toggle sidebar", "Frosted Phosphor sidebar", "Glyph scramble links", "Grain gradient sign-in", "Halftone wordmark footer",
-  "Liquid Edge sidebar", "Liquid glass sidebar", "Paper textures", "Pixel Rail sidebar", "Rail Morph", "Shop shutter",
-  "Signal workspace", "Spaces workspace", "Tahoe Float",
+  "Glyph scramble links", "Halftone wordmark footer", "Paper textures",
   "Marks",
   "Cursor robot", "Departures board", "Split-flap message board", "Device blueprint", "Halftone storm cloud", "Halftone type specimen", "Mac mini hand", "Rain window", "Receipt printer",
   "Tea timer", "Turntable", "VU recorder",
@@ -69,6 +71,7 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
       expect(group).toEqual([...group].sort((a, b) => a.localeCompare(b, "en")));
       names.push(...group);
     }
+    if (parent === "Components") await expect(index.getByRole("list", { name: "Layout", exact: true }).getByRole("link")).toHaveText(layoutNames);
     if (parent === "Footers") await expect(links).toHaveText([...cinemaFooterNames, "Editorial directory footer", "Glyph scramble links", "Halftone wordmark footer"].sort());
     if (parent === "Backgrounds") {
       await expect(index.getByRole("list", { name: "Animated" }).getByRole("link")).toHaveText(["Koi pond", "Sand footer"]);
@@ -913,40 +916,4 @@ test("shutter slats keep their narrow pitch when the entrance is resized", async
   expect((await caption.boundingBox())!.y).toBeCloseTo(before.y - 80, 0);
   await page.mouse.up();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-});
-
-test("the sidebar edge responds to keyboard and drag and keeps its place on a narrow screen", async ({ page }) => {
-  await page.goto("components/edge-toggle-sidebar/");
-  const frame = page.frameLocator('iframe[title="Edge toggle sidebar"]');
-  const handle = frame.getByRole("button", { name: /sidebar/i });
-  const rail = frame.getByRole("complementary");
-  await expect(handle).toHaveAttribute("aria-expanded", "true");
-  const bounds = await rail.boundingBox();
-  const edge = await handle.boundingBox();
-  if (!bounds || !edge) throw new Error("Sidebar missing from preview");
-  expect(Math.abs(edge.y + edge.height / 2 - bounds.y - bounds.height / 2)).toBeLessThan(1);
-  expect(Math.abs(edge.x + edge.width / 2 - bounds.x - bounds.width)).toBeLessThan(2);
-  await handle.press("Space");
-  await expect(handle).toHaveAccessibleName("Expand sidebar");
-  await expect(handle).toBeFocused();
-  await handle.press("Enter");
-  await expect(handle).toHaveAccessibleName("Collapse sidebar");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await handle.hover();
-  const start = await handle.boundingBox();
-  if (!start) throw new Error("Edge handle missing");
-  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(start.x - 50, start.y + start.height / 2, { steps: 4 });
-  await page.mouse.up();
-  await expect(handle).toHaveAttribute("aria-expanded", "false");
-  await frame.getByRole("link", { name: "Upcoming" }).click();
-  await expect(frame.getByRole("heading", { name: "Upcoming" })).toBeVisible();
-  await expect(frame.getByRole("listitem")).toHaveCount(2);
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto("lab/edge-toggle-sidebar/index.html");
-  const narrowHandle = page.getByRole("button", { name: "Expand sidebar" });
-  await narrowHandle.click();
-  await expect(page.getByRole("button", { name: "Collapse sidebar" })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

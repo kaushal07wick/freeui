@@ -29,7 +29,7 @@ A component library for interfaces you can play with. Lift a steel shutter, asse
 | [![A year of activity plotted as isometric towers](apps/docs/public/previews/activity-skyline.webp)](https://freeui.frommybalcony.com/components/activity-skyline/) | [![Printed cinema receipt emerging from a desktop printer](apps/docs/public/previews/receipt-printer.webp)](https://freeui.frommybalcony.com/components/receipt-printer/) |
 | Explore a year of activity in 3D. Focus a tower to inspect the day behind it. | Print an itemized receipt, tear off the paper, and start another print. |
 
-The catalog also includes a [liquid-glass sidebar](https://freeui.frommybalcony.com/components/liquid-glass-sidebar/), [interactive folders](https://freeui.frommybalcony.com/components/folders/), and the [Charged bars footer](https://freeui.frommybalcony.com/components/cinema-footers/#charged-bars). Open **Code** to copy a complete example or download the standalone variants and their assets in a ZIP.
+The catalog also includes the [Cobalt glass sign-in](https://freeui.frommybalcony.com/components/cobalt-glass-sign-in/), [interactive folders](https://freeui.frommybalcony.com/components/folders/), and the [Charged bars footer](https://freeui.frommybalcony.com/components/cinema-footers/#charged-bars). Open **Code** to copy a complete example or download the standalone variants and their assets in a ZIP.
 
 ## Use FreeUI in your agent
 
@@ -53,10 +53,10 @@ The [FreeUI CLI](https://www.npmjs.com/package/@kaushal1234/freeui-cli) includes
 ```sh
 npx @kaushal1234/freeui-cli@latest list
 npx @kaushal1234/freeui-cli@latest list charts
-npx @kaushal1234/freeui-cli@latest add liquid-glass-sidebar
+npx @kaushal1234/freeui-cli@latest add cobalt-glass-sign-in
 ```
 
-The last command creates `./liquid-glass-sidebar/` with the demo, styles, scripts, assets, and license notices. Each component's **Install** menu copies its own command. Installing `@kaushal1234/freeui` also includes this CLI and the full offline catalog. In that project, run `npm exec -- freeui list` or `npm exec -- freeui add <slug>`.
+The last command creates `./cobalt-glass-sign-in/` with the demo, styles, scripts, assets, and license notices. Each component's **Install** menu copies its own command. Installing `@kaushal1234/freeui` also includes this CLI and the full offline catalog. In that project, run `npm exec -- freeui list` or `npm exec -- freeui add <slug>`.
 
 ## Use the React package
 

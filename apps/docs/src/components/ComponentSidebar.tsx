@@ -60,8 +60,6 @@ const componentIcons: Partial<Record<BrowseSlug, typeof FolderIcon>> = {
   "bi-search-modal-with-detail": ViewColumnsIcon,
   "iris-buddy": ChatBubbleLeftRightIcon,
   "control-sidebar": ViewColumnsIcon,
-  "edge-toggle-sidebar": RectangleGroupIcon,
-  "liquid-glass-sidebar": ViewColumnsIcon,
   "pixel-story-card": SquaresPlusIcon,
   stamps: TicketIcon,
   "halftone-case-cards": RectangleGroupIcon,

@@ -13,14 +13,7 @@ const backgrounds = [
 
 const layouts = [
   ["frosted-phosphor-sidebar", "Frosted Phosphor sidebar", "A frosted navigation panel with pixel labels, a tool grid, and ASCII meters.", false],
-  ["ascii-monolith-sidebar", "ASCII Monolith sidebar", "A monochrome terminal sidebar with numbered rows and block-character meters.", false],
   ["pixel-rail-sidebar", "Pixel Rail sidebar", "A pixel-art icon rail sits beside a glass drawer of pinned folders and a load graph.", false],
-  ["liquid-edge-sidebar", "Liquid Edge sidebar", "Collapse a floating glass sidebar, switch wallpapers, and adjust the frost.", true],
-  ["tahoe-float", "Tahoe Float", "A floating toolbar follows a glass sidebar as it slides across a terminal window.", true],
-  ["signal-workspace", "Signal workspace", "An incoming alert lights up a terminal pane and draws the active selection to it.", true],
-  ["blocks-command", "Blocks Command", "A command palette types a query, selects a result, and adds a terminal output block.", true],
-  ["spaces-workspace", "Spaces workspace", "Three workspaces change the window tint and slide their session lists into view.", true],
-  ["rail-morph", "Rail Morph", "A full-width navigation panel folds into an icon rail with tooltips.", true],
 ] as const;
 
 const marks = [

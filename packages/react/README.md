@@ -28,4 +28,4 @@ Set `emotion` to `happy`, `giggling`, `laughing`, `sad`, `crying`, or `thinking`
 
 Installation, source files, and the local documentation site are available in the [FreeUI repository](https://github.com/kaushal07wick/freeui). MIT licensed.
 
-This package includes the complete source catalog. Run `npm exec -- freeui list` to browse it, then `npm exec -- freeui add liquid-glass-sidebar` to copy a component. For a one-off install, use `npx @kaushal1234/freeui-cli@latest add liquid-glass-sidebar`. [FreeUI CLI](https://www.npmjs.com/package/@kaushal1234/freeui-cli)
+This package includes the complete source catalog. Run `npm exec -- freeui list` to browse it, then `npm exec -- freeui add cobalt-glass-sign-in` to copy a component. For a one-off install, use `npx @kaushal1234/freeui-cli@latest add cobalt-glass-sign-in`. [FreeUI CLI](https://www.npmjs.com/package/@kaushal1234/freeui-cli)

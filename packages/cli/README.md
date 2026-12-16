@@ -5,10 +5,10 @@ Search the [FreeUI catalog](https://freeui.frommybalcony.com/components/) and co
 ```sh
 npx @kaushal1234/freeui-cli@latest list
 npx @kaushal1234/freeui-cli@latest list charts
-npx @kaushal1234/freeui-cli@latest add liquid-glass-sidebar
+npx @kaushal1234/freeui-cli@latest add cobalt-glass-sign-in
 ```
 
-The last command creates `./liquid-glass-sidebar/`. Run a local static server in the folder to use the example. React entries include their TSX and CSS for use in a React 19 project. The installer refuses an existing destination. Source files, artwork, variants, and license notices come from the installed package and copy offline.
+The last command creates `./cobalt-glass-sign-in/`. Run a local static server in the folder to use the example. React entries include their TSX and CSS for use in a React 19 project. The installer refuses an existing destination. Source files, artwork, variants, and license notices come from the installed package and copy offline.
 
 To keep the installer in a project, use `npm install --save-dev @kaushal1234/freeui-cli`, then `npm exec -- freeui list` or `npm exec -- freeui add shop-shutter`. The importable React package is [@kaushal1234/freeui](https://www.npmjs.com/package/@kaushal1234/freeui).
 
