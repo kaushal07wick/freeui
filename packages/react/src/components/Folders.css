@@ -1,0 +1,10 @@
+@import "../../dist/runtime/folders.css";
+.freeui-folders { width: min(100%, 18rem); }
+.freeui-folders .folder-preview { width: 100%; }
+.freeui-folders .freeui-reel, .freeui-folders .freeui-score {
+  display: inline-block;
+  width: 1.2em; height: 1.2em;
+  background: center / contain no-repeat url("../../dist/runtime/assets/reel.svg");
+}
+.freeui-folders .freeui-score { background-image: url("../../dist/runtime/assets/score.svg"); }
+.freeui-folders .project-folder-card__cover-mark i { width: 32%; height: 55%; filter: brightness(0) invert(.94); }

@@ -1,22 +1,61 @@
 {
   "name": "@kaushal1234/freeui",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Tactile, copy-friendly React components for the web.",
   "license": "MIT",
-  "homepage": "https://freeui.frommybalcony.com/components/shop-shutter/",
-  "keywords": ["freeui", "react", "components", "shop-shutter"],
-  "publishConfig": { "access": "public" },
+  "homepage": "https://freeui.frommybalcony.com/components/",
+  "keywords": [
+    "freeui",
+    "react",
+    "components",
+    "shop-shutter",
+    "koi-pond",
+    "sand-footer",
+    "folders"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./styles.css": "./src/styles.css"
   },
-  "files": ["bin", "dist", "src", "LICENSE"],
-  "bin": { "freeui": "./bin/freeui.mjs" },
-  "dependencies": { "@kaushal1234/freeui-cli": "0.4.0" },
-  "sideEffects": ["**/*.css"],
-  "repository": { "type": "git", "url": "git+https://github.com/kaushal07wick/freeui.git", "directory": "packages/react" },
-  "scripts": { "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json", "prepack": "npm run build" },
-  "peerDependencies": { "react": "^19.0.0" }
+  "imports": {
+    "#freeui-runtime/*": {
+      "types": "./src/runtime-types/*.d.ts",
+      "default": "./dist/runtime/*.js"
+    }
+  },
+  "files": [
+    "bin",
+    "dist",
+    "src",
+    "LICENSE"
+  ],
+  "bin": {
+    "freeui": "./bin/freeui.mjs"
+  },
+  "dependencies": {
+    "@kaushal1234/freeui-cli": "0.4.0"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaushal07wick/freeui.git",
+    "directory": "packages/react"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && node build-runtime.mjs && tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
 }

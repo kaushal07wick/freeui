@@ -1,7 +1,8 @@
 // Files artwork and sheet choreography adapted from Glass Dock.
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-for (const folder of document.querySelectorAll(".glass-folder")) {
+function mountGlassFolder(folder) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const controller = new AbortController();
+  const { signal } = controller;
   let frame = 0;
   let progress = 0;
 
@@ -37,7 +38,7 @@ for (const folder of document.querySelectorAll(".glass-folder")) {
       if (t < 1) frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
-  });
+  }, { signal });
 
   folder.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch" || reducedMotion.matches) return;
@@ -48,13 +49,22 @@ for (const folder of document.querySelectorAll(".glass-folder")) {
     );
     folder.style.setProperty("--tilt-y", `${position * 16}deg`);
     folder.style.setProperty("--tilt-x", `${Math.abs(position) * -5}deg`);
-  });
-  folder.addEventListener("pointerleave", resetTilt);
+  }, { signal });
+  folder.addEventListener("pointerleave", resetTilt, { signal });
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) {
       cancelAnimationFrame(frame);
       draw(Number(folder.getAttribute("aria-pressed") === "true"));
       resetTilt();
     }
-  });
+  }, { signal });
+  return () => {
+    cancelAnimationFrame(frame);
+    controller.abort();
+  };
+}
+
+// Classic scripts mount the standalone demo. ES module consumers supply their own root.
+if (typeof window !== "undefined" && window.mountGlassFolder === mountGlassFolder) {
+  document.querySelectorAll(".glass-folder").forEach(mountGlassFolder);
 }

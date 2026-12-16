@@ -1,5 +1,5 @@
 /* FreeUI browser adapter for @hxlfed/koipond. See KOIPOND-LICENSE.txt and THREE-LICENSE.txt. */
-(() => {
+var createKoiPond = (() => {
   const black = ['#000', '#000', '#000', '#000'];
   const looks = {
     natural: { mode: 'color', palette: black, deep: '#062a33', shallow: '#175a56', tint: '#f2fbf8', pixel: 1 },
@@ -76,7 +76,7 @@
 
   function createKoiPond(canvas, options = {}) {
     if (!(canvas instanceof HTMLCanvasElement)) throw new TypeError('createKoiPond expects a canvas.');
-    const engine = window.KoiEngine;
+    const engine = options.engine ?? window.KoiEngine;
     if (!engine) throw new Error('Load assets/koi-engine.js before creating a pond.');
     let name = options.look ?? 'natural';
     if (!hasLook(name)) throw new RangeError('Unknown pond look: ' + name);
@@ -219,5 +219,5 @@
     api.ready = options.backdrop ? setBackdrop(options.backdrop) : Promise.resolve();
     return api;
   }
-  window.createKoiPond = createKoiPond;
+  return createKoiPond;
 })();

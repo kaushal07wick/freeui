@@ -1,0 +1,6 @@
+.freeui-koi-pond { position: relative; width: 100%; height: 20rem; background: #123d3e center / cover url("../../dist/runtime/assets/pond-natural.webp"); }
+.freeui-koi-pond[data-look="ink"] { background-image: url("../../dist/runtime/assets/pond-ink.webp"); }
+.freeui-koi-pond[data-look="violet"] { background-image: url("../../dist/runtime/assets/pond-violet.webp"); }
+.freeui-koi-pond > canvas { display: block; width: 100%; height: 100%; }
+.freeui-koi-pond > canvas[data-ready="false"] { visibility: hidden; }
+.freeui-koi-pond > canvas:focus-visible { outline: 2px solid white; outline-offset: -4px; }

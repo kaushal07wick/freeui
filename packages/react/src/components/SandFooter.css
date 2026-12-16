@@ -1,0 +1,11 @@
+@import "../../dist/runtime/sand.css";
+.freeui-sand-footer.site-footer { min-height: 0; height: clamp(16rem, 35vw, 30rem); }
+.freeui-sand-footer .footer-art img { background-position: 89% center; background-size: cover; }
+.freeui-sand-footer .hero-day { background-image: url("../../dist/runtime/assets/terrain-day.webp"); }
+.freeui-sand-footer .hero-night { background-image: url("../../dist/runtime/assets/terrain-night.webp"); }
+.freeui-sand-footer[data-theme="light"] .hero-night { opacity: 0; }
+.freeui-sand-footer[data-theme="dark"] .hero-night { opacity: 1; }
+@media (max-width: 960px) {
+  .freeui-sand-footer .hero-day { background-image: url("../../dist/runtime/assets/terrain-day-small.webp"); }
+  .freeui-sand-footer .hero-night { background-image: url("../../dist/runtime/assets/terrain-night-small.webp"); }
+}

@@ -1,5 +1,5 @@
 /* Terrain renderer and sand simulation for the dusk landscape. */
-(() => {
+function mountSandFooter(footer) {
   function createSandBed(width, height, mask) {
     const levels = new Float32Array(width * height);
     const pixels = new Uint8Array(width * height * 4);
@@ -85,7 +85,6 @@
     return { width, height, levels, carve, settle, pack };
   }
 
-  const footer = document.querySelector("[data-footer-interactive]");
   if (!footer) return;
   const canvas = footer.querySelector(".footer-sand-canvas");
   const rakeControl = footer.querySelector(".sand-rake");
@@ -642,16 +641,20 @@
       schedule();
     }
   }
+  const controller = new AbortController();
+  function listen(target, type, handler, options = {}) {
+    target.addEventListener(type, handler, { ...options, signal: controller.signal });
+  }
   if (rakeControl) {
     let x = 0.5, y = 0.7;
-    rakeControl.addEventListener("focus", () => { lastStroke = null; });
-    rakeControl.addEventListener("blur", () => { lastStroke = null; });
-    rakeControl.addEventListener("click", () => {
+    listen(rakeControl, "focus", () => { lastStroke = null; });
+    listen(rakeControl, "blur", () => { lastStroke = null; });
+    listen(rakeControl, "click", () => {
       if (!running || !ready) return;
       lastStroke = null;
       rakeAt(x, y, footer.getBoundingClientRect());
     });
-    rakeControl.addEventListener("keydown", event => {
+    listen(rakeControl, "keydown", event => {
       if (!running || !ready) return;
       switch (event.key) {
         case "ArrowLeft": x = Math.max(0.08, x - 0.03); break;
@@ -666,13 +669,13 @@
       rakeAt(x, y, footer.getBoundingClientRect());
     });
   }
-  footer.addEventListener("pointermove", rake, { passive: true });
-  footer.addEventListener("pointerdown", rake, { passive: true });
-  footer.addEventListener("pointerup", () => (lastStroke = null));
-  footer.addEventListener("pointercancel", () => (lastStroke = null));
-  footer.addEventListener("pointerleave", () => (lastStroke = null));
+  listen(footer, "pointermove", rake, { passive: true });
+  listen(footer, "pointerdown", rake, { passive: true });
+  listen(footer, "pointerup", () => (lastStroke = null));
+  listen(footer, "pointercancel", () => (lastStroke = null));
+  listen(footer, "pointerleave", () => (lastStroke = null));
   new Set([day, night]).forEach((image) =>
-    image.addEventListener("load", () => {
+    listen(image, "load", () => {
       if (ready) {
         stop();
         release();
@@ -680,13 +683,13 @@
       sync();
     }),
   );
-  night.addEventListener("transitionrun", (event) => {
+  listen(night, "transitionrun", (event) => {
     if (event.propertyName === "opacity") {
       dirty = true;
       schedule();
     }
   });
-  canvas.addEventListener("webglcontextlost", (event) => {
+  listen(canvas, "webglcontextlost", (event) => {
     event.preventDefault();
     if (rakeControl) rakeControl.hidden = true;
     ready = false;
@@ -695,19 +698,22 @@
     textures.length = 0;
     canvas.style.visibility = "hidden";
   });
-  canvas.addEventListener("webglcontextrestored", () => {
+  listen(canvas, "webglcontextrestored", () => {
     failed = false;
     sync();
   });
-  if (typeof IntersectionObserver === "function")
-    new IntersectionObserver(
+  let observer;
+  if (typeof IntersectionObserver === "function") {
+    observer = new IntersectionObserver(
       (entries) => {
         visible = entries.some((entry) => entry.isIntersecting);
         sync();
       },
       { threshold: 0 },
-    ).observe(footer);
-  window.addEventListener(
+    );
+    observer.observe(footer);
+  }
+  listen(window,
     "resize",
     () => {
       dirty = true;
@@ -716,13 +722,25 @@
     },
     { passive: true },
   );
-  window.addEventListener("pagehide", () => {
+  listen(window, "pagehide", () => {
     running = false;
     stop();
     release();
   });
-  window.addEventListener("pageshow", sync);
-  document.addEventListener("visibilitychange", sync);
-  reduce.addEventListener("change", sync);
+  listen(window, "pageshow", sync);
+  listen(document, "visibilitychange", sync);
+  listen(reduce, "change", sync);
   sync();
-})();
+  return () => {
+    running = false;
+    observer?.disconnect();
+    controller.abort();
+    stop();
+    release();
+  };
+}
+
+// Classic scripts mount the standalone demo. ES module consumers supply their own root.
+if (typeof window !== "undefined" && window.mountSandFooter === mountSandFooter) {
+  mountSandFooter(document.querySelector("[data-footer-interactive]"));
+}
