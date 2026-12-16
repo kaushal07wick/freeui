@@ -34,7 +34,38 @@ button, select { cursor: pointer; }
 .star-action .octicon-star { color: #72757b; }
 .star-action:is(:hover, :focus-visible) .octicon-star { color: #946500; }
 @media (prefers-reduced-motion: no-preference) {
-  .mast-action { transition: background-color 140ms, box-shadow 120ms; }
+  .mast-action {
+    position: relative; --cue-delay: .55s; --cue-ring: #d5ac50;
+    transition: background-color 140ms, box-shadow 120ms;
+  }
+  .coffee-action { --cue-delay: 3.1s; --cue-ring: #c78f59; }
+  .mast-action::after {
+    content: ""; position: absolute; inset: 0; border: 1px solid var(--cue-ring); border-radius: inherit;
+    opacity: 0; pointer-events: none; animation: support-ring 8s ease-out var(--cue-delay) infinite;
+  }
+  .star-action .octicon-star { animation: star-glint 8s ease-in-out var(--cue-delay) infinite; }
+  .coffee-action svg { transform-origin: 50% 80%; animation: cup-tip 8s ease-in-out var(--cue-delay) infinite; }
+  .coffee-action .cup-steam { animation: steam-rise 8s ease-out var(--cue-delay) infinite; }
+  @keyframes support-ring {
+    0% { opacity: 0; transform: scale(1); }
+    4% { opacity: .75; }
+    16%, 100% { opacity: 0; transform: scale(1.045, 1.18); }
+  }
+  @keyframes star-glint {
+    0%, 16%, 100% { rotate: 0deg; scale: 1; }
+    5% { rotate: -15deg; scale: 1.32; color: #a66d08; }
+    10% { rotate: 8deg; scale: 1.12; }
+  }
+  @keyframes cup-tip {
+    0%, 17%, 100% { rotate: 0deg; }
+    5% { rotate: -13deg; }
+    10% { rotate: 6deg; }
+  }
+  @keyframes steam-rise {
+    0%, 4%, 18%, 100% { translate: 0 0; opacity: 1; }
+    12% { translate: 0 -2px; opacity: 0; }
+    13% { translate: 0 1px; opacity: 0; }
+  }
   .mast-action svg { transition: transform 160ms ease-out; }
   .star-action:is(:hover, :focus-visible) .octicon-star { transform: rotate(-12deg); }
   .coffee-action:is(:hover, :focus-visible) svg { transform: rotate(-8deg); }
@@ -50,6 +81,9 @@ kbd { border: 1px solid var(--line); border-radius: 3px; font: 10px var(--mono);
 @media (max-width: 1050px) {
   .mast-action .action-long, .star-action .octicon-star { display: none; }
   .coffee-action > span { text-transform: capitalize; }
+}
+@media (max-width: 1050px) and (prefers-reduced-motion: no-preference) {
+  .star-action .octicon-mark-github { animation: star-glint 8s ease-in-out var(--cue-delay) infinite; }
 }
 @media (max-width: 650px) {
   :root { --mast-height: 76px; }

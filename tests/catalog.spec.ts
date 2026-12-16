@@ -660,10 +660,23 @@ test("the shutter fills its preview and the header has both support actions", as
   await expect(actions.locator("a, button")).toHaveCount(2);
   await expect(star).toHaveAttribute("href", repo);
   const starIcon = star.locator(".octicon-star");
+  const cup = actions.getByRole("link", { name: "Buy me a coffee" }).locator("svg");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(starIcon).toHaveCSS("animation-name", "star-glint");
+  await expect(cup).toHaveCSS("animation-name", "cup-tip");
+  await expect(cup.locator(".cup-steam")).toHaveCSS("animation-name", "steam-rise");
+  const delay = (icon: Element) => parseFloat(getComputedStyle(icon).animationDelay);
+  expect(await cup.evaluate(delay)).toBeGreaterThan(await starIcon.evaluate(delay));
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(star.locator(".octicon-mark-github")).toHaveCSS("animation-name", "star-glint");
+  await page.setViewportSize({ width: 1280, height: 720 });
   await star.hover();
   await expect(starIcon).not.toHaveCSS("transform", "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(starIcon).toHaveCSS("transform", "none");
+  await expect(starIcon).toHaveCSS("animation-name", "none");
+  await expect(cup).toHaveCSS("animation-name", "none");
+  await expect(cup.locator(".cup-steam")).toHaveCSS("animation-name", "none");
   await expect(actions.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL || "https://buymeacoffee.com/kaushalc64h");
   for (const [width, height] of [[320, 720], [844, 390], [1920, 995]]) {
     await page.setViewportSize({ width, height });
