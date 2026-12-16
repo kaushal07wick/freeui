@@ -1,0 +1,17 @@
+---
+import Layout from "../components/Layout.astro";
+import { ShopEntrance } from "../components/ShopEntrance";
+import Collection from "../components/Collection.astro";
+import { shutterFinishes } from "../site";
+
+export function getStaticPaths() {
+  return [
+    { params: { finish: undefined }, props: { texture: Object.values(shutterFinishes)[0] } },
+    { params: { finish: "oracle" }, props: { texture: shutterFinishes.Oracle } },
+  ];
+}
+const { texture } = Astro.props;
+---
+<Layout title="Open-source interface parts" description="Try, customize, and copy tactile React components for the web.">
+  <ShopEntrance slot="entrance" client:load texture={texture} /><Collection standalone />
+</Layout>

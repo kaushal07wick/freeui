@@ -1,8 +1,8 @@
 import { ShopShutter } from "@kaushal07wick/freeui";
 import { useEffect, useRef } from "react";
-import { base, wordmark } from "../site";
+import { wordmark } from "../site";
 
-export function ShopEntrance() {
+export function ShopEntrance({ texture }: { texture: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current!;
@@ -17,7 +17,7 @@ export function ShopEntrance() {
   return (
     <dialog ref={dialog} className="shop-entrance" open aria-label="FreeUI shop entrance" onCancel={enter}>
       <h1 className="sr-only" tabIndex={-1}>FreeUI component shop</h1>
-      <ShopShutter sign={wordmark} texture={base + "/shutter-enamel.svg"} label="Lift to enter" onOpen={enter} />
+      <ShopShutter sign={wordmark} texture={texture} label="Lift to enter" onOpen={enter} />
     </dialog>
   );
 }

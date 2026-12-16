@@ -137,6 +137,21 @@ test("reduced motion opens the entrance immediately and direct catalog links byp
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("Oracle preserves the original enamel in the playground and full-screen entrance", async ({ page }) => {
+  await page.goto("components/shop-shutter/");
+  const example = page.getByRole("combobox", { name: "Example" });
+  const slat = page.locator(".detail-stage .fu-shop-slat").first();
+  await example.selectOption("Halftone");
+  await expect(slat).toHaveCSS("background-image", /shutter-halftone\.svg/);
+  await example.selectOption("Oracle");
+  await expect(slat).toHaveCSS("background-image", /shutter-enamel\.svg/);
+  await page.getByRole("link", { name: "Oracle", exact: true }).click();
+  const entrance = page.getByRole("dialog", { name: "FreeUI shop entrance" });
+  await expect(entrance.locator(".fu-shop-slat").first()).toHaveCSS("background-image", /shutter-enamel\.svg/);
+  await entrance.getByRole("button", { name: "Lift to enter" }).click();
+  await expect(entrance).toBeHidden();
+});
+
 test("shutter slats keep their narrow pitch when the entrance is resized", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("./");
