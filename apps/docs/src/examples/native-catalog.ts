@@ -67,7 +67,7 @@ export const nativeCatalog = [
   { slug: "iris-buddy", name: "IRIS Buddy", category: "Widgets", keywords: ["chat buddy", "robot", "mascot", "Mangalore", "copilot"],
     description: "A pocket-sized robot with four skins and a local chat. Drag to pin it, shake it loose, or let it wander.", scripted: true, variants: single },
   { slug: "control-sidebar", name: "Control sidebar", category: "Layout", keywords: ["navigation", "rail", "dashboard", "monochrome", "light", "dark"],
-    description: "A full-height network navigation rail with a sliding selection and a draggable edge. Open More to switch themes.", scripted: true, variants: single },
+    description: "A photo library sidebar with a sliding selection and a draggable edge. Open More to switch themes.", scripted: true, variants: single },
   { slug: "grain-gradient-sign-in", name: "Grain gradient sign-in", category: "Layout", keywords: ["login", "authentication", "paper", "WebGL", "orange"],
     description: "A paper-textured sign-in form beside an animated orange grain gradient.", scripted: true, variants: single },
   { slug: "cobalt-glass-sign-in", name: "Cobalt glass sign-in", category: "Layout", keywords: ["Cybertron", "login", "mouse animation", "WebGL", "fluted"],

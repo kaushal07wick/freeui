@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { DeviceDesktopIcon, DownloadIcon, FileCodeIcon, ScreenFullIcon, ScreenNormalIcon, TerminalIcon } from "@primer/octicons-react";
 import { CopyButton } from "./CopyButton";
 import { InstallOptions } from "./InstallOptions";
@@ -8,12 +8,12 @@ import { Demo } from "./Demo";
 import type { FileSet } from "../examples/source";
 import type { NativeEntry } from "../examples/native-catalog";
 
-type Props = { shared: FileSet; examples: Record<string, FileSet> } & (
+type Props = { children?: ReactNode; shared: FileSet; examples: Record<string, FileSet> } & (
   { slug: ReactSlug; native?: undefined } | { slug: NativeEntry["slug"]; native: NativeEntry }
 );
 const views = ["Preview", "Code"] as const;
 
-export function Playground({ slug, native, shared, examples }: Props) {
+export function Playground({ slug, native, shared, examples, children }: Props) {
   const reference = native ? undefined : references[slug];
   const names = Object.keys(examples);
   const [choice, setChoice] = useState(names[0]);
@@ -51,7 +51,14 @@ export function Playground({ slug, native, shared, examples }: Props) {
   }
 
   useEffect(() => {
-    if (location.hash === "#code") setView("Code");
+    if (location.hash === "#code") {
+      setView("Code");
+      const filename = new URLSearchParams(location.search).get("file");
+      if (filename && Object.hasOwn(shared, filename) && shared[filename].name.endsWith(".html")) {
+        setFile(filename);
+        setHtmlFilename(filename);
+      }
+    }
     setFullscreenAvailable(document.fullscreenEnabled);
     const sync = () => setExpanded(document.fullscreenElement === viewer.current);
     document.addEventListener("fullscreenchange", sync);
@@ -100,6 +107,24 @@ export function Playground({ slug, native, shared, examples }: Props) {
   }, [slug, view, shared, id]);
 
   function replayPreview() {
+    if (slug === "folders") {
+      const frames = viewer.current?.querySelectorAll<HTMLIFrameElement>("freeui-example-gallery iframe") ?? [];
+      for (const frame of frames) {
+        frame.onload = () => {
+          frame.onload = null;
+          const doc = frame.contentDocument;
+          doc?.querySelector<HTMLButtonElement>(".glass-folder")?.click();
+          const card = doc?.querySelector("article");
+          if (card) {
+            card.getBoundingClientRect();
+            card.setAttribute("data-replay", "");
+            frame.contentWindow?.setTimeout(() => card.removeAttribute("data-replay"), 1300);
+          }
+        };
+        frame.src = frame.src;
+      }
+      return;
+    }
     const control = stage.current?.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>("[data-replay-control]");
     if (control) control.click();
     else setReplay(n => n + 1);
@@ -150,19 +175,10 @@ export function Playground({ slug, native, shared, examples }: Props) {
     </div>
     {fullscreenError && <span role="status">{fullscreenError}</span>}
     <div id={id + "Preview-panel"} role="tabpanel" aria-labelledby={id + "Preview"} hidden={view !== "Preview"}>
-      <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
-        {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name}
-          onLoad={replay > 0 && slug === "folders" ? event => {
-            const frame = event.currentTarget.contentWindow;
-            if (!frame) return;
-            frame.document.querySelector<HTMLButtonElement>(".glass-folder")?.click();
-            const cards = frame.document.querySelectorAll("article");
-            frame.document.body.getBoundingClientRect();
-            cards.forEach(card => card.setAttribute("data-replay", ""));
-            frame.setTimeout(() => cards.forEach(card => card.removeAttribute("data-replay")), 1300);
-          } : undefined} />
+      {slug === "folders" ? children : <div ref={stage} className={`detail-stage stage-${native ? "native" : slug}`}>
+        {native ? view === "Preview" && <iframe key={choice + ":" + replay} src={preview} title={native.name} />
           : <Demo key={choice + ":" + replay} slug={slug} choice={choice} />}
-      </div>
+      </div>}
     </div>
     <div className="source-panel" id={id + "Code-panel"} role="tabpanel" aria-labelledby={id + "Code"} hidden={view !== "Code"}>
       {view === "Code" && <>

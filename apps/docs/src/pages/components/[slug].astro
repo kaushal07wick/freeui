@@ -1,6 +1,7 @@
 ---
 import Layout from "../../components/Layout.astro";
 import Collection from "../../components/Collection.astro";
+import ExampleGallery from "../../components/ExampleGallery.astro";
 import { Playground } from "../../components/Playground";
 import { componentFiles } from "../../examples/source";
 import { nativeFiles } from "../../examples/native-source";
@@ -21,7 +22,14 @@ const viewer = "variants" in item
       <h1 id="library-title" tabindex="-1">{item.name}</h1>
       <p>{item.description}</p>
     </header>
-    <Playground {...viewer} client:load />
+    <Playground {...viewer} client:load>
+      {item.slug === "folders" && <ExampleGallery label="Folder contents" entries={Object.entries(item.variants)
+        .filter(([, filename]) => filename !== "index.html")
+        .map(([name, filename]) => ({
+          id: filename.replace(/\.html$/, ""), name, preview: base + "/lab/folders/" + filename,
+          code: base + "/components/folders/?file=" + filename + "#code",
+        }))} />}
+    </Playground>
     <noscript>{"variants" in item
       ? <a href={base + "/lab/" + item.slug + "/index.html"}>Open the standalone component</a>
       : <a href={repo + "/tree/main/" + ("sourceDir" in item ? item.sourceDir : "packages/react/src/components")}>View component source on GitHub</a>}</noscript>

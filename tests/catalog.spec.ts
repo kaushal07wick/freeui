@@ -263,20 +263,19 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
       const rail = preview.getByRole("complementary", { name: "Control sidebar" });
       const nav = rail.getByRole("navigation", { name: "Primary navigation" });
       await expect(nav.getByRole("button")).toHaveText([
-        "Home", "Sites", "SD-WAN", "Wi-Fi", "Tunnels", "Security", "Access", "Devices",
-        "Clients", "Alerts", "Reports", "More", "Cameras", "AI",
+        "All photos", "Albums", "Contact sheets", "Selects", "People", "Places", "More", "Imports", "Exports",
       ]);
       await expect(rail).toHaveCSS("background-color", "rgb(255, 255, 255)");
       await expect(nav.locator('[aria-current="page"]')).toHaveCount(0);
-      const sites = nav.getByRole("button", { name: "Sites", exact: true });
-      await sites.hover();
-      await expect(sites).toHaveCSS("box-shadow", /inset/);
-      const hoverShadow = await sites.evaluate(el => getComputedStyle(el).boxShadow);
+      const albums = nav.getByRole("button", { name: "Albums", exact: true });
+      await albums.hover();
+      await expect(albums).toHaveCSS("box-shadow", /inset/);
+      const hoverShadow = await albums.evaluate(el => getComputedStyle(el).boxShadow);
       await page.mouse.down();
-      await expect(sites).toHaveCSS("translate", "0px 1px");
-      await expect(sites).not.toHaveCSS("box-shadow", hoverShadow);
+      await expect(albums).toHaveCSS("translate", "0px 1px");
+      await expect(albums).not.toHaveCSS("box-shadow", hoverShadow);
       await page.mouse.up();
-      await expect(sites).toHaveAttribute("aria-current", "page");
+      await expect(albums).toHaveAttribute("aria-current", "page");
       const more = nav.getByRole("button", { name: "More", exact: true });
       await more.press("Enter");
       const theme = rail.getByRole("button", { name: "Dark theme" });
@@ -287,7 +286,7 @@ for (const slug of ["connection-badge", "recessed-inset"]) {
       await expect(more).toBeFocused();
       await rail.getByRole("button", { name: "Collapse sidebar" }).press("Enter");
       await expect(rail.getByRole("button", { name: "Expand sidebar" })).toHaveAttribute("aria-expanded", "false");
-      await expect(sites).toHaveAttribute("title", "Sites");
+      await expect(albums).toHaveAttribute("title", "Albums");
       await rail.getByRole("button", { name: "Expand sidebar" }).press("Space");
       await page.setViewportSize({ width: 360, height: 550 });
       const bounds = await rail.boundingBox();
@@ -474,8 +473,8 @@ for (const { slug, control, output, before, after } of widgetInteractions) {
 test("Glass opens from the keyboard and Replay inside the Folders collection", async ({ page, baseURL }) => {
   const slug = "folders";
   await page.goto("components/" + slug + "/");
-  const iframe = page.locator(".detail-stage iframe");
-  await expect(iframe).toHaveJSProperty("src", new URL("lab/folders/index.html", baseURL).href);
+  const iframe = page.locator('#glass iframe');
+  await expect(iframe).toHaveJSProperty("src", new URL("lab/folders/glass.html", baseURL).href);
   const folder = iframe.contentFrame().getByRole("button", { name: "Files", exact: true });
   await expect(folder).toHaveAttribute("aria-pressed", "false");
   await folder.press("Space");
@@ -505,18 +504,31 @@ for (const { slug, files, art } of artFamilies) {
   test(slug + " opens with every design and offers each source file", async ({ page }) => {
     await page.goto("components/" + slug + "/");
     await expect(page.getByLabel("Example")).toHaveCount(0);
-    const frame = page.frameLocator(".detail-stage iframe");
-    await expect(frame.locator(art)).toHaveCount(files.length);
     if (slug === "stamps") {
+      const frame = page.frameLocator(".detail-stage iframe");
+      await expect(frame.locator(art)).toHaveCount(files.length);
       await expect(frame.locator(".stamp-name")).toHaveText(["Full bleed", "Classic", "Experimental"]);
       for (const stamp of await frame.locator(art).all()) await expect(stamp).toBeInViewport({ ratio: 1 });
+      await expect.poll(() => frame.locator("img").evaluateAll(images =>
+        images.every(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
+      )).toBe(true);
     } else {
-      await page.getByRole("button", { name: "Replay" }).click();
-      await expect(frame.locator("article[data-replay], .glass-folder[aria-pressed=true]")).toHaveCount(files.length);
+      const contents = page.getByRole("navigation", { name: "Folder contents" });
+      const frames = page.locator("freeui-example-gallery iframe");
+      await expect(frames).toHaveCount(files.length);
+      const boxes = await frames.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
+      expect(boxes.every((box, i) => !i || (box.x === boxes[0].x && box.top > boxes[i - 1].bottom))).toBe(true);
+      expect((await contents.boundingBox())!.x).toBeGreaterThan(boxes[0].right);
+      const material = contents.getByRole("link", { name: "Material Texture" });
+      await material.click();
+      await expect(material).toHaveAttribute("aria-current", "location");
+      const card = frames.last().contentFrame().locator("article");
+      await card.hover();
+      await expect(card.locator(".clean-folder-card__file").first()).toBeVisible();
+      await expect.poll(() => card.locator("img").evaluateAll(images =>
+        images.every(image => image.complete && image.naturalWidth > 0)
+      )).toBe(true);
     }
-    await expect.poll(() => frame.locator("img").evaluateAll(images =>
-      images.every(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)
-    )).toBe(true);
     await page.getByRole("tab", { name: "Code" }).click();
     await checkNativeSource(page, slug, "index.html");
     for (const file of files) await checkNativeSource(page, slug, file);
@@ -588,14 +600,23 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
 test("the default folder gallery keeps all four styles reachable on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 720 });
   await page.goto("components/folders/");
-  const frame = page.frameLocator(".detail-stage iframe");
-  await expect(frame.locator("figcaption")).toHaveText(["Glass", "Tech Mono Straight", "Tech Mono Folder", "Material Texture"]);
-  const html = frame.locator("html");
-  expect(await html.evaluate(el => el.scrollWidth)).toBe(await html.evaluate(el => el.clientWidth));
-  const last = frame.locator("article").last();
-  await last.focus();
-  await expect(last).toBeFocused();
-  await expect(last).toBeInViewport();
+  const contents = page.getByRole("navigation", { name: "Folder contents" });
+  await contents.getByText("Contents", { exact: true }).click();
+  await expect(contents.getByRole("link")).toHaveText(["Glass", "Tech Mono Straight", "Tech Mono Folder", "Material Texture"]);
+  await contents.getByRole("link", { name: "Material Texture" }).click();
+  await expect(page).toHaveURL(/#material-texture$/);
+  await expect(contents.locator("details")).not.toHaveAttribute("open", "");
+  const section = page.locator("#material-texture");
+  await expect(section.getByRole("heading")).toBeInViewport();
+  const card = section.locator("iframe").contentFrame().locator("article");
+  await card.focus();
+  await expect(card).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await section.getByRole("link", { name: "View code for Material Texture" }).click();
+  await expect(page.getByRole("tab", { name: "Code" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("region", { name: "material-texture.html", exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(section.getByRole("heading")).toBeInViewport();
 });
 
 test("the glass folder bookmark leads to the combined collection", async ({ page }) => {

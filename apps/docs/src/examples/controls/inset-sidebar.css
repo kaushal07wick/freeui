@@ -46,11 +46,11 @@
 .inset-rail-row > svg { justify-self: center; margin-inline-start: -.67em; }
 .inset-rail-row > span { white-space: nowrap; }
 .inset-rail nav > div { display: flex; flex-direction: column; }
-.inset-rail nav .inset-rail-intelligence {
+.inset-rail nav .inset-rail-transfers {
   position: relative;
   margin-top: 1.9em;
 }
-.inset-rail-intelligence::before {
+.inset-rail-transfers::before {
   content: "";
   position: absolute;
   top: -1em; inset-inline: .67em;

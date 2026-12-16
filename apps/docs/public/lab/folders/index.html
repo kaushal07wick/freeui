@@ -9,7 +9,14 @@
   </head>
   <body>
     <main class="folder-gallery" aria-label="Folder styles">
-      <figure>
+      <nav aria-label="Folder contents">
+        <strong>Contents</strong>
+        <a href="#glass">Glass</a>
+        <a href="#tech-mono-straight">Tech Mono Straight</a>
+        <a href="#tech-mono-folder">Tech Mono Folder</a>
+        <a href="#material-texture">Material Texture</a>
+      </nav>
+      <figure id="glass">
         <div class="glass-tile">
           <button
             class="glass-folder"
@@ -29,7 +36,7 @@
         </div>
         <figcaption>Glass</figcaption>
       </figure>
-      <figure>
+      <figure id="tech-mono-straight">
         <article aria-label="Wakanda" class="project-folder-card" tabindex="0">
           <span
             aria-hidden="true"
@@ -122,7 +129,7 @@
         </article>
         <figcaption>Tech Mono Straight</figcaption>
       </figure>
-      <figure class="folded-folder">
+      <figure id="tech-mono-folder" class="folded-folder">
         <article aria-label="Wakanda" class="project-folder-card" tabindex="0">
           <span
             aria-hidden="true"
@@ -211,7 +218,7 @@
         </article>
         <figcaption>Tech Mono Folder</figcaption>
       </figure>
-      <figure>
+      <figure id="material-texture">
         <article
           aria-label="Wakanda"
           class="clean-folder-card"

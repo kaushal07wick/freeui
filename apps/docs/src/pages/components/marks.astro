@@ -1,5 +1,6 @@
 ---
 import Collection from "../../components/Collection.astro";
+import ExampleGallery from "../../components/ExampleGallery.astro";
 import Layout from "../../components/Layout.astro";
 import { base, markGallery, marks } from "../../site";
 ---
@@ -9,93 +10,9 @@ import { base, markGallery, marks } from "../../site";
       <h1 id="library-title" tabindex="-1">{markGallery.name}</h1>
       <p class="lede">{markGallery.description}</p>
     </header>
-    <freeui-marks-gallery>
-      <nav class="mark-contents" aria-label="Mark contents">
-        <details open>
-          <summary>Contents</summary>
-          <ul>{marks.map(mark => <li><a href={"#" + mark.slug}>{mark.name.replace(/ mark$/, "")}</a></li>)}</ul>
-        </details>
-      </nav>
-      <div class="mark-list">
-        {marks.map(mark => <section id={mark.slug} aria-labelledby={mark.slug + "-title"} tabindex="-1">
-          <header>
-            <h2 id={mark.slug + "-title"}>{mark.name}</h2>
-            <a class="source-link" href={base + "/components/" + mark.slug + "/#code"} aria-label={"View code for " + mark.name}>View code</a>
-          </header>
-          <p>{mark.description}</p>
-          <iframe title={mark.name} src={base + "/lab/" + mark.slug + "/index.html"} loading="lazy"></iframe>
-        </section>)}
-      </div>
-    </freeui-marks-gallery>
+    <ExampleGallery label="Mark contents" entries={marks.map(mark => ({
+      id: mark.slug, name: mark.name, label: mark.name.replace(/ mark$/, ""), description: mark.description,
+      preview: base + "/lab/" + mark.slug + "/index.html", code: base + "/components/" + mark.slug + "/#code",
+    }))} />
   </Collection>
 </Layout>
-<style>
-  freeui-marks-gallery { display: grid; grid-template-columns: minmax(0, 1fr) clamp(9rem, 15%, 13rem); gap: clamp(24px, 3vw, 56px); align-items: start; }
-  .mark-contents { grid-area: 1 / 2; position: sticky; top: calc(var(--mast-height) + 14px); z-index: 1; background: white; }
-  .mark-contents summary { padding: 6px 10px; font-size: 14px; font-weight: 650; cursor: pointer; }
-  .mark-contents ul { margin: 6px 0 0; padding: 0 4px 0 0; list-style: none; max-height: calc(100dvh - var(--mast-height) - 72px); overflow-y: auto; scrollbar-width: thin; }
-  .mark-contents a { display: block; padding: 5px 10px; border-inline-start: 2px solid transparent; color: #525962; font-size: 13px; line-height: 1.35; }
-  .mark-contents a:hover, .mark-contents a:focus-visible { background: #f3f4f6; }
-  .mark-contents a[aria-current] { color: var(--browser-accent); background: #eff3fc; border-color: currentColor; font-weight: 600; }
-  .mark-list { grid-area: 1 / 1; min-width: 0; }
-  .mark-list section { container-type: inline-size; }
-  .mark-list section + section { margin-top: clamp(28px, 4vw, 56px); }
-  .mark-list header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .mark-list h2 { margin: 0; font-size: clamp(19px, 2vw, 25px); line-height: 1.2; letter-spacing: -.035em; }
-  .source-link { flex: none; color: var(--browser-accent); font-size: 13px; font-weight: 600; }
-  .source-link:hover { text-decoration: underline; }
-  .mark-list p { margin: 5px 0 12px; color: #626873; font-size: 14px; line-height: 1.5; }
-  iframe { display: block; width: 100%; height: clamp(358px, 93cqi, 498px); border: 1px solid var(--browser-line); border-radius: 9px; background: #f6f3e9; }
-  @media (max-width: 900px) {
-    freeui-marks-gallery { display: block; }
-    .mark-contents { top: var(--mast-height); border-block: 1px solid var(--browser-line); margin-bottom: 18px; }
-    .mark-contents summary { padding-block: 12px; }
-    .mark-contents ul { max-height: min(45dvh, 16rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); margin: 0; padding-bottom: 6px; }
-    .mark-contents a { padding-block: 8px; }
-    .mark-list section { scroll-margin-top: 48px; }
-  }
-</style>
-<script>
-  class MarksGallery extends HTMLElement {
-    events = new AbortController();
-
-    connectedCallback() {
-      const sections = [...this.querySelectorAll<HTMLElement>(".mark-list section")];
-      const links = [...this.querySelectorAll<HTMLAnchorElement>("nav a")];
-      const details = this.querySelector("details")!;
-      const list = this.querySelector("ul")!;
-      const compact = matchMedia("(max-width: 900px)");
-      const options = { signal: this.events.signal };
-      const setLayout = () => { details.open = !compact.matches; };
-      setLayout();
-      compact.addEventListener("change", setLayout, options);
-      details.addEventListener("click", event => {
-        if (compact.matches && event.target instanceof Element && event.target.closest("a")) details.open = false;
-      }, options);
-
-      let current: HTMLAnchorElement | undefined;
-      const sync = () => {
-        const guide = Math.min(innerHeight * .35, 220);
-        const index = document.documentElement.scrollHeight - innerHeight - scrollY <= 2 ? sections.length - 1
-          : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= guide));
-        const next = links[index];
-        if (next === current) return;
-        current?.removeAttribute("aria-current");
-        next.setAttribute("aria-current", "location");
-        current = next;
-        if (details.open && !compact.matches) {
-          const box = next.getBoundingClientRect();
-          const bounds = list.getBoundingClientRect();
-          if (box.top < bounds.top) list.scrollTop += box.top - bounds.top;
-          else if (box.bottom > bounds.bottom) list.scrollTop += box.bottom - bounds.bottom;
-        }
-      };
-      window.addEventListener("scroll", sync, { ...options, passive: true });
-      window.addEventListener("resize", sync, options);
-      sync();
-    }
-
-    disconnectedCallback() { this.events.abort(); this.events = new AbortController(); }
-  }
-  if (!customElements.get("freeui-marks-gallery")) customElements.define("freeui-marks-gallery", MarksGallery);
-</script>
