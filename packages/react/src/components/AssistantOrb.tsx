@@ -111,7 +111,7 @@ export function AssistantOrb({ status = "healthy", emotion }: AssistantOrbProps)
     <button ref={face} type="button" className="fu-orb" data-expression={expression} aria-disabled={busy || undefined} onClick={busy ? undefined : react}
       onPointerEnter={event => { if (!busy && event.pointerType !== "touch") greet(); }}
       onPointerLeave={() => { clearTimeout(timeout.current); setReaction(null); }}
-      aria-label="Play with Orion">
+      aria-label="Play with Gojo">
       <span className="fu-orb-body" aria-hidden="true">
         <svg className="fu-orb-features" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
           <g className="fu-orb-gaze">
@@ -129,6 +129,6 @@ export function AssistantOrb({ status = "healthy", emotion }: AssistantOrbProps)
         </svg>
       </span>
     </button>
-    <span className="fu-orb-announcement" aria-live="polite">Orion is {expression}.</span>
+    <span className="fu-orb-announcement" aria-live="polite">Gojo is {expression}.</span>
   </div>;
 }

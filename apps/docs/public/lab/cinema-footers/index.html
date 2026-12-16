@@ -4,15 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cinema footers</title>
-  <link rel="stylesheet" href="gallery.css">
-  <script defer src="gallery.js"></script>
+  <style>body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem; } nav { display: grid; gap: .5rem; }</style>
+
 </head>
-<body class="footer-gallery-page">
+<body>
   <main>
     <h1>Cinema footers</h1>
-    <freeui-footer-gallery>
       <nav aria-label="Footer contents">
-        <strong>Contents</strong>
         <a href="silver-screen.html">Silver screen</a>
         <a href="charged-bars.html">Charged bars</a>
         <a href="animated-directory.html">Animated directory</a>
@@ -25,7 +23,11 @@
         <a href="line-study.html">Line study</a>
         <a href="sand-footer.html">Sand footer</a>
       </nav>
-    </freeui-footer-gallery>
   </main>
+  <script>
+    const edition = location.hash.slice(1) + ".html";
+    const bookmark = Array.from(document.querySelectorAll("nav a")).find(link => link.getAttribute("href") === edition);
+    if (bookmark) location.replace(bookmark.href);
+  </script>
 </body>
 </html>

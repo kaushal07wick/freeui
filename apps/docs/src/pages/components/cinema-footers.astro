@@ -1,0 +1,20 @@
+---
+import { cinemaFooters } from "../../examples/cinema-footers";
+import { base } from "../../site";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Footers · FreeUI</title>
+  </head>
+  <body>
+    <h1>Footers</h1>
+    <ul>{cinemaFooters.map(item => <li><a id={item.slug} href={base + "/components/" + item.slug + "/"}>{item.name}</a></li>)}</ul>
+    <script is:inline>
+      const bookmark = document.getElementById(location.hash.slice(1));
+      location.replace((bookmark || document.querySelector("li a")).href);
+    </script>
+  </body>
+</html>

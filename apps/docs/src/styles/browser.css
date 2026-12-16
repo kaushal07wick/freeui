@@ -48,12 +48,10 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .rail-panel .foot a { justify-content: center; min-height: 34px; padding: 0; color: #555b63; }
 .rail-panel .foot a:is(:hover, :focus-visible) { color: #171819; background: #eff0f1; }
 .index-toolbar { flex: none; margin: 4px 0 10px; }
-.index-heading { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; min-height: 36px; margin-bottom: 4px; }
-.index-heading h2 { grid-column: 2; grid-row: 1; margin: 0; text-align: center; font: 550 14px/1.3 system-ui, sans-serif; color: #56585d; }
-.index-back {
-  grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 32px; height: 34px; border: 0; padding: 0;
-  border-radius: 6px; background: transparent; color: #555b63;
-}
+.index-heading { margin: 0 0 4px; }
+.index-heading h2, .index-back { width: 100%; min-height: 36px; margin: 0; text-align: center; font: 550 14px/36px system-ui, sans-serif; color: #56585d; }
+.index-back { display: block; position: relative; border: 0; padding: 0 32px; border-radius: 6px; background: transparent; }
+.index-back svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); }
 .index-back:is(:hover, :focus-visible) { color: #202124; background: #f7f7f7; }
 .index-search {
   display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 10px;
@@ -178,10 +176,6 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .stage-shop-shutter, .stage-native { padding: 0; }
 .stage-shop-shutter .fu-shop { width: 100%; height: 100%; background: #edf3f8; }
 /* The footer collection follows the document scroll so its contents stay alongside the designs. */
-.browser-document.component-detail:has([role="tabpanel"]:not([hidden]) > freeui-footer-gallery) { height: auto; min-height: calc(100dvh - var(--mast-height)); }
-.playground > [role="tabpanel"]:has(> freeui-footer-gallery) { overflow: visible; border: 0; padding-block: 10px 24px; }
-.playground:fullscreen:has(freeui-footer-gallery) { overflow-y: auto; }
-.playground:fullscreen freeui-footer-gallery { --mast-height: 0px; }
 
 .stage-native iframe { display: block; width: 100%; height: 100%; border: 0; }
 .playground .source-panel { flex: 0 1 auto; border: 1px solid var(--browser-line); border-radius: 12px; background: #fff; }

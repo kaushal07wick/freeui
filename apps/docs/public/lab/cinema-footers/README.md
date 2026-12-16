@@ -1,6 +1,6 @@
 # Cinema footers
 
-Open `index.html` to browse the collection. Each design also has a standalone HTML file. Keep its linked stylesheets, scripts, and assets together, or use **View code → Copy component** in FreeUI for a single self-contained HTML file.
+Each footer has its own page, source download and CLI entry. This directory holds the shared design files. The asset build copies each footer and its dependencies into its standalone folder.
 
 - [Silver screen](silver-screen.html)
 - [Charged bars](charged-bars.html)

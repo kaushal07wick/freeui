@@ -45,8 +45,8 @@
       ],
     },
     {
-      heading: "After dark on Paper Street.",
-      detail: "Fight Club. One light burns in the upstairs window.",
+      heading: "After dark in Shibuya.",
+      detail: "Jujutsu Kaisen. A light burns above the empty crossing.",
       rows: [
         "jjjjjjjjjjjjjjjjjjjjjjjj",
         "jjjjjjjjjjjjjjjkkjjjjjjj",
@@ -68,9 +68,9 @@
       motion: "bamboo",
     },
     {
-      heading: "The Dhanbad line.",
+      heading: "The sea train.",
       detail:
-        "Gangs of Wasseypur. The first coal train slips past the rooftops.",
+        "One Piece. The sea train pulls out of Water Seven.",
       rows: [
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaagggggaaaaaaaaaaaaaaa",
@@ -93,7 +93,7 @@
     },
     {
       heading: "A radio at dusk.",
-      detail: "Wasseypur grows quiet as the rooftop radio plays.",
+      detail: "Water Seven grows quiet as the last sea train rolls out.",
       rows: [
         "iiiiiiiiiiiiiiiiiiiiiiii",
         "iiiiliiiiiiiiiiiiiiiiiii",

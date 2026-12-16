@@ -18,10 +18,6 @@ function initializeWordmark(footer, motion) {
   if (!context || !maskContext || !wordmark) return;
 
   art.setAttribute("aria-label", "Ripple the " + wordmark + " wordmark");
-  const logo = art.querySelector(".hwf-outline");
-  const outline = logo?.dataset.wordmark === wordmark
-    ? new Path2D(logo.querySelector("path").getAttribute("d"))
-    : null;
   const type = getComputedStyle(fallback);
   const font = size => type.fontWeight + " " + size + "px " + type.fontFamily;
   const ink = type.color;
@@ -61,19 +57,12 @@ function initializeWordmark(footer, motion) {
     canvas.height = Math.round(height * dpr);
     mask.width = width;
     mask.height = height;
-    if (outline) {
-      const box = logo.viewBox.baseVal;
-      const scale = width * 0.99 / box.width;
-      maskContext.setTransform(scale, 0, 0, scale, width * 0.005, height - box.y * scale * 0.15);
-      maskContext.fill(outline);
-    } else {
-      maskContext.font = font(100);
-      const size = 99 * width / maskContext.measureText(wordmark).width;
-      maskContext.font = font(size);
-      const metrics = maskContext.measureText(wordmark);
-      const ascent = metrics.actualBoundingBoxAscent || size * 0.72;
-      maskContext.fillText(wordmark, (width - metrics.width) / 2, height + ascent * 0.15);
-    }
+    maskContext.font = font(100);
+    const size = 99 * width / maskContext.measureText(wordmark).width;
+    maskContext.font = font(size);
+    const metrics = maskContext.measureText(wordmark);
+    const ascent = metrics.actualBoundingBoxAscent || size * 0.72;
+    maskContext.fillText(wordmark, (width - metrics.width) / 2, height + ascent * 0.15);
     const pixels = maskContext.getImageData(0, 0, width, height).data;
     const gap = Math.max(3, Math.min(6, width / 100));
     const points = [];

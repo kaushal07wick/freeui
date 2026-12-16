@@ -8,8 +8,10 @@ import { unzipSync } from "fflate";
 import ts from "typescript";
 import { test, expect, type Page } from "@playwright/test";
 
+const cinemaFooterNames = ["Animated directory", "Blue timeline", "Charged bars", "Folder index", "Illuminated wordmark", "Line study", "Marquee reveal", "Night horizon", "Orange grid", "Sand footer", "Silver screen"];
 const componentNames = [
-  "Amber Fluted Glass", "Aurora", "Bone", "Cobalt Prism Glass", "Copper Ripple Glass", "Coral Prism Glass", "Crimson Noir",
+  ...cinemaFooterNames,
+  "Amber Fluted Glass", "Aurora", "Cobalt Prism Glass", "Copper Ripple Glass", "Coral Prism Glass", "Crimson Noir",
   "Deep Teal Mist", "Dithered Halo", "Fluted Smoke", "Graphite Dusk", "Koi pond", "Midnight Iris", "Neon Corrugated Wave",
   "Obsidian Ember", "Paper & Ink", "Peach Ember", "Pure Graphite", "Sage Ripple Glass", "Teal & Amber Lightscape",
   "Folders", "Halftone case cards", "Pixel story card", "Stamps",
@@ -18,7 +20,7 @@ const componentNames = [
   "Task progress fill chart", "User activity column chart",
   "Recessed inset", "User chip",
   "Assistant orb", "Connection badge", "Upload HUD",
-  "ASCII Monolith sidebar", "Blocks Command", "Cinema footers", "Cobalt glass sign-in", "Control sidebar",
+  "ASCII Monolith sidebar", "Blocks Command", "Cobalt glass sign-in", "Control sidebar",
   "Edge toggle sidebar", "Frosted Phosphor sidebar", "Glyph scramble links", "Grain gradient sign-in", "Halftone wordmark footer",
   "Liquid Edge sidebar", "Liquid glass sidebar", "Paper textures", "Pixel Rail sidebar", "Rail Morph", "Shop shutter",
   "Signal workspace", "Spaces workspace", "Tahoe Float",
@@ -58,21 +60,24 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   for (const parent of ["Components", "Backgrounds", "Footers"]) {
     const button = index.getByRole("button", { name: parent, exact: true });
     await button.click();
-    const back = index.getByRole("button", { name: "Back to categories" });
+    const back = index.getByRole("button", { name: /back to categories/i });
     await expect(back).toBeFocused();
     const lists = index.getByRole("list");
-    await expect(lists).toHaveCount(parent === "Components" ? 7 : 1);
+    await expect(lists).toHaveCount(parent === "Components" ? 7 : parent === "Backgrounds" ? 2 : 1);
     for (const list of await lists.all()) {
       const group = (await list.getByRole("link").allTextContents()).map(name => name.trim());
       expect(group).toEqual([...group].sort((a, b) => a.localeCompare(b, "en")));
       names.push(...group);
     }
-    if (parent === "Footers") await expect(links).toHaveText(["Cinema footers", "Glyph scramble links", "Halftone wordmark footer"]);
-    if (parent === "Backgrounds") await expect(index.getByRole("link", { name: "Paper textures" })).toBeVisible();
+    if (parent === "Footers") await expect(links).toHaveText([...cinemaFooterNames, "Glyph scramble links", "Halftone wordmark footer"].sort());
+    if (parent === "Backgrounds") {
+      await expect(index.getByRole("list", { name: "Animated" }).getByRole("link")).toHaveText(["Koi pond", "Sand footer"]);
+      await expect(index.getByRole("list", { name: "Still" }).getByRole("link", { name: "Paper textures" })).toBeVisible();
+    }
     await back.press("Enter");
     await expect(button).toBeFocused();
   }
-  expect(names.sort()).toEqual([...sidebarNames].sort());
+  expect(names.sort()).toEqual([...sidebarNames, "Sand footer"].sort());
   await page.keyboard.press("/");
   const search = index.getByRole("searchbox");
   await expect(search).toBeFocused();
@@ -139,14 +144,17 @@ test("browsing sidebar categories keeps the open preview until a component is se
     expect(Math.abs(title!.x + title!.width / 2 - field!.x - field!.width / 2)).toBeLessThan(1);
     expect(title!.y + title!.height).toBeLessThan(field!.y);
     const preview = await page.locator(".detail-stage iframe").elementHandle();
-    await rail.getByRole("button", { name: "Back to categories" }).click();
+    const back = rail.getByRole("button", { name: /back to categories/i });
+    const hitArea = await back.boundingBox();
+    expect(hitArea!.width).toBeCloseTo(field!.width, 0);
+    await back.click({ position: { x: hitArea!.width - 4, y: hitArea!.height / 2 } });
     await rail.getByRole("button", { name: "Footers", exact: true }).click();
     await expect(page).toHaveURL("components/aurora/");
     expect(await preview!.evaluate(frame => frame.isConnected)).toBe(true);
-    await rail.getByRole("link", { name: "Cinema footers" }).click();
-    await expect(page).toHaveURL("components/cinema-footers/");
+    await rail.getByRole("link", { name: "Sand footer" }).click();
+    await expect(page).toHaveURL("components/sand-footer/");
     if (width === 390) await toggle.click();
-    await expect(rail.getByRole("link", { name: "Cinema footers" })).toHaveAttribute("aria-current", "page");
+    await expect(rail.getByRole("link", { name: "Sand footer" })).toHaveAttribute("aria-current", "page");
     await page.goBack();
     if (width === 390) await toggle.click();
     await expect(rail.getByRole("link", { name: "Aurora", exact: true })).toHaveAttribute("aria-current", "page");
@@ -201,7 +209,7 @@ test("the directory uses the viewport and expands when the sidebar closes", asyn
     await expect.poll(() => gallery.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length)).toBe(columns);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport);
   }
-  await expect(page.locator("footer")).toHaveCount(1);
+  await expect(page.locator("footer:not([inert] footer)")).toHaveCount(1);
   await expect(rail.locator("footer")).toBeVisible();
   await expect(page.locator("html")).toHaveCSS("overscroll-behavior-y", "none");
   const before = (await gallery.boundingBox())!;
@@ -328,12 +336,12 @@ async function checkDownload(page: Page, slug: string) {
 
 const standaloneImports = [
   ["payments-funnel", "Marvel premiere reservations", "#heads > *", 5],
-  ["retention-step", "Fight Club return screenings", "#rsvg path", 1],
-  ["customer-dot-matrix", "Paper Street attendance", ".dots .col", 15],
+  ["retention-step", "Jujutsu Kaisen return screenings", "#rsvg path", 1],
+  ["customer-dot-matrix", "Shibuya attendance", ".dots .col", 15],
   ["conversion-columns", "Autobot auditions", ".cbars .cb", 4],
   ["product-segmented-bars", "Wakanda box office", ".pp .pr", 5],
   ["support-ticket-bubbles", "Autobot radio calls", ".bub .bb", 5],
-  ["user-activity-columns", "Wasseypur audiences", ".cols .uc", 5],
+  ["user-activity-columns", "Water Seven audiences", ".cols .uc", 5],
   ["task-progress-fill", "Cybertron final cut", "#tp .blk", 3],
   ["portfolio-range", "Marvel box office", "#tabs button", 6],
   ["user-chip", "User chip", ".user-chip", 1],
@@ -429,7 +437,7 @@ for (const [slug, heading, marks, count] of standaloneImports) {
 
 const widgetInteractions = [
   { slug: "turntable", control: "#record-speed", output: "#record-speed", before: "33", after: "45" },
-  { slug: "departures-board", control: "#next-trains", output: "#next-station", before: "Next: Wakanda · boarding in 19 min", after: "Next: Dhanbad · boarding in 19 min" },
+  { slug: "departures-board", control: "#next-trains", output: "#next-station", before: "Next: Wakanda · boarding in 19 min", after: "Next: Wano · boarding in 19 min" },
   { slug: "rain-window", control: "#weather-toggle", output: "#degrees", before: "6", after: "12" },
   { slug: "tea-timer", control: "#tea-start", output: "#tea-start", before: "Start timer", after: "Pause timer" },
   { slug: "receipt-printer", control: "#tear-receipt", output: "#print-status", before: "", after: "Receipt torn off." },

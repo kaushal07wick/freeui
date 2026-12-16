@@ -5,7 +5,7 @@ const url = "lab/halftone-wordmark-footer/index.html";
 test("pointer and keyboard disturb the dots, which settle back into the wordmark", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(url);
-  const art = page.getByRole("button", { name: "Ripple the orionedge wordmark" });
+  const art = page.getByRole("button", { name: "Ripple the grand line wordmark" });
   await expect(art).toBeEnabled();
   await page.evaluate(() => document.fonts.ready);
   const canvas = art.locator("canvas");
@@ -29,10 +29,10 @@ test("touch ripples, mobile directory and back-to-top link work", async ({ brows
   const page = await browser.newPage({ baseURL, viewport: { width: 360, height: 740 }, hasTouch: true });
   try {
     await page.goto(url);
-    await expect(page.getByRole("navigation")).toHaveCount(8);
-    await expect(page.getByRole("link", { name: "sales@orionedge.ai" })).toHaveAttribute("href", "mailto:sales@orionedge.ai");
+    await expect(page.getByRole("navigation")).toHaveCount(6);
+    await expect(page.getByRole("link", { name: "Sailing log" })).toHaveAttribute("href", "https://en.wikipedia.org/wiki/One_Piece");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-    const art = page.getByRole("button", { name: "Ripple the orionedge wordmark" });
+    const art = page.getByRole("button", { name: "Ripple the grand line wordmark" });
     await art.scrollIntoViewIfNeeded();
     const snapshot = () => art.locator("canvas").evaluate(el => el.toDataURL());
     await expect(art).toBeEnabled();

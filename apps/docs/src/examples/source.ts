@@ -5,7 +5,7 @@ import { codeToHtml } from "shiki";
 import { references } from "./index";
 import { collectionControls, releaseArtwork, type ReactEntry } from "../site";
 
-export type SourceFile = { name: string; text: string; highlighted: string; dependencies?: string[] };
+export type SourceFile = { name: string; text: string; highlighted: string };
 export type FileSet = Record<string, SourceFile>;
 
 const source = import.meta.glob<string>("../../../../packages/react/src/components/*", { query: "?raw", import: "default", eager: true });

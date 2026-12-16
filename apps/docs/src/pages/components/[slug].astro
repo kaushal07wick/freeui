@@ -15,10 +15,6 @@ const viewer = "variants" in item
   : { slug: item.slug, ...await componentFiles(item) };
 ---
 <Layout title={item.name} description={item.description} active="library">
-  {item.slug === "cinema-footers" && <>
-    <link rel="stylesheet" href={base + "/lab/cinema-footers/gallery.css"} />
-    <script is:inline defer src={base + "/lab/cinema-footers/gallery.js"}></script>
-  </>}
   <Collection slug={item.slug}>
     <header class="component-intro">
       <h1 id="library-title" tabindex="-1">{item.name}</h1>

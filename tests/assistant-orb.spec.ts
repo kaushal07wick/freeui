@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("Orion previews every expression and holds the thinking state while busy", async ({ page }) => {
+test("Gojo previews every expression and holds the thinking state while busy", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 360, height: 650 });
   await page.goto("components/assistant-orb/");
   const choices = page.getByRole("group", { name: "Example" });
-  const orb = page.getByRole("button", { name: "Play with Orion" });
+  const orb = page.getByRole("button", { name: "Play with Gojo" });
   for (const name of ["Happy", "Giggling", "Laughing", "Sad", "Crying", "Thinking"]) {
     await choices.getByRole("button", { name, exact: true }).click();
     await expect(orb).toHaveAttribute("data-expression", name.toLowerCase());
@@ -20,9 +20,9 @@ test("Orion previews every expression and holds the thinking state while busy", 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("Orion tracks the pointer, greets, and cycles the original reactions from the keyboard", async ({ page }) => {
+test("Gojo tracks the pointer, greets, and cycles the original reactions from the keyboard", async ({ page }) => {
   await page.goto("components/assistant-orb/");
-  const orb = page.getByRole("button", { name: "Play with Orion" });
+  const orb = page.getByRole("button", { name: "Play with Gojo" });
   await orb.hover({ force: true });
   await expect(orb).toHaveAttribute("data-expression", "giggling");
   await expect(orb).toHaveAttribute("data-expression", "laughing");

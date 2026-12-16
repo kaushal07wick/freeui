@@ -23,9 +23,18 @@ function sectionFor(category: Category): Section {
   return category === "Backgrounds" || category === "Footers" ? category : "Components";
 }
 
-const groups = categories.map(title => ({
-  title, section: sectionFor(title), items: alphabetical.filter(item => item.category === title),
-}));
+const groups = categories.flatMap<{ title: string; section: Section; items: typeof alphabetical }>(title => {
+  const items = alphabetical.filter(item => item.category === title);
+  if (title === "Backgrounds") {
+    const animated = (item: typeof catalog[number]) => item.slug === "koi-pond" || item.slug === "sand-footer";
+    return [
+      { title: "Animated", section: title, items: items.filter(animated) },
+      { title: "Still", section: title, items: items.filter(item => !animated(item)) },
+    ];
+  }
+  return [{ title, section: sectionFor(title), items: title === "Footers"
+    ? alphabetical.filter(item => item.category === "Footers" || item.slug === "sand-footer") : items }];
+});
 
 const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
   "mac-mini-hand": CpuChipIcon,
@@ -49,7 +58,6 @@ const componentIcons: Partial<Record<Slug, typeof FolderIcon>> = {
   "control-sidebar": ViewColumnsIcon,
   "edge-toggle-sidebar": RectangleGroupIcon,
   "liquid-glass-sidebar": ViewColumnsIcon,
-  "cinema-footers": RectangleGroupIcon,
   "pixel-story-card": SquaresPlusIcon,
   stamps: TicketIcon,
   "halftone-case-cards": RectangleGroupIcon,
@@ -90,7 +98,7 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
   const title = term ? "Search results" : section ?? "Library";
 
   useEffect(() => {
-    setSection(currentSection);
+    setSection(previous => current === "sand-footer" && previous === "Footers" ? previous : currentSection);
     if (!current) setQuery("");
   }, [current, currentSection]);
 
@@ -117,10 +125,9 @@ export function ComponentSidebar({ current }: { current?: Slug }) {
     <noscript><a href={base + "/components/"}>Browse the component library</a></noscript>
     <div className="index-toolbar">
       <div className="index-heading">
-        {!atRoot && <button id="index-back" className="index-back" type="button" aria-label="Back to categories" title="Back to categories" onClick={() => browse()}>
-          <ChevronLeftIcon width={16} height={16} />
-        </button>}
-        <h2>{title}</h2>
+        <h2 aria-label={title}>{atRoot ? title : <button id="index-back" className="index-back" type="button" aria-label={title + " – back to categories"} title="Back to categories" onClick={() => browse()}>
+          <ChevronLeftIcon width={16} height={16} /> {title}
+        </button>}</h2>
       </div>
       <label className="index-search">
         <MagnifyingGlassIcon width={14} height={14} />

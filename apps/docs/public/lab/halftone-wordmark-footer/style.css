@@ -169,9 +169,6 @@
   overflow: clip;
 }
 
-.hwf-outline {
-  display: none;
-}
 
 .hwf-art canvas {
   position: absolute;

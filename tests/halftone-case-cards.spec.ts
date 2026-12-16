@@ -29,9 +29,9 @@ test("narrow screens show the three linked stories in one column", async ({ page
   await page.goto("lab/halftone-case-cards/index.html");
   const links = page.getByRole("link");
   await expect(links).toHaveCount(3);
-  for (const link of await links.all()) {
-    await expect(link).toHaveAttribute("href", "https://orionedge.ai/cases.html");
-    expect(await link.locator("img").evaluate(image => image.naturalWidth)).toBe(1080);
+  for (const [i, link] of (await links.all()).entries()) {
+    await expect(link).toHaveAttribute("href", "https://en.wikipedia.org/wiki/" + ["One_Piece", "Jujutsu_Kaisen", "Bumblebee_(Transformers)"][i]);
+    expect(await link.locator("img").evaluate(image => image.naturalWidth)).toBe(724);
   }
   const first = await links.nth(0).boundingBox();
   const second = await links.nth(1).boundingBox();

@@ -39,10 +39,10 @@
     ],
     [
       { time: "08:52", city: "WAKANDA", platform: "6" },
-      { time: "09:20", city: "DHANBAD", platform: "2" },
+      { time: "09:20", city: "WANO", platform: "2" },
     ],
     [
-      { time: "09:05", city: "DHANBAD", platform: "4" },
+      { time: "09:05", city: "WANO", platform: "4" },
       { time: "09:31", city: "ASGARD", platform: "1" },
     ],
   ];

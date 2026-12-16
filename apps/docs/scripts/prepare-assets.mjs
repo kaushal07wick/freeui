@@ -1,6 +1,8 @@
-import { copyFile, mkdir, readFile, readdir } from "node:fs/promises";
+import "./prepare-footers.mjs";
+import { copyFile, mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { prepareGhostboardMarks } from "../../../collections/ghostboard-marks/prepare.mjs";
+import { nativeCatalog } from "../src/examples/native-catalog.ts";
 import { rolldown } from "rolldown";
 
 const assets = new URL("../public/lab/cursor-robot/assets/", import.meta.url);
@@ -16,9 +18,8 @@ await copyFile(new URL("process.wasm", import.meta.resolve("@splinetool/modellin
 
 const lab = new URL("../public/lab/", import.meta.url);
 await prepareGhostboardMarks(lab);
-for (const folder of await readdir(lab, { withFileTypes: true })) {
-  if (!folder.isDirectory()) continue;
-  const index = new URL(folder.name + "/index.html", lab);
+for (const {slug} of nativeCatalog) {
+  const index = new URL(slug + "/index.html", lab);
   if ((await readFile(index, "utf8")).includes('src="freeui-picker.js"')) {
     await copyFile(new URL("../freeui-picker.js", lab), new URL("freeui-picker.js", index));
   }

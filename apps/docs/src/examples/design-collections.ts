@@ -2,7 +2,6 @@ const backgrounds = [
   ["aurora", "Aurora", "A soft diagonal band moves from slate blue through amber and ember red on charcoal."],
   ["obsidian-ember", "Obsidian Ember", "Orange and rose light pools over textured charcoal."],
   ["pure-graphite", "Pure Graphite", "A faint dot grid catches the light over a graphite surface."],
-  ["bone", "Bone", "Soft stone shadows fall across warm ivory paper."],
   ["paper-and-ink", "Paper & Ink", "Indigo and vermilion ink bleed into off-white paper."],
   ["midnight-iris", "Midnight Iris", "Violet, blue, and pink overlap on a grainy indigo field."],
   ["deep-teal-mist", "Deep Teal Mist", "Soft teal light rises through a dark green haze."],

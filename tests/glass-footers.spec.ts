@@ -1,3 +1,4 @@
+import { unzipSync } from "fflate";
 import { pickOption } from "./pick-option";
 import { expect, test } from '@playwright/test';
 
@@ -6,7 +7,7 @@ test('Film sidebar filters titles and changes the glass appearance', async ({ pa
   await page.getByRole('button', { name: 'Favorites' }).click();
   await expect(page.getByRole('listitem')).toHaveText(['Black Panther']);
   await page.getByRole('button', { name: 'Archived' }).click();
-  await expect(page.getByRole('listitem')).toHaveText(['Fight Club']);
+  await expect(page.getByRole('listitem')).toHaveText(['Jujutsu Kaisen']);
   await page.getByRole('button', { name: 'Settings' }).click();
   await pickOption(page, 'Appearance', 'Dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -38,7 +39,7 @@ test('copied sidebar refracts its artwork offline and respects forced colors', a
   await offline.emulateMedia({ forcedColors: 'active' });
   await expect(offline.locator('.lens')).toBeHidden();
   await offline.getByRole('button', { name: 'Archived' }).click();
-  await expect(offline.getByRole('listitem')).toHaveText(['Fight Club']);
+  await expect(offline.getByRole('listitem')).toHaveText(['Jujutsu Kaisen']);
   expect(requests).toEqual([]);
 });
 
@@ -73,25 +74,20 @@ test('Cobalt glass has an offline still and a working local sign-in demo', async
 
 const footerNames = ['Silver screen', 'Charged bars', 'Animated directory', 'Folder index', 'Marquee reveal', 'Illuminated wordmark', 'Blue timeline', 'Orange grid', 'Night horizon', 'Line study', 'Sand footer'];
 
-test('cinema contents navigate the stacked footers and copy the selected design offline', async ({ page, context }) => {
+test('each footer has its own preview and copyable source', async ({ page, context }) => {
   await page.setViewportSize({ width: 1440, height: 850 });
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {value: {
     writeText: (html: string) => { document.documentElement.dataset.copy = html; }
   }}));
-  await page.goto('components/cinema-footers/');
-  const contents = page.getByRole('navigation', {name:'Footer contents'});
-  await expect(contents.getByRole('link')).toHaveText(footerNames);
-  await expect(page.locator('.footer-editions h2')).toHaveText(footerNames);
-  const link = contents.getByRole('link', {name:'Orange grid'});
-  await link.click();
-  await expect(link).toHaveAttribute('aria-current','location');
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
-  await expect(contents).toBeInViewport();
+  await page.goto('components/cinema-footers/#orange-grid');
+  await expect(page).toHaveURL('components/orange-grid/');
+  const contents = page.getByRole('list', {name:'Footers'});
+  await expect(contents.getByRole('link', {name:'Orange grid'})).toHaveAttribute('aria-current', 'page');
   const design = page.frameLocator('iframe[title="Orange grid"]');
   await design.getByRole('button', {name:'Hide grid'}).click();
   await expect(design.locator('#footer-print-grid')).toBeHidden();
-  await page.getByRole('link', {name:'View code for Orange grid'}).click();
-  await expect(page.getByRole('combobox', {name:'Source file'})).toHaveText('orange-grid.html');
+  await page.getByRole('tab', {name:'Code'}).click();
+  await expect(page.getByRole('combobox', {name:'Source file'})).toHaveText('index.html');
   await expect(page.locator('.source-view')).toContainText('footer-print-grid');
   const sourcePicker = page.getByRole('combobox', {name:'Source file'});
   await sourcePicker.click();
@@ -110,38 +106,40 @@ test('cinema contents navigate the stacked footers and copy the selected design 
   await expect(offline.locator('link[rel="stylesheet"], script[src]')).toHaveCount(0);
   expect(requests).toEqual([]);
   await page.getByRole('tab', {name:'Preview'}).click();
-  await expect(page.locator('#orange-grid h2')).toBeInViewport();
+  await expect(design.locator('footer')).toBeVisible();
 });
 
-test('the standalone footer gallery lists exactly the eleven downloadable designs at mobile width', async ({page}) => {
+test('each mobile footer preview, thumbnail and archive loads independently', async ({page, request}) => {
   await page.setViewportSize({width:360, height:640});
   await page.emulateMedia({reducedMotion:'reduce'});
   const failures: string[] = [];
   page.on('pageerror', error => failures.push(error.message));
   page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
-  await page.goto('lab/cinema-footers/index.html');
-  const frames = page.locator('.footer-editions iframe');
-  await expect(frames).toHaveCount(footerNames.length);
-  for (const [i,name] of footerNames.entries()) {
-    const frame = frames.nth(i);
-    await expect(frame).toHaveAttribute('title', name);
-    const footer = frame.contentFrame().locator('footer');
+  for (const name of footerNames) {
+    const slug = name.toLowerCase().replaceAll(" ", "-");
+    await page.goto("components/" + slug + "/");
+    await expect(page.getByRole("heading", {level:1})).toHaveText(name);
+    const footer = page.frameLocator('.detail-stage iframe').locator('footer');
     await expect(footer).toBeVisible();
     expect(await footer.evaluate(el => el.ownerDocument.documentElement.scrollWidth <= el.ownerDocument.defaultView!.innerWidth), name).toBe(true);
+    const archive = await request.get("downloads/" + slug + ".zip");
+    const files = Object.keys(unzipSync(await archive.body()));
+    expect(files.filter(file => file.endsWith(".html"))).toEqual(["index.html"]);
+    expect(files).toContain("Portfolio-LICENSE.txt");
+    expect((await request.get("previews/" + slug + ".webp")).headers()["content-type"]).toContain("image/webp");
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   expect(failures).toEqual([]);
 });
 
-test('film mosaic opens on the Paper Street artwork and can change under reduced motion', async ({page}) => {
+test('film mosaic opens on the Shibuya artwork and can change under reduced motion', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('lab/pixel-story-card/');
+  await page.goto('lab/pixel-story-card/index.html');
   const board = page.getByRole('figure');
   await expect(board.locator('.board-cell')).toHaveCount(384);
-  await expect(board.getByRole('heading')).toHaveText('After dark on Paper Street.');
+  await expect(board.getByRole('heading')).toHaveText('After dark in Shibuya.');
   await board.press('ArrowRight');
-  await expect(board.getByRole('heading')).toHaveText('The Dhanbad line.');
+  await expect(board.getByRole('heading')).toHaveText('The sea train.');
   await expect(board.locator('.board-grid')).toHaveAttribute('data-running','false');
   await board.press('ArrowLeft');
-  await expect(board.getByRole('heading')).toHaveText('After dark on Paper Street.');
+  await expect(board.getByRole('heading')).toHaveText('After dark in Shibuya.');
 });
