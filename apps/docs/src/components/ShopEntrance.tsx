@@ -1,12 +1,14 @@
 import { ShopShutter } from "@kaushal1234/freeui";
 import { useEffect, useRef, useState } from "react";
-import { cli, coffeeUrl, install, wordmark } from "../site";
+import { cli, coffeeUrl, install, shadcnAdd, wordmark } from "../site";
 import { CopyButton } from "./CopyButton";
 import { CoffeeIcon } from "./CoffeeIcon";
 
+const commands = { npx: `npx ${cli}@latest list`, npm: install, shadcn: shadcnAdd("shop-shutter") };
+
 export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boolean }) {
-  const [manager, setManager] = useState<"npx" | "npm">("npx");
-  const command = manager === "npx" ? `npx ${cli}@latest list` : install;
+  const [manager, setManager] = useState<keyof typeof commands>("npx");
+  const command = commands[manager];
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current!;
@@ -29,7 +31,7 @@ export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boo
           <div className="shutter-install" role="group" aria-label="FreeUI installation">
             <div className="shutter-install-head">
               <div className="shutter-managers" role="group" aria-label="Package command">
-                {(["npx", "npm"] as const).map(name =>
+                {(["npx", "npm", "shadcn"] as const).map(name =>
                   <button key={name} type="button" aria-pressed={name === manager} onClick={() => setManager(name)}>{name}</button>
                 )}
               </div>
@@ -38,9 +40,11 @@ export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boo
               </a>
             </div>
             <div className="shutter-command">
-              <svg className="shutter-npm-mark" aria-hidden="true" viewBox="0 0 18 7" fill="currentColor">
+              {manager === "shadcn" ? <svg className="shutter-shadcn-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="m20 4-16 16m17-9-9 9" />
+              </svg> : <svg className="shutter-npm-mark" aria-hidden="true" viewBox="0 0 18 7" fill="currentColor">
                 <path fillRule="evenodd" d="M0 0h18v6H9v1H5V6H0zm1 1v4h2V2h1v3h1V1zm5 0v5h2V5h2V1zm2 1h1v2H8zm3-1v4h2V2h1v3h1V2h1v3h1V1z"/>
-              </svg>
+              </svg>}
               <code>{command}</code>
               <CopyButton key={manager} text={command} label={`Copy ${manager} command`} iconOnly />
             </div>

@@ -568,7 +568,7 @@ for (const { slug, files, art } of artFamilies) {
   });
 }
 
-test("the storefront switches and copies both package commands before lifting the shutter", async ({ page }) => {
+test("the storefront switches and copies npm, npx and shadcn commands before lifting the shutter", async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: {
     writeText: (value: string) => sessionStorage.setItem("copied", value)
   } }));
@@ -576,12 +576,17 @@ test("the storefront switches and copies both package commands before lifting th
   await page.goto("./");
   const door = page.getByRole("dialog");
   const install = door.getByRole("group", { name: "FreeUI installation" });
-  for (const [name, command] of [["npx", "npx @kaushal1234/freeui-cli@latest list"], ["npm", "npm install @kaushal1234/freeui"]]) {
-    await install.getByRole("button", { name, exact: true }).click();
+  for (const [name, command] of [
+    ["npx", "npx @kaushal1234/freeui-cli@latest list"],
+    ["npm", "npm install @kaushal1234/freeui"],
+    ["shadcn", "npx shadcn@latest add https://freeui.frommybalcony.com/r/shop-shutter.json"],
+  ]) {
+    await install.getByRole("button", { name, exact: true }).press("Enter");
     await expect(install.locator("code")).toHaveText(command);
-    await install.getByRole("button", { name: "Copy " + name + " command" }).click();
+    await install.getByRole("button", { name: "Copy " + name + " command" }).press("Space");
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe(command);
     await expect(door).toBeVisible();
+    expect(await install.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
   await expect(install.getByRole("link", { name: "Buy me a coffee" })).toHaveAttribute("href", process.env.PUBLIC_BUY_ME_A_COFFEE_URL || "https://buymeacoffee.com/kaushalc64h");
   await door.getByRole("button", { name: "Show components" }).click();
