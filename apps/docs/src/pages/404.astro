@@ -1,0 +1,53 @@
+---
+import { ArrowRightIcon } from "@primer/octicons-react";
+import { base, tabIcon, wordmark } from "../site";
+import "../styles/site.css";
+---
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="This page could not be found. Return to the FreeUI component library." />
+    <title>Page not found · FreeUI</title>
+    <link rel="icon" href={tabIcon} />
+  </head>
+  <body>
+    <a class="skip" href="#missing">Skip to content</a>
+    <header><a class="home" href={base + "/"} aria-label="FreeUI home"><img src={wordmark + "#brand"} alt="" width="88" height="25" /></a></header>
+    <main id="missing" tabindex="-1">
+      <div class="bay" aria-hidden="true">
+        <div class="door"><span>404</span><i></i></div>
+      </div>
+      <h1><span class="sr-only">404. </span>Page not found.</h1>
+      <nav aria-label="Find your way back">
+        <a class="catalog" href={base + "/components/"}>Browse components <ArrowRightIcon size={16} aria-hidden="true" /></a>
+        <a class="docs" href={base + "/guides/installation/"}>Read the docs</a>
+      </nav>
+    </main>
+  </body>
+</html>
+<style>
+  body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; background: #fafaf8; color: #202228; }
+  header { display: flex; padding: 0 clamp(16px, 4vw, 60px); border-bottom: 1px solid #dedfdc; }
+  .home { display: inline-flex; align-items: center; min-height: 52px; }
+  main { align-self: center; display: grid; justify-items: center; text-align: center; padding: 2rem 1rem clamp(2rem, 9vh, 6rem); }
+  .bay { width: min(100%, 26rem); aspect-ratio: 1.8; padding: 4px 5px 8px; overflow: hidden; border: 1px solid #aeb7c7; border-radius: 8px 8px 2px 2px; background: linear-gradient(90deg, #adb6c5, #353e50 1.2%, #172337 2%, #172337 98%, #65748c 99%, #b2bbc7); box-shadow: 0 9px 12px -10px #182a46a1; }
+  .door { --pitch: clamp(12px, 2vw, 17px); position: relative; display: grid; height: 100%; place-items: center; overflow: hidden; border-bottom: 4px solid #8192b3; background: linear-gradient(110deg, #577fe122, #09265922), repeating-linear-gradient(#668ce1 0, #416bc4 2px, #2c55af 6px, #284ca2 calc(var(--pitch) - 2px), #163574 var(--pitch)); color: #f4f7ff; }
+  .door span { font-size: clamp(6rem, 23vw, 10rem); font-weight: 800; line-height: 1; letter-spacing: -.075em; padding-inline-end: .075em; }
+  .door::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 calc(var(--pitch) - 1px), #142d592e calc(var(--pitch) - 1px) var(--pitch)); }
+  .door i { position: absolute; z-index: 1; bottom: 4%; width: 13%; height: 5px; border-radius: 2px; background: linear-gradient(#e1e8ef, #9faec3 55%, #75879e); box-shadow: 0 2px 2px #092147; }
+  h1 { margin: clamp(1.6rem, 4vw, 2.5rem) 0 1.2rem; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 650; line-height: 1.05; letter-spacing: -.06em; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: .9rem; font-weight: 600; }
+  .catalog { padding: 0 16px; border-radius: 7px; background: #244eb8; color: #fff; }
+  .catalog:hover { background: #183d99; }
+  .docs { padding: 0 4px; text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .door { animation: settle .52s cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes settle { from { transform: translateY(-16%); } to { transform: translateY(0); } }
+    .catalog svg { transition: transform .15s ease-out; }
+    .catalog:is(:hover,:focus-visible) svg { transform: translateX(2px); }
+  }
+</style>
