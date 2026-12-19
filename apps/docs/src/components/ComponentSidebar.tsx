@@ -10,7 +10,7 @@ import {
 } from "@heroicons/react/16/solid";
 import { RecessedInset } from "../../../../collections/network-overview/controls/recessed-inset";
 import Fuse from "fuse.js/basic";
-import { base, browseCatalog, browseHref, catalogSections, inCatalogSection, markGallery, marks, sectionFor, type BrowseSlug, type CatalogSection } from "../site";
+import { base, browseCatalog, browseHref, catalogSections, horsePreviewUrl, inCatalogSection, markGallery, marks, sectionFor, type BrowseSlug, type CatalogSection } from "../site";
 
 const alphabetical = [...browseCatalog].sort((a, b) => a.name.localeCompare(b.name, "en"));
 const index = new Fuse([...alphabetical, ...marks], { keys: ["name", "navName", "symbol", "keywords", "category"], threshold: 0.5, ignoreLocation: true });
@@ -142,6 +142,7 @@ export function ComponentSidebar({ current }: { current?: BrowseSlug }) {
           })}
         </ul>
         <ul className="index-links index-guides" aria-label="Guides">
+          {horsePreviewUrl && <li><a href={base + "/dev/particle-horse/"}><CubeIcon width={14} height={14} /> Particle horse preview</a></li>}
           <li><a href={base + "/guides/cli-mcp/"}><CommandLineIcon width={14} height={14} /> CLI &amp; MCP</a></li>
           <li><a href={base + "/guides/installation/"}><BookOpenIcon width={14} height={14} /> Docs</a></li>
         </ul>

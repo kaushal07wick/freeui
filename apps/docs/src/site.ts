@@ -3,6 +3,7 @@ import { nativeCatalog } from "./examples/native-catalog";
 export { reactCatalog, collectionControls, type ReactEntry, type ReactSlug } from "./examples/react-catalog";
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+export const horsePreviewUrl = import.meta.env.DEV ? import.meta.env.PUBLIC_HORSE_PREVIEW_URL : undefined;
 export const tabIcon = base + "/mark.svg?v=bolt";
 export const wordmark = base + "/wordmark.svg?v=bolt-reeui";
 // The first finish is the default on the storefront and in the component catalog.
