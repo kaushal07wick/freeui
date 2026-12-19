@@ -33,7 +33,6 @@ const groups = categories.flatMap<{ title: string; section: CatalogSection; item
 const componentIcons: Partial<Record<BrowseSlug, typeof FolderIcon>> = {
   "mac-mini-hand": CpuChipIcon,
   "activity-skyline": CubeIcon,
-  "particle-horse": SwatchIcon,
   "koi-pond": SwatchIcon,
   "assistant-orb": ChatBubbleLeftRightIcon,
   "connection-badge": CheckBadgeIcon,
