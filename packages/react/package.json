@@ -1,6 +1,6 @@
 {
   "name": "@kaushal1234/freeui",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Tactile, copy-friendly React components for the web.",
   "license": "MIT",
   "homepage": "https://freeui.frommybalcony.com/components/",
@@ -41,7 +41,7 @@
     "freeui": "./bin/freeui.mjs"
   },
   "dependencies": {
-    "@kaushal1234/freeui-cli": "0.4.0"
+    "@kaushal1234/freeui-cli": "0.4.1"
   },
   "sideEffects": [
     "**/*.css"

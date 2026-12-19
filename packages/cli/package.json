@@ -1,6 +1,6 @@
 {
   "name": "@kaushal1234/freeui-cli",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Find and copy FreeUI components with their source, styles, artwork, and examples.",
   "keywords": ["freeui", "components", "react", "html", "css", "cli"],
   "license": "MIT",

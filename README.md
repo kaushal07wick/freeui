@@ -17,11 +17,15 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@kaushal1234/freeui"><img alt="FreeUI on npm" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui?style=flat-square&amp;label=npm&amp;logo=npm&amp;color=cb3837"></a>
-  <a href="https://www.npmjs.com/package/@kaushal1234/freeui-cli"><img alt="Install with the FreeUI npx CLI" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui-cli?style=flat-square&amp;label=npx%20CLI&amp;color=335bb7"></a>
-  <a href="https://www.npmjs.com/package/@kaushal1234/freeui-mcp"><img alt="FreeUI MCP on npm" src="https://img.shields.io/npm/v/%40kaushal1234%2Ffreeui-mcp?style=flat-square&amp;label=MCP&amp;color=455462"></a>
+  <a href="https://www.npmjs.com/package/freeui-cli"><img alt="Install with the FreeUI npx CLI" src="https://img.shields.io/npm/v/freeui-cli?style=flat-square&amp;label=npx%20CLI&amp;color=335bb7"></a>
+  <a href="https://www.npmjs.com/package/freeui-mcp"><img alt="FreeUI MCP on npm" src="https://img.shields.io/npm/v/freeui-mcp?style=flat-square&amp;label=MCP&amp;color=455462"></a>
   <a href="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml"><img alt="Build and browser checks" src="https://github.com/kaushal07wick/freeui/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-455462?style=flat-square"></a>
 </p>
+
+## Quick start
+
+Run `npx addfmb freeui` to install the React library and CLI in a React 19 project. For a global CLI, run `npm install -g freeui-cli` once and use `freeui list` in any folder.
 
 ## Try a component
 
@@ -39,28 +43,28 @@ The catalog also includes the [Cobalt glass sign-in](https://freeui.frommybalcon
 
 ## Use FreeUI in your agent
 
-Let your agent search the catalog, inspect a component’s files, and read its source. FreeUI MCP runs on your machine with Node.js 22 or later. Choose the command for your client.
+Let your agent search the catalog, inspect a component’s files, and read its source. FreeUI MCP runs on your machine with Node.js 22 or later. Install the server with `npm install -g freeui-mcp`, then choose the command for your client.
 
 ```sh
 # Claude Code
-claude mcp add --transport stdio --scope user freeui -- npx -y @kaushal1234/freeui-mcp@latest
+claude mcp add --transport stdio --scope user freeui -- freeui-mcp
 
 # Codex
-codex mcp add freeui -- npx -y @kaushal1234/freeui-mcp@latest
+codex mcp add freeui -- freeui-mcp
 ```
 
-Try “Find an animated background in FreeUI and give me the command to install it.” For a local client that uses Streamable HTTP, run `npx -y @kaushal1234/freeui-mcp@latest --http` and connect to `http://127.0.0.1:4340/mcp` on the same computer. [All client setup instructions](https://freeui.frommybalcony.com/guides/cli-mcp/) · [MCP tools and configuration](packages/mcp/README.md)
+Try “Find an animated background in FreeUI and give me the command to install it.” For a local client that uses Streamable HTTP, run `freeui-mcp --http` and connect to `http://127.0.0.1:4340/mcp` on the same computer. [All client setup instructions](https://freeui.frommybalcony.com/guides/cli-mcp/) · [MCP tools and configuration](packages/mcp/README.md)
 
 For a plain-text catalog, use the [agent index](https://freeui.frommybalcony.com/llms.txt) or the [full component reference](https://freeui.frommybalcony.com/llms-full.txt).
 
 ## Find and add components with npx
 
-The [FreeUI CLI](https://www.npmjs.com/package/@kaushal1234/freeui-cli) includes the catalog's React and standalone source files. Use Node.js 22 or later.
+The [FreeUI CLI](https://www.npmjs.com/package/freeui-cli) includes the catalog's React and standalone source files. Use Node.js 22 or later.
 
 ```sh
-npx @kaushal1234/freeui-cli@latest list
-npx @kaushal1234/freeui-cli@latest list charts
-npx @kaushal1234/freeui-cli@latest add cobalt-glass-sign-in
+npx addfmb freeui-cli list
+npx addfmb freeui-cli list charts
+npx addfmb freeui-cli add cobalt-glass-sign-in
 ```
 
 The last command creates `./cobalt-glass-sign-in/` with the demo, styles, scripts, assets, and license notices. Each component's **Install** menu copies its own command. Installing `@kaushal1234/freeui` also includes this CLI and the full offline catalog. In that project, run `npm exec -- freeui list` or `npm exec -- freeui add <slug>`.

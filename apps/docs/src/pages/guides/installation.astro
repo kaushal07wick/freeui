@@ -4,7 +4,7 @@ import { ArrowRightIcon, CodeIcon, FileCodeIcon, TerminalIcon } from "@primer/oc
 import { ShopShutter } from "@kaushal1234/freeui";
 import { CopyButton } from "../../components/CopyButton";
 import Layout from "../../components/Layout.astro";
-import { base, cli, install, repo, shutterFinishes, wordmark } from "../../site";
+import { base, cli, globalCli, install, repo, shutterFinishes, wordmark } from "../../site";
 
 const app = `import { ShopShutter } from "@kaushal1234/freeui";
 import "@kaushal1234/freeui/styles.css";
@@ -18,8 +18,8 @@ export default function Gallery() {
 }`;
 const registryPattern = new URL(base + "/r/", Astro.site).href + "{name}.json";
 const registryExample = `npx shadcn@latest add ${new URL(base + "/r/koi-pond.json", Astro.site).href}`;
-const commands = `npx ${cli}@latest list charts
-npx ${cli}@latest add cobalt-glass-sign-in`;
+const commands = `${cli} list charts
+${cli} add cobalt-glass-sign-in`;
 const theme = `.gallery-shutter {
   height: 24rem;
   --fu-open-hem: 32px;
@@ -68,7 +68,7 @@ const sections = [
         </section>
         <section id="source" aria-labelledby="source-title">
           <h2 id="source-title">Component source</h2>
-          <p>Use the CLI to find a published component and copy its source, assets, and license notices into a new folder. The CLI runs on Node.js 22 or later.</p>
+          <p>Run <code>{globalCli}</code> once and use <code>freeui list</code> in any folder. The commands below install the CLI in your project and copy the component with its assets and licenses. Use Node.js 22 or later.</p>
           <div class="snippet">
             <div class="snippet-bar"><span><TerminalIcon size={15} /> Terminal</span><CopyButton client:load text={commands} label="Copy CLI commands" iconOnly /></div>
             <Code code={commands} lang="sh" theme="github-light" />

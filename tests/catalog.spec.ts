@@ -577,8 +577,8 @@ test("the storefront switches and copies npm, npx and shadcn commands before lif
   const door = page.getByRole("dialog");
   const install = door.getByRole("group", { name: "FreeUI installation" });
   for (const [name, command] of [
-    ["npx", "npx @kaushal1234/freeui-cli@latest list"],
-    ["npm", "npm install @kaushal1234/freeui"],
+    ["npx", "npx addfmb freeui"],
+    ["npm", "npm install -g freeui-cli"],
     ["shadcn", "npx shadcn add https://freeui.frommybalcony.com/r/shop-shutter.json"],
   ]) {
     await install.getByRole("button", { name, exact: true }).press("Enter");
@@ -604,7 +604,7 @@ test("install commands copy when the asynchronous clipboard is unavailable", asy
   await page.getByLabel("Installation options").click();
   await page.getByRole("button", { name: "Copy npx command" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeFocused();
-  await expect(page.locator(".install-menu code")).toContainText(["npx @kaushal1234/freeui-cli@latest add stamps", "npx shadcn@latest add https://freeui.frommybalcony.com/r/stamps.json"]);
+  await expect(page.locator(".install-menu code")).toContainText(["npx addfmb freeui-cli add stamps", "npx shadcn@latest add https://freeui.frommybalcony.com/r/stamps.json"]);
 });
 
 test("the toolbar exposes available installs, copies a component prompt, and enters fullscreen", async ({ page, baseURL }) => {
@@ -616,9 +616,9 @@ test("the toolbar exposes available installs, copies a component prompt, and ent
   await options.click();
   await expect(page.getByRole("link", { name: "Download source ZIP" })).toHaveJSProperty("href", new URL("downloads/stamps.zip", baseURL).href);
   await page.getByRole("button", { name: "Copy npm install" }).click();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npm install @kaushal1234/freeui && npm exec -- freeui add stamps");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npm install -g freeui-cli && freeui add stamps");
   await page.getByRole("button", { name: "Copy npx command" }).click();
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx @kaushal1234/freeui-cli@latest add stamps");
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx addfmb freeui-cli add stamps");
   await page.getByRole("button", { name: "Copy shadcn command" }).click();
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem("copied"))).toBe("npx shadcn@latest add https://freeui.frommybalcony.com/r/stamps.json");
   await options.press("Escape");
