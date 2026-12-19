@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { base, catalog, cli, repo } from "../site";
+import { base, catalog, cli, inPublishedCli, repo } from "../site";
 import reactReadme from "../../../../packages/react/README.md?raw";
 
 const lab = fileURLToPath(new URL("public/lab/", import.meta.resolve("@freeui/docs/package.json")));
@@ -29,7 +29,7 @@ export const GET: APIRoute = ({ site }) => {
     const { name, slug, category, description } = item;
     lines.push("", "### " + name, "", description, "", `- Category: ${category}`, `- Slug: \`${slug}\``,
       `- [Live preview and code](${root}components/${slug}/)`,
-      `- CLI: \`npx ${cli}@latest add ${slug}\``);
+      inPublishedCli(slug) ? `- CLI: \`npx ${cli}@latest add ${slug}\`` : `- shadcn: \`npx shadcn@latest add ${root}r/${slug}.json\``);
     if ("variants" in item) {
       lines.push(`- [Download the source and assets](${root}downloads/${slug}.zip)`);
       for (const [variant, file] of Object.entries(item.variants)) {

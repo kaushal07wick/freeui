@@ -14,6 +14,8 @@ export const repo = "https://github.com/kaushal07wick/freeui";
 export const releaseArtwork = "https://raw.githubusercontent.com/kaushal07wick/freeui/v0.3.0/apps/docs/public/";
 export const install = "npm install @kaushal1234/freeui";
 export const cli = "@kaushal1234/freeui-cli";
+// The published CLI bundles a snapshot of the catalog.
+export const inPublishedCli = (slug: string) => slug !== "particle-horse";
 export const registryUrl = (slug: string) => `https://freeui.frommybalcony.com/r/${slug}.json`;
 export const coffeeUrl = import.meta.env.PUBLIC_BUY_ME_A_COFFEE_URL || "https://buymeacoffee.com/kaushalc64h";
 export const catalog = [...reactCatalog, ...nativeCatalog] as const;

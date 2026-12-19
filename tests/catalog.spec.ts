@@ -29,7 +29,7 @@ const componentNames = [
   "Assistant orb", "Connection badge", "Upload HUD",
   "Glyph scramble links", "Halftone wordmark footer", "Paper textures",
   "Marks",
-  "Cursor robot", "Departures board", "Split-flap message board", "Device blueprint", "Halftone storm cloud", "Halftone type specimen", "Mac mini hand", "Rain window", "Receipt printer",
+  "Cursor robot", "Departures board", "Split-flap message board", "Device blueprint", "Halftone storm cloud", "Halftone type specimen", "Mac mini hand", "FreeUI Particle Horse", "Rain window", "Receipt printer",
   "Tea timer", "Turntable", "Vinyl player", "VU recorder",
 ];
 
