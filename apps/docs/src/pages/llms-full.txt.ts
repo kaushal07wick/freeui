@@ -13,13 +13,14 @@ export const GET: APIRoute = ({ site }) => {
     "# FreeUI component reference", "",
     `> Installation, variants, and usage notes for all ${catalog.length} FreeUI components. Use the [compact index](${root}llms.txt) to find a component by name or category.`, "",
     "## Install a component", "",
-    `Use Node.js 22 or later with the FreeUI CLI. Run \`npx ${cli}@latest search <words>\` to search the catalog, \`npx ${cli}@latest info <slug>\` for its file list, and \`npx ${cli}@latest add <slug>\` to copy it into a new folder. Keep the bundled license notices with the source.`, "",
+    "Install the CLI once with `npm install -g freeui-cli` and run `freeui list`. For the React package and CLI together, run `npx addfmb freeui`.", "",
+    `Use Node.js 22 or later with the FreeUI CLI. Run \`${cli} search <words>\` to search the catalog, \`${cli} info <slug>\` for its file list, and \`${cli} add <slug>\` to copy it into a new folder. Keep the bundled license notices with the source.`, "",
     `From a project configured for shadcn, run \`npx shadcn@latest add ${root}r/<slug>.json\`. Standalone demos install under \`public/freeui/<slug>/\`. React source installs into the project's configured components directory.`, "",
     `To search by namespace, add \`"@freeui": "${root}r/{name}.json"\` under \`registries\` in \`components.json\`. Run \`npx shadcn@latest search @freeui --query koi\` or \`npx shadcn@latest add @freeui/koi-pond\`.`, "",
     "Standalone demos can also be downloaded as ZIP files. Serve the extracted folder with a local HTTP server so scripts, fonts, and artwork resolve relative to index.html.", "",
     "## React package", "", reactReadme.replace(/^# [^\n]*\n/, "").trim(), "",
     "## Use an agent", "",
-    "For an MCP client that supports stdio, set the command to `npx` and the arguments to `[\"-y\", \"@kaushal1234/freeui-mcp@latest\"]`. The server uses the locally installed catalog.", "",
+    "Run `npm install -g freeui-mcp` once. Set the stdio command to `freeui-mcp` with no arguments. The server uses the locally installed catalog.", "",
     "Use `search_components` to find a slug, `get_component` to list its files, and `read_source` to read a text file. Pass the returned `nextOffset` as the next `offset` until it is null. Copy binary assets with the CLI.", "",
     `[React installation guide](${root}guides/installation/) · [CLI and MCP setup](${root}guides/cli-mcp/) · [Repository](${repo})`, "",
     "## Catalog", "",
@@ -29,7 +30,7 @@ export const GET: APIRoute = ({ site }) => {
     const { name, slug, category, description } = item;
     lines.push("", "### " + name, "", description, "", `- Category: ${category}`, `- Slug: \`${slug}\``,
       `- [Live preview and code](${root}components/${slug}/)`,
-      `- CLI: \`npx ${cli}@latest add ${slug}\``);
+      `- CLI: \`${cli} add ${slug}\``);
     if ("variants" in item) {
       lines.push(`- [Download the source and assets](${root}downloads/${slug}.zip)`);
       for (const [variant, file] of Object.entries(item.variants)) {

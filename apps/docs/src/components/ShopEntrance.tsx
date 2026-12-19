@@ -1,10 +1,10 @@
 import { ShopShutter } from "@kaushal1234/freeui";
 import { useEffect, useRef, useState } from "react";
-import { cli, coffeeUrl, install, registryUrl, wordmark } from "../site";
+import { coffeeUrl, globalCli, registryUrl, wordmark } from "../site";
 import { CopyButton } from "./CopyButton";
 import { CoffeeIcon } from "./CoffeeIcon";
 
-const commands = { npx: `npx ${cli}@latest list`, npm: install, shadcn: `npx shadcn add ${registryUrl("shop-shutter")}` };
+const commands = { npx: "npx addfmb freeui", npm: globalCli, shadcn: `npx shadcn add ${registryUrl("shop-shutter")}` };
 
 export function ShopEntrance({ texture, oracle }: { texture: string; oracle: boolean }) {
   const [manager, setManager] = useState<keyof typeof commands>("npx");

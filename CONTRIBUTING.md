@@ -51,4 +51,4 @@ npm publish --workspace @kaushal1234/freeui --access public
 npm publish --workspace @kaushal1234/freeui-mcp --access public
 ```
 
-From outside the checkout, run `npm view @kaushal1234/freeui version`, `npx @kaushal1234/freeui-cli@latest list`, and `npx -y @kaushal1234/freeui-mcp@latest --help` to check the registry packages. The CLI builds its offline payload from the website catalog and source files.
+From outside the checkout, run `npm view @kaushal1234/freeui version`, `npx addfmb freeui-cli list`, and `freeui-mcp --help` to check the registry packages. The CLI builds its offline payload from the website catalog and source files.

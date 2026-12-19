@@ -26,23 +26,23 @@ test("the agent guide shows registry setup and copies the selected client comman
   }
   await page.getByRole("tab", {name:"Codex", exact:true}).click();
   await page.getByRole("button", {name:"Copy connect codex"}).click();
-  await expect(page.locator("html")).toHaveAttribute("data-clipboard", "codex mcp add freeui -- npx -y @kaushal1234/freeui-mcp@latest");
+  await expect(page.locator("html")).toHaveAttribute("data-clipboard", "codex mcp add freeui -- freeui-mcp");
   await page.getByRole("tab", {name:"Codex", exact:true}).press("ArrowRight");
   await expect(page.getByRole("tab", {name:"Gemini", exact:true})).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("gemini mcp add --scope user --transport stdio freeui npx -- -y @kaushal1234/freeui-mcp@latest");
+  await expect(page.getByRole("tabpanel")).toContainText("gemini mcp add --scope user --transport stdio freeui freeui-mcp");
   await expect(page.getByRole("button", {name:"Copy connect gemini"})).toBeVisible();
   await page.setViewportSize({width:320,height:640});
   await page.getByRole("tab", {name:"npm", exact:true}).click();
-  await expect(page.getByRole("tabpanel")).toContainText("npx @kaushal1234/freeui-cli@latest add koi-pond");
+  await expect(page.getByRole("tabpanel")).toContainText("npx addfmb freeui-cli add koi-pond");
   await expect(page.getByRole("tabpanel")).toContainText("npm install @kaushal1234/freeui");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.getByRole("tab", {name:"npm", exact:true}).press("End");
   await expect(page.getByRole("tab", {name:"MCP", exact:true})).toBeFocused();
   await page.getByRole("button", {name:"Copy stdio configuration"}).click();
   const config = JSON.parse(await page.locator("html").getAttribute("data-clipboard") ?? "{}");
-  expect(config.mcpServers.freeui).toEqual({command:"npx", args:["-y", "@kaushal1234/freeui-mcp@latest"]});
+  expect(config.mcpServers.freeui).toEqual({command:"freeui-mcp", args:[]});
   await page.getByRole("button", {name:"Copy server command"}).click();
-  await expect(page.locator("html")).toHaveAttribute("data-clipboard", "npx -y @kaushal1234/freeui-mcp@latest --http");
+  await expect(page.locator("html")).toHaveAttribute("data-clipboard", "freeui-mcp --http");
   await page.getByRole("button", {name:"Copy server URL"}).click();
   await expect(page.locator("html")).toHaveAttribute("data-clipboard", "http://127.0.0.1:4340/mcp");
 });

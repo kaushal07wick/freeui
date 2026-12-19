@@ -8,7 +8,6 @@ import test from "node:test";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 
-import cli from "../packages/cli/package.json" with { type: "json" };
 
 const serverBin = fileURLToPath(new URL("../packages/mcp/bin/freeui-mcp.mjs", import.meta.url));
 const clientInfo = {name: "freeui-check", version: "1.0.0"};
@@ -36,7 +35,7 @@ test("stdio exposes the installed catalog, exact files and paged source", {timeo
   const shutter = await data("get_component", {slug: "shop-shutter"});
   assert.ok(shutter.files.includes("ShopShutter.tsx"));
   assert.equal(shutter.install, "freeui add shop-shutter");
-  assert.equal(shutter.installWithNpx, `npx ${cli.name}@${cli.version} add shop-shutter`);
+  assert.equal(shutter.installWithNpx, `npx addfmb freeui-cli add shop-shutter`);
 
   const slug = "sand-footer";
   const file = "sand-footer.js";

@@ -1,6 +1,6 @@
 # FreeUI for React
 
-Install in a React 19 app and import the stylesheet once. All five named exports include TypeScript types.
+Run `npx addfmb freeui` in a React 19 app to install the library and start the CLI. For a global CLI alone, use `npm install -g freeui-cli`. To install the library directly, run the command below and import the stylesheet once. All five named exports include TypeScript types.
 
 ```sh
 npm install @kaushal1234/freeui
