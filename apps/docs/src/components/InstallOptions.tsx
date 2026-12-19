@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { ChevronDownIcon, DownloadIcon, TerminalIcon } from "@primer/octicons-react";
-import { base, cli, inPublishedCli, install, registryUrl } from "../site";
+import { base, cli, install, registryUrl } from "../site";
 import { CopyButton } from "./CopyButton";
 
 const nativeReactExports: Readonly<Partial<Record<string, string>>> = {
@@ -14,8 +14,7 @@ export function InstallOptions({ slug, standalone, sourceUrl }: { slug: string; 
     ? `${install} && npm exec -- freeui add ${slug}`
     : install;
   const npx = `npx ${cli}@latest add ${slug}`;
-  const commands = inPublishedCli(slug) ? [["npm", npm, "Copy npm install"], ["npx", npx, "Copy npx command"]] : [];
-  commands.push(["shadcn", `npx shadcn@latest add ${registryUrl(slug)}`, "Copy shadcn command"]);
+  const commands = [["npm", npm, "Copy npm install"], ["npx", npx, "Copy npx command"], ["shadcn", `npx shadcn@latest add ${registryUrl(slug)}`, "Copy shadcn command"]];
   return <div className="install-options">
     <button type="button" popoverTarget={id} aria-label="Installation options"><b aria-hidden="true">npm</b> Install <ChevronDownIcon size={12} /></button>
     <freeui-popup id={id} popover="auto" class="install-menu" align-end="">

@@ -19,8 +19,6 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...designCollections,
-  { slug: "particle-horse", name: "FreeUI Particle Horse", category: "Widgets", keywords: ["horse", "particles", "game", "keyboard", "gallop", "Star ride"],
-    description: "Ride a horse drawn from points of light and jump to catch six passing stars.", scripted: true, variants: single },
   { slug: "editorial-directory-footer", name: "Editorial directory footer", category: "Footers", keywords: ["sitemap", "directory", "film links"],
     description: "A four-column film directory with franchise links and a return-to-top control.", scripted: false, variants: single },
   { slug: "glass-ticket-cta", name: "Glass ticket CTA", category: "Layout", keywords: ["call to action", "ticket", "screening pass"],
