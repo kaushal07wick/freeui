@@ -156,6 +156,7 @@ export function ComponentSidebar({ current }: { current?: BrowseSlug }) {
             return <li key={item.slug}>
               <a href={browseHref(item)} title={label !== item.name ? item.name : undefined} aria-current={item.slug === current || (item.slug === markGallery.slug && marks.some(mark => mark.slug === current)) ? "page" : undefined}>
                 <Icon width={14} height={14} /> {label}
+                {item.slug === "menu-bar" && <> <span className="index-new">New</span></>}
               </a>
             </li>;
           })}</ul>

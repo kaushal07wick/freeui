@@ -70,6 +70,7 @@ body:has(#sidebar-toggle[aria-expanded="false"]) .mast-brand { flex-basis: auto;
 .index-sections button svg:last-child { margin-inline-start: auto; color: #8a8d93; }
 .index-guides { margin-top: 9px; border-top: 1px solid var(--rail-rule); padding-top: 8px; }
 .index-links svg { flex: none; color: #555b63; }
+.index-new { margin-inline-start: auto; padding: 1px 7px; border-radius: 99px; background: #e8efff; color: #274b92; font-size: .6875rem; font-weight: 600; line-height: 1rem; }
 .index-links a:is(:hover, :focus-visible, [aria-current="page"]) svg { color: inherit; }
 .index-links :is(a, button):is(:hover, :focus-visible) { color: #202124; background: #f7f7f7; }
 .index-links a[aria-current="page"] { color: #171819; background: #ededee; font-weight: 600; }

@@ -23,6 +23,7 @@ export function ShopShutter({ children, caption, sign, texture, label = "Lift sh
   const bentRows = useRef({ first: 0, end: 0 });
   const frame = useRef(0);
   const drag = useRef<{ y: number; from: number; moved: boolean; time: number; velocity: number } | null>(null);
+  const swipe = useRef<{ clientX: number; clientY: number } | null>(null);
   const suppressClick = useRef(false);
   const target = useRef(0);
   const [open, setOpen] = useState(false);
@@ -100,6 +101,18 @@ export function ShopShutter({ children, caption, sign, texture, label = "Lift sh
     paint(position.current, viewportHeight.current);
   }, [count]);
 
+  useLayoutEffect(() => {
+    if (open) return;
+    const el = root.current!;
+    function onWheel(event: WheelEvent) {
+      if (event.defaultPrevented || event.ctrlKey || drag.current || event.deltaY <= Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      if (!target.current) settle(1);
+    }
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  });
+
   function pointerDown(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return;
     cancelAnimationFrame(frame.current);
@@ -138,7 +151,20 @@ export function ShopShutter({ children, caption, sign, texture, label = "Lift sh
     "--fu-texture": texture ? `url(${JSON.stringify(texture)})` : "none",
   } as CSSProperties;
   return (
-    <div ref={root} className={`fu-shop ${className}`} style={skin} data-open={open}>
+    <div ref={root} className={`fu-shop ${className}`} style={skin} data-open={open}
+      onTouchStart={event => {
+        const onHandle = (event.target as Element).closest(".fu-shop-pull");
+        swipe.current = !open && !onHandle && event.touches.length === 1 ? event.touches[0] : null;
+      }}
+      onTouchCancel={() => { swipe.current = null; }}
+      onTouchEnd={event => {
+        const start = swipe.current;
+        swipe.current = null;
+        if (!start || target.current) return;
+        const touch = event.changedTouches[0];
+        const lift = start.clientY - touch.clientY;
+        if (lift >= 32 && lift > Math.abs(touch.clientX - start.clientX)) settle(1);
+      }}>
       <div className="fu-shop-content" id={contentId} inert={!open}>{children}</div>
       <div className="fu-shop-door" ref={door}>
         <div className="fu-shop-curtain" ref={curtain} aria-hidden="true">

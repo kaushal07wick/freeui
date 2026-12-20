@@ -33,7 +33,8 @@ const componentNames = [
   "Tea timer", "Turntable", "Vinyl player", "VU recorder",
 ];
 
-const sidebarChartNames: Record<string, string> = {
+const sidebarLabels: Record<string, string> = {
+  "Menu bar": "Menu bar New",
   "Conversion column chart": "Conversion columns",
   "Payments funnel chart": "Payments funnel",
   "Portfolio range chart": "Portfolio range",
@@ -43,7 +44,7 @@ const sidebarChartNames: Record<string, string> = {
   "Task progress fill chart": "Task progress fills",
   "User activity column chart": "User activity columns",
 };
-const sidebarNames = componentNames.map(name => sidebarChartNames[name] ?? name);
+const sidebarNames = componentNames.map(name => sidebarLabels[name] ?? name);
 
 test("visitors can fuzzy-search and browse the component directory", async ({ page }) => {
   await page.goto("./");
@@ -84,6 +85,8 @@ test("visitors can fuzzy-search and browse the component directory", async ({ pa
   await page.keyboard.press("/");
   const search = index.getByRole("searchbox");
   await expect(search).toBeFocused();
+  await search.fill("menu bar");
+  await expect(index.getByRole("link", { name: "Menu bar New", exact: true }).getByText("New")).toBeVisible();
   await search.fill("unknown");
   await expect(index.getByText("No matching components.")).toBeVisible();
   await index.getByRole("button", { name: "Clear search" }).click();
@@ -1004,6 +1007,25 @@ test("the entrance eases into the lift and settles before handing focus to the c
   await page.clock.runFor(350);
   await expect(entrance).toBeHidden();
   await expect(page.locator("#library-title")).toBeFocused();
+});
+
+test("scrolling down lifts the entrance and hands scrolling back to the catalog", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const entrance = page.getByRole("dialog", { name: "FreeUI shop entrance" });
+  await expect(entrance.getByRole("heading", { level: 1 })).toBeFocused();
+  const shop = entrance.locator(".fu-shop");
+  for (const gesture of [{ deltaY: -100 }, { deltaX: 120, deltaY: 5 }, { ctrlKey: true, deltaY: 60 }]) {
+    await shop.dispatchEvent("wheel", gesture);
+    await expect(entrance).toBeVisible();
+  }
+  await shop.hover({ position: { x: 80, y: 80 } });
+  await page.mouse.wheel(0, 120);
+  await expect(entrance).toBeHidden();
+  await expect(page.locator("#library-title")).toBeFocused();
+  await page.locator("#library-title").hover();
+  await page.mouse.wheel(0, 350);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
 test("reduced motion opens the entrance immediately and direct catalog links bypass it", async ({ page }) => {
