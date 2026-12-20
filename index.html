@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu bar · Battery preview</title>
+<style>
+  * { box-sizing:border-box }
+  :root {
+    color-scheme:dark;
+    font:clamp(13px, 1.905vw, 38px)/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    color:#fff;
+    --ease:cubic-bezier(.22,.78,.18,1);
+  }
+  body { margin:0; background:#bcc9eb; user-select:none }
+  button, input { font:inherit; color:inherit; border:none; padding:0; background:none; outline-offset:3px }
+  button { display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent }
+  svg { display:block; width:1.4rem; height:1.4rem; flex:none }
+  [hidden] { display:none !important }
+
+  #sky {
+    position:fixed; inset:0; min-height:62vw; pointer-events:none;
+    background:
+      radial-gradient(ellipse 52% 63% at 95% 28%,#fff2eb 0%,#ffe9e4a3 23%,transparent 58%),
+      radial-gradient(ellipse 63% 72% at 10% 24%,#ced4f4 0%,transparent 68%),
+      linear-gradient(166deg,#b2bfdf 5%,#f7e9f0 48%,#fbc9c1 78%);
+    filter:brightness(var(--light,1));
+  }
+  #sky svg { position:absolute; width:100%; height:100% }
+  #sky::after {
+    content:""; position:absolute; inset:0; opacity:.045;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  }
+  header { position:relative; padding-top:.22rem; background:#0b0b0f }
+  nav {
+    position:relative; display:grid; height:3.52rem; grid-template-columns:repeat(5,4rem) 12.75rem;
+    justify-content:end; background:linear-gradient(90deg,#b1c0e0,#6c7087 11%,#29232e 23%,#271f28 50%,#29232c 75%,#68687e 86%,#b9cae7 97%);
+    box-shadow:0 1px #ffffff18;
+  }
+  nav button { position:relative; border-radius:.5rem; margin:.24rem .1rem; text-shadow:0 .03rem .14rem #0003 }
+  nav button:hover { background:#ffffff0d }
+  nav button:active svg { transform:scale(.9) }
+  nav svg { filter:drop-shadow(0 .03rem .07rem #0004); transition:transform .16s }
+  #battery svg { width:2.25rem }
+  #network svg { width:1.74rem }
+  #clock { font-size:1.416rem; font-weight:400; letter-spacing:-.02em; white-space:pre; font-variant-numeric:tabular-nums }
+  #clock .short { display:none }
+
+  #drop {
+    --tint:255 159 42; --depth:4.04rem;
+    position:absolute; top:calc(100% - .03rem); width:min(40rem,100%); height:var(--depth);
+    clip-path:url(#curve); transform-origin:50% 0; transform:scale(.82,0); visibility:hidden;
+    background:
+      linear-gradient(180deg, transparent 0%,#2a2027a8 100%),
+      radial-gradient(ellipse 47% 160% at 51% -40%,rgb(var(--tint) / .8),transparent 90%),
+      linear-gradient(100deg,#443340df 0%,#472024f5 38%,#39322df5 66%,#37303bee);
+    backdrop-filter:blur(.6rem);
+    transition:transform .26s var(--ease), visibility 0s .26s, height .34s var(--ease), left .42s var(--ease);
+  }
+  #drop::before {
+    content:""; position:absolute; top:0; inset-inline:0; height:.13rem;
+    background:linear-gradient(90deg,transparent 5%, rgb(var(--tint) / .35) 28%,rgb(var(--tint)) 50%,rgb(var(--tint) / .35) 72%,transparent 95%);
+    filter:blur(.025rem);
+  }
+  #drop.open {
+    visibility:visible; transform:none;
+    transition:transform .55s cubic-bezier(.2,1.38,.34,1), visibility 0s, height .44s cubic-bezier(.22,1.18,.25,1), left .42s var(--ease);
+  }
+  #drop.expanded { --depth:6.55rem }
+  #drop section {
+    height:4.04rem; width:58%; margin:auto; display:flex; align-items:center;
+    justify-content:center; gap:.64rem; white-space:nowrap; font-size:1.32rem;
+    text-shadow:0 1px 3px #17112229;
+  }
+  #drop.open section { animation:enter .38s var(--ease) both }
+  @keyframes enter { from { opacity:0; transform:translateY(-.7rem) } }
+  .ticker { width:100%; overflow:hidden; mask-image:linear-gradient(90deg,transparent,black 10% 80%,transparent) }
+  .line { display:flex; width:max-content }
+  .open:not(.expanded) .line { animation:scroll 15s linear infinite }
+  .message { display:flex; gap:1rem; align-items:center; padding:0 1rem 0 2.4rem }
+  .message strong { font-weight:650; letter-spacing:.002em }
+  .message span { color:#fffb }
+  @keyframes scroll {
+    0%,10% { transform:translateX(0) }
+    100% { transform:translateX(-50%) }
+  }
+  .expanded .ticker { mask-image:none }
+  .expanded .line { width:100%; justify-content:center }
+  .expanded .message { padding:0 }
+  .expanded .message :is(span,svg), .expanded .message + .message { display:none }
+  #adjust {
+    display:flex; align-items:center; justify-content:center; gap:.7rem;
+    position:absolute; top:3.5rem; left:0; right:0; font-size:.96rem;
+    font-variant-numeric:tabular-nums; animation:enter .28s var(--ease) both;
+  }
+  #adjust output { min-width:2.65rem; text-align:right }
+  input[type=range] { accent-color:#fff; width:10rem; min-width:0; cursor:pointer; height:1.9rem; margin:0 }
+  input[type=range]::-moz-range-thumb { background:white; border:0; box-shadow:0 .05rem .15rem #0004; width:.82rem; height:.82rem }
+  input[type=range]::-moz-range-track { height:.23rem; border-radius:1rem; background:#ffffff40 }
+  input[type=range]::-moz-range-progress { height:.23rem; border-radius:1rem; background:white }
+  #plug, #wifi, #play {
+    min-width:1.95rem; height:1.95rem; border-radius:2rem; background:#ffffff29; box-shadow:inset 0 0 0 1px #ffffff39;
+  }
+  #plug svg, #play svg { width:1.08rem; height:1.08rem }
+  #plug[aria-pressed=true], #wifi[aria-pressed=true] { background:white; color:#255e51 }
+  #wifi { padding:0 .68rem; font-size:1rem }
+  #find { min-width:0; width:11rem; font-size:1.12rem; outline:none; border-bottom:1px solid #ffffff52 }
+  #find::placeholder { color:#fffc }
+  #result { font-size:.92rem; background:#ffffff26; border-radius:.45rem; padding:.35rem .55rem }
+  .muted { color:#ffffffb8; font-size:1.14rem }
+  .equalizer { display:flex; gap:.11rem; align-items:center; height:1.12rem }
+  .equalizer i { background:currentColor; height:100%; width:.12rem; border-radius:.2rem; animation:beat .52s ease-in-out infinite alternate }
+  .equalizer i:nth-child(2) { animation-delay:-.24s }
+  .equalizer i:nth-child(3) { animation-delay:-.4s }
+  .equalizer i:nth-child(4) { animation-delay:-.13s }
+  @keyframes beat { from { transform:scaleY(.21) } }
+  #musicPanel:has([aria-pressed=false]) i { animation:none; transform:scaleY(.3) }
+
+  @media (max-width:685px) {
+    nav { grid-template-columns:repeat(5,minmax(0,1fr)) auto; padding:0 .6rem; height:3.72rem; background:linear-gradient(90deg,#5c6079,#2a2430 18%,#29232c 78%,#6a6d85) }
+    #clock { font-size:1.21rem; padding-inline:.54rem }
+    #clock .long { display:none }
+    #clock .short { display:inline }
+    #drop section { width:67%; font-size:clamp(14px,3.6vw,17px); gap:.45rem }
+    #drop section .muted { font-size:1rem }
+    #adjust { gap:.4rem }
+    #adjust input { width:32vw }
+    #adjust output { min-width:2.5rem }
+    #result { font-size:.84rem; padding-inline:.4rem }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, #drop, #drop.open, #drop.open section, .equalizer i, .open:not(.expanded) .line { transition:none; animation:none }
+    .ticker { mask-image:none }
+    .line { animation:none; width:100% }
+    .message { width:100%; justify-content:center; gap:.5rem; padding:0; font-size:.95rem }
+    .message span { text-overflow:ellipsis; overflow:hidden }
+    .message + .message { display:none }
+  }
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="1" y2=".45">
+        <stop stop-color="#f8eff4"/><stop offset=".56" stop-color="#ffe9e3"/><stop offset=".86" stop-color="#ffb598"/><stop offset="1" stop-color="#ff997a"/>
+      </linearGradient>
+      <linearGradient id="ridge" x1=".14" y1=".72" x2=".37" y2=".1">
+        <stop stop-color="#7383cc"/><stop offset=".64" stop-color="#c2baea"/><stop offset=".91" stop-color="#f8e4ef"/><stop offset="1" stop-color="#fff6f1"/>
+      </linearGradient>
+      <linearGradient id="dusk" x1=".25" y1=".05" x2=".8" y2=".8">
+        <stop stop-color="#aebce9"/><stop offset=".36" stop-color="#8287cf"/><stop offset=".61" stop-color="#aca2df"/><stop offset=".87" stop-color="#ffbab5"/><stop offset="1" stop-color="#ffe6d5"/>
+      </linearGradient>
+      <linearGradient id="fold" x1=".26" y1="0" x2=".44" y2=".94">
+        <stop stop-color="#e7ebff"/><stop offset=".22" stop-color="#aaa9e2"/><stop offset=".41" stop-color="#6464be"/><stop offset="1" stop-color="#263984"/>
+      </linearGradient>
+      <linearGradient id="blue" x1=".45" y1="0" x2=".61" y2=".93">
+        <stop stop-color="#b7caf7"/><stop offset=".37" stop-color="#747fe0"/><stop offset="1" stop-color="#38369d"/>
+      </linearGradient>
+      <clipPath id="curve" clipPathUnits="objectBoundingBox">
+        <path d="M0 0 H1 C.889 0 .894 1 .781 1 H.219 C.106 1 .111 0 0 0Z"/>
+      </clipPath>
+    </defs>
+    <path fill="url(#sun)" d="M0 763 C513 554 697 805 1176 505 Q1350 397 1440 374 V900 H0Z"/>
+    <path fill="url(#ridge)" d="M0 549 C403 662 827 260 1108 521 S1360 656 1440 656 V900 H0Z"/>
+    <path fill="url(#dusk)" d="M0 303 C257 357 387 641 784 646 C1138 649 1246 442 1440 433 V900 H0Z"/>
+    <path fill="url(#fold)" d="M0 461 C347 460 480 903 1038 703 C1189 649 1326 551 1440 525 V900 H0Z"/>
+    <path fill="url(#blue)" d="M0 677 C509 577 772 880 1196 824 C1291 811 1364 762 1440 765 V900 H0Z"/>
+  </svg>
+</div>
+<header>
+  <nav aria-label="Menu bar preview">
+    <button id="music" aria-label="Music" aria-controls="musicPanel" data-tint="245 91 139">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M11 4.5q0-1.3 1.36-1.6L18 1.68q.98-.22.98.85v3.3q0 1-.93 1.17L13 8.05v9.56c0 5.73-7.34 5.56-7.34 1.78 0-2.38 1.91-3.27 4.64-3.68.53-.09.7-.26.7-.78z"/>
+      </svg>
+    </button>
+    <button id="battery" aria-label="Battery" aria-controls="batteryPanel" data-tint="255 159 42">
+      <svg viewBox="0 0 36 22" aria-hidden="true">
+        <defs><clipPath id="cell"><rect x="2" y="4" width="28.8" height="14" rx="4.2"/></clipPath></defs>
+        <rect x="1.7" y="3.7" width="29.5" height="14.6" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path fill="currentColor" d="M33.55 8c2.57 1.55 2.57 4.45 0 6z" opacity=".8"/>
+        <rect id="level" x="1.8" y="4" width="21.6" height="14" rx=".85" fill="currentColor" clip-path="url(#cell)"/>
+        <path id="bolt" d="m19 4-6 8h4l-1.6 6 6.7-8h-4.25z" stroke="#29222c" stroke-width="1.15" fill="#29222c" visibility="hidden"/>
+      </svg>
+    </button>
+    <button id="network" aria-label="Wi-Fi" aria-controls="networkPanel" data-tint="53 162 255">
+      <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
+        <path d="M.7 7a19.7 19.7 0 0 1 26.6 0l-2.18 2.36a16.45 16.45 0 0 0-22.24 0zm4.12 4.42a13.5 13.5 0 0 1 18.36 0l-2.24 2.42a10.23 10.23 0 0 0-13.88 0zm4.25 4.57a7.25 7.25 0 0 1 9.86 0l-4.42 4.76q-.51.5-1.02 0z"/>
+        <path id="offline" visibility="hidden" d="M4 2 24 22" stroke="#29222c" stroke-width="4"/>
+        <path id="strike" visibility="hidden" d="M4 2 24 22" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="search" aria-label="Search" aria-controls="searchPanel" data-tint="141 133 255">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10.1" cy="10" r="7.8"/><path d="m15.8 15.5 6 6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="controls" aria-label="Display" aria-controls="controlsPanel" data-tint="247 176 64">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="1.7" y="2" width="20.6" height="8.3" rx="4.15" fill="none" stroke="currentColor" stroke-width="1.68"/>
+        <circle cx="6.1" cy="6.15" r="2.77"/>
+        <path fill-rule="evenodd" d="M5.9 13.1h12.2a4.85 4.85 0 0 1 0 9.7H5.9a4.85 4.85 0 0 1 0-9.7zm12.15 1.74a3.11 3.11 0 1 0 0 6.22 3.11 3.11 0 0 0 0-6.22"/>
+      </svg>
+    </button>
+    <button id="clock" aria-label="Date and time" aria-controls="clockPanel" data-tint="201 136 219">
+      <span class="long"></span><span class="short"></span>
+    </button>
+  </nav>
+
+  <div id="drop">
+    <section id="batteryPanel" aria-label="Estimated battery life">
+      <div class="ticker">
+        <div class="line">
+          <div class="message">
+            <strong>3 hr 24 min left</strong>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7.2" fill="white"/>
+              <path fill="#ea4335" d="M5.18 9.75a12.5 12.5 0 0 1 21.64 0H16v12.5H12.4Z"/>
+              <path fill="#fbbc04" d="M16 9.75h10.82A12.5 12.5 0 0 1 16 28.5l5.42-9.38z"/>
+              <path fill="#34a853" d="M16 28.5A12.5 12.5 0 0 1 5.18 9.75l5.41 9.38h10.83z"/>
+              <circle cx="16" cy="16" r="5.75" fill="#4285f4" stroke="white" stroke-width="1.15"/>
+            </svg>
+            <span>Chrome is using significant energy</span>
+          </div>
+        </div>
+      </div>
+      <div id="adjust" hidden>
+        <output for="charge">74%</output>
+        <input id="charge" type="range" min="1" max="100" value="74" aria-label="Simulated battery level">
+        <button id="plug" aria-label="Simulate charging" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 1 4 14h7l-1.5 9L20 9.5h-7z"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="musicPanel" aria-label="Playback preview" hidden>
+      <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <strong>Sunset</strong><span class="muted">The xx</span>
+      <button id="play" aria-label="Simulate playback" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+    </section>
+    <section id="networkPanel" aria-label="Network preview" hidden>
+      <strong>Wi-Fi</strong><span class="muted">Studio</span><button id="wifi" aria-pressed="true" aria-label="Simulate Wi-Fi">On</button>
+    </section>
+    <section id="searchPanel" aria-label="Search menu items" hidden>
+      <input id="find" type="search" placeholder="Find a menu item" aria-label="Find a menu item" autocomplete="off">
+      <button id="result">Battery ↵</button>
+    </section>
+    <section id="controlsPanel" aria-label="Display settings" hidden>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="5.25"/>
+        <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/>
+      </svg>
+      <input id="brightness" type="range" min="30" max="110" value="100" aria-label="Wallpaper brightness">
+    </section>
+    <section id="clockPanel" aria-label="Today's date" hidden>
+      <strong></strong><span class="muted"></span>
+    </section>
+  </div>
+</header>
+
+<script>
+  const $ = selector => document.querySelector(selector)
+  const buttons = [...document.querySelectorAll('nav button')]
+  const drop = $('#drop')
+  const battery = $('#battery')
+  let current = battery
+  let pinned = false
+  let closeTimer
+
+  function position() {
+    const rect = current.getBoundingClientRect()
+    const center = rect.left + rect.width / 2
+    drop.style.left = Math.max(0, Math.min(center - drop.offsetWidth / 2, innerWidth - drop.offsetWidth)) + 'px'
+  }
+
+  function show(button, lock = false) {
+    clearTimeout(closeTimer)
+    current = button
+    pinned = lock
+    for (const item of buttons) {
+      item.setAttribute('aria-expanded', item === button)
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button
+    }
+    const adjust = pinned && current === battery
+    $('#adjust').hidden = !adjust
+    drop.classList.toggle('expanded', adjust)
+    drop.style.setProperty('--tint', button.dataset.tint)
+    position()
+    drop.classList.add('open')
+  }
+
+  function closePanel() {
+    clearTimeout(closeTimer)
+    pinned = false
+    current.setAttribute('aria-expanded', 'false')
+    drop.classList.remove('open', 'expanded')
+    $('#adjust').hidden = true
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' && !pinned) show(button)
+    })
+    button.addEventListener('click', event => {
+      if (pinned && current === button) return closePanel()
+      show(button, true)
+      if (button === $('#search')) $('#find').focus()
+      else if (!event.detail) drop.querySelector('section:not([hidden]) :is(button,input)')?.focus()
+    })
+    button.addEventListener('keydown', event => {
+      const step = { ArrowRight:1, ArrowLeft:-1 }[event.key]
+      if (!step) return
+      const next = buttons[(buttons.indexOf(button) + step + buttons.length) % buttons.length]
+      next.focus()
+      show(next)
+    })
+  }
+  $('header').addEventListener('pointerenter', () => clearTimeout(closeTimer))
+  $('header').addEventListener('pointerleave', event => {
+    if (!pinned && event.pointerType === 'mouse') closeTimer = setTimeout(closePanel, 180)
+  })
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('nav button, #drop')) closePanel()
+    else if (drop.contains(event.target)) pinned = true
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (drop.contains(document.activeElement)) current.focus()
+      closePanel()
+    }
+  })
+  window.addEventListener('resize', position)
+
+  const duplicate = $('.message').cloneNode(true)
+  duplicate.setAttribute('aria-hidden','true')
+  $('.line').append(duplicate)
+
+  function toggle(button) {
+    const enabled = button.getAttribute('aria-pressed') !== 'true'
+    button.setAttribute('aria-pressed', enabled)
+    return enabled
+  }
+
+  function updateBattery() {
+    const percent = $('#charge').valueAsNumber
+    const charging = $('#plug').getAttribute('aria-pressed') === 'true'
+    const minutes = Math.round(charging ? (100 - percent) * 1.8 : percent * 2.76)
+    const hours = Math.floor(minutes / 60)
+    const estimate = (hours ? hours + ' hr ' : '') + minutes % 60 + ' min'
+    const text = minutes ? estimate + (charging ? ' to full' : ' left') : 'Fully charged'
+    $('#adjust output').value = percent + '%'
+    $('#level').setAttribute('width', .29 * percent)
+    $('#level').setAttribute('fill', charging ? '#7ef4a9' : percent < 20 ? '#ff6559' : 'white')
+    $('#bolt').setAttribute('visibility', charging ? 'visible' : 'hidden')
+    for (const label of document.querySelectorAll('.message strong')) label.textContent = text
+    battery.dataset.tint = charging ? '61 238 157' : percent < 20 ? '255 68 36' : '255 159 42'
+    if (current === battery) drop.style.setProperty('--tint', battery.dataset.tint)
+  }
+  $('#charge').oninput = updateBattery
+  $('#plug').onclick = () => {
+    toggle($('#plug'))
+    updateBattery()
+  }
+  $('#brightness').oninput = event => $('#sky').style.setProperty('--light', event.target.valueAsNumber / 100)
+  $('#wifi').onclick = () => {
+    const enabled = toggle($('#wifi'))
+    $('#wifi').textContent = enabled ? 'On' : 'Off'
+    $('#networkPanel .muted').textContent = enabled ? 'Studio' : 'Offline'
+    for (const id of ['#offline','#strike']) $(id).setAttribute('visibility', enabled ? 'hidden' : 'visible')
+  }
+  $('#play').onclick = () => {
+    const playing = toggle($('#play'))
+    $('#play path').setAttribute('d', playing ? 'M5 4h5v16H5zm9 0h5v16h-5z' : 'M6 3 21 12 6 21z')
+  }
+  let match = battery
+  $('#find').oninput = event => {
+    const term = event.target.value.trim().toLowerCase()
+    match = term ? buttons.find(button => button !== $('#search') && button.getAttribute('aria-label').toLowerCase().includes(term)) : battery
+    $('#result').textContent = match ? match.getAttribute('aria-label') + ' ↵' : 'No match'
+    $('#result').disabled = !match
+  }
+  $('#result').onclick = () => {
+    match.focus()
+    show(match, true)
+  }
+  $('#find').onkeydown = event => {
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    $('#result').click()
+  }
+
+  function time() {
+    const now = new Date()
+    const format = options => now.toLocaleString('en-GB', options)
+    const stamp = format({hour:'2-digit',minute:'2-digit'})
+    $('#clock .short').textContent = stamp
+    $('#clock .long').textContent = format({weekday:'short',day:'numeric',month:'short'}).replace(',','') + '  ' + stamp
+    $('#clockPanel strong').textContent = format({weekday:'long'})
+    $('#clockPanel .muted').textContent = format({month:'short',day:'numeric',year:'numeric'})
+    setTimeout(time, 60000 - Date.now() % 60000)
+  }
+  time()
+  updateBattery()
+  show(battery)
+</script>
+</body>
+</html>
