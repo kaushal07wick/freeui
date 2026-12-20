@@ -11,6 +11,7 @@ import { highlight, type FileSet } from "./source";
 const lab = fileURLToPath(new URL("public/lab/", import.meta.resolve("@freeui/docs/package.json")));
 
 export function nativeSourceNames(item: NativeEntry) {
+  if ("singleFile" in item && item.singleFile) return Object.values(item.variants);
   if (cinemaFooters.some(footer => footer.slug === item.slug)) {
     return ["index.html", ...readdirSync(join(lab, item.slug)).filter(name => /\.(css|js)$/.test(name)).sort()];
   }

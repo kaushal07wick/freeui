@@ -1,6 +1,6 @@
 {
   "name": "@kaushal1234/freeui-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Browse FreeUI components and read their bundled source from an MCP client.",
   "license": "MIT",
   "type": "module",
@@ -8,7 +8,7 @@
   "files": ["bin", "LICENSE"],
   "engines": { "node": ">=22" },
   "dependencies": {
-    "@kaushal1234/freeui-cli": "0.4.1",
+    "@kaushal1234/freeui-cli": "0.4.2",
     "@modelcontextprotocol/server": "^2.5.0",
     "@modelcontextprotocol/node": "^2.1.2",
     "zod": "^4.2.0"
