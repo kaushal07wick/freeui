@@ -92,7 +92,7 @@ export default function Gallery() {
 }
 ```
 
-Version 0.5.0 adds `KoiPond`, `Folders`, and `SandFooter` alongside `ShopShutter` and `AssistantOrb`. [React APIs and examples](packages/react/README.md)
+Version 0.6.0 adds `ConfidentialFolder`, `DynamicInfo`, `IOKnob`, and `SocialLinksButton` to the React package. [React APIs and examples](packages/react/README.md)
 
 Individual components are also available as [TSX and CSS](packages/react/src/components). The [connection badge and recessed inset](collections/network-overview/controls) ship as copyable source.
 

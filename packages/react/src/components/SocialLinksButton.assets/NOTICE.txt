@@ -1,0 +1,4 @@
+FreeUI integration of SocialLinksButton.
+Original preview: https://social-links-button.framer.website/
+Source module: https://framer.com/m/Social-Links-Button-bJAemC.js@7b7hjgo7lXcsSR4KVyCb
+The supplied component and FreeUI integration are distributed under the accompanying FreeUI MIT license. Bundled third-party resources retain their own notices.

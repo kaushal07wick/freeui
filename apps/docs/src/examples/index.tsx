@@ -1,7 +1,7 @@
 import BadgeExample from "./controls/connection-badge";
 import InsetExample from "./controls/recessed-inset";
 import type { ReactElement } from "react";
-import { AssistantOrb, ShopShutter } from "@kaushal1234/freeui";
+import { AssistantOrb, ConfidentialFolder, DynamicInfo, IOKnob, ShopShutter, SocialLinksButton } from "@kaushal1234/freeui";
 import { shutterFinishes, wordmark, type ReactSlug } from "../site";
 
 type Example = ReactElement<Record<string, string | number | boolean>>;
@@ -21,6 +21,14 @@ export const references: Record<ReactSlug, Reference> = {
       Thinking: <AssistantOrb status="loading" />,
     },
   },
+  "confidential-folder": { variants: { Default: <ConfidentialFolder /> } },
+  "dynamic-info": { variants: { Default: <DynamicInfo /> } },
+  "io-knob": { variants: { Default: <IOKnob /> } },
+  "social-links-button": { variants: {
+    Dark: <SocialLinksButton emailLink="mailto:hello@example.com" formLink="https://github.com/kaushal07wick/freeui/issues" xLink="https://x.com/ofcboogeyman" />,
+    Light: <SocialLinksButton variant="Light" emailLink="mailto:hello@example.com" xLink="https://x.com/ofcboogeyman" />,
+    Rainbow: <SocialLinksButton variant="Rainbow" emailLink="mailto:hello@example.com" xLink="https://x.com/ofcboogeyman" />,
+  } },
   "connection-badge": { variants: { Default: <BadgeExample /> } },
   "recessed-inset": { variants: { Default: <InsetExample /> } },
   "shop-shutter": {

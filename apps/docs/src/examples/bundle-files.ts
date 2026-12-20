@@ -21,6 +21,14 @@ export async function bundleFiles(item: ReactEntry | NativeEntry) {
     const name = "sourceDir" in item ? item.slug : item.symbol;
     for (const ext of [".css", ".tsx"]) files[name + ext] = await readFile(join(dir, name + ext));
     files["index.ts"] = Buffer.from(`import "./${name}.css";\nexport * from "./${name}";\n`);
+    if ("runtime" in item) {
+      for (const ext of [".original.js", ".original.d.ts"]) files[name + ext] = await readFile(join(dir, name + ext));
+      const media = name + ".media.js";
+      if ((await readdir(dir)).includes(media)) files[media] = await readFile(join(dir, media));
+      const assets = name + ".assets";
+      for (const file of await readdir(join(dir, assets))) files[assets + "/" + file] = await readFile(join(dir, assets, file));
+      files["README.md"] = Buffer.from(`Install the runtime with \`npm install ${item.runtime} react react-dom\`. Import \`${name}\` from this folder's index.\n`);
+    }
     if ("sourceDir" in item) files["Phosphor-LICENSE"] = await readFile(join(dir, "Phosphor-LICENSE"));
     if (item.slug === "recessed-inset") {
       const demos = join(docs, "src/examples/controls");

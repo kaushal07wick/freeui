@@ -3,3 +3,7 @@
 @import "./components/KoiPond.css";
 @import "./components/Folders.css";
 @import "./components/SandFooter.css";
+@import "./components/ConfidentialFolder.css";
+@import "./components/DynamicInfo.css";
+@import "./components/IOKnob.css";
+@import "./components/SocialLinksButton.css";

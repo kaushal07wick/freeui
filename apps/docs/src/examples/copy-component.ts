@@ -53,6 +53,7 @@ export async function nativeCopy(slug: string, filename: string) {
 }
 
 export async function reactCopy(shared: FileSet, example: FileSet) {
+  if (shared.original) return example.usage.text;
   let usage = example.usage.text.replace(/^import .*;\n/gm, "");
   usage = usage.replace("export default function Example", "function Example");
   const artUrls = new Set(usage.match(/https:\/\/[^"\s]+/g));

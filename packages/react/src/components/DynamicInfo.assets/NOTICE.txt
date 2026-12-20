@@ -1,0 +1,4 @@
+FreeUI integration of DynamicInfo.
+Original preview: https://dynamic-info-preview.framer.website/
+Source module: https://framer.com/m/Dynamic-Info-JmvR.js@WKgPoJPIgbHfueQ8bTZQ
+The supplied component and FreeUI integration are distributed under the accompanying FreeUI MIT license. Bundled third-party resources retain their own notices.

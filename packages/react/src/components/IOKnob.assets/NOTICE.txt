@@ -1,0 +1,4 @@
+FreeUI integration of IOKnob.
+Original preview: https://witty-stories-827694.framer.app/
+Source module: https://framer.com/m/IOKnob-DT0M.js@eZsKjfnRtnN8np5uwoAx
+The supplied component and FreeUI integration are distributed under the accompanying FreeUI MIT license. Bundled third-party resources retain their own notices.

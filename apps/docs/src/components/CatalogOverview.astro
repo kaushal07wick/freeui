@@ -101,6 +101,7 @@ const filters = ["All", ...catalogSections] as const;
   .overview-sample > :global(*) { max-width: 100%; }
   .lab-thumbnail { display: block; width: 100%; height: 100%; object-fit: contain; }
   .overview-sample:is([data-category="Backgrounds"], [data-category="Footers"]) .lab-thumbnail { object-fit: cover; }
+  .overview-sample[data-slug="dynamic-info"] { place-items: start center; }
   .overview-sample[data-slug="activity-skyline"] { background: #1d1b1d; }
   .overview-sample[data-category="Feedback"] { background: #edf4f1; }
   .overview-sample:has(:global(.inset-rail-well), :global(.fu-orb-stage)) { container-type: size; }

@@ -55,6 +55,7 @@ export default function Example() {
     shared: {
       tsx: await highlight(symbol + ".tsx", source[path + ".tsx"], "tsx"),
       css: await highlight(symbol + ".css", source[path + ".css"], "css"),
+      ...("runtime" in item ? { original: await highlight(symbol + ".original.js", source[path + ".original.js"], "text") } : {}),
     },
     examples,
   };

@@ -10,7 +10,7 @@ test("each component ships types, an export, standalone source and its styleshee
   const sourceFiles = await readdir(directory);
   const styles = await readFile(new URL(import.meta.resolve("@kaushal1234/freeui/styles.css")), "utf8");
   const names = sourceFiles.filter(name => name.endsWith(".tsx")).map(name => name.slice(0, -4)).sort();
-  assert.deepEqual(names, ["AssistantOrb", "Folders", "KoiPond", "SandFooter", "ShopShutter"]);
+  assert.deepEqual(names, ["AssistantOrb", "ConfidentialFolder", "DynamicInfo", "Folders", "IOKnob", "KoiPond", "SandFooter", "ShopShutter", "SocialLinksButton"]);
   assert.deepEqual(Object.keys(components).sort(), names);
   for (const name of names) {
     assert.ok(sourceFiles.includes(name + ".css"));
@@ -44,7 +44,7 @@ test("published styles resolve their local artwork, fonts and notices", async ()
     visited.add(file.href);
     const css = await readFile(file, "utf8");
     for (const [, path] of css.matchAll(/@import\s+"([^"]+)"/g)) {
-      await checkStyles(new URL(path, file));
+      await checkStyles(path.startsWith(".") ? new URL(path, file) : new URL(import.meta.resolve(path)));
     }
     for (const [, path] of css.matchAll(/url\("([^"]+)"\)/g)) {
       const bytes = await readFile(new URL(path, file));

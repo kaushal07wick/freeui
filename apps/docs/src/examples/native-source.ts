@@ -39,6 +39,6 @@ export async function nativeFiles(item: NativeEntry) {
   return { shared, examples: {} };
 }
 
-export async function nativeArchive(item: NativeEntry) {
+export async function componentArchive(item: Parameters<typeof bundleFiles>[0]) {
   return zipSync(await bundleFiles(item));
 }

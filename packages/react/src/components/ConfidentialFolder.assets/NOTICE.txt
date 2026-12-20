@@ -1,0 +1,4 @@
+FreeUI integration of ConfidentialFolder.
+Original preview: https://earlier-stack-529814.framer.app/
+Source module: https://framer.com/m/Document-card-U9IiCH.js@ac6MOJH3eBldgCoGRS1D
+The supplied component and FreeUI integration are distributed under the accompanying FreeUI MIT license. Bundled third-party resources retain their own notices.

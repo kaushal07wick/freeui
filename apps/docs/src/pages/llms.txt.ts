@@ -11,7 +11,7 @@ export const GET: APIRoute = ({ site }) => {
     "Install the CLI once with `npm install -g freeui-cli` and run `freeui list`. For the React package and CLI together, run `npx addfmb freeui`.", "",
     `Use Node.js 22 or later to run \`${cli} add <slug>\`. The slug is the last segment of each component URL. The CLI copies the component, styles, assets, and license notices into your project.`,
     "",
-    "Standalone HTML entries also offer a source ZIP on their component page. For React 19, `@kaushal1234/freeui` (v0.5.0+) exports `KoiPond`, `Folders`, `SandFooter`, `ShopShutter`, and `AssistantOrb`. Import `@kaushal1234/freeui/styles.css` for their styles.",
+    "Standalone HTML entries also offer a source ZIP on their component page. For React 19, `@kaushal1234/freeui` exports `KoiPond`, `Folders`, `SandFooter`, `ShopShutter`, and `AssistantOrb`. Version 0.6.0 adds `ConfidentialFolder`, `DynamicInfo`, `IOKnob`, and `SocialLinksButton`. Import `@kaushal1234/freeui/styles.css` for their styles.",
     "",
     `In a shadcn project, install editable source with \`npx shadcn@latest add ${root}r/<slug>.json\`.`,
     "",

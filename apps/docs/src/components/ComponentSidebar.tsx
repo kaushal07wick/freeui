@@ -30,8 +30,14 @@ const groups = categories.flatMap<{ title: string; section: CatalogSection; item
     ? alphabetical.filter(item => inCatalogSection(item, "Footers")) : items }];
 });
 
+const newComponents = new Set<BrowseSlug>(["menu-bar", "confidential-folder", "dynamic-info", "io-knob", "social-links-button"]);
+
 const componentIcons: Partial<Record<BrowseSlug, typeof FolderIcon>> = {
   "mac-mini-hand": CpuChipIcon,
+  "confidential-folder": FolderIcon,
+  "dynamic-info": UserCircleIcon,
+  "io-knob": AdjustmentsHorizontalIcon,
+  "social-links-button": ChatBubbleLeftRightIcon,
   "menu-bar": AdjustmentsHorizontalIcon,
   "activity-skyline": CubeIcon,
   "koi-pond": SwatchIcon,
@@ -155,7 +161,7 @@ export function ComponentSidebar({ current }: { current?: BrowseSlug }) {
             return <li key={item.slug}>
               <a href={browseHref(item)} title={label !== item.name ? item.name : undefined} aria-current={item.slug === current || (item.slug === markGallery.slug && marks.some(mark => mark.slug === current)) ? "page" : undefined}>
                 <Icon width={14} height={14} /> {label}
-                {item.slug === "menu-bar" && <> <span className="index-new">New</span></>}
+                {newComponents.has(item.slug) && <> <span className="index-new">New</span></>}
               </a>
             </li>;
           })}</ul>

@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { ChevronDownIcon, DownloadIcon, TerminalIcon } from "@primer/octicons-react";
-import { base, cli, globalCli, install, registryUrl } from "../site";
+import { base, cli, globalCli, install, reactCatalog, registryUrl } from "../site";
 import { CopyButton } from "./CopyButton";
 
 const nativeReactExports: Readonly<Partial<Record<string, string>>> = {
@@ -9,7 +9,8 @@ const nativeReactExports: Readonly<Partial<Record<string, string>>> = {
 
 export function InstallOptions({ slug, standalone, sourceUrl }: { slug: string; standalone: boolean; sourceUrl?: string }) {
   const id = useId();
-  const namedExport = nativeReactExports[slug];
+  const reactEntry = reactCatalog.find(item => item.slug === slug && !("sourceDir" in item));
+  const namedExport = nativeReactExports[slug] ?? reactEntry?.symbol;
   const npm = (standalone || sourceUrl) && !namedExport
     ? `${globalCli} && freeui add ${slug}`
     : install;
@@ -26,7 +27,7 @@ export function InstallOptions({ slug, standalone, sourceUrl }: { slug: string; 
         </div>
       )}
       <a href={base + "/guides/cli-mcp/"}><TerminalIcon size={16} /> CLI &amp; MCP setup</a>
-      {standalone && <a href={base + "/downloads/" + slug + ".zip"} download><DownloadIcon size={16} /> Download source ZIP</a>}
+      {(standalone || (reactEntry && "runtime" in reactEntry)) && <a href={base + "/downloads/" + slug + ".zip"} download><DownloadIcon size={16} /> Download source ZIP</a>}
       {sourceUrl && <a href={sourceUrl}><DownloadIcon size={16} /> Get React source</a>}
     </freeui-popup>
   </div>;

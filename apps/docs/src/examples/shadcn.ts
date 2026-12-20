@@ -14,7 +14,7 @@ export function registrySummary(item: Entry) {
 
 // Registry file contents are UTF-8. Inline local media in the sources that refer to it.
 const mediaTypes: Record<string, string> = {
-  ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".png": "image/png", ".webp": "image/webp",
+  ".gif": "image/gif", ".wav": "audio/wav", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".png": "image/png", ".webp": "image/webp",
   ".wasm": "application/wasm", ".splinecode": "application/octet-stream", ".ttf": "font/ttf", ".woff2": "font/woff2",
 };
 
@@ -49,6 +49,7 @@ export async function registryItem(item: Entry) {
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     ...registrySummary(item), files,
+    ...("runtime" in item ? { dependencies: [item.runtime] } : {}),
     docs: native ? `Serve your public directory and open /freeui/${item.slug}/index.html.`
       + (assets.length ? " Images, fonts, and other binary assets are embedded in the source as data URLs." : "")
       : `Import ${item.symbol} from the freeui/${item.slug} folder in your components directory.`,

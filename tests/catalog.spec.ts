@@ -21,6 +21,7 @@ const componentNames = [
   "Amber Fluted Glass", "Aurora", "Cobalt Prism Glass", "Copper Ripple Glass", "Coral Prism Glass", "Crimson Noir",
   "Deep Teal Mist", "Dithered Halo", "Fluted Smoke", "Graphite Dusk", "Koi pond", "Midnight Iris", "Neon Corrugated Wave",
   "Obsidian Ember", "Paper & Ink", "Peach Ember", "Pure Graphite", "Sage Ripple Glass", "Teal & Amber Lightscape",
+  "Confidential folder", "Dynamic info", "I/O knob", "Social links button",
   "Folders", "Halftone case cards", "Pixel story card", "Stamps",
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart",
   "Portfolio range chart", "Product segmented bar chart", "Retention step chart", "Support ticket bubble chart",
@@ -35,6 +36,10 @@ const componentNames = [
 
 const sidebarLabels: Record<string, string> = {
   "Menu bar": "Menu bar New",
+  "Confidential folder": "Confidential folder New",
+  "Dynamic info": "Dynamic info New",
+  "I/O knob": "I/O knob New",
+  "Social links button": "Social links button New",
   "Conversion column chart": "Conversion columns",
   "Payments funnel chart": "Payments funnel",
   "Portfolio range chart": "Portfolio range",

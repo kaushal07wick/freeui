@@ -57,7 +57,7 @@ export const nativeCatalog = [
   { slug: "halftone-wordmark-footer", name: "Halftone wordmark footer", category: "Footers", keywords: ["footer", "halftone", "wordmark", "ripple", "directory"],
     description: "A cobalt directory footer with an oversized dotted wordmark that moves around the pointer and ripples on tap.", scripted: true, variants: single },
   { slug: "halftone-case-cards", name: "Halftone case cards", category: "Cards", keywords: ["editorial", "One Piece", "Jujutsu Kaisen", "Bumblebee", "halftone", "tilt", "3D"],
-    description: "Three halftone-print portraits with serif headlines and a subtle pointer-driven tilt.", scripted: true, variants: single },
+    description: "Three cobalt-and-white halftone illustrations with serif headlines and a subtle pointer-driven tilt.", scripted: true, variants: single },
   { slug: "rain-window", name: "Rain window", category: "Widgets", description: "A weather window with moving raindrops and a switch to clear skies.", scripted: true, variants: single },
   { slug: "tea-timer", name: "Tea timer", category: "Widgets", description: "Turn the dial to set a steeping time, then start or pause the countdown.", scripted: true, variants: single },
   { slug: "receipt-printer", name: "Receipt printer", category: "Widgets", description: "Print and tear off an itemized paper receipt.", scripted: true, variants: single },

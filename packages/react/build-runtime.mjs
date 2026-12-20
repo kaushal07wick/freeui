@@ -1,5 +1,5 @@
 // Package the same renderers and artwork used by the interactive catalog.
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 
 const lab = new URL("../../apps/docs/public/lab/", import.meta.url);
 const runtime = new URL("./dist/runtime/", import.meta.url);
@@ -31,3 +31,13 @@ const folderStyles = folders.replace(/@font-face\s*\{[^}]+\}/g, "");
 await emit("folders.css", (fonts + "\n@scope (.freeui-folders) {\n" + folderStyles + "\n}").replaceAll('"Jura"', '"FreeUI Jura"').replaceAll('"Hack Nerd Font Mono"', '"FreeUI Hack Mono"'));
 const sand = await source("cinema-footers/sand-footer.css");
 await emit("sand.css", "@scope (.freeui-sand-footer) {\n" + sand.replaceAll(".site-footer", ":scope") + "\n}");
+
+
+// Keep the supplied interactive modules alongside their typed React entry points.
+const components = new URL("./src/components/", import.meta.url);
+const compiled = new URL("./dist/components/", import.meta.url);
+await mkdir(compiled, { recursive: true });
+for (const name of await readdir(components)) {
+  if (name.endsWith(".assets")) await cp(new URL(name, components), new URL(name, compiled), { recursive: true });
+  if (name.endsWith(".original.js") || name.endsWith(".media.js")) await copyFile(new URL(name, components), new URL(name, compiled));
+}
