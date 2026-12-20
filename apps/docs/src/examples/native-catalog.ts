@@ -19,6 +19,8 @@ export const chartCatalog = [
 
 export const nativeCatalog = [
   ...designCollections,
+  { slug: "menu-bar", name: "Menu bar", category: "Controls", keywords: ["menubar", "status bar", "system tray", "toolbar", "battery", "Wi-Fi", "VPN", "music", "calendar"],
+    description: "Hover or focus a status icon for a quick preview. Click or tap to browse networks, switch focus modes, or pick a track from the queue.", scripted: true, singleFile: true, variants: single },
   { slug: "editorial-directory-footer", name: "Editorial directory footer", category: "Footers", keywords: ["sitemap", "directory", "film links"],
     description: "A four-column film directory with franchise links and a return-to-top control.", scripted: false, variants: single },
   { slug: "glass-ticket-cta", name: "Glass ticket CTA", category: "Layout", keywords: ["call to action", "ticket", "screening pass"],

@@ -17,6 +17,9 @@ try {
 await copyFile(new URL("process.wasm", import.meta.resolve("@splinetool/modelling-wasm")), new URL("process.wasm", assets));
 
 const lab = new URL("../public/lab/", import.meta.url);
+const menuBar = new URL("menu-bar/", lab);
+await mkdir(menuBar, { recursive: true });
+await copyFile(new URL("../../../design-lab/menu-bar-preview/index.html", import.meta.url), new URL("index.html", menuBar));
 await prepareGhostboardMarks(lab);
 await copyFile(new URL("search-modal/script.js", lab), new URL("bi-search-modal-with-detail/script.js", lab));
 for (const {slug} of nativeCatalog) {
