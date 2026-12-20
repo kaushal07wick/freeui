@@ -4,6 +4,7 @@
   width: 100%; height: 22rem; color: #172d4d; background: transparent;
 }
 .fu-shop-content { position: absolute; inset: 0; display: grid; place-items: center; padding: 14%; }
+.fu-shop[data-open="false"] { touch-action: pan-x pinch-zoom; touch-action: pan-x pan-up pinch-zoom; }
 .fu-shop-door { position: absolute; inset: 0 0 var(--fu-open-hem, 48px); pointer-events: none; }
 .fu-shop-curtain { position: absolute; inset: 0; }
 .fu-shop-slat {
