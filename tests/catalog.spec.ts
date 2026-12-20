@@ -25,7 +25,7 @@ const componentNames = [
   "Activity skyline", "Conversion column chart", "Customer dot matrix", "Payments funnel chart",
   "Portfolio range chart", "Product segmented bar chart", "Retention step chart", "Support ticket bubble chart",
   "Task progress fill chart", "User activity column chart",
-  "Bi-search modal with detail", "Search modal", "Recessed inset", "User chip",
+  "Bi-search modal with detail", "Search modal", "Menu bar", "Recessed inset", "User chip",
   "Assistant orb", "Connection badge", "Upload HUD",
   "Glyph scramble links", "Halftone wordmark footer", "Paper textures",
   "Marks",
