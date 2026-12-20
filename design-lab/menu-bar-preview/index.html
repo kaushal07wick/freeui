@@ -32,19 +32,19 @@
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
   }
   header {
-    position:relative; padding-top:.22rem; background:#0b0b0f;
+    position:relative; padding-top:.22rem; background:#000;
     --shift:0px; --span:1; --travel:.42s cubic-bezier(.19,.83,.27,1);
   }
   nav {
-    position:relative; display:grid; height:3.52rem; grid-template-columns:repeat(5,4rem) 12.75rem;
-    justify-content:end; overflow:clip; background:linear-gradient(90deg,#acbcdc,#aab4d1 52%,#b9cae7);
+    position:relative; display:grid; height:3.52rem; grid-template-columns:repeat(8,4rem) 15.8rem;
+    justify-content:end; overflow:clip; background:#000;
   }
   nav::before, #drop {
     position:absolute; left:0; width:min(40rem,100%); height:100%;
     transform:translate3d(var(--shift),0,0);
   }
   nav::before {
-    content:""; opacity:0; background:linear-gradient(90deg,transparent,#26212a 21%,#251f27 79%,transparent);
+    content:""; opacity:0; background:linear-gradient(90deg,transparent,#15151a 25%,#141319 75%,transparent);
     transform:translate3d(var(--shift),0,0) scaleX(1.34); transition:opacity .26s ease; pointer-events:none;
   }
   header.open nav::before { opacity:1 }
@@ -59,17 +59,17 @@
   #clock { font-size:1.416rem; font-weight:400; letter-spacing:-.02em; white-space:pre; font-variant-numeric:tabular-nums }
   #clock .short { display:none }
 
-  #track { position:absolute; top:calc(100% - .03rem); width:100%; height:4.5rem; overflow:clip; pointer-events:none }
+  #track { position:absolute; top:calc(100% - .03rem); width:100%; height:calc(100dvh - 3.7rem); overflow:clip; pointer-events:none }
   #drop {
     --tint:255 159 42; --left:rgb(var(--tint)); --right:rgb(var(--tint));
-    height:4.04rem; visibility:hidden; transition:visibility 0s .34s; clip-path:url(#curve);
+    height:4.04rem; visibility:hidden; transition:visibility 0s .34s;
   }
   #drop[data-panel=music] { --left:#8640ed; --right:#31aa62 }
   #drop[data-panel=network] { --left:#2c64f4; --right:#26b4d4 }
   #drop[data-panel=search] { --left:#9062fd; --right:#5886fa }
   #drop[data-panel=controls] { --left:#3fa1eb; --right:#7956f4 }
   #drop[data-panel=clock] { --left:#eb4c61; --right:#da78b4 }
-  .open #drop { visibility:visible; pointer-events:auto; transition:none }
+  .open #drop { visibility:visible; transition:none }
   .glass {
     position:absolute; inset:0; clip-path:url(#curve); background:#24212af5;
     transform-origin:50% 0; transform:scale(.65,0); transition:transform .32s cubic-bezier(.5,0,.32,1), background-color .35s ease;
@@ -125,11 +125,13 @@
   input[type=range]::-moz-range-thumb { background:white; border:0; box-shadow:0 .05rem .15rem #0004; width:.83rem; height:.83rem }
   input[type=range]::-moz-range-track { height:.24rem; border-radius:1rem; background:#ffffff42 }
   input[type=range]::-moz-range-progress { height:.24rem; border-radius:1rem; background:white }
-  .cover {
-    position:absolute; inset-block:0; left:calc(50% - min(8.2rem,31%)); margin:auto;
+  .cover, .album {
     width:2.04rem; height:2.04rem; border-radius:.45rem;
     background:radial-gradient(ellipse at 70% 12%,#ffc474,transparent 36%),conic-gradient(from 110deg,#0f3446,#081426,#269786,#10444e);
     box-shadow:inset 0 0 0 1px #fff1,0 .1rem .4rem #0002; filter:hue-rotate(var(--hue,0deg));
+  }
+  .cover {
+    position:absolute; inset-block:0; left:calc(50% - min(8.2rem,31%)); margin:auto;
     opacity:0; transform:scale(.84); transition:opacity .14s, transform .32s var(--ease), filter .36s;
   }
   .open #drop[data-panel=music] .cover { opacity:1; transform:none; transition-delay:.08s }
@@ -149,8 +151,8 @@
   #sky.night { filter:brightness(calc(.53 * var(--light,1))) saturate(1.45) hue-rotate(20deg) }
 
   @media (max-width:685px) {
-    nav { grid-template-columns:repeat(5,minmax(0,1fr)) auto; padding:0 .6rem; height:3.72rem }
-    #clock { font-size:1.21rem; padding-inline:.54rem }
+    nav { grid-template-columns:repeat(8,minmax(0,1fr)) auto; padding:0 .18rem; height:3.72rem }
+    #clock { font-size:1.14rem; padding-inline:.54rem }
     #clock .long { display:none }
     #clock .short { display:inline }
     .row { width:66%; gap:.4rem; font-size:clamp(14px,3.6vw,17px) }
@@ -162,6 +164,85 @@
     #charge { width:26vw }
     #result { font-size:.86rem }
     #clockPanel .pair { min-width:6rem }
+  }
+  #drop[data-panel=focus] { --left:#5e5ce6; --right:#ad72fa }
+  #drop[data-panel=user] { --left:#5982c5; --right:#1f968c }
+  #drop[data-panel=vpn] { --left:#b42752; --right:#ee6352 }
+  #vpn[aria-expanded=false]:has(.off) svg { opacity:.58 }
+  #controls svg { width:1.52rem }
+  nav button { transition:background-color .18s }
+  .expanded nav [aria-expanded=true] { background:#ffffff29 }
+  .expanded #drop .glass { clip-path:url(#shoulders); background:#201f24fa }
+  .expanded .glass::before, .expanded .glass::after {
+    background:linear-gradient(currentColor,currentColor) top center / 100% .08rem no-repeat,
+      linear-gradient(to bottom,currentColor,transparent 96%);
+  }
+  .open .glass, .open .row:not([inert]), .expanded #details { pointer-events:auto }
+  .row, .glass { pointer-events:none }
+  .row .label { font-weight:500 }
+  #details {
+    position:absolute; left:20%; width:60%; top:calc(100% - .03rem);
+    color:#f8f8fc; font-size:clamp(14px,1.265vw,22px); line-height:1.3;
+    background:#201f24fa; border-radius:0 0 1.48em 1.48em;
+    box-shadow:inset 0 -1px 0 #ffffff1c,0 1.2em 2.6em -.3em #11112044,0 .35em .8em #1616291a;
+    overflow:hidden; transform-origin:50% 0; display:grid; grid-template-rows:1fr;
+    transition:grid-template-rows .38s var(--ease), opacity .2s ease;
+  }
+  #details[inert] { grid-template-rows:0fr; opacity:0; transition-duration:.22s,.14s }
+  #details > div { min-height:0; max-height:calc(100dvh - 8.6rem); overflow:auto; overscroll-behavior:contain; scrollbar-width:thin }
+  .menu { margin:0 .55em; padding:.4em 0 .64em; border-top:1px solid #ffffff20 }
+  .expanded .menu { animation:reveal .33s var(--ease) both }
+  @keyframes reveal { from { transform:translate3d(-.75em,-.45em,0); opacity:0 } }
+  .menu h2 { margin:0; padding:.7em .95em .35em; font-size:.87em; font-weight:550; color:#c0bfc8; letter-spacing:.005em }
+  .menu hr { margin:.42em .72em; border:0; border-top:1px solid #ffffff1c }
+  .menu .item {
+    display:flex; align-items:center; gap:.78em; width:100%; padding:.48em .8em;
+    text-align:left; min-height:2.7em; border-radius:.76em; transition:background-color .16s;
+  }
+  .item:where([aria-pressed=true]) { background:#ffffff0d }
+  .menu button.item:hover, .menu button.item:focus-visible, #results .selected { background:#2975db; color:#fff }
+  .menu button.item:active { background:#1957a6 }
+  .menu button:disabled { cursor:default; opacity:.5 }
+  .menu button:focus-visible, .menu input:focus-visible { outline:2px solid #96c9ff; outline-offset:-2px }
+  .item b { flex:1; font-weight:510; min-width:0; overflow-wrap:anywhere }
+  .item small, .item em { font-size:.85em; font-style:normal; font-weight:400; opacity:.68; font-variant-numeric:tabular-nums }
+  .item small { display:block; margin-top:.08em }
+  .item svg { width:1.16em; height:1.16em }
+  .item .symbol, .item .album {
+    flex:none; display:grid; place-items:center; width:2em; height:2em; border-radius:50%;
+    color:#e5e5ea; font-weight:640; font-style:normal;
+  }
+  .item .symbol { background:#ffffff16 }
+  .item .album { border-radius:.43em; width:2.35em; height:2.35em }
+  .item[aria-pressed=true] .symbol { background:#2884fa; color:white }
+  .item .symbol.purple { background:#7255d8; color:white }
+  .item .symbol.gold { background:#d48b25; color:white }
+  .item .symbol.green { background:#168c6b; color:white }
+  .choice[aria-pressed=true]::after { content:""; width:.33em; height:.68em; border:solid currentColor; border-width:0 .13em .13em 0; transform:rotate(45deg); margin:0 .45em .19em }
+  .switch::after { content:""; width:2.12em; height:1.27em; background:radial-gradient(circle at .65em 50%,#fff .47em,transparent .51em),#ffffff36; border-radius:1em }
+  .switch[aria-pressed=true]::after { background:radial-gradient(circle at calc(100% - .65em) 50%,#fff .47em,transparent .51em),#34b667 }
+  .menu input[type=range] { flex:1; margin:0 .4em }
+  .menu .action { padding:.38em .85em; border-radius:2em; background:#ffffff17; font-weight:530; font-size:.9em }
+  .menu .action:hover { background:#ffffff2c }
+  .menu .caption { padding:.65em .96em; font-size:.89em; color:#c1bfcd; margin:0 }
+  #week { display:grid; grid-template-columns:repeat(7,1fr); gap:.12em; margin:.4em }
+  #week button { border-radius:1em; font-variant-numeric:tabular-nums; gap:.38em; padding:.5em 0 }
+  #week button:hover { background:#ffffff1d }
+  #week button[aria-pressed=true] { background:#cf465d; font-weight:600 }
+  #week small { color:#fffc; font-size:.8em }
+  #newTask input { min-width:0; flex:1; padding:.45em; border-radius:.48em; background:#ffffff0c }
+  #tasks input { width:1.14em; height:1.14em; accent-color:#f04c6e; cursor:pointer }
+  #tasks label { display:flex; align-items:center; gap:.65em; flex:1; cursor:pointer; overflow-wrap:anywhere }
+  #tasks input:checked + span { text-decoration:line-through; opacity:.52 }
+  #tasks button { height:1.75em; width:1.75em; border-radius:50%; color:#d7d6da }
+  #tasks button:hover { background:#ffffff20 }
+  #focusPanel .row, #userPanel .row, #vpnPanel .row { font-size:1.16rem }
+  #seek { accent-color:#71e89a }
+  @media (max-width:685px) {
+    .expanded #drop .glass { clip-path:url(#mobile-shoulders) }
+    #details { width:94%; left:3%; font-size:15px }
+    .menu .item { padding:.55em .62em; min-height:2.92em; gap:.65em }
+    #focusPanel .row, #userPanel .row, #vpnPanel .row { font-size:1.04rem }
   }
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { transition:none !important; animation:none !important }
@@ -195,6 +276,28 @@
       <clipPath id="curve" clipPathUnits="objectBoundingBox">
         <path d="M0 0 H1 C.889 0 .894 1 .781 1 H.219 C.106 1 .111 0 0 0Z"/>
       </clipPath>
+      <clipPath id="shoulders" clipPathUnits="objectBoundingBox">
+        <path d="M0 0H1C.865 0 .8 .2 .8 1H.2C.2 .2 .135 0 0 0Z"/>
+      </clipPath>
+      <clipPath id="mobile-shoulders" clipPathUnits="objectBoundingBox">
+        <path d="M0 0H1Q.97 0 .97 .22V1H.03V.22Q.03 0 0 0Z"/>
+      </clipPath>
+      <path id="shieldIcon" fill="currentColor" d="M12 2 3 5v6c0 6 5 9 9 11 4-2 9-5 9-11V5z"/>
+      <path id="workIcon" fill="currentColor" d="M9 3h6q2 0 2 2v2h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2h3V5q0-2 2-2m0 4h6V5H9z"/>
+      <path id="sleepIcon" fill="currentColor" d="M3 5v9h18v-3a4 4 0 0 0-4-4h-5v5H5V5zm0 10h19v5h-2v-2H5v2H3zM11 9.5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0"/>
+      <path id="focusIcon" fill="currentColor" d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2M3 21c0-5 4-7.5 9-7.5s9 2.5 9 7.5q0 1-1 1H4q-1 0-1-1"/>
+      <path id="playIcon" fill="currentColor" d="M6 4 20 12 6 20z"/>
+      <path id="rightIcon" d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <g id="wifiIcon" fill="currentColor"><path d="M.7 7a19.7 19.7 0 0 1 26.6 0l-2.18 2.36a16.45 16.45 0 0 0-22.24 0zm4.12 4.42a13.5 13.5 0 0 1 18.36 0l-2.24 2.42a10.23 10.23 0 0 0-13.88 0zm4.25 4.57a7.25 7.25 0 0 1 9.86 0l-4.42 4.76q-.51.5-1.02 0z"/></g>
+      <g id="powerIcon" fill="currentColor"><path d="M14.5 1 4 14h7l-1.5 9L20 9.5h-7z"/></g>
+      <g id="moonIcon" fill="currentColor"><path d="M20.8 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 10.8 11Z"/></g>
+      <g id="sunIcon" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="5.25"/>
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M5.7 18.3l-1.5 1.5"/></g>
+      <g id="chromeIcon"><rect width="32" height="32" rx="7.2" fill="white"/>
+              <path fill="#ea4335" d="M5.18 9.75a12.5 12.5 0 0 1 21.64 0H16v12.5H12.4Z"/>
+              <path fill="#fbbc04" d="M16 9.75h10.82A12.5 12.5 0 0 1 16 28.5l5.42-9.38z"/>
+              <path fill="#34a853" d="M16 28.5A12.5 12.5 0 0 1 5.18 9.75l5.41 9.38h10.83z"/>
+              <circle cx="16" cy="16" r="5.75" fill="#4285f4" stroke="white" stroke-width="1.15"/></g>
     </defs>
     <path fill="url(#sun)" d="M0 763 C513 554 697 805 1176 505 Q1350 397 1440 374 V900 H0Z"/>
     <path fill="url(#ridge)" d="M0 549 C403 662 827 260 1108 521 S1360 656 1440 656 V900 H0Z"/>
@@ -205,9 +308,22 @@
 </div>
 <header>
   <nav aria-label="Menu bar preview">
+    <button id="search" aria-label="Search" aria-controls="searchPanel" data-span=".88">
+      <svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true">
+        <rect width="31" height="23" x=".5" y=".5" rx="5"/>
+        <path d="M5 5v14m3-14v11m2-11v11m2-11v11m3-11v11m2-11v11m3-11v11m2-11v11m2-11v11m3-11v14" stroke="#0c0c0e" stroke-width="1.3"/>
+      </svg>
+    </button>
     <button id="music" aria-label="Music" aria-controls="musicPanel" data-span=".98">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M11 4.5q0-1.3 1.36-1.6L18 1.68q.98-.22.98.85v3.3q0 1-.93 1.17L13 8.05v9.56c0 5.73-7.34 5.56-7.34 1.78 0-2.38 1.91-3.27 4.64-3.68.53-.09.7-.26.7-.78z"/>
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.1"/>
+        <path d="M9 7.6 17 12l-8 4.4z"/>
+      </svg>
+    </button>
+    <button id="vpn" aria-label="VPN" aria-controls="vpnPanel" data-span=".9">
+      <svg viewBox="0 0 24 28" fill="currentColor" class="off" aria-hidden="true">
+        <path d="M9 1q6-1 9 2l4 1-3 2-5-.5q7 5 .5 9l-4 2q-4 2-2 5t5 0q2-2-1-4l3-1.5c6 5-1 13-7 10-7-3-5-10 0-13l5-3Q17 8 9 5l2-1Z"/>
+        <path d="M7 19C-2 16 1 4 9 7q4 1 3 5L9 13c1-5-5-4-5-1.5q-.5 3 4 4z"/>
       </svg>
     </button>
     <button id="battery" aria-label="Battery" aria-controls="batteryPanel" data-span="1">
@@ -219,19 +335,22 @@
         <path id="bolt" d="m19 4-6 8h4l-1.6 6 6.7-8h-4.25z" stroke="#29222c" stroke-width="1.15" fill="#29222c" visibility="hidden"/>
       </svg>
     </button>
+    <button id="focus" aria-label="Focus" aria-controls="focusPanel" data-span=".92">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#focusIcon"/></svg>
+    </button>
     <button id="network" aria-label="Wi-Fi" aria-controls="networkPanel" data-span=".96">
-      <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
-        <path d="M.7 7a19.7 19.7 0 0 1 26.6 0l-2.18 2.36a16.45 16.45 0 0 0-22.24 0zm4.12 4.42a13.5 13.5 0 0 1 18.36 0l-2.24 2.42a10.23 10.23 0 0 0-13.88 0zm4.25 4.57a7.25 7.25 0 0 1 9.86 0l-4.42 4.76q-.51.5-1.02 0z"/>
+      <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true"><use href="#wifiIcon"/>
         <path id="offline" visibility="hidden" d="M4 2 24 22" stroke="#29222c" stroke-width="4"/>
         <path id="strike" visibility="hidden" d="M4 2 24 22" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
     </button>
-    <button id="search" aria-label="Search" aria-controls="searchPanel" data-span=".88">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="10.1" cy="10" r="7.8"/><path d="m15.8 15.5 6 6" stroke-linecap="round"/>
+    <button id="user" aria-label="Switch user" aria-controls="userPanel" data-span=".86">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="12" cy="9" r="4"/><path d="M4 19c2-6 14-6 16 0a10 10 0 0 1-16 0"/>
       </svg>
     </button>
-    <button id="controls" aria-label="Display" aria-controls="controlsPanel" data-span=".83">
+    <button id="controls" aria-label="Control Center" aria-controls="controlsPanel" data-span=".83">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <rect x="1.7" y="2" width="20.6" height="8.3" rx="4.15" fill="none" stroke="currentColor" stroke-width="1.68"/>
         <circle cx="6.1" cy="6.15" r="2.77"/>
@@ -246,17 +365,23 @@
   <div id="track">
     <div id="drop">
       <div class="glass" aria-hidden="true"></div>
+      <section id="vpnPanel" aria-label="VPN preview">
+        <div class="row" inert><strong>VPN</strong><span id="vpnInfo"></span></div>
+        <div class="row" inert><strong id="vpnName"></strong><button id="vpnPower" class="label">Connect</button></div>
+      </section>
+      <section id="focusPanel" aria-label="Focus modes">
+        <div class="row" inert><strong>Focus</strong><span id="focusInfo"></span></div>
+        <div class="row" inert><strong id="focusName"></strong><button class="label" id="focusPower">Turn on</button></div>
+      </section>
+      <section id="userPanel" aria-label="User profiles">
+        <div class="row" inert><strong id="userName"></strong><span>Current user</span></div>
+        <div class="row" inert><strong id="profileName"></strong><button class="label" id="switchUser">Switch</button></div>
+      </section>
       <section id="batteryPanel" aria-label="Estimated battery life">
         <div class="row" inert>
           <div class="ticker"><div class="line"><div class="message">
             <strong id="estimate"></strong>
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="7.2" fill="white"/>
-              <path fill="#ea4335" d="M5.18 9.75a12.5 12.5 0 0 1 21.64 0H16v12.5H12.4Z"/>
-              <path fill="#fbbc04" d="M16 9.75h10.82A12.5 12.5 0 0 1 16 28.5l5.42-9.38z"/>
-              <path fill="#34a853" d="M16 28.5A12.5 12.5 0 0 1 5.18 9.75l5.41 9.38h10.83z"/>
-              <circle cx="16" cy="16" r="5.75" fill="#4285f4" stroke="white" stroke-width="1.15"/>
-            </svg>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#chromeIcon"/></svg>
             <span>Chrome is using significant energy</span>
           </div></div></div>
         </div>
@@ -264,7 +389,7 @@
           <div class="pair"><output for="charge">74%</output><span id="timeLeft"></span></div>
           <input id="charge" type="range" min="1" max="100" value="74" aria-label="Simulated battery level">
           <button id="plug" aria-label="Simulate charging" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 1 4 14h7l-1.5 9L20 9.5h-7z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#powerIcon"/></svg>
           </button>
         </div>
       </section>
@@ -306,20 +431,17 @@
         <div class="row" inert><strong>Spotlight</strong><span>Search this menu</span></div>
         <div class="row" inert>
           <input id="find" type="search" placeholder="Find a menu item" aria-label="Find a menu item" autocomplete="off">
-          <button id="result" class="label">Battery ↵</button>
+          <button id="result" class="label">Open ↵</button>
         </div>
       </section>
       <section id="controlsPanel" aria-label="Display settings">
         <div class="row" inert><strong id="light"></strong><span id="appearance"></span></div>
         <div class="row" inert>
-          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="5.25"/>
-            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M5.7 18.3l-1.5 1.5"/>
-          </svg>
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true"><use href="#sunIcon"/></svg>
           <input id="brightness" type="range" min="30" max="110" value="100" aria-label="Wallpaper brightness">
           <output for="brightness" style="font-size:1rem;width:2.7rem"></output>
           <button id="night" aria-label="Night mode" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.8 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 10.8 11Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#moonIcon"/></svg>
           </button>
         </div>
       </section>
@@ -336,6 +458,65 @@
           <button class="label" id="today">Today</button>
         </div>
       </section>
+      <div id="details" inert>
+        <div>
+          <section class="menu" id="searchList" aria-label="Search results">
+            <h2 id="resultHeading">Menus</h2>
+            <div id="results"></div>
+          </section>
+          <section class="menu" id="musicList" aria-label="Queue" hidden>
+            <div class="item"><em id="elapsed"></em><input type="range" id="seek" aria-label="Track position" min="0" value="0"><em id="duration"></em></div>
+            <h2>Playing queue</h2>
+            <div id="queue"></div>
+          </section>
+          <section class="menu" id="vpnList" aria-label="VPN profiles" hidden>
+            <h2>VPN profiles</h2>
+            <div id="tunnels"></div>
+            <p class="caption" id="vpnDetail"></p>
+          </section>
+          <section class="menu" id="batteryList" aria-label="Battery details" hidden>
+            <button class="item switch" id="lowPower" aria-pressed="false">
+              <i class="symbol gold"><svg viewBox="0 0 24 24"><use href="#powerIcon"/></svg></i><b>Low Power Mode</b>
+            </button>
+            <hr>
+            <h2>Energy usage</h2>
+            <div class="item"><svg viewBox="0 0 32 32" style="width:2em;height:2em"><use href="#chromeIcon"/></svg><b>Chrome<small id="chromeStatus"></small></b><button id="chromePower" class="action">Pause</button></div>
+            <button class="item" id="optimize"><i class="symbol"><svg viewBox="0 0 24 24"><use href="#sunIcon"/></svg></i><b>Display brightness<small id="displayStatus"></small></b><em>Reduce</em></button>
+            <p id="energyStatus" class="caption"></p>
+          </section>
+          <section class="menu" id="focusList" aria-label="Focus choices" hidden>
+            <h2>Focus</h2>
+            <div id="modes"></div>
+            <hr>
+            <button class="item switch" id="timed" aria-pressed="false"><b>For one hour<small id="until"></small></b></button>
+          </section>
+          <section class="menu" id="networkList" aria-label="Wi-Fi networks" hidden>
+            <h2>Known networks</h2>
+            <div id="networks"></div>
+            <p id="networkNote" class="caption"></p>
+          </section>
+          <section class="menu" id="userList" aria-label="User switching" hidden>
+            <h2>Switch user</h2>
+            <div id="profiles"></div>
+            <p class="caption">Each profile remembers its display and Focus settings while this page is open.</p>
+          </section>
+          <section class="menu" id="controlsList" aria-label="Control Center" hidden>
+            <button class="item" data-open="network"><i class="symbol"><svg viewBox="0 0 28 24"><use href="#wifiIcon"/></svg></i><b>Wi-Fi</b><em id="ccNetwork"></em><svg viewBox="0 0 24 24"><use href="#rightIcon"/></svg></button>
+            <button class="item" data-open="focus"><i class="symbol purple"><svg viewBox="0 0 24 24"><use href="#focusIcon"/></svg></i><b>Focus</b><em id="ccFocus"></em><svg viewBox="0 0 24 24"><use href="#rightIcon"/></svg></button>
+            <button class="item" data-open="music"><i class="symbol green"><svg viewBox="0 0 24 24"><use href="#playIcon"/></svg></i><b>Now Playing</b><em id="ccSong"></em><svg viewBox="0 0 24 24"><use href="#rightIcon"/></svg></button>
+            <hr>
+            <button class="item switch" id="nightMode" aria-pressed="false"><i class="symbol"><svg viewBox="0 0 24 24"><use href="#moonIcon"/></svg></i><b>Night mode</b></button>
+            <button class="item switch" id="powerMode" aria-pressed="false"><i class="symbol gold"><svg viewBox="0 0 24 24"><use href="#powerIcon"/></svg></i><b>Low Power Mode</b></button>
+          </section>
+          <section class="menu" id="clockList" aria-label="Calendar and reminders" hidden>
+            <div id="week" role="group" aria-label="Week"></div>
+            <hr>
+            <h2>Reminders</h2>
+            <div id="tasks"></div>
+            <form class="item" id="newTask"><input id="task" aria-label="New reminder" placeholder="New reminder" maxlength="80" required><button class="action">Add</button></form>
+          </section>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -344,6 +525,7 @@
   const header = $('header')
   const buttons = [...document.querySelectorAll('nav button')]
   const drop = $('#drop')
+  const details = $('#details')
   const battery = $('#battery')
   let current, activeRow, pinned = false
   let closeTimer, hoverTimer, titleTimer, playbackTimer
@@ -352,7 +534,7 @@
     if (!current) return
     const rect = current.getBoundingClientRect()
     const width = drop.offsetWidth
-    const span = innerWidth <= 685 ? 1 : Number(current.dataset.span || 1)
+    const span = pinned || innerWidth <= 685 ? 1 : Number(current.dataset.span || 1)
     const half = width * span / 2
     const center = Math.max(half, Math.min(rect.left + rect.width / 2, innerWidth - half))
     header.style.setProperty('--shift', center - width / 2 + 'px')
@@ -361,7 +543,7 @@
 
   function displayRow(controls) {
     clearTimeout(titleTimer)
-    const panel = document.getElementById(current.getAttribute('aria-controls'))
+    const panel = document.getElementById(current.id + 'Panel')
     const next = controls ? panel.lastElementChild : panel.querySelector('.row')
     if (activeRow === next) return
     if (activeRow) activeRow.inert = true
@@ -377,6 +559,12 @@
     if (current) current.setAttribute('aria-expanded', 'false')
     current = button
     pinned = lock
+    header.classList.toggle('expanded',lock)
+    details.inert = !lock
+    if (lock) {
+      for (const menu of document.querySelectorAll('.menu')) menu.hidden = menu.id !== button.id + 'List'
+      details.firstElementChild.scrollTop = 0
+    }
     position()
     button.setAttribute('aria-expanded', 'true')
     drop.dataset.panel = button.id
@@ -395,11 +583,13 @@
     current.setAttribute('aria-expanded', 'false')
     activeRow.inert = true
     activeRow = null
-    header.classList.remove('open')
+    details.inert = true
+    header.classList.remove('open','expanded')
   }
 
   for (const button of buttons) {
     button.setAttribute('aria-expanded','false')
+    button.setAttribute('aria-controls', button.id + 'Panel ' + button.id + 'List')
     button.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' || event.buttons) return
       clearTimeout(hoverTimer)
@@ -416,6 +606,12 @@
       else if (!event.detail) activeRow.querySelector('button,input').focus()
     }
     button.onkeydown = event => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault()
+        show(button,true)
+        activeRow.querySelector('button,input').focus()
+        return
+      }
       const step = { ArrowRight:1, ArrowLeft:-1 }[event.key]
       if (!step) return
       const next = buttons[(buttons.indexOf(button) + step + buttons.length) % buttons.length]
@@ -435,8 +631,8 @@
   document.addEventListener('pointerdown', event => {
     if (!event.target.closest('nav button, #drop')) closePanel()
     else if (drop.contains(event.target)) {
-      pinned = true
-      displayRow(true)
+      if (event.target === find) show($('#search'),true)
+      else displayRow(true)
     }
   })
   document.addEventListener('keydown', event => {
@@ -444,6 +640,14 @@
       if (drop.contains(document.activeElement)) current.focus()
       closePanel()
     }
+  })
+  details.addEventListener('keydown',event => {
+    if (event.target.tagName !== 'BUTTON') return
+    const step = {ArrowDown:1, ArrowUp:-1}[event.key]
+    if (!step) return
+    const options = [...details.querySelectorAll('.menu:not([hidden]) button:enabled')]
+    event.preventDefault()
+    options[(options.indexOf(event.target) + step + options.length) % options.length].focus()
   })
   window.addEventListener('resize', position)
 
@@ -463,29 +667,98 @@
     return enabled
   }
 
+  // Keep quick actions and the expanded menus on the same state.
+  function choices(selector, options, icon, onPick) {
+    const list = $(selector)
+    options.forEach(([name, subtitle], index) => {
+      const button = document.createElement('button')
+      button.className = 'item choice'
+      button.innerHTML = icon(index) + '<b>' + name + '<small>' + subtitle + '</small></b>'
+      button.onclick = () => onPick(index)
+      list.append(button)
+    })
+    return selected => {
+      for (const [index, button] of [...list.children].entries()) {
+        button.setAttribute('aria-pressed', selected === index)
+      }
+    }
+  }
+
+  function badge(id, tone = '') {
+    return '<i class="symbol ' + tone + '"><svg aria-hidden="true" viewBox="0 0 ' + (id === 'wifiIcon' ? 28 : 24) + ' 24"><use href="#' + id + '"/></svg></i>'
+  }
+
+  let lowPower = false, pausedChrome = false
   function updateBattery() {
     const percent = $('#charge').valueAsNumber
     const charging = $('#plug').getAttribute('aria-pressed') === 'true'
-    const minutes = Math.round(charging ? (100 - percent) * 1.8 : percent * 2.76)
+    const drain = 1 - (lowPower ? .18 : 0) - (pausedChrome ? .12 : 0) + ($('#brightness').valueAsNumber - 100) / 500
+    const minutes = Math.round(charging ? (100 - percent) * 1.8 : percent * 2.76 / drain)
     const hours = Math.floor(minutes / 60)
     const estimate = (hours ? hours + ' hr ' : '') + minutes % 60 + ' min'
     const text = minutes ? estimate + (charging ? ' to full' : ' left') : 'Fully charged'
     $('output[for=charge]').value = percent + '%'
     $('#timeLeft').textContent = text
     $('#level').setAttribute('width', .29 * percent)
-    $('#level').setAttribute('fill', charging ? '#7ef4a9' : percent < 20 ? '#ff6559' : 'white')
+    $('#level').setAttribute('fill', charging ? '#7ef4a9' : percent < 20 ? '#ff6559' : lowPower ? '#ffcf61' : 'white')
     $('#bolt').setAttribute('visibility', charging ? 'visible' : 'hidden')
     for (const label of document.querySelectorAll('#batteryPanel .message strong')) label.textContent = text
+    for (const label of document.querySelectorAll('#batteryPanel .message span')) {
+      label.textContent = pausedChrome ? 'Chrome is paused' : 'Chrome is using significant energy'
+    }
     drop.style.setProperty('--tint', charging ? '61 238 157' : percent < 20 ? '255 68 36' : '255 159 42')
+    for (const id of ['#lowPower','#powerMode']) $(id).setAttribute('aria-pressed',lowPower)
+    $('#chromeStatus').textContent = pausedChrome ? 'Paused' : 'Background activity'
+    $('#chromePower').textContent = pausedChrome ? 'Resume' : 'Pause'
+    $('#energyStatus').textContent = (charging ? 'Power adapter' : 'Battery power') + ' · ' + (lowPower ? 'Low power' : 'Automatic') + ' · ' + text
   }
   $('#charge').oninput = updateBattery
   $('#plug').onclick = () => {
     toggle($('#plug'))
     updateBattery()
   }
+  $('#lowPower').onclick = $('#powerMode').onclick = () => {
+    lowPower = !lowPower
+    updateBattery()
+  }
+  $('#chromePower').onclick = () => {
+    pausedChrome = !pausedChrome
+    updateBattery()
+  }
+  $('#optimize').onclick = () => {
+    $('#brightness').value = 75
+    updateDisplay()
+  }
+
+  const tunnels = [['Studio','Amsterdam'],['Personal','Singapore'],['Travel','London']]
+  let tunnel = 0, connected = false
+  const markTunnel = choices('#tunnels',tunnels,() => badge('shieldIcon'), index => {
+    connected = index !== tunnel || !connected
+    tunnel = index
+    updateVPN()
+  })
+  function updateVPN() {
+    const [name, city] = tunnels[tunnel]
+    markTunnel(connected ? tunnel : -1)
+    $('#vpnName').textContent = name
+    $('#vpnInfo').textContent = connected ? name + ' · ' + city : 'Disconnected'
+    $('#vpnPower').textContent = connected ? 'Disconnect' : 'Connect'
+    $('#vpn svg').classList.toggle('off',!connected)
+    $('#vpnDetail').textContent = connected ? 'Connected via ' + city : 'Select a profile to connect.'
+  }
+  $('#vpnPower').onclick = () => {
+    connected = !connected
+    updateVPN()
+  }
 
   const networks = [['Home 5G',340,48,8], ['Studio',680,94,5], ['Hotspot',92,17,32]]
   let network = 0
+  const markNetwork = choices('#networks',networks.map(([name, down, up]) =>
+    [name, down + ' Mbps down · ' + up + ' up']), () => badge('wifiIcon'), index => {
+    network = index
+    $('#wifi').setAttribute('aria-pressed','true')
+    updateNetwork()
+  })
   function updateNetwork() {
     const [name, down, up, ping] = networks[network]
     const on = $('#wifi').getAttribute('aria-pressed') === 'true'
@@ -494,6 +767,9 @@
     $('#ssid').textContent = $('#connection').textContent = on ? name : 'Wi-Fi off'
     $('#signal').textContent = on ? down + ' Mbps · ' + ping + ' ms' : 'Offline'
     $('#speed').textContent = on ? down + ' Mbps down · ' + up + ' up · ' + ping + ' ms' : 'No connection'
+    $('#ccNetwork').textContent = on ? name : 'Off'
+    markNetwork(on ? network : -1)
+    $('#networkNote').textContent = on ? 'Connected to ' + name + ' · ' + ping + ' ms latency' : 'Select a network to turn Wi-Fi on.'
     for (const id of ['#offline','#strike']) $(id).setAttribute('visibility', on ? 'hidden' : 'visible')
     repeatLine('#networkPanel')
   }
@@ -506,8 +782,66 @@
     updateNetwork()
   }
 
+  const profiles = [
+    { name:'Alex', type:'Admin', brightness:100, night:false, mode:1 },
+    { name:'Taylor', type:'Standard', brightness:80, night:true, mode:2 },
+    { name:'Guest', type:'Guest user', brightness:90, night:false, mode:-1 }
+  ]
+  let profile = profiles[0], expirationTimer
+  const modes = [['Do Not Disturb','Silence all notifications'],['Personal','Allow friends and family'],['Work','Allow work contacts'],['Sleep','Silence until you wake']]
+  const markMode = choices('#modes',modes,index => badge(['moonIcon','focusIcon','workIcon','sleepIcon'][index], 'purple'), mode => {
+    profile.mode = mode === profile.mode ? -1 : mode
+    profile.until = 0
+    updateFocus()
+  })
+  function updateFocus() {
+    clearTimeout(expirationTimer)
+    if (profile.until && profile.until <= Date.now()) {
+      profile.mode = -1
+      profile.until = 0
+    }
+    const active = profile.mode !== -1
+    const name = active ? modes[profile.mode][0] : 'Off'
+    markMode(profile.mode)
+    $('#focusInfo').textContent = $('#ccFocus').textContent = name
+    $('#focusName').textContent = active ? name : 'Focus'
+    $('#focusPower').textContent = active ? 'Turn off' : 'Turn on'
+    $('#focus').style.opacity = active ? 1 : .62
+    $('#timed').setAttribute('aria-pressed',!!profile.until)
+    $('#until').textContent = profile.until ? 'Until ' + new Date(profile.until).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : ''
+    if (profile.until) expirationTimer = setTimeout(updateFocus,profile.until - Date.now())
+  }
+  $('#timed').onclick = () => {
+    if (profile.mode === -1) profile.mode = 0
+    profile.until = profile.until ? 0 : Date.now() + 3600000
+    updateFocus()
+  }
+  $('#focusPower').onclick = () => $('#modes').children[Math.max(profile.mode,0)].click()
+  const markUser = choices('#profiles',profiles.map(user => [user.name,user.type]),index =>
+    '<i class="symbol ' + ['purple','green','gold'][index] + '">' + profiles[index].name[0] + '</i>', switchUser)
+  function switchUser(index) {
+    profile = profiles[index]
+    markUser(index)
+    $('#userName').textContent = $('#profileName').textContent = profile.name
+    $('#brightness').value = profile.brightness
+    $('#night').setAttribute('aria-pressed', profile.night)
+    updateDisplay()
+    updateFocus()
+  }
+  $('#switchUser').onclick = () => switchUser((profiles.indexOf(profile) + 1) % profiles.length)
+
   const tracks = [['Slow Sunday','Ama Wells',141], ['Sunset','The xx',218], ['Afterglow','Nora Lane',185]]
   let track = 0, remaining = tracks[0][2], started = performance.now()
+  const transport = $('#transport')
+  function stamp(seconds) {
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0')
+  }
+  const markTrack = choices('#queue',tracks, index =>
+    '<i class="album" style="filter:hue-rotate(' + index * 100 + 'deg)"></i>', index => {
+    if (index === track) return $('#play').click()
+    selectTrack(index - track)
+    if (started === null) $('#play').click()
+  })
   function secondsLeft() {
     if (started === null) return remaining
     const duration = tracks[track][2]
@@ -516,19 +850,30 @@
   }
   function updatePlayback() {
     clearTimeout(playbackTimer)
-    if (activeRow !== $('#transport')) return
+    if (activeRow !== transport) return
     const seconds = Math.ceil(secondsLeft())
-    $('#remaining').value = '−' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0')
+    $('#remaining').value = '−' + stamp(seconds)
+    const elapsed = tracks[track][2] - seconds
+    $('#seek').value = elapsed
+    $('#elapsed').textContent = stamp(elapsed)
     if (started !== null) playbackTimer = setTimeout(updatePlayback, 1000)
+  }
+  $('#seek').oninput = event => {
+    remaining = tracks[track][2] - event.target.valueAsNumber
+    if (started !== null) started = performance.now()
+    updatePlayback()
   }
   function selectTrack(step) {
     track = (track + step + tracks.length) % tracks.length
     const [name, artist, duration] = tracks[track]
     remaining = duration
     if (started !== null) started = performance.now()
-    $('#song').textContent = name
+    $('#song').textContent = $('#ccSong').textContent = name
     $('#artist').textContent = '– ' + artist
     $('#musicPanel').style.setProperty('--hue', track * 100 + 'deg')
+    $('#duration').textContent = stamp(duration)
+    $('#seek').max = duration - 1
+    markTrack(track)
     repeatLine('#musicPanel')
     updatePlayback()
   }
@@ -542,67 +887,172 @@
     updatePlayback()
   }
 
-  let match = battery
-  $('#find').oninput = event => {
-    const term = event.target.value.trim().toLowerCase().replaceAll('-','')
-    match = term ? buttons.find(button => {
-      const names = button.id + ' ' + button.getAttribute('aria-label').toLowerCase().replaceAll('-','')
-      return button.id !== 'search' && names.includes(term)
-    }) : battery
-    $('#result').textContent = match ? match.getAttribute('aria-label') + ' ↵' : 'No match'
-    $('#result').disabled = !match
+  function openMenu(button) {
+    show(button,true)
+    if (button.id === 'search') $('#find').focus()
+    else button.focus({preventScroll:true})
   }
-  $('#result').onclick = () => {
-    match.focus()
-    show(match, true)
+  for (const link of document.querySelectorAll('[data-open]')) {
+    link.onclick = () => openMenu(document.getElementById(link.dataset.open))
   }
-  $('#find').onkeydown = event => {
-    if (event.key !== 'Enter') return
+
+  const commands = buttons.filter(button => button.id !== 'search')
+    .map(button => [button.getAttribute('aria-label'), button.id])
+  commands.push(
+    ['Toggle Low Power Mode', 'battery', 'lowPower'],
+    ['Play or pause', 'music', 'play'],
+    ['Toggle night mode', 'controls', 'night'],
+    ['Toggle Wi-Fi', 'network', 'wifi']
+  )
+  const find = $('#find')
+  const results = $('#results')
+  let matches = [], selected = 0
+  function highlight(index) {
+    selected = index
+    for (const [i, result] of [...results.children].entries()) result.classList.toggle('selected', i === index)
+    $('#result').disabled = !matches.length
+    $('#result').textContent = matches.length ? 'Open ↵' : 'No match'
+  }
+  function run(index) {
+    if (!matches[index]) return
+    const [, id, action] = matches[index]
+    if (action) document.getElementById(action).click()
+    openMenu(document.getElementById(id))
+    find.value = ''
+    filter()
+  }
+  function filter() {
+    const normal = value => value.toLowerCase().replaceAll('-','')
+    const term = normal(find.value.trim())
+    const aliases = {controls:'display brightness',clock:'calendar reminders',music:'now playing'}
+    matches = commands.filter(([name, id]) => normal([name,id,aliases[id]].join(' ')).includes(term))
+    $('#resultHeading').textContent = !matches.length ? 'No matching menus or actions' : term ? 'Results' : 'Menus and actions'
+    results.replaceChildren()
+    matches.forEach(([name, id], index) => {
+      const button = document.createElement('button')
+      button.className = 'item'
+      const icon = document.querySelector('#' + id + ' svg')?.cloneNode(true)
+      if (icon) {
+        for (const node of icon.querySelectorAll('[id]')) node.removeAttribute('id')
+        button.append(icon)
+      }
+      button.append(name)
+      button.onclick = () => run(index)
+      results.append(button)
+    })
+    highlight(0)
+  }
+  find.oninput = () => {
+    if (!pinned) show($('#search'),true)
+    filter()
+  }
+  $('#result').onclick = () => run(selected)
+  find.onkeydown = event => {
+    if (event.key === 'Enter') {
+      event.preventDefault()
+      run(selected)
+      return
+    }
+    const step = {ArrowUp:-1, ArrowDown:1}[event.key]
+    if (!step || !matches.length) return
     event.preventDefault()
-    $('#result').click()
+    highlight((selected + step + matches.length) % matches.length)
+    results.children[selected].scrollIntoView({block:'nearest'})
   }
 
   function updateDisplay() {
-    const value = $('#brightness').valueAsNumber
+    const value = profile.brightness = $('#brightness').valueAsNumber
+    profile.night = $('#night').getAttribute('aria-pressed') === 'true'
     $('#sky').style.setProperty('--light', value / 100)
+    $('#sky').classList.toggle('night',profile.night)
+    $('#nightMode').setAttribute('aria-pressed',profile.night)
     $('output[for=brightness]').value = value + '%'
     $('#light').textContent = 'Display ' + value + '%'
-    $('#appearance').textContent = $('#sky').classList.contains('night') ? 'Night mode' : 'Light mode'
+    $('#appearance').textContent = profile.night ? 'Night mode' : 'Light mode'
+    $('#displayStatus').textContent = value + '%'
+    $('#optimize').disabled = value <= 75
+    $('#optimize em').textContent = value <= 75 ? 'Optimized' : 'Reduce'
+    updateBattery()
   }
   $('#brightness').oninput = updateDisplay
-  $('#night').onclick = () => {
-    $('#sky').classList.toggle('night', toggle($('#night')))
+  $('#night').onclick = $('#nightMode').onclick = () => {
+    toggle($('#night'))
     updateDisplay()
   }
 
   let dayOffset = 0
+  const reminders = new Map([[new Date().toDateString(),[{name:'Review the design',done:false}]]])
+  function showReminders(key) {
+    const tasks = reminders.get(key) || []
+    $('#tasks').replaceChildren()
+    for (const task of tasks) {
+      const row = document.createElement('div')
+      row.className = 'item'
+      row.innerHTML = '<label><input type="checkbox"><span></span></label><button aria-label="Delete reminder">×</button>'
+      row.querySelector('span').textContent = task.name
+      const check = row.querySelector('input')
+      check.checked = task.done
+      check.onchange = () => { task.done = check.checked }
+      row.querySelector('button').onclick = () => {
+        tasks.splice(tasks.indexOf(task),1)
+        row.remove()
+      }
+      $('#tasks').append(row)
+    }
+    $('#newTask').onsubmit = event => {
+      event.preventDefault()
+      const name = $('#task').value.trim()
+      if (!name) return
+      tasks.push({name,done:false})
+      reminders.set(key,tasks)
+      $('#task').value = ''
+      showReminders(key)
+      $('#task').focus()
+    }
+  }
   function calendar(step) {
     dayOffset = step ? dayOffset + step : 0
     const today = new Date()
     const date = new Date(today.getFullYear(),today.getMonth(),today.getDate() + dayOffset)
     $('#day').textContent = date.toLocaleDateString('en-GB',{weekday:'long'})
     $('#month').textContent = date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+    $('#week').replaceChildren()
+    const weekday = (date.getDay() + 6) % 7
+    for (let i = 0; i < 7; i++) {
+      const target = new Date(date)
+      target.setDate(date.getDate() + i - weekday)
+      const button = document.createElement('button')
+      button.setAttribute('aria-label',target.toDateString())
+      button.setAttribute('aria-pressed',i === weekday)
+      button.innerHTML = '<small>' + 'MTWTFSS'[i] + '</small>' + target.getDate()
+      button.onclick = () => {
+        if (i !== weekday) calendar(i - weekday)
+      }
+      $('#week').append(button)
+    }
+    showReminders(date.toDateString())
   }
   $('#back').onclick = () => calendar(-1)
   $('#forward').onclick = () => calendar(1)
   $('#today').onclick = () => calendar(0)
   function time() {
     const now = new Date()
-    const format = options => now.toLocaleString('en-GB', options)
-    const stamp = format({hour:'2-digit',minute:'2-digit'})
-    $('#clock .short').textContent = stamp
-    $('#clock .long').textContent = format({weekday:'short',day:'numeric',month:'short'}).replace(',','') + '  ' + stamp
+    const format = options => now.toLocaleString('en-US', options)
+    const stamp = format({hour:'numeric',minute:'2-digit'})
+    $('#clock .short').textContent = stamp.split(/\s/)[0]
+    $('#clock .long').textContent = format({weekday:'short'}) + ' ' + now.getDate() + ' ' + format({month:'short'}) + '  ' + stamp
     $('#weekday').textContent = format({weekday:'long'})
     $('#date').textContent = format({month:'short',day:'numeric',year:'numeric'})
-    if (!dayOffset) calendar(0)
+    if (!dayOffset && $('#month').textContent !== now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})) calendar(0)
     setTimeout(time, 60000 - Date.now() % 60000)
   }
   time()
   repeatLine('#batteryPanel')
-  updateBattery()
   selectTrack(0)
   updateNetwork()
-  updateDisplay()
+  updateVPN()
+  switchUser(0)
+  filter()
   show(battery)
 </script>
 </body>
