@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu bar · Interactive preview</title>
+<style>
+  * { box-sizing:border-box }
+  :root {
+    color-scheme:dark;
+    font:clamp(13px, 1.905vw, 38px)/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    color:#fff;
+    --ease:cubic-bezier(.22,.78,.18,1);
+  }
+  body { margin:0; background:#bcc9eb; user-select:none }
+  button, input { font:inherit; color:inherit; border:none; padding:0; background:none; outline-offset:3px }
+  button { display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent }
+  svg { display:block; width:1.4rem; height:1.4rem; flex:none }
+  [hidden] { display:none !important }
+
+  #sky {
+    position:fixed; inset:0; min-height:62vw; pointer-events:none;
+    background:
+      radial-gradient(ellipse 52% 63% at 95% 28%,#fff2eb 0%,#ffe9e4a3 23%,transparent 58%),
+      radial-gradient(ellipse 63% 72% at 10% 24%,#ced4f4 0%,transparent 68%),
+      linear-gradient(166deg,#b2bfdf 5%,#f7e9f0 48%,#fbc9c1 78%);
+    filter:brightness(var(--light,1));
+  }
+  #sky svg { position:absolute; width:100%; height:100% }
+  #sky::after {
+    content:""; position:absolute; inset:0; opacity:.045;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  }
+  header {
+    position:relative; padding-top:.22rem; background:#0b0b0f;
+    --shift:0px; --span:1; --travel:.42s cubic-bezier(.19,.83,.27,1);
+  }
+  nav {
+    position:relative; display:grid; height:3.52rem; grid-template-columns:repeat(5,4rem) 12.75rem;
+    justify-content:end; overflow:clip; background:linear-gradient(90deg,#acbcdc,#aab4d1 52%,#b9cae7);
+  }
+  nav::before, #drop {
+    position:absolute; left:0; width:min(40rem,100%); height:100%;
+    transform:translate3d(var(--shift),0,0);
+  }
+  nav::before {
+    content:""; opacity:0; background:linear-gradient(90deg,transparent,#26212a 21%,#251f27 79%,transparent);
+    transform:translate3d(var(--shift),0,0) scaleX(1.34); transition:opacity .26s ease; pointer-events:none;
+  }
+  header.open nav::before { opacity:1 }
+  header.travel nav::before { transition:transform var(--travel),opacity .26s ease }
+  header.travel #drop { transition:transform var(--travel), visibility 0s .34s }
+  header.travel.open #drop { transition:transform var(--travel) }
+  nav button { position:relative; border-radius:.5rem; margin:.24rem .1rem; text-shadow:0 .03rem .14rem #0003 }
+  nav button:active svg { transform:scale(.88) }
+  nav svg { filter:drop-shadow(0 .03rem .07rem #0004); transition:transform .23s var(--ease) }
+  #battery svg { width:2.25rem }
+  #network svg { width:1.74rem }
+  #clock { font-size:1.416rem; font-weight:400; letter-spacing:-.02em; white-space:pre; font-variant-numeric:tabular-nums }
+  #clock .short { display:none }
+
+  #track { position:absolute; top:calc(100% - .03rem); width:100%; height:4.5rem; overflow:clip; pointer-events:none }
+  #drop {
+    --tint:255 159 42; --left:rgb(var(--tint)); --right:rgb(var(--tint));
+    height:4.04rem; visibility:hidden; transition:visibility 0s .34s; clip-path:url(#curve);
+  }
+  #drop[data-panel=music] { --left:#8640ed; --right:#31aa62 }
+  #drop[data-panel=network] { --left:#2c64f4; --right:#26b4d4 }
+  #drop[data-panel=search] { --left:#9062fd; --right:#5886fa }
+  #drop[data-panel=controls] { --left:#3fa1eb; --right:#7956f4 }
+  #drop[data-panel=clock] { --left:#eb4c61; --right:#da78b4 }
+  .open #drop { visibility:visible; pointer-events:auto; transition:none }
+  .glass {
+    position:absolute; inset:0; clip-path:url(#curve); background:#24212af5;
+    transform-origin:50% 0; transform:scale(.65,0); transition:transform .32s cubic-bezier(.5,0,.32,1), background-color .35s ease;
+  }
+  .open .glass {
+    transform:scale(var(--span),1);
+    transition:transform .49s cubic-bezier(.21,1.16,.32,1), background-color .35s ease;
+  }
+  .glass::before, .glass::after {
+    content:""; position:absolute; inset:0; transition:color .38s ease, opacity .35s ease;
+    background:linear-gradient(currentColor,currentColor) top center / 100% .12rem no-repeat,
+      linear-gradient(to bottom,currentColor,transparent 110%);
+    mask-image:radial-gradient(ellipse 47% 140% at 31% 0%,black,transparent 95%);
+    color:var(--left); opacity:.46;
+  }
+  .glass::after { color:var(--right); transform:scaleX(-1) }
+  #drop[data-panel=battery] .glass { background:#301e20f2 }
+  #drop[data-panel=battery] .glass::before, #drop[data-panel=battery] .glass::after { opacity:.68 }
+  .row {
+    position:absolute; inset:0; width:min(21.9rem,63%); margin:auto; display:flex; align-items:center;
+    justify-content:center; gap:.6rem; font-size:1.31rem; white-space:nowrap;
+    text-shadow:0 1px 3px #17112229; transform:translate3d(0,0,0); opacity:1;
+    transition:transform .43s var(--ease) .06s, opacity .24s ease .07s;
+  }
+  .row[inert] {
+    transform:translate3d(-1.9rem,0,0); opacity:0; visibility:hidden;
+    transition:opacity .13s ease, visibility 0s .14s, transform 0s .15s;
+  }
+  .row strong { font-weight:620 }
+  .row span { color:#fffb }
+  .ticker { flex:1; min-width:0; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 9% 81%,transparent) }
+  .line { display:flex; width:max-content; animation:scroll 13s linear infinite }
+  .row[inert] .line { animation-play-state:paused }
+  .message { display:flex; min-width:min(21.9rem,63vw); gap:.8rem; align-items:center; padding-inline:2.1rem 1rem }
+  @keyframes scroll {
+    0%,10% { transform:translate3d(-50%,0,0) }
+    100% { transform:translate3d(0,0,0) }
+  }
+  .pair { display:grid; gap:.05rem; font-size:1.02rem; line-height:1.25; font-variant-numeric:tabular-nums }
+  .pair span { font-size:.83rem }
+  .row button {
+    flex:none; height:2.32rem; min-width:2.32rem; border-radius:1.5rem; font-size:1rem;
+    background:#ffffff1a; box-shadow:inset 0 0 0 1px #ffffff1f;
+    transition:transform .2s var(--ease), background-color .2s ease, color .2s ease;
+  }
+  .row button:hover { background:#ffffff32 }
+  .row button:active { transform:scale(.9) }
+  .row button:disabled { opacity:.48; cursor:default }
+  .row button svg { width:1.22rem; height:1.22rem }
+  .row button[aria-pressed=true]:not(#play) { background:#fff; color:#28304a }
+  .row button.label { padding-inline:.77rem }
+  input[type=range] { min-width:0; width:8.2rem; accent-color:white; cursor:pointer; margin:0; height:2.2rem }
+  input[type=range]::-moz-range-thumb { background:white; border:0; box-shadow:0 .05rem .15rem #0004; width:.83rem; height:.83rem }
+  input[type=range]::-moz-range-track { height:.24rem; border-radius:1rem; background:#ffffff42 }
+  input[type=range]::-moz-range-progress { height:.24rem; border-radius:1rem; background:white }
+  .cover {
+    position:absolute; inset-block:0; left:calc(50% - min(8.2rem,31%)); margin:auto;
+    width:2.04rem; height:2.04rem; border-radius:.45rem;
+    background:radial-gradient(ellipse at 70% 12%,#ffc474,transparent 36%),conic-gradient(from 110deg,#0f3446,#081426,#269786,#10444e);
+    box-shadow:inset 0 0 0 1px #fff1,0 .1rem .4rem #0002; filter:hue-rotate(var(--hue,0deg));
+    opacity:0; transform:scale(.84); transition:opacity .14s, transform .32s var(--ease), filter .36s;
+  }
+  .open #drop[data-panel=music] .cover { opacity:1; transform:none; transition-delay:.08s }
+  #musicPanel .row { width:min(16.4rem,62%); padding-left:2.42rem }
+  #musicPanel .message { min-width:14rem; padding-left:1.35rem }
+  #transport { gap:.13rem; justify-content:flex-start }
+  #transport button { box-shadow:none; background:none; color:#fffa; min-width:2.73rem }
+  #transport button:hover { color:white; background:#ffffff14 }
+  #transport #play { color:#56e884 }
+  #transport button svg { width:1.64rem; height:1.64rem }
+  #remaining { margin-left:auto; font-weight:550; font-variant-numeric:tabular-nums; font-size:1.16rem }
+  #find { min-width:0; width:11rem; font-size:1.12rem; border-bottom:1px solid #ffffff52 }
+  #find::placeholder { color:#fffc }
+  #result { font-size:.93rem }
+  #clockPanel .pair { min-width:7rem; text-align:center }
+  #sky { transition:filter .24s var(--ease) }
+  #sky.night { filter:brightness(calc(.53 * var(--light,1))) saturate(1.45) hue-rotate(20deg) }
+
+  @media (max-width:685px) {
+    nav { grid-template-columns:repeat(5,minmax(0,1fr)) auto; padding:0 .6rem; height:3.72rem }
+    #clock { font-size:1.21rem; padding-inline:.54rem }
+    #clock .long { display:none }
+    #clock .short { display:inline }
+    .row { width:66%; gap:.4rem; font-size:clamp(14px,3.6vw,17px) }
+    .row button { min-width:2.56rem; height:2.56rem }
+    .row button.label { padding-inline:.53rem }
+    #transport button { min-width:2.5rem }
+    .pair { font-size:.98rem }
+    .pair span { font-size:.8rem }
+    #charge { width:26vw }
+    #result { font-size:.86rem }
+    #clockPanel .pair { min-width:6rem }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { transition:none !important; animation:none !important }
+    .ticker { mask-image:none }
+    .line { width:100% }
+    .message { min-width:0; max-width:100%; margin:auto; gap:.5rem; padding:0; font-size:.95rem }
+    .message span { text-overflow:ellipsis; overflow:hidden }
+    .message + .message { display:none }
+  }
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="1" y2=".45">
+        <stop stop-color="#f8eff4"/><stop offset=".56" stop-color="#ffe9e3"/><stop offset=".86" stop-color="#ffb598"/><stop offset="1" stop-color="#ff997a"/>
+      </linearGradient>
+      <linearGradient id="ridge" x1=".14" y1=".72" x2=".37" y2=".1">
+        <stop stop-color="#7383cc"/><stop offset=".64" stop-color="#c2baea"/><stop offset=".91" stop-color="#f8e4ef"/><stop offset="1" stop-color="#fff6f1"/>
+      </linearGradient>
+      <linearGradient id="dusk" x1=".25" y1=".05" x2=".8" y2=".8">
+        <stop stop-color="#aebce9"/><stop offset=".36" stop-color="#8287cf"/><stop offset=".61" stop-color="#aca2df"/><stop offset=".87" stop-color="#ffbab5"/><stop offset="1" stop-color="#ffe6d5"/>
+      </linearGradient>
+      <linearGradient id="fold" x1=".26" y1="0" x2=".44" y2=".94">
+        <stop stop-color="#e7ebff"/><stop offset=".22" stop-color="#aaa9e2"/><stop offset=".41" stop-color="#6464be"/><stop offset="1" stop-color="#263984"/>
+      </linearGradient>
+      <linearGradient id="blue" x1=".45" y1="0" x2=".61" y2=".93">
+        <stop stop-color="#b7caf7"/><stop offset=".37" stop-color="#747fe0"/><stop offset="1" stop-color="#38369d"/>
+      </linearGradient>
+      <clipPath id="curve" clipPathUnits="objectBoundingBox">
+        <path d="M0 0 H1 C.889 0 .894 1 .781 1 H.219 C.106 1 .111 0 0 0Z"/>
+      </clipPath>
+    </defs>
+    <path fill="url(#sun)" d="M0 763 C513 554 697 805 1176 505 Q1350 397 1440 374 V900 H0Z"/>
+    <path fill="url(#ridge)" d="M0 549 C403 662 827 260 1108 521 S1360 656 1440 656 V900 H0Z"/>
+    <path fill="url(#dusk)" d="M0 303 C257 357 387 641 784 646 C1138 649 1246 442 1440 433 V900 H0Z"/>
+    <path fill="url(#fold)" d="M0 461 C347 460 480 903 1038 703 C1189 649 1326 551 1440 525 V900 H0Z"/>
+    <path fill="url(#blue)" d="M0 677 C509 577 772 880 1196 824 C1291 811 1364 762 1440 765 V900 H0Z"/>
+  </svg>
+</div>
+<header>
+  <nav aria-label="Menu bar preview">
+    <button id="music" aria-label="Music" aria-controls="musicPanel" data-span=".98">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M11 4.5q0-1.3 1.36-1.6L18 1.68q.98-.22.98.85v3.3q0 1-.93 1.17L13 8.05v9.56c0 5.73-7.34 5.56-7.34 1.78 0-2.38 1.91-3.27 4.64-3.68.53-.09.7-.26.7-.78z"/>
+      </svg>
+    </button>
+    <button id="battery" aria-label="Battery" aria-controls="batteryPanel" data-span="1">
+      <svg viewBox="0 0 36 22" aria-hidden="true">
+        <defs><clipPath id="cell"><rect x="2" y="4" width="28.8" height="14" rx="4.2"/></clipPath></defs>
+        <rect x="1.7" y="3.7" width="29.5" height="14.6" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path fill="currentColor" d="M33.55 8c2.57 1.55 2.57 4.45 0 6z" opacity=".8"/>
+        <rect id="level" x="1.8" y="4" width="21.6" height="14" rx=".85" fill="currentColor" clip-path="url(#cell)"/>
+        <path id="bolt" d="m19 4-6 8h4l-1.6 6 6.7-8h-4.25z" stroke="#29222c" stroke-width="1.15" fill="#29222c" visibility="hidden"/>
+      </svg>
+    </button>
+    <button id="network" aria-label="Wi-Fi" aria-controls="networkPanel" data-span=".96">
+      <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
+        <path d="M.7 7a19.7 19.7 0 0 1 26.6 0l-2.18 2.36a16.45 16.45 0 0 0-22.24 0zm4.12 4.42a13.5 13.5 0 0 1 18.36 0l-2.24 2.42a10.23 10.23 0 0 0-13.88 0zm4.25 4.57a7.25 7.25 0 0 1 9.86 0l-4.42 4.76q-.51.5-1.02 0z"/>
+        <path id="offline" visibility="hidden" d="M4 2 24 22" stroke="#29222c" stroke-width="4"/>
+        <path id="strike" visibility="hidden" d="M4 2 24 22" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="search" aria-label="Search" aria-controls="searchPanel" data-span=".88">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10.1" cy="10" r="7.8"/><path d="m15.8 15.5 6 6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="controls" aria-label="Display" aria-controls="controlsPanel" data-span=".83">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="1.7" y="2" width="20.6" height="8.3" rx="4.15" fill="none" stroke="currentColor" stroke-width="1.68"/>
+        <circle cx="6.1" cy="6.15" r="2.77"/>
+        <path fill-rule="evenodd" d="M5.9 13.1h12.2a4.85 4.85 0 0 1 0 9.7H5.9a4.85 4.85 0 0 1 0-9.7zm12.15 1.74a3.11 3.11 0 1 0 0 6.22 3.11 3.11 0 0 0 0-6.22"/>
+      </svg>
+    </button>
+    <button id="clock" aria-label="Date and time" aria-controls="clockPanel" data-span=".78">
+      <span class="long"></span><span class="short"></span>
+    </button>
+  </nav>
+
+  <div id="track">
+    <div id="drop">
+      <div class="glass" aria-hidden="true"></div>
+      <section id="batteryPanel" aria-label="Estimated battery life">
+        <div class="row" inert>
+          <div class="ticker"><div class="line"><div class="message">
+            <strong id="estimate"></strong>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7.2" fill="white"/>
+              <path fill="#ea4335" d="M5.18 9.75a12.5 12.5 0 0 1 21.64 0H16v12.5H12.4Z"/>
+              <path fill="#fbbc04" d="M16 9.75h10.82A12.5 12.5 0 0 1 16 28.5l5.42-9.38z"/>
+              <path fill="#34a853" d="M16 28.5A12.5 12.5 0 0 1 5.18 9.75l5.41 9.38h10.83z"/>
+              <circle cx="16" cy="16" r="5.75" fill="#4285f4" stroke="white" stroke-width="1.15"/>
+            </svg>
+            <span>Chrome is using significant energy</span>
+          </div></div></div>
+        </div>
+        <div class="row" inert>
+          <div class="pair"><output for="charge">74%</output><span id="timeLeft"></span></div>
+          <input id="charge" type="range" min="1" max="100" value="74" aria-label="Simulated battery level">
+          <button id="plug" aria-label="Simulate charging" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 1 4 14h7l-1.5 9L20 9.5h-7z"/></svg>
+          </button>
+        </div>
+      </section>
+      <section id="musicPanel" aria-label="Playback preview">
+        <i class="cover" aria-hidden="true"></i>
+        <div class="row" inert>
+          <div class="ticker"><div class="line"><div class="message">
+            <strong id="song"></strong><span id="artist"></span>
+          </div></div></div>
+        </div>
+        <div class="row" id="transport" inert>
+          <button id="prev" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h2v14H3zm4 7 13-7v14z"/></svg>
+          </button>
+          <button id="play" aria-label="Simulate playback" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h5v14H5zm9 0h5v14h-5z"/></svg>
+          </button>
+          <button id="next" aria-label="Next track">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 5h2v14h-2zm-2 7L4 5v14z"/></svg>
+          </button>
+          <output id="remaining" aria-live="off"></output>
+        </div>
+      </section>
+      <section id="networkPanel" aria-label="Network preview">
+        <div class="row" inert>
+          <div class="ticker"><div class="line"><div class="message">
+            <strong id="ssid"></strong><span id="speed"></span>
+          </div></div></div>
+        </div>
+        <div class="row" inert>
+          <div class="pair"><strong id="connection"></strong><span id="signal"></span></div>
+          <button id="switchNetwork" aria-label="Switch network">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
+          </button>
+          <button class="label" id="wifi" aria-pressed="true" aria-label="Simulate Wi-Fi">On</button>
+        </div>
+      </section>
+      <section id="searchPanel" aria-label="Search menu items">
+        <div class="row" inert><strong>Spotlight</strong><span>Search this menu</span></div>
+        <div class="row" inert>
+          <input id="find" type="search" placeholder="Find a menu item" aria-label="Find a menu item" autocomplete="off">
+          <button id="result" class="label">Battery ↵</button>
+        </div>
+      </section>
+      <section id="controlsPanel" aria-label="Display settings">
+        <div class="row" inert><strong id="light"></strong><span id="appearance"></span></div>
+        <div class="row" inert>
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5.25"/>
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M5.7 18.3l-1.5 1.5"/>
+          </svg>
+          <input id="brightness" type="range" min="30" max="110" value="100" aria-label="Wallpaper brightness">
+          <output for="brightness" style="font-size:1rem;width:2.7rem"></output>
+          <button id="night" aria-label="Night mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.8 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 10.8 11Z"/></svg>
+          </button>
+        </div>
+      </section>
+      <section id="clockPanel" aria-label="Calendar">
+        <div class="row" inert><strong id="weekday"></strong><span id="date"></span></div>
+        <div class="row" inert>
+          <button id="back" aria-label="Previous day">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <div class="pair"><strong id="day"></strong><span id="month"></span></div>
+          <button id="forward" aria-label="Next day">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <button class="label" id="today">Today</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</header>
+<script>
+  const $ = selector => document.querySelector(selector)
+  const header = $('header')
+  const buttons = [...document.querySelectorAll('nav button')]
+  const drop = $('#drop')
+  const battery = $('#battery')
+  let current, activeRow, pinned = false
+  let closeTimer, hoverTimer, titleTimer, playbackTimer
+
+  function position() {
+    if (!current) return
+    const rect = current.getBoundingClientRect()
+    const width = drop.offsetWidth
+    const span = innerWidth <= 685 ? 1 : Number(current.dataset.span || 1)
+    const half = width * span / 2
+    const center = Math.max(half, Math.min(rect.left + rect.width / 2, innerWidth - half))
+    header.style.setProperty('--shift', center - width / 2 + 'px')
+    header.style.setProperty('--span', span)
+  }
+
+  function displayRow(controls) {
+    clearTimeout(titleTimer)
+    const panel = document.getElementById(current.getAttribute('aria-controls'))
+    const next = controls ? panel.lastElementChild : panel.querySelector('.row')
+    if (activeRow === next) return
+    if (activeRow) activeRow.inert = true
+    activeRow = next
+    activeRow.inert = false
+    updatePlayback()
+  }
+
+  function show(button, lock = false) {
+    clearTimeout(closeTimer)
+    clearTimeout(hoverTimer)
+    header.classList.toggle('travel', !!activeRow)
+    if (current) current.setAttribute('aria-expanded', 'false')
+    current = button
+    pinned = lock
+    position()
+    button.setAttribute('aria-expanded', 'true')
+    drop.dataset.panel = button.id
+    header.classList.add('open')
+    displayRow(lock || button.id === 'music')
+    if (!lock && button.id === 'music') titleTimer = setTimeout(() => displayRow(false), 1800)
+  }
+
+  function closePanel() {
+    clearTimeout(closeTimer)
+    clearTimeout(hoverTimer)
+    clearTimeout(titleTimer)
+    clearTimeout(playbackTimer)
+    pinned = false
+    if (!activeRow) return
+    current.setAttribute('aria-expanded', 'false')
+    activeRow.inert = true
+    activeRow = null
+    header.classList.remove('open')
+  }
+
+  for (const button of buttons) {
+    button.setAttribute('aria-expanded','false')
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || event.buttons) return
+      clearTimeout(hoverTimer)
+      clearTimeout(closeTimer)
+      if (pinned && current === button) return
+      // Ignore the icons crossed in a quick sweep.
+      hoverTimer = setTimeout(() => show(button), activeRow ? 45 : 0)
+    })
+    button.addEventListener('pointerleave', () => clearTimeout(hoverTimer))
+    button.onclick = event => {
+      if (pinned && current === button) return closePanel()
+      show(button, true)
+      if (button.id === 'search') $('#find').focus()
+      else if (!event.detail) activeRow.querySelector('button,input').focus()
+    }
+    button.onkeydown = event => {
+      const step = { ArrowRight:1, ArrowLeft:-1 }[event.key]
+      if (!step) return
+      const next = buttons[(buttons.indexOf(button) + step + buttons.length) % buttons.length]
+      next.focus()
+      show(next)
+    }
+  }
+  drop.onpointerenter = event => {
+    clearTimeout(hoverTimer)
+    clearTimeout(closeTimer)
+    if (activeRow && event.pointerType === 'mouse') displayRow(true)
+  }
+  header.onpointerenter = () => clearTimeout(closeTimer)
+  header.onpointerleave = event => {
+    if (!pinned && event.pointerType === 'mouse') closeTimer = setTimeout(closePanel, 160)
+  }
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('nav button, #drop')) closePanel()
+    else if (drop.contains(event.target)) {
+      pinned = true
+      displayRow(true)
+    }
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (drop.contains(document.activeElement)) current.focus()
+      closePanel()
+    }
+  })
+  window.addEventListener('resize', position)
+
+  // The two equal runs meet without a jump at the loop boundary.
+  function repeatLine(panel) {
+    const line = $(panel + ' .line')
+    const message = line.firstElementChild
+    const copy = message.cloneNode(true)
+    copy.setAttribute('aria-hidden', 'true')
+    for (const node of copy.querySelectorAll('[id]')) node.removeAttribute('id')
+    line.replaceChildren(message, copy)
+  }
+
+  function toggle(button) {
+    const enabled = button.getAttribute('aria-pressed') !== 'true'
+    button.setAttribute('aria-pressed', enabled)
+    return enabled
+  }
+
+  function updateBattery() {
+    const percent = $('#charge').valueAsNumber
+    const charging = $('#plug').getAttribute('aria-pressed') === 'true'
+    const minutes = Math.round(charging ? (100 - percent) * 1.8 : percent * 2.76)
+    const hours = Math.floor(minutes / 60)
+    const estimate = (hours ? hours + ' hr ' : '') + minutes % 60 + ' min'
+    const text = minutes ? estimate + (charging ? ' to full' : ' left') : 'Fully charged'
+    $('output[for=charge]').value = percent + '%'
+    $('#timeLeft').textContent = text
+    $('#level').setAttribute('width', .29 * percent)
+    $('#level').setAttribute('fill', charging ? '#7ef4a9' : percent < 20 ? '#ff6559' : 'white')
+    $('#bolt').setAttribute('visibility', charging ? 'visible' : 'hidden')
+    for (const label of document.querySelectorAll('#batteryPanel .message strong')) label.textContent = text
+    drop.style.setProperty('--tint', charging ? '61 238 157' : percent < 20 ? '255 68 36' : '255 159 42')
+  }
+  $('#charge').oninput = updateBattery
+  $('#plug').onclick = () => {
+    toggle($('#plug'))
+    updateBattery()
+  }
+
+  const networks = [['Home 5G',340,48,8], ['Studio',680,94,5], ['Hotspot',92,17,32]]
+  let network = 0
+  function updateNetwork() {
+    const [name, down, up, ping] = networks[network]
+    const on = $('#wifi').getAttribute('aria-pressed') === 'true'
+    $('#wifi').textContent = on ? 'On' : 'Off'
+    $('#switchNetwork').disabled = !on
+    $('#ssid').textContent = $('#connection').textContent = on ? name : 'Wi-Fi off'
+    $('#signal').textContent = on ? down + ' Mbps · ' + ping + ' ms' : 'Offline'
+    $('#speed').textContent = on ? down + ' Mbps down · ' + up + ' up · ' + ping + ' ms' : 'No connection'
+    for (const id of ['#offline','#strike']) $(id).setAttribute('visibility', on ? 'hidden' : 'visible')
+    repeatLine('#networkPanel')
+  }
+  $('#switchNetwork').onclick = () => {
+    network = (network + 1) % networks.length
+    updateNetwork()
+  }
+  $('#wifi').onclick = () => {
+    toggle($('#wifi'))
+    updateNetwork()
+  }
+
+  const tracks = [['Slow Sunday','Ama Wells',141], ['Sunset','The xx',218], ['Afterglow','Nora Lane',185]]
+  let track = 0, remaining = tracks[0][2], started = performance.now()
+  function secondsLeft() {
+    if (started === null) return remaining
+    const duration = tracks[track][2]
+    const elapsed = (performance.now() - started) / 1000
+    return duration - (duration - remaining + elapsed) % duration
+  }
+  function updatePlayback() {
+    clearTimeout(playbackTimer)
+    if (activeRow !== $('#transport')) return
+    const seconds = Math.ceil(secondsLeft())
+    $('#remaining').value = '−' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0')
+    if (started !== null) playbackTimer = setTimeout(updatePlayback, 1000)
+  }
+  function selectTrack(step) {
+    track = (track + step + tracks.length) % tracks.length
+    const [name, artist, duration] = tracks[track]
+    remaining = duration
+    if (started !== null) started = performance.now()
+    $('#song').textContent = name
+    $('#artist').textContent = '– ' + artist
+    $('#musicPanel').style.setProperty('--hue', track * 100 + 'deg')
+    repeatLine('#musicPanel')
+    updatePlayback()
+  }
+  $('#prev').onclick = () => selectTrack(-1)
+  $('#next').onclick = () => selectTrack(1)
+  $('#play').onclick = () => {
+    const playing = toggle($('#play'))
+    remaining = secondsLeft()
+    started = playing ? performance.now() : null
+    $('#play path').setAttribute('d', playing ? 'M5 5h5v14H5zm9 0h5v14h-5z' : 'M6 4 20 12 6 20z')
+    updatePlayback()
+  }
+
+  let match = battery
+  $('#find').oninput = event => {
+    const term = event.target.value.trim().toLowerCase().replaceAll('-','')
+    match = term ? buttons.find(button => {
+      const names = button.id + ' ' + button.getAttribute('aria-label').toLowerCase().replaceAll('-','')
+      return button.id !== 'search' && names.includes(term)
+    }) : battery
+    $('#result').textContent = match ? match.getAttribute('aria-label') + ' ↵' : 'No match'
+    $('#result').disabled = !match
+  }
+  $('#result').onclick = () => {
+    match.focus()
+    show(match, true)
+  }
+  $('#find').onkeydown = event => {
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    $('#result').click()
+  }
+
+  function updateDisplay() {
+    const value = $('#brightness').valueAsNumber
+    $('#sky').style.setProperty('--light', value / 100)
+    $('output[for=brightness]').value = value + '%'
+    $('#light').textContent = 'Display ' + value + '%'
+    $('#appearance').textContent = $('#sky').classList.contains('night') ? 'Night mode' : 'Light mode'
+  }
+  $('#brightness').oninput = updateDisplay
+  $('#night').onclick = () => {
+    $('#sky').classList.toggle('night', toggle($('#night')))
+    updateDisplay()
+  }
+
+  let dayOffset = 0
+  function calendar(step) {
+    dayOffset = step ? dayOffset + step : 0
+    const today = new Date()
+    const date = new Date(today.getFullYear(),today.getMonth(),today.getDate() + dayOffset)
+    $('#day').textContent = date.toLocaleDateString('en-GB',{weekday:'long'})
+    $('#month').textContent = date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+  }
+  $('#back').onclick = () => calendar(-1)
+  $('#forward').onclick = () => calendar(1)
+  $('#today').onclick = () => calendar(0)
+  function time() {
+    const now = new Date()
+    const format = options => now.toLocaleString('en-GB', options)
+    const stamp = format({hour:'2-digit',minute:'2-digit'})
+    $('#clock .short').textContent = stamp
+    $('#clock .long').textContent = format({weekday:'short',day:'numeric',month:'short'}).replace(',','') + '  ' + stamp
+    $('#weekday').textContent = format({weekday:'long'})
+    $('#date').textContent = format({month:'short',day:'numeric',year:'numeric'})
+    if (!dayOffset) calendar(0)
+    setTimeout(time, 60000 - Date.now() % 60000)
+  }
+  time()
+  repeatLine('#batteryPanel')
+  updateBattery()
+  selectTrack(0)
+  updateNetwork()
+  updateDisplay()
+  show(battery)
+</script>
+</body>
+</html>
