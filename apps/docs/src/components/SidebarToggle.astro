@@ -7,9 +7,21 @@
 <script>
   const compact = matchMedia("(max-width: 840px)");
   let desktopOpen = true;
+  // The router moves the sidebar between documents. A closed mobile drawer can only restore scroll when reopened.
+  const scrollOffsets = new WeakMap<HTMLElement, number>();
+  function rememberScroll() {
+    const list = document.getElementById("component-directory");
+    if (list?.clientHeight) scrollOffsets.set(list, list.scrollTop);
+  }
   function setOpen(button: HTMLButtonElement, open: boolean) {
+    if (!open && button.getAttribute("aria-expanded") === "true") rememberScroll();
     if (!compact.matches) desktopOpen = open;
     button.setAttribute("aria-expanded", String(open));
+    const list = document.getElementById("component-directory");
+    if (open && list && scrollOffsets.has(list)) {
+      list.scrollTop = scrollOffsets.get(list)!;
+      scrollOffsets.delete(list);
+    }
     button.ariaLabel = open ? "Close sidebar" : "Open sidebar";
     button.querySelector(".sidebar-tip span")!.textContent = button.ariaLabel;
   }
@@ -22,6 +34,7 @@
   sync();
   document.addEventListener("astro:after-swap", sync);
   document.addEventListener("astro:before-swap", event => {
+    rememberScroll();
     if (!event.sourceElement?.closest("#component-rail a:focus-visible")) return;
     document.addEventListener("astro:after-swap", () => {
       const target = document.getElementById(location.hash.slice(1)) ?? document.getElementById("library-title") ?? document.getElementById("main");
@@ -41,7 +54,8 @@
     }
   });
   document.addEventListener("focusin", event => {
-    if (!compact.matches || !(event.target instanceof Element) || event.target.closest("#component-rail, #sidebar-toggle")) return;
+    // Pointer dismissal runs on click. WebKit can focus <main> midway through a tap on a sidebar link.
+    if (!compact.matches || !(event.target instanceof Element) || !event.target.matches(":focus-visible") || event.target.closest("#component-rail, #sidebar-toggle")) return;
     const button = document.querySelector<HTMLButtonElement>('#sidebar-toggle[aria-expanded="true"]');
     if (button) setOpen(button, false);
   });

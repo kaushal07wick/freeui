@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 402 112" role="img" aria-label="FreeUI">
-  <style>@media (prefers-color-scheme: light) { #brand:target { fill: #244eb8; } }</style>
+  <style>#brand:target { fill: #244eb8; }</style>
   <defs>
     <path id="e" fill-rule="evenodd" d="M39 49C17 49 3 65 3 87c0 23 15 38 38 38 14 0 25-5 32-15l-12-8c-5 6-11 9-20 9-12 0-20-7-22-18h56v-7c0-22-14-37-36-37Zm0 14c11 0 18 7 19 17H19c2-10 9-17 20-17Z"/>
   </defs>

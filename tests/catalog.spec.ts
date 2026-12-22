@@ -164,6 +164,44 @@ test("browsing sidebar categories keeps the open preview until a component is se
   }
 });
 
+test("selecting components keeps the directory at the same scroll position", async ({ page }) => {
+  // Exercise the router's detach-and-reinsert fallback even in browsers with state-preserving moves.
+  await page.addInitScript(() => Object.defineProperty(Element.prototype, "moveBefore", { value: undefined, configurable: true }));
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 650 });
+    await page.goto("components/user-chip/");
+    const toggle = page.locator("#sidebar-toggle");
+    const directory = page.locator("#component-directory");
+    const link = directory.getByRole("link", { name: "Portfolio range", exact: true });
+    if (width === 390) await toggle.click();
+    await link.evaluate(el => el.scrollIntoView({ block: "center" }));
+    const offset = await directory.evaluate(el => el.scrollTop);
+    expect(offset).toBeGreaterThan(100);
+
+    await link.click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio range chart");
+    if (width === 390) await toggle.click();
+    await expect(link).toHaveAttribute("aria-current", "page");
+    await expect(directory).toHaveJSProperty("scrollTop", offset);
+
+    if (width === 390) await toggle.click();
+    await page.goBack();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("User chip");
+    if (width === 390) await toggle.click();
+    await expect(directory).toHaveJSProperty("scrollTop", offset);
+  }
+});
+
+test("the Docs wordmark stays cobalt on its white header in either color scheme", async ({ page }) => {
+  await page.goto("guides/installation/");
+  const image = page.getByRole("link", { name: "FreeUI home" }).locator("img");
+  await page.goto(await image.evaluate(img => img.src));
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expect(page.locator("#brand")).toHaveCSS("fill", "rgb(36, 78, 184)");
+  }
+});
+
 test("the component list scrolls without extending the page below the preview", async ({ page }) => {
   for (const viewport of [{ width: 1920, height: 1000 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);

@@ -4,7 +4,7 @@ export { reactCatalog, collectionControls, type ReactEntry, type ReactSlug } fro
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const tabIcon = base + "/mark.svg?v=bolt";
-export const wordmark = base + "/wordmark.svg?v=bolt-reeui";
+export const wordmark = base + "/wordmark.svg?v=header-cobalt";
 // The first finish is the default on the storefront and in the component catalog.
 export const shutterFinishes = {
   Halftone: base + "/shutter-halftone.svg?v=fine",
