@@ -18,7 +18,8 @@ astro-island[ssr] :is(.viewer-tabs, .agent-tabs, .fu-copy) { visibility: hidden;
 .mast-trail { flex: 1; min-width: 0; }
 .mast-trail ol { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; }
 .mast-trail li:has(a) { flex: none; display: flex; align-items: center; gap: 6px; }
-.mast-trail li svg { color: #95979b; }
+.mast-trail li:has(a) svg { color: #95979b; }
+.mast-trail [aria-current] svg { margin-inline-end: 6px; vertical-align: -3px; }
 .mast-trail [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
 .mast-trail a, .mast-shortcut { color: #585c62; }
 .mast-shortcut { flex: none; font-size: 13px; font-weight: 550; }

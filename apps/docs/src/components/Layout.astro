@@ -1,4 +1,5 @@
 ---
+import { BookOpenIcon, CommandLineIcon } from "@heroicons/react/16/solid";
 import { ChevronRightIcon, MarkGithubIcon, StarIcon } from "@primer/octicons-react";
 import { CoffeeIcon } from "./CoffeeIcon";
 import SiteFooter from "./SiteFooter.astro";
@@ -36,6 +37,7 @@ const structuredData = {
         codeRepository: repo, keywords: topics, url: pageUrl.href + "#code" } }) },
   ],
 };
+const GuideIcon = { guides: BookOpenIcon, agents: CommandLineIcon, library: null }[active];
 const currentPage = active === "library" && parents.length === 0 ? "Components" : title;
 // Development pages contain inline CSS that can change after a link was prefetched.
 if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache");
@@ -82,7 +84,7 @@ if (import.meta.env.DEV) Astro.response.headers.set("Cache-Control", "no-cache")
       <nav class="mast-trail" aria-label="Breadcrumb">
         <ol>
           {parents.map(({ label, href }) => <li><a href={href}>{label}</a><ChevronRightIcon size={12} aria-hidden="true" /></li>)}
-          <li aria-current="page" title={currentPage}>{currentPage}</li>
+          <li aria-current="page" title={currentPage}>{GuideIcon && <GuideIcon width={16} height={16} aria-hidden="true" />}{currentPage}</li>
         </ol>
       </nav>
       {active !== "library" && <a class="mast-shortcut" href={base + "/components/"}>Components</a>}

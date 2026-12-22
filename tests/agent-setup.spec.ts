@@ -47,12 +47,34 @@ test("the agent guide shows registry setup and copies the selected client comman
   await expect(page.locator("html")).toHaveAttribute("data-clipboard", "http://127.0.0.1:4340/mcp");
 });
 
-test("Docs opens from the mobile library menu", async ({page}) => {
-  await page.setViewportSize({width:390,height:780});
-  await page.goto("components/");
-  await page.getByRole("button", {name:"Open sidebar"}).click();
-  const rail = page.getByRole("navigation", {name:"Component navigation"});
-  await rail.getByRole("link", {name:"Docs", exact:true}).click();
-  await expect(page).toHaveURL(/\/guides\/installation\/$/);
-  await expect(page.locator("#install")).toBeVisible();
-});
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`the mobile top bar follows the guide in ${colorScheme} mode`, async ({page}) => {
+    await page.emulateMedia({colorScheme});
+    await page.setViewportSize({width:320, height:780});
+    await page.goto("components/");
+    const mast = page.getByRole("navigation", {name:"Main navigation"});
+    const current = mast.locator('[aria-current="page"]');
+    await mast.getByRole("button", {name:"Open sidebar"}).click();
+    const rail = page.getByRole("navigation", {name:"Component navigation"});
+    const docs = rail.getByRole("link", {name:"Docs", exact:true});
+    const cli = rail.getByRole("link", {name:"CLI & MCP", exact:true});
+    const paths = (link: typeof docs) => link.locator("svg path").evaluateAll(els => els.map(el => el.getAttribute("d")));
+    const book = await paths(docs);
+    const terminal = await paths(cli);
+
+    await docs.click();
+    await expect(page.locator("#install")).toBeVisible();
+    await expect(current).toHaveText("Docs");
+    expect(await paths(current)).toEqual(book);
+    await page.locator(".docs-actions").getByRole("link", {name:"CLI & MCP"}).click();
+    await expect(current).toHaveText("CLI & MCP");
+    expect(await paths(current)).toEqual(terminal);
+    await expect(current).toBeInViewport({ratio:1});
+    await page.goBack();
+    await expect(current).toHaveText("Docs");
+    expect(await paths(current)).toEqual(book);
+    await mast.getByRole("link", {name:"Components", exact:true}).click();
+    await expect(mast.getByRole("button", {name:"Open sidebar"})).toBeVisible();
+    await expect(current.locator("svg")).toHaveCount(0);
+  });
+}
